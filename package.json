@@ -1,0 +1,23 @@
+{
+  "name": "english-learning-vn",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:api": "node api/server.mjs",
+    "dev:full": "node api/server.mjs",
+    "vercel-build": "vite build"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0",
+    "@vitejs/plugin-react": "latest",
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  }
+}
