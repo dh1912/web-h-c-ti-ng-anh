@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, AudioLines, BookOpen, Check, CheckCircle2, Clock3, Headphones, Lightbulb, LockKeyhole, Mic, RotateCcw, Send, Sparkles, Trophy, Volume2, X } from 'lucide-react';
 import course from '../data/course.json';
 import { addStudy, eligibleUnit, reviewInterval } from '../utils/progress.js';
@@ -45,15 +45,34 @@ export function PlacementResult({ level, score, total, onClose, onLearn }) {
 
 export function LessonModal({ level, unit, progress, setProgress, onClose }) {
   const [step, setStep] = useState(0); const [answer, setAnswer] = useState(''); const [result, setResult] = useState(null); const [heard, setHeard] = useState(null); const [correctCount, setCorrectCount] = useState(0);
+  const [wrongCount, setWrongCount] = useState(0);
+  const wrongCountRef = useRef(0);
   const [exerciseIndex, setExerciseIndex] = useState(0);
+  const [attemptedQuestions, setAttemptedQuestions] = useState(new Set());
   const exercise = unit.exercises[exerciseIndex];
   const correctText = exercise.answer.toLowerCase().trim().replace(/[.!?]/g, '').replace(/\s+/g, ' ');
+  const nextExercise = () => {
+    if (exerciseIndex >= unit.exercises.length - 1) {
+      const finalScore = Math.max(0, Math.round(((unit.exercises.length - wrongCountRef.current) / unit.exercises.length) * 100));
+      setProgress((previous) => {
+        const updated = Math.max(previous.unitScores[unit.id] || 0, finalScore);
+        return { ...addStudy(previous, 5), xp: previous.xp + 25, unitScores: { ...previous.unitScores, [unit.id]: updated }, completedUnits: updated >= 70 ? [...new Set([...previous.completedUnits, unit.id])] : previous.completedUnits, scores: [...previous.scores, { date: new Date().toLocaleDateString('vi-VN'), score: finalScore, mistakes: wrongCountRef.current }] };
+      });
+      setStep(4);
+      return;
+    }
+    setExerciseIndex((index) => index + 1);
+    setAnswer(''); setResult(null); setHeard(null);
+  };
   const submit = () => {
     const normalized = answer.toLowerCase().trim().replace(/[.!?]/g, '').replace(/\s+/g, ' ');
     const correct = normalized === correctText; setResult(correct);
-    if (correct) { const nextCorrect = correctCount + 1; setCorrectCount(nextCorrect); setProgress((previous) => ({ ...addStudy(previous, 2), xp: previous.xp + 10, learnedWords: [...new Set([...previous.learnedWords, ...unit.vocabulary.map((word) => word[0])])] })); if (exerciseIndex === unit.exercises.length - 1) { const finalScore = Math.round((nextCorrect / unit.exercises.length) * 100); const updated = Math.max(progress.unitScores[unit.id] || 0, finalScore); setProgress((previous) => ({ ...addStudy(previous, 5), xp: previous.xp + 25, unitScores: { ...previous.unitScores, [unit.id]: updated }, completedUnits: updated >= 70 ? [...new Set([...previous.completedUnits, unit.id])] : previous.completedUnits, scores: [...previous.scores, { date: new Date().toLocaleDateString('vi-VN'), score: finalScore }] })); setStep(4); } }
+    if (correct && !attemptedQuestions.has(exerciseIndex)) setCorrectCount((count) => count + 1);
+    setAttemptedQuestions((previous) => new Set(previous).add(exerciseIndex));
+    if (correct) { setProgress((previous) => ({ ...addStudy(previous, 2), xp: previous.xp + 10, learnedWords: [...new Set([...previous.learnedWords, ...unit.vocabulary.map((word) => word[0])])] })); }
+    else { wrongCountRef.current += 1; setWrongCount(wrongCountRef.current); }
   };
-  const grade = (event) => { event.preventDefault(); if (!answer.trim()) return; if (result === true) nextExercise(); else submit(); };
+  const grade = (event) => { event.preventDefault(); if (!answer.trim()) return; if (result === true) nextExercise(); else if (result === false && exercise.type === 'choice') { setAnswer(''); setResult(null); } else if (result === null) submit(); };
   const lookup = (word) => { const entry = unit.vocabulary.find((item) => item[0].toLowerCase() === word.toLowerCase().replace(/[.,!?]/g, '')); return entry ? `${entry[0]} ${entry[1]} — ${entry[2]}` : `${word}: nhấn vào từ vựng trong danh sách để xem nghĩa.`; };
   const handleListen = () => { const ok = speak(exercise.answer); setHeard(ok ? null : 'Trình duyệt này chưa hỗ trợ Web Speech API.'); };
   return <Modal title={`${level.id} · ${unit.title}`} onClose={onClose} wide><div className="lesson-tabs">{['Từ vựng', 'Ngữ pháp', 'Kỹ năng', 'Luyện tập'].map((name, i) => <button key={name} className={step === i ? 'active-lesson-tab' : ''} onClick={() => { setStep(i); setResult(null); }}>{name}</button>)}</div>

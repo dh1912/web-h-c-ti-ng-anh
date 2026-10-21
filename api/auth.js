@@ -8,6 +8,7 @@ const SESSION_DAYS = 30;
 function json(res, status, body, headers = {}) {
   res.statusCode = status;
   if (typeof res.status === 'function') res.status(status);
+  res.setHeader('Cache-Control', 'no-store');
   for (const [key, value] of Object.entries(headers)) res.setHeader(key, value);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(body));
