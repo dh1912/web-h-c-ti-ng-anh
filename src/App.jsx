@@ -9,7 +9,7 @@ import { AITutor, CEFR_COURSE, LessonModal, PlacementResult, PlacementTest, Prof
 import AuthModal from './components/AuthModal.jsx';
 import { loadSession, loginUser, logoutRemote, registerUser, restoreSession, API_ENABLED } from './utils/auth.js';
 
-const NAV = [{ label: 'Trang chủ', Icon: House }, { label: 'Lộ trình học', Icon: BookOpen }, { label: 'Từ điển CNTT', Icon: Code2 }, { label: 'Dev cheat sheet', Icon: FileText }, { label: 'Ôn từ vựng', Icon: AudioLines }, { label: 'Gia sư AI', Icon: Sparkles }, { label: 'Tiến độ', Icon: NotebookPen }, { label: 'Hồ sơ', Icon: UserRound }];
+const NAV = [{ label: 'Trang chủ', icon: House }, { label: 'Lộ trình học', icon: BookOpen }, { label: 'Từ điển CNTT', icon: Code2 }, { label: 'Dev cheat sheet', icon: FileText }, { label: 'Ôn từ vựng', icon: AudioLines }, { label: 'Gia sư AI', icon: Sparkles }, { label: 'Tiến độ', icon: NotebookPen }, { label: 'Hồ sơ', icon: UserRound }];
 
 function App() {
   const [progress, setProgressState] = useState(loadProgress);
