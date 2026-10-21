@@ -29,12 +29,14 @@ export function PlacementTest({ onComplete, onClose }) {
     ['Rarely ___ such a beautiful view.', ['I have seen', 'have I seen', 'I saw'], 1, 'Rarely đầu câu cần đảo ngữ: trợ động từ + chủ ngữ.'],
     ['Had she known, she ___ differently.', ['would act', 'would have acted', 'will act'], 1, 'Đảo ngữ loại 3: Had + S + PII, S + would have + PII.'],
     ['The proposal, ___ merits are considerable, was approved.', ['whose', 'which', 'that'], 0, 'Whose chỉ sự sở hữu và có thể dùng cho vật.'],
+    ['A server receives a request and returns a ___.', ['response', 'keyboard', 'folder'], 0, 'Server xử lý request và gửi response về client.'],
+    ['Which practice helps protect a user account?', ['Reuse one password', 'Enable two-factor authentication', 'Share the password'], 1, 'Xác thực hai yếu tố tăng cường bảo mật tài khoản.'],
     ['What the findings ___ is still unclear.', ['imply', 'implies', 'implied'], 0, 'What the findings imply là mệnh đề danh từ; chủ ngữ động từ là findings.'],
     ['The evidence is compelling, ___ the conclusion remains tentative.', ['nevertheless', 'because', 'likewise'], 0, 'Nevertheless thể hiện sự tương phản với ý phía trước.'],
   ], []);
   const [index, setIndex] = useState(0); const [answers, setAnswers] = useState([]); const [picked, setPicked] = useState(null);
   const question = questions[index];
-  const choose = (option) => { setPicked(option); setAnswers((previous) => [...previous.slice(0, index), option]); };
+  const choose = (option) => { if (picked !== null) return; setPicked(option); setAnswers((previous) => [...previous.slice(0, index), option]); };
   const next = () => { if (index < questions.length - 1) { setIndex(index + 1); setPicked(null); return; } const finalAnswers = [...answers.slice(0, index), picked]; const score = finalAnswers.reduce((sum, answer, i) => sum + (answer === questions[i][2] ? 1 : 0), 0); const levelIndex = Math.min(5, Math.floor((score / questions.length) * 6)); onComplete(LEVEL_ORDER[levelIndex], score, questions.length); };
   return <Modal title="Bài kiểm tra xếp lớp" onClose={onClose}><div className="quiz-progress-row"><span>Câu {index + 1} / {questions.length}</span><strong>{Math.round((index / questions.length) * 100)}%</strong></div><div className="quiz-progress"><i style={{ width: `${(index / questions.length) * 100}%` }} /></div><p className="quiz-prompt">{question[0]}</p><div className="answer-list">{question[1].map((answer, option) => <button key={answer} onClick={() => choose(option)} className={`answer-option ${picked === option ? (option === question[2] ? 'answer-correct' : 'answer-wrong') : ''}`}>{answer}{picked === option && <span>{option === question[2] ? '✓' : '×'}</span>}</button>)}</div>{picked !== null && <div className="feedback-box"><Lightbulb size={16} /><span>{question[3]}</span></div>}<div className="modal-actions"><span className="quiet-hint">Chọn một đáp án để tiếp tục</span><button className="primary-button" disabled={picked === null} onClick={next}>{index === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo'} <ArrowRight size={16} /></button></div></Modal>;
 }
@@ -53,10 +55,10 @@ export function LessonModal({ level, unit, progress, setProgress, onClose }) {
   const correctText = exercise.answer.toLowerCase().trim().replace(/[.!?]/g, '').replace(/\s+/g, ' ');
   const nextExercise = () => {
     if (exerciseIndex >= unit.exercises.length - 1) {
-      const finalScore = Math.max(0, Math.round(((unit.exercises.length - wrongCountRef.current) / unit.exercises.length) * 100));
       setProgress((previous) => {
         const updated = Math.max(previous.unitScores[unit.id] || 0, finalScore);
-        return { ...addStudy(previous, 5), xp: previous.xp + 25, unitScores: { ...previous.unitScores, [unit.id]: updated }, completedUnits: updated >= 70 ? [...new Set([...previous.completedUnits, unit.id])] : previous.completedUnits, scores: [...previous.scores, { date: new Date().toLocaleDateString('vi-VN'), score: finalScore, mistakes: wrongCountRef.current }] };
+        const alreadyCompleted = previous.completedUnits.includes(unit.id);
+        return { ...addStudy(previous, 5), xp: previous.xp + (alreadyCompleted ? 0 : 25), unitScores: { ...previous.unitScores, [unit.id]: updated }, completedUnits: updated >= 70 ? [...new Set([...previous.completedUnits, unit.id])] : previous.completedUnits, scores: [...previous.scores, { date: new Date().toLocaleDateString('vi-VN'), score: finalScore, mistakes: wrongCountRef.current }] };
       });
       setStep(4);
       return;
@@ -67,9 +69,10 @@ export function LessonModal({ level, unit, progress, setProgress, onClose }) {
   const submit = () => {
     const normalized = answer.toLowerCase().trim().replace(/[.!?]/g, '').replace(/\s+/g, ' ');
     const correct = normalized === correctText; setResult(correct);
-    if (correct && !attemptedQuestions.has(exerciseIndex)) setCorrectCount((count) => count + 1);
+    const firstAttempt = !attemptedQuestions.has(exerciseIndex);
+    if (correct && firstAttempt) setCorrectCount((count) => count + 1);
     setAttemptedQuestions((previous) => new Set(previous).add(exerciseIndex));
-    if (correct) { setProgress((previous) => ({ ...addStudy(previous, 2), xp: previous.xp + 10, learnedWords: [...new Set([...previous.learnedWords, ...unit.vocabulary.map((word) => word[0])])] })); }
+    if (correct && firstAttempt) { setProgress((previous) => ({ ...addStudy(previous, 2), xp: previous.xp + 10, learnedWords: [...new Set([...previous.learnedWords, ...unit.vocabulary.map((word) => word[0])])] })); }
     else { wrongCountRef.current += 1; setWrongCount(wrongCountRef.current); }
   };
   const grade = (event) => { event.preventDefault(); if (!answer.trim()) return; if (result === true) nextExercise(); else if (result === false && exercise.type === 'choice') { setAnswer(''); setResult(null); } else if (result === null) submit(); };
@@ -86,7 +89,7 @@ export function LessonModal({ level, unit, progress, setProgress, onClose }) {
 export function VocabularyReview({ progress, setProgress, onClose }) {
   const words = CEFR_COURSE.flatMap((level) => level.units.flatMap((unit) => unit.vocabulary.map(([word, ipa, meaning, example]) => ({ word, ipa, meaning, example, unit: unit.title }))));
   const today = new Date(); const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const due = words.filter((item) => !progress.reviews[item.word] || progress.reviews[item.word].due <= todayKey || !progress.learnedWords.includes(item.word));
+  const due = useMemo(() => words.filter((item) => progress.learnedWords.includes(item.word) && (!progress.reviews[item.word] || progress.reviews[item.word].due <= todayKey)), [progress.learnedWords, progress.reviews, todayKey]);
   const [index, setIndex] = useState(0); const [flipped, setFlipped] = useState(false);
   if (!due.length) return <Modal title="Ôn tập từ vựng" onClose={onClose}><div className="empty-reviews"><CheckCircle2 size={38} /><h3>Bạn đã ôn hết từ hôm nay!</h3><p>Quay lại vào ngày mai để tiếp tục ôn theo lịch spaced repetition.</p><button className="primary-button" onClick={onClose}>Đóng</button></div></Modal>;
   const word = due[index % due.length];
@@ -118,7 +121,7 @@ export function ProgressPage({ progress, onPlacement, onReview }) {
 }
 
 export function ProfilePage({ progress, setProgress, account, production = false, onLogout }) {
-  const name = account?.name || 'Minh Anh';
+  const name = account?.name?.trim() || 'Ng??i h?c';
   const initials = name.trim().split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
   return <section className="feature-page"><div className="feature-title"><span className="eyebrow muted-eyebrow">HỒ SƠ NGƯỜI HỌC</span><h2>Xin chào, {name} 👋</h2><p>{production ? 'Tiến trình của bạn được đồng bộ an toàn giữa các thiết bị.' : 'Tiến trình cá nhân được lưu riêng trên thiết bị này.'}</p></div><div className="panel profile-settings"><div className="profile-large"><span className="avatar">{initials}</span><div><strong>{name}</strong><span>Người học tiếng Anh · Cấp độ {progress.level}{account?.email ? ` · ${account.email}` : ''}</span></div></div><label className="goal-setting">Mục tiêu học tập mỗi ngày <select value={progress.dailyGoal} onChange={(event) => setProgress((p) => ({ ...p, dailyGoal: Number(event.target.value) }))}><option value={10}>10 phút</option><option value={20}>20 phút</option><option value={30}>30 phút</option><option value={60}>60 phút</option></select></label><div className="privacy-note"><CheckCircle2 size={18} /> {production ? 'Tiến độ được đồng bộ an toàn giữa các thiết bị.' : 'Tiến độ và dữ liệu học tập được lưu trong localStorage của trình duyệt. Xóa dữ liệu trình duyệt sẽ xóa tiến độ.'}</div><button className="secondary-button" onClick={() => { if (window.confirm('Bạn có chắc muốn xóa toàn bộ tiến độ học tập trên thiết bị này?')) setProgress({ xp: 0, streak: 0, lastStudyDate: null, studyDays: [], studyMinutes: 0, dailyGoal: 20, level: 'A1', completedUnits: [], unitScores: {}, learnedWords: [], reviews: {}, placementLevel: null, placementCompleted: false, scores: [] }); }}>Xóa toàn bộ tiến độ</button>{account && <button className="secondary-button" onClick={onLogout}>Đăng xuất</button>}</div></section>;
 }
