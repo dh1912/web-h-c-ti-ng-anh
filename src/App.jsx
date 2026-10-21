@@ -14,6 +14,7 @@ const NAV = [{ label: 'Trang chủ', icon: House }, { label: 'Lộ trình học'
 function App() {
   const [progress, setProgressState] = useState(loadProgress);
   const [dark, setDark] = useState(() => { try { const saved = localStorage.getItem('lingua-theme'); return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; } catch { return window.matchMedia('(prefers-color-scheme: dark)').matches; } });
+  const [themeExplicit, setThemeExplicit] = useState(() => { try { return localStorage.getItem('lingua-theme') !== null; } catch { return true; } });
   const [textScale, setTextScale] = useState(() => { try { return localStorage.getItem('lingua-text-scale') || 'normal'; } catch { return 'normal'; } });
   const [active, setActive] = useState('Trang chủ'); const [menuOpen, setMenuOpen] = useState(false); const [notice, setNotice] = useState('');
   const [modal, setModal] = useState(''); const [result, setResult] = useState(null); const [lesson, setLesson] = useState(null); const [search, setSearch] = useState('');
@@ -44,7 +45,8 @@ function App() {
     return () => window.clearTimeout(timer);
   }, [progress, account, authReady, notify]);
   useEffect(() => { const shortcut = (event) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); document.querySelector('[aria-label="Tìm kiếm bài học"]')?.focus(); } }; window.addEventListener('keydown', shortcut); return () => window.removeEventListener('keydown', shortcut); }, []);
-  useEffect(() => { try { localStorage.setItem('lingua-theme', dark ? 'dark' : 'light'); } catch { /* Storage unavailable */ } }, [dark]);
+  useEffect(() => { if (themeExplicit) try { localStorage.setItem('lingua-theme', dark ? 'dark' : 'light'); } catch { /* Storage unavailable */ } }, [dark, themeExplicit]);
+  useEffect(() => { const media = window.matchMedia('(prefers-color-scheme: dark)'); const update = () => { if (!themeExplicit) setDark(media.matches); }; media.addEventListener?.('change', update); return () => media.removeEventListener?.('change', update); }, [themeExplicit]);
   useEffect(() => {
     const promptInstall = (event) => { event.preventDefault(); setInstallPrompt(event); };
     window.addEventListener('beforeinstallprompt', promptInstall);
