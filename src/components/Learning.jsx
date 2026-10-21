@@ -47,10 +47,10 @@ export function PlacementResult({ level, score, total, onClose, onLearn }) {
 
 export function LessonModal({ level, unit, progress, setProgress, onClose }) {
   const [step, setStep] = useState(0); const [answer, setAnswer] = useState(''); const [result, setResult] = useState(null); const [heard, setHeard] = useState(null); const [correctCount, setCorrectCount] = useState(0);
-  const [wrongCount, setWrongCount] = useState(0);
   const wrongCountRef = useRef(0);
   const [exerciseIndex, setExerciseIndex] = useState(0);
   const [attemptedQuestions, setAttemptedQuestions] = useState(new Set());
+  const finalScore = Math.round((correctCount / unit.exercises.length) * 100);
   const exercise = unit.exercises[exerciseIndex];
   const correctText = exercise.answer.toLowerCase().trim().replace(/[.!?]/g, '').replace(/\s+/g, ' ');
   const nextExercise = () => {
@@ -73,7 +73,7 @@ export function LessonModal({ level, unit, progress, setProgress, onClose }) {
     if (correct && firstAttempt) setCorrectCount((count) => count + 1);
     setAttemptedQuestions((previous) => new Set(previous).add(exerciseIndex));
     if (correct && firstAttempt) { setProgress((previous) => ({ ...addStudy(previous, 2), xp: previous.xp + 10, learnedWords: [...new Set([...previous.learnedWords, ...unit.vocabulary.map((word) => word[0])])] })); }
-    else { wrongCountRef.current += 1; setWrongCount(wrongCountRef.current); }
+    else { wrongCountRef.current += 1; }
   };
   const grade = (event) => { event.preventDefault(); if (!answer.trim()) return; if (result === true) nextExercise(); else if (result === false && exercise.type === 'choice') { setAnswer(''); setResult(null); } else if (result === null) submit(); };
   const lookup = (word) => { const entry = unit.vocabulary.find((item) => item[0].toLowerCase() === word.toLowerCase().replace(/[.,!?]/g, '')); return entry ? `${entry[0]} ${entry[1]} — ${entry[2]}` : `${word}: nhấn vào từ vựng trong danh sách để xem nghĩa.`; };
@@ -87,9 +87,9 @@ export function LessonModal({ level, unit, progress, setProgress, onClose }) {
 }
 
 export function VocabularyReview({ progress, setProgress, onClose }) {
-  const words = CEFR_COURSE.flatMap((level) => level.units.flatMap((unit) => unit.vocabulary.map(([word, ipa, meaning, example]) => ({ word, ipa, meaning, example, unit: unit.title }))));
+  const words = useMemo(() => CEFR_COURSE.flatMap((level) => level.units.flatMap((unit) => unit.vocabulary.map(([word, ipa, meaning, example]) => ({ word, ipa, meaning, example, unit: unit.title })))), []);
   const today = new Date(); const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const due = useMemo(() => words.filter((item) => progress.learnedWords.includes(item.word) && (!progress.reviews[item.word] || progress.reviews[item.word].due <= todayKey)), [progress.learnedWords, progress.reviews, todayKey]);
+  const due = useMemo(() => words.filter((item) => progress.learnedWords.includes(item.word) && (!progress.reviews[item.word] || progress.reviews[item.word].due <= todayKey)), [words, progress.learnedWords, progress.reviews, todayKey]);
   const [index, setIndex] = useState(0); const [flipped, setFlipped] = useState(false);
   if (!due.length) return <Modal title="Ôn tập từ vựng" onClose={onClose}><div className="empty-reviews"><CheckCircle2 size={38} /><h3>Bạn đã ôn hết từ hôm nay!</h3><p>Quay lại vào ngày mai để tiếp tục ôn theo lịch spaced repetition.</p><button className="primary-button" onClick={onClose}>Đóng</button></div></Modal>;
   const word = due[index % due.length];
@@ -116,7 +116,7 @@ function WritingPractice() {
 }
 
 export function ProgressPage({ progress, onPlacement, onReview }) {
-  const learned = progress.learnedWords.length; const scores = progress.scores.slice(-7); const maxScore = Math.max(100, ...scores.map((item) => item.score));
+  const learned = progress.learnedWords.length; const scores = progress.scores.slice(-7);
   return <section className="feature-page"><div className="feature-title"><span className="eyebrow muted-eyebrow">TỔNG QUAN CÁ NHÂN</span><h2>Tiến độ học tập</h2><p>Theo dõi sự tiến bộ của bạn từng ngày — mỗi phút học đều có giá trị.</p></div><div className="feature-stats"><article><Clock3 /><span>Thời gian học</span><strong>{Math.floor(progress.studyMinutes / 60)}g {progress.studyMinutes % 60}p</strong></article><article><BookOpen /><span>Từ đã học</span><strong>{learned}</strong></article><article><Trophy /><span>Kinh nghiệm</span><strong>{progress.xp} XP</strong></article><article><span className="flame-stat">✳</span><span>Chuỗi học</span><strong>{progress.streak} ngày</strong></article></div><div className="panel feature-panel"><div className="section-heading"><div><span className="eyebrow muted-eyebrow">KẾT QUẢ GẦN ĐÂY</span><h3>Điểm kiểm tra</h3></div><span className="level-name">{scores.length} bài gần nhất</span></div>{scores.length ? <div className="score-chart">{scores.map((item, index) => <div className="score-column" key={`${index}-${item.date}`}><strong>{item.score}%</strong><i style={{ height: `${Math.max(8, item.score)}%` }} /><span>{item.date}</span></div>)}</div> : <div className="empty-state"><Trophy size={27} /><span>Hoàn thành bài kiểm tra trong unit để xem điểm số tại đây.</span></div>}</div><div className="feature-actions"><button className="primary-button" onClick={onPlacement}>Làm test xếp lớp <ArrowRight size={16} /></button><button className="secondary-button" onClick={onReview}>Ôn từ đến hạn <AudioLines size={16} /></button></div></section>;
 }
 
