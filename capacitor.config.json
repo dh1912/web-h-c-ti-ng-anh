@@ -1,0 +1,8 @@
+{
+  "appId": "com.lingua.englishlearning",
+  "appName": "Lingua",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
