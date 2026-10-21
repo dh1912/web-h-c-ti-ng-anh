@@ -13,7 +13,8 @@ const NAV = [{ label: 'Trang chủ', icon: House }, { label: 'Lộ trình học'
 
 function App() {
   const [progress, setProgressState] = useState(loadProgress);
-  const [dark, setDark] = useState(() => { try { return localStorage.getItem('lingua-theme') === 'dark'; } catch { return false; } });
+  const [dark, setDark] = useState(() => { try { const saved = localStorage.getItem('lingua-theme'); return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; } catch { return window.matchMedia('(prefers-color-scheme: dark)').matches; } });
+  const [textScale, setTextScale] = useState(() => { try { return localStorage.getItem('lingua-text-scale') || 'normal'; } catch { return 'normal'; } });
   const [active, setActive] = useState('Trang chủ'); const [menuOpen, setMenuOpen] = useState(false); const [notice, setNotice] = useState('');
   const [modal, setModal] = useState(''); const [result, setResult] = useState(null); const [lesson, setLesson] = useState(null); const [search, setSearch] = useState('');
   const [installPrompt, setInstallPrompt] = useState(null);
@@ -54,6 +55,7 @@ function App() {
   const openPlacement = () => { setResult(null); setModal('placement'); };
   const finishPlacement = (level, score, total) => { setResult({ level, score, total }); setProgress((p) => ({ ...addStudy(p, 5), xp: p.xp + 20, level, placementLevel: level, placementCompleted: true, scores: [...p.scores, { date: new Date().toLocaleDateString('vi-VN'), score: Math.round((score / total) * 100) }] })); setModal('placement-result'); };
   const selectNav = (label) => { setActive(label); setMenuOpen(false); setSearch(''); };
+  useEffect(() => { document.documentElement.dataset.textScale = textScale; try { localStorage.setItem('lingua-text-scale', textScale); } catch {} }, [textScale]);
   const submitAuth = async (credentials) => {
     const session = authMode === 'register' ? await registerUser(credentials) : await loginUser(credentials);
     remoteReady.current = false;
