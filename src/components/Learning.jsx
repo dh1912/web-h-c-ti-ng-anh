@@ -15,29 +15,52 @@ function speak(text, rate = 0.85) {
 }
 
 export function PlacementTest({ onComplete, onClose }) {
-  const questions = useMemo(() => [
-    ['Choose the correct greeting.', ['Good night! (at noon)', 'Good morning!', 'Goodbye!'], 1, '“Good morning” là lời chào buổi sáng.'],
-    ['She ___ a student.', ['am', 'is', 'are'], 1, 'Dùng is với chủ ngữ she.'],
-    ['What is the opposite of “small”?', ['short', 'large', 'slow'], 1, 'Large nghĩa là lớn, trái nghĩa với small.'],
-    ['I ___ coffee every morning.', ['drink', 'drinks', 'drinking'], 0, 'Với I, dùng động từ nguyên mẫu drink.'],
-    ['We ___ to Da Nang last summer.', ['go', 'went', 'gone'], 1, 'Last summer là dấu hiệu của quá khứ đơn; go → went.'],
-    ['There ___ three books on the desk.', ['is', 'are', 'was'], 1, 'Three books là số nhiều nên dùng are.'],
-    ['If it rains, we ___ at home.', ['will stay', 'stayed', 'would stayed'], 0, 'Câu điều kiện loại 1: If + hiện tại đơn, will + động từ.'],
-    ['She has worked here ___ 2022.', ['for', 'since', 'during'], 1, 'Since đi với thời điểm bắt đầu cụ thể.'],
-    ['The report ___ yesterday.', ['was written', 'wrote', 'has write'], 0, 'Bị động quá khứ: was + quá khứ phân từ.'],
-    ['Despite ___ tired, he finished the task.', ['be', 'being', 'was'], 1, 'Despite đi với danh từ hoặc V-ing.'],
-    ['Rarely ___ such a beautiful view.', ['I have seen', 'have I seen', 'I saw'], 1, 'Rarely đầu câu cần đảo ngữ: trợ động từ + chủ ngữ.'],
-    ['Had she known, she ___ differently.', ['would act', 'would have acted', 'will act'], 1, 'Đảo ngữ loại 3: Had + S + PII, S + would have + PII.'],
-    ['The proposal, ___ merits are considerable, was approved.', ['whose', 'which', 'that'], 0, 'Whose chỉ sự sở hữu và có thể dùng cho vật.'],
-    ['A server receives a request and returns a ___.', ['response', 'keyboard', 'folder'], 0, 'Server xử lý request và gửi response về client.'],
-    ['Which practice helps protect a user account?', ['Reuse one password', 'Enable two-factor authentication', 'Share the password'], 1, 'Xác thực hai yếu tố tăng cường bảo mật tài khoản.'],
-    ['What the findings ___ is still unclear.', ['imply', 'implies', 'implied'], 0, 'What the findings imply là mệnh đề danh từ; chủ ngữ động từ là findings.'],
-    ['The evidence is compelling, ___ the conclusion remains tentative.', ['nevertheless', 'because', 'likewise'], 0, 'Nevertheless thể hiện sự tương phản với ý phía trước.'],
+  const questionBank = useMemo(() => [
+    // A1
+    { level: 'A1', prompt: 'Choose the correct greeting.', options: ['Good night! (at noon)', 'Good morning!', 'Goodbye!'], answer: 1, hint: '“Good morning” là lời chào buổi sáng.' },
+    { level: 'A1', prompt: 'She ___ a student.', options: ['am', 'is', 'are'], answer: 1, hint: 'Dùng is với chủ ngữ she.' },
+    { level: 'A1', prompt: 'What is the opposite of “small”?', options: ['short', 'large', 'slow'], answer: 1, hint: 'Large nghĩa là lớn, trái nghĩa với small.' },
+    { level: 'A1', prompt: 'I ___ coffee every morning.', options: ['drink', 'drinks', 'drinking'], answer: 0, hint: 'Với I, dùng động từ nguyên mẫu drink.' },
+    // A2
+    { level: 'A2', prompt: 'We ___ to Da Nang last summer.', options: ['go', 'went', 'gone'], answer: 1, hint: 'Last summer là dấu hiệu của quá khứ đơn; go → went.' },
+    { level: 'A2', prompt: 'There ___ three books on the desk.', options: ['is', 'are', 'was'], answer: 1, hint: 'Three books là số nhiều nên dùng are.' },
+    { level: 'A2', prompt: 'If it rains, we ___ at home.', options: ['will stay', 'stayed', 'would stayed'], answer: 0, hint: 'Câu điều kiện loại 1: If + hiện tại đơn, will + động từ.' },
+    // B1
+    { level: 'B1', prompt: 'She has worked here ___ 2022.', options: ['for', 'since', 'during'], answer: 1, hint: 'Since đi với thời điểm bắt đầu cụ thể.' },
+    { level: 'B1', prompt: 'The report ___ yesterday.', options: ['was written', 'wrote', 'has write'], answer: 0, hint: 'Bị động quá khứ: was + quá khứ phân từ.' },
+    { level: 'B1', prompt: 'Despite ___ tired, he finished the task.', options: ['be', 'being', 'was'], answer: 1, hint: 'Despite đi với danh từ hoặc V-ing.' },
+    // B2
+    { level: 'B2', prompt: 'Rarely ___ such a beautiful view.', options: ['I have seen', 'have I seen', 'I saw'], answer: 1, hint: 'Rarely đầu câu cần đảo ngữ: trợ động từ + chủ ngữ.' },
+    { level: 'B2', prompt: 'A server receives a request and returns a ___.', options: ['response', 'keyboard', 'folder'], answer: 0, hint: 'Server xử lý request và gửi response về client.' },
+    { level: 'B2', prompt: 'Which practice helps protect a user account?', options: ['Reuse one password', 'Enable two-factor authentication', 'Share the password'], answer: 1, hint: 'Xác thực hai yếu tố tăng cường bảo mật tài khoản.' },
+    // C1
+    { level: 'C1', prompt: 'Had she known, she ___ differently.', options: ['would act', 'would have acted', 'will act'], answer: 1, hint: 'Đảo ngữ loại 3: Had + S + PII, S + would have + PII.' },
+    { level: 'C1', prompt: 'The proposal, ___ merits are considerable, was approved.', options: ['whose', 'which', 'that'], answer: 0, hint: 'Whose chỉ sự sở hữu và có thể dùng cho vật.' },
+    { level: 'C1', prompt: 'What the findings ___ is still unclear.', options: ['imply', 'implies', 'implied'], answer: 0, hint: 'What the findings imply là mệnh đề danh từ; chủ ngữ động từ là findings.' },
+    // C2
+    { level: 'C2', prompt: 'The evidence is compelling, ___ the conclusion remains tentative.', options: ['nevertheless', 'because', 'likewise'], answer: 0, hint: 'Nevertheless thể hiện sự tương phản với ý phía trước.' },
   ], []);
+  const [questions] = useState(() => {
+    const shuffle = (items) => {
+      const shuffled = [...items];
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const randomBytes = new Uint32Array(1);
+        globalThis.crypto?.getRandomValues(randomBytes);
+        const randomIndex = randomBytes[0] % (index + 1);
+        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+      }
+      return shuffled;
+    };
+    // Keep one question from each CEFR band, plus two extra random questions.
+    const required = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((level) => shuffle(questionBank.filter((question) => question.level === level))[0]);
+    const remaining = shuffle(questionBank.filter((question) => !required.includes(question))).slice(0, 2);
+    return shuffle([...required, ...remaining]).map(({ prompt, options, answer, hint }) => [prompt, options, answer, hint]);
+  });
   const [index, setIndex] = useState(0); const [answers, setAnswers] = useState([]); const [picked, setPicked] = useState(null);
   const question = questions[index];
   const choose = (option) => { if (picked !== null) return; setPicked(option); setAnswers((previous) => [...previous.slice(0, index), option]); };
   const next = () => { if (index < questions.length - 1) { setIndex(index + 1); setPicked(null); return; } const finalAnswers = [...answers.slice(0, index), picked]; const score = finalAnswers.reduce((sum, answer, i) => sum + (answer === questions[i][2] ? 1 : 0), 0); const levelIndex = Math.min(5, Math.floor((score / questions.length) * 6)); onComplete(LEVEL_ORDER[levelIndex], score, questions.length); };
+  if (!questions.length) return <Modal title="Bài kiểm tra xếp lớp" onClose={onClose}><p>Đang tạo bộ câu hỏi…</p></Modal>;
   return <Modal title="Bài kiểm tra xếp lớp" onClose={onClose}><div className="quiz-progress-row"><span>Câu {index + 1} / {questions.length}</span><strong>{Math.round((index / questions.length) * 100)}%</strong></div><div className="quiz-progress"><i style={{ width: `${(index / questions.length) * 100}%` }} /></div><p className="quiz-prompt">{question[0]}</p><div className="answer-list">{question[1].map((answer, option) => <button key={answer} onClick={() => choose(option)} className={`answer-option ${picked === option ? (option === question[2] ? 'answer-correct' : 'answer-wrong') : ''}`}>{answer}{picked === option && <span>{option === question[2] ? '✓' : '×'}</span>}</button>)}</div>{picked !== null && <div className="feedback-box"><Lightbulb size={16} /><span>{question[3]}</span></div>}<div className="modal-actions"><span className="quiet-hint">Chọn một đáp án để tiếp tục</span><button className="primary-button" disabled={picked === null} onClick={next}>{index === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo'} <ArrowRight size={16} /></button></div></Modal>;
 }
 
