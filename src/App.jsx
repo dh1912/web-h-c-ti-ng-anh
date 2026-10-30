@@ -1,15 +1,14 @@
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, AudioLines, BookOpen, Check, ChevronDown, CircleHelp, Clock3, Flame, House, Menu, Moon, NotebookPen, Search, Sparkles, Sun, Target, Trophy, UserRound, X, Code2, Download, FileText } from 'lucide-react';
+import { ArrowDown, ArrowRight, AudioLines, BookOpen, Check, ChevronDown, CircleHelp, Clock3, Flame, House, Menu, Moon, NotebookPen, Search, Sparkles, Sun, Target, Trophy, UserRound, X, Download, FileText } from 'lucide-react';
 import { levels } from './data/levels.js';
 import { addStudy, dayKey, loadProgress, saveProgress, loadRemoteProgress, saveRemoteProgress } from './utils/progress.js';
 import IT_COURSE from './data/it-course.json';
-import IT_TERMS from './data/it-terms.json';
 import CHEATSHEET from './data/cheatsheet.json';
 import { AITutor, CEFR_COURSE, LessonModal, PlacementResult, PlacementTest, ProfilePage, ProgressPage, Roadmap, VocabularyReview } from './components/Learning.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import { loadSession, loginUser, logoutRemote, registerUser, restoreSession, API_ENABLED } from './utils/auth.js';
 
-const NAV = [{ label: 'Trang chủ', icon: House }, { label: 'Lộ trình học', icon: BookOpen }, { label: 'Từ điển CNTT', icon: Code2 }, { label: 'Dev cheat sheet', icon: FileText }, { label: 'Ôn từ vựng', icon: AudioLines }, { label: 'Gia sư AI', icon: Sparkles }, { label: 'Tiến độ', icon: NotebookPen }, { label: 'Hồ sơ', icon: UserRound }];
+const NAV = [{ label: 'Trang chủ', icon: House }, { label: 'Lộ trình học', icon: BookOpen }, { label: 'Dev cheat sheet', icon: FileText }, { label: 'Ôn từ vựng', icon: AudioLines }, { label: 'Gia sư AI', icon: Sparkles }, { label: 'Tiến độ', icon: NotebookPen }, { label: 'Hồ sơ', icon: UserRound }];
 
 function App() {
   const [progress, setProgressState] = useState(loadProgress);
@@ -110,32 +109,6 @@ function App() {
 
 function formatMinutes(minutes) { return minutes >= 60 ? `${Math.floor(minutes / 60)}g ${minutes % 60}p` : `${minutes} phút`; }
 function StatCard({ icon, tone, label, value, caption, extra }) { return <article className="stat-card"><div className={`stat-icon ${tone}`}>{icon}</div><span className="stat-label">{label}</span><strong className="stat-value">{value}</strong><span className="stat-caption">{caption}</span><div className="stat-extra">{extra}</div></article>; }
-
-function ITDictionary() {
-  const [query, setQuery] = useState(''); const [field, setField] = useState('Tất cả'); const [level, setLevel] = useState('Tất cả');
-  const [externalTerms, setExternalTerms] = useState([]); const [externalLoading, setExternalLoading] = useState(false); const [externalError, setExternalError] = useState('');
-  useEffect(() => {
-    const normalized = query.trim();
-    if (normalized.length < 2) { setExternalTerms([]); setExternalError(''); setExternalLoading(false); return undefined; }
-    const controller = new AbortController();
-    const timer = window.setTimeout(async () => {
-      setExternalLoading(true); setExternalError('');
-      try {
-        const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(normalized)}`, { signal: controller.signal });
-        if (!response.ok) { if (response.status === 404) { setExternalTerms([]); return; } throw new Error('Không kết nối được nguồn tra cứu trực tuyến.'); }
-        const entries = await response.json();
-        setExternalTerms(entries.slice(0, 3).map((entry, index) => ({ term: entry.word, meaning: entry.meanings?.[0]?.definitions?.[0]?.definition || 'Chưa có định nghĩa.', example: entry.meanings?.[0]?.definitions?.[0]?.example || 'Ví dụ chưa có.', ipa: entry.phonetic || entry.phonetics?.find((item) => item.text)?.text || '', field: entry.meanings?.[0]?.partOfSpeech || 'English', level: 'Online', source: true, key: `${entry.word}-${index}` })));
-      } catch (error) { if (error.name !== 'AbortError') setExternalError(error.message); }
-      finally { if (!controller.signal.aborted) setExternalLoading(false); }
-    }, 450);
-    return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [query]);
-  const fields = ['Tất cả', ...new Set(IT_TERMS.map((item) => item.field))];
-  const localTerms = IT_TERMS.filter((item) => (field === 'Tất cả' || item.field === field) && (level === 'Tất cả' || item.level === level) && `${item.term} ${item.meaning} ${item.example}`.toLowerCase().includes(query.toLowerCase()));
-  const terms = [...localTerms, ...(field === 'Tất cả' && level === 'Tất cả' ? externalTerms.filter((item) => !localTerms.some((local) => local.term.toLowerCase() === item.term.toLowerCase())) : [])];
-  const pronounce = (text) => { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; window.speechSynthesis.speak(utterance); } };
-  return <section className="feature-page"><div className="feature-title"><span className="eyebrow muted-eyebrow">TỪ ĐIỂN THUẬT NGỮ CÔNG NGHỆ</span><h2>IT English Dictionary</h2><p>{IT_TERMS.length} thuật ngữ CNTT tuyển chọn có nghĩa tiếng Việt; tìm từ khác để tra cứu từ điển tiếng Anh trực tuyến.</p></div><div className="dictionary-filters"><input aria-label="Tìm thuật ngữ" placeholder="Tìm thuật ngữ hoặc nghĩa..." value={query} onChange={(event) => setQuery(event.target.value)} /><select aria-label="Lọc theo lĩnh vực" value={field} onChange={(event) => setField(event.target.value)}>{fields.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Lọc theo cấp độ" value={level} onChange={(event) => setLevel(event.target.value)}><option>Tất cả</option>{IT_COURSE.levels.map((item) => <option key={item.id}>{item.id}</option>)}</select></div>{query.trim().length >= 2 && <p className="dictionary-online-status" role="status">{externalLoading ? 'Đang tra cứu từ điển trực tuyến…' : externalError ? externalError : 'Kết quả trực tuyến dùng định nghĩa tiếng Anh (không phải bản dịch CNTT đã biên tập).'} · Nguồn: <a href="https://dictionaryapi.dev/" target="_blank" rel="noreferrer">Free Dictionary API</a></p>}<div className="dictionary-grid">{terms.map((item) => <article className="panel dictionary-card" key={item.source ? item.key : item.term}><div><strong>{item.term}</strong><button className="sound-icon" aria-label={`Phát âm ${item.term}`} onClick={() => pronounce(item.term)}><AudioLines size={16} /></button><span className="term-level">{item.level}</span></div><span className="ipa">{item.ipa}</span><span className="word-meaning">{item.meaning} · {item.field}</span><p>{item.example}</p></article>)}{!terms.length && !externalLoading && <p className="panel empty-state">Không tìm thấy thuật ngữ phù hợp. Kết quả trực tuyến chỉ tra từ tiếng Anh, cần kết nối Internet.</p>}</div></section>;
-}
 
 function CheatSheet() {
   const [category, setCategory] = useState('Tất cả'); const categories = ['Tất cả', ...new Set(CHEATSHEET.map((item) => item.category))];
