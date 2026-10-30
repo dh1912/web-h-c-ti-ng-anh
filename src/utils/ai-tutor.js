@@ -141,22 +141,37 @@ export function generateSmartReply(messages, level = 'A1') {
   const text = (lastUserMsg?.content || '').trim();
   const lower = text.toLowerCase();
 
-  // 1. Check for grammar correction
+  // 1. Request to teach / guide English
+  if (/(chỉ tôi|chi toi|dạy tôi|day toi|hướng dẫn|huong dan|học tiếng anh|hoc tieng anh|dạy mình|day minh|chỉ mình|chi minh|bắt đầu|bat dau|muốn học|muon hoc|chỉ cách)/i.test(lower)) {
+    return `Chào bạn! Mình là Gia sư AI Lingua, rất vui được hướng dẫn bạn học tiếng Anh.
+
+Bạn muốn mình hướng dẫn về nội dung nào trước:
+
+1. Học từ vựng và phát âm theo các chủ đề hàng ngày
+2. Nắm chắc các thì ngữ pháp thông dụng (Hiện tại đơn, Quá khứ đơn, Tương lai...)
+3. Luyện nói và giao tiếp tiếng Anh qua các tình huống thực tế
+4. Sửa lỗi ngữ pháp cho câu tiếng Anh của bạn
+5. Tiếng Anh chuyên ngành Công nghệ thông tin (IT English)
+
+Bạn cứ nhắn yêu cầu (ví dụ: "chỉ tôi thì hiện tại đơn" hoặc "hướng dẫn tôi cách chào hỏi tiếng Anh") nhé!`;
+  }
+
+  // 2. Check for grammar correction
   for (const item of COMMON_CORRECTIONS) {
     if (item.match.test(lower)) {
-      return `### ✍️ Phân tích & Sửa lỗi câu
+      return `Phân tích & Sửa lỗi câu:
 
-❌ **Câu gốc của bạn:** "${text}"
-✅ **Câu sửa chuẩn tự nhiên:** "${text.replace(item.match, item.fix)}"
+- Câu gốc: "${text}"
+- Câu sửa chuẩn: "${text.replace(item.match, item.fix)}"
 
-💡 **Giải thích:**
+Giải thích:
 ${item.explanation}
 
-🌟 **Gợi ý:** Bạn hãy thử đặt lại một câu mới với cấu trúc chuẩn này nhé!`;
+Gợi ý: Bạn hãy thử đặt lại một câu mới với cấu trúc chuẩn này nhé!`;
     }
   }
 
-  // 2. Check for grammar topics
+  // 3. Check for grammar topics
   const allTopics = [...GRAMMAR_TOPICS, ...ADVANCED_GRAMMAR];
   for (const topic of allTopics) {
     if (topic.keywords.some((kw) => lower.includes(kw))) {
@@ -164,83 +179,90 @@ ${item.explanation}
     }
   }
 
-  // 3. Technical IT terms
+  // 4. Technical IT terms
   if (/từ vựng it|tu vung it|thuật ngữ|thuat ngu|tech english/i.test(lower)) {
-    return `### 💻 5 Thuật ngữ CNTT thông dụng cho trình độ ${level}
+    return `5 Thuật ngữ CNTT thông dụng cho trình độ ${level}:
 
-1. **Endpoint** \`/ˈendpɔɪnt/\` *(danh từ)*: Điểm cuối API nhận request và trả về response.
-   *Ví dụ:* *The authentication endpoint returns a JWT token.*
-2. **Payload** \`/ˈpeɪləʊd/\` *(danh từ)*: Dữ liệu thực tế gửi trong thân request hoặc event.
-   *Ví dụ:* *Validate the payload before saving to database.*
-3. **Refactor** \`/ˌriːˈfæktə/\` *(động từ)*: Tái cấu trúc mã nguồn để sạch hơn mà không đổi hành vi.
-   *Ví dụ:* *We refactored the legacy module to reduce complexity.*
-4. **Idempotency** \`/ˌɪdəmˈpəʊtənsi/\` *(danh từ)*: Tính chất thực hiện nhiều lần vẫn ra cùng kết quả.
-   *Ví dụ:* *Payment APIs must guarantee idempotency.*
-5. **Rollback** \`/ˈrəʊlbæk/\` *(danh từ/động từ)*: Hoàn tác về phiên bản trước khi gặp sự cố.
-   *Ví dụ:* *The team decided to roll back the release.*
+1. Endpoint (/ˈendpɔɪnt/ - danh từ): Điểm cuối API nhận request và trả về response.
+   Ví dụ: The authentication endpoint returns a JWT token.
 
-*Bạn có muốn mình giải thích chi tiết hơn về thuật ngữ nào không?*`;
+2. Payload (/ˈpeɪləʊd/ - danh từ): Dữ liệu thực tế gửi trong thân request hoặc event.
+   Ví dụ: Validate the payload before saving to database.
+
+3. Refactor (/ˌriːˈfæktə/ - động từ): Tái cấu trúc mã nguồn để sạch hơn mà không đổi hành vi.
+   Ví dụ: We refactored the legacy module to reduce complexity.
+
+4. Idempotency (/ˌɪdəmˈpəʊtənsi/ - danh từ): Tính chất thực hiện nhiều lần vẫn ra cùng kết quả.
+   Ví dụ: Payment APIs must guarantee idempotency.
+
+5. Rollback (/ˈrəʊlbæk/ - danh từ/động từ): Hoàn tác về phiên bản trước khi gặp sự cố.
+   Ví dụ: The team decided to roll back the release.
+
+Bạn có muốn mình giải thích chi tiết hơn về thuật ngữ nào không?`;
   }
 
-  // 4. Learning tips
+  // 5. Learning tips
   if (/phương pháp học|cach hoc|cách học|lộ trình/i.test(lower)) {
-    return `### 🎯 Lời khuyên học tiếng Anh hiệu quả cho trình độ ${level}
+    return `Lời khuyên học tiếng Anh hiệu quả cho trình độ ${level}:
 
-1. **Học theo cụm từ (Collocations):** Không học từ đơn lẻ, hãy học cả câu ví dụ thực tế.
-2. **Kỹ thuật lặp lại ngắt quãng (Spaced Repetition):** Ôn lại từ vựng thường xuyên (tính năng *Ôn từ vựng* trong Lingua giúp bạn làm điều này).
-3. **Luyện Shadowing:** Bấm nút loa nghe câu mẫu và đọc theo ngay lập tức để rèn ngữ điệu.
-4. **Viết 3-5 câu mỗi ngày:** Gửi câu tiếng Anh vào đây, mình sẽ sửa lỗi ngữ pháp giúp bạn!`;
+1. Học theo cụm từ (Collocations): Không học từ đơn lẻ, hãy học cả câu ví dụ thực tế.
+2. Kỹ thuật lặp lại ngắt quãng (Spaced Repetition): Ôn lại từ vựng thường xuyên (mục "Ôn từ vựng" trong Lingua giúp bạn làm điều này).
+3. Luyện Shadowing: Bấm nút loa nghe câu mẫu và đọc theo ngay lập tức để rèn ngữ điệu.
+4. Viết 3-5 câu mỗi ngày: Gửi câu tiếng Anh vào đây, mình sẽ sửa lỗi ngữ pháp giúp bạn!`;
   }
 
-  // 5. Conversational greeting
+  // 6. Conversational greeting
   if (/^(hi|hello|hey|xin chào|chào)/i.test(lower)) {
     return `Hello! Rất vui được đồng hành cùng bạn hôm nay! 👋
 
-Mình là **Gia sư AI của Lingua** (được tối ưu cho trình độ **CEFR ${level}**). Chúng mình có thể cùng nhau:
-1. **Luyện đàm thoại tiếng Anh**: Chat bằng tiếng Anh về công việc, sở thích, cuộc sống.
-2. **Sửa lỗi câu**: Gửi cho mình bất kỳ câu tiếng Anh nào bạn muốn kiểm tra.
-3. **Giải thích ngữ pháp**: Hỏi về bất kỳ thì hoặc quy tắc nào bằng tiếng Việt.
-4. **Học từ vựng CNTT**: Tra nghĩa và cách dùng các thuật ngữ chuyên ngành.
+Mình là Gia sư AI của Lingua (trình độ CEFR ${level}). Chúng mình có thể cùng nhau:
+1. Luyện đàm thoại tiếng Anh: Chat bằng tiếng Anh về công việc, sở thích, cuộc sống.
+2. Sửa lỗi câu: Gửi cho mình bất kỳ câu tiếng Anh nào bạn muốn kiểm tra.
+3. Giải thích ngữ pháp: Hỏi về bất kỳ thì hoặc quy tắc nào bằng tiếng Việt.
+4. Học từ vựng CNTT: Tra nghĩa và cách dùng các thuật ngữ chuyên ngành.
 
-*How has your day been so far? Tell me in English, even just a short sentence!*`;
+How has your day been so far? Tell me in English, even just a short sentence!`;
   }
 
   if (/practice speaking|practise speaking|luyện nói|trò chuyện|tro chuyen/i.test(lower)) {
     return `Awesome! Let's have a conversation in English! 💬
 
-**Here is a question for you:**
-*What programming language or technical tool do you enjoy working with the most, and why?*
+Here is a question for you:
+What programming language or technical tool do you enjoy working with the most, and why?
 
-*(Tip: You can reply with "I really enjoy working with... because it is...")*`;
+(Tip: You can reply with "I really enjoy working with... because it is...")`;
   }
 
-  // If user typed in English with multiple words
-  const englishWords = (text.match(/[a-zA-Z]+/g) || []).length;
-  if (englishWords >= 3) {
-    return `### 💬 Phản hồi từ gia sư
+  // 7. Check if user typed genuinely in English (not Vietnamese)
+  const isVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text)
+    || /\b(toi|ban|minh|chao|xin chao|chi toi|day toi|hoc|tieng anh|ngu phap|tu vung|the nao|sao|khong|giup|gi|nao)\b/i.test(lower);
 
-Câu bạn vừa gửi: *"${text}"* rất rõ ràng!
+  if (!isVietnamese) {
+    const englishWords = (text.match(/[a-zA-Z]+/g) || []).length;
+    if (englishWords >= 3) {
+      return `Câu tiếng Anh của bạn: "${text}"
 
-**Gia sư phản hồi:**
-That's great! Keep expressing your thoughts in English daily to build fluency.
+Phản hồi từ gia sư:
+That is great! You are expressing yourself clearly. Keep practicing every day to build your fluency.
 
-**Gợi ý câu tiếp theo bạn có thể nói:**
-- *"Could you tell me more about your recent project?"*
-- *"What do you think is the biggest challenge in software engineering?"*
+Gợi ý câu tiếp theo bạn có thể nói:
+1. "Could you tell me more about that?"
+2. "What do you think is the biggest challenge in software engineering?"
 
-*Bạn có thể tiếp tục trò chuyện bằng tiếng Anh hoặc yêu cầu mình sửa chi tiết câu vừa rồi nhé!*`;
+Bạn có thể tiếp tục trò chuyện bằng tiếng Anh hoặc yêu cầu mình sửa chi tiết câu vừa rồi nhé!`;
+    }
   }
 
   // Default response
-  return `Chào bạn! Mình là **Gia sư AI của Lingua** (Trình độ **${level}**).
+  return `Chào bạn! Mình là Gia sư AI của Lingua (Trình độ ${level}).
 
 Bạn có thể gửi cho mình:
-- **Một câu tiếng Anh** để mình kiểm tra ngữ pháp và gợi ý cách diễn đạt tự nhiên hơn.
-- **Tên thì hoặc chủ điểm ngữ pháp** (ví dụ: *thì hiện tại hoàn thành*, *câu điều kiện loại 2*...).
-- **Thuật ngữ CNTT** cần giải thích nghĩa và ví dụ thực tế.
-- Hoặc gõ *"Let's talk"* để bắt đầu đàm thoại tiếng Anh!
+1. Một câu tiếng Anh để mình kiểm tra ngữ pháp và gợi ý cách diễn đạt tự nhiên hơn.
+2. Tên thì hoặc chủ điểm ngữ pháp (ví dụ: thì hiện tại hoàn thành, câu điều kiện loại 2...).
+3. Thuật ngữ CNTT cần giải thích nghĩa và ví dụ thực tế.
+4. Hoặc gõ "Let's talk" để bắt đầu đàm thoại tiếng Anh!
 
-*Hôm nay bạn muốn học nội dung nào trước?*`;
+Hôm nay bạn muốn học nội dung nào trước?`;
 }
 
 function getStored(key, fallback = '') {
