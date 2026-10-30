@@ -949,7 +949,14 @@
        "answer": "Observability makes incidents easier to diagnose"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "name": "Cao cấp",
+   "color": "#b67acb",
+   "units": [
     {
      "id": "IT-C1-U2",
      "title": "Technical interviews and documentation",
