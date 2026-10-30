@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, AudioLines, BookOpen, Check, CheckCircle2, Clock3, Headphones, Lightbulb, LockKeyhole, Mic, RotateCcw, Send, Sparkles, Trophy, Volume2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, AudioLines, BookOpen, Check, CheckCircle2, Clock3, Headphones, Lightbulb, LockKeyhole, Mic, RotateCcw, Send, Settings, Sparkles, Trophy, Volume2, X } from 'lucide-react';
 import course from '../data/course.json';
 import { addStudy, eligibleUnit, reviewInterval } from '../utils/progress.js';
+import { callAITutor } from '../utils/ai-tutor.js';
 
 export const CEFR_COURSE = course.levels;
 export const LEVEL_ORDER = course.levels.map((item) => item.id);
@@ -133,10 +134,156 @@ export function VocabularyReview({ progress, setProgress, onClose }) {
 }
 
 export function AITutor({ level, onClose }) {
-  const [messages, setMessages] = useState([{ role: 'assistant', content: `Xin chào! Mình là gia sư tiếng Anh của bạn. Bạn đang học trình độ ${level}. Hãy hỏi mình về từ vựng, ngữ pháp, hoặc bắt đầu hội thoại bằng tiếng Anh nhé!` }]);
-  const [input, setInput] = useState(''); const [busy, setBusy] = useState(false);
-  const send = async (event) => { event.preventDefault(); const text = input.trim(); if (!text || busy) return; const conversation = [...messages, { role: 'user', content: text }]; setMessages(conversation); setInput(''); setBusy(true); try { const response = await fetch('/api/tutor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: conversation.slice(-12), level }) }); if (!response.ok) throw new Error((await response.json()).error || 'Không thể kết nối gia sư.'); const data = await response.json(); setMessages((current) => [...current, { role: 'assistant', content: data.reply }]); } catch (error) { setMessages((current) => [...current, { role: 'assistant', content: `Gia sư AI chưa kết nối: ${error.message}. Bạn cần cấu hình API key phía máy chủ để sử dụng; không đưa API key vào trình duyệt.` }]); } finally { setBusy(false); } };
-  return <Modal title="Gia sư AI · Lingua" onClose={onClose} wide><div className="tutor-intro"><span className="tutor-avatar"><Sparkles size={19} /></span><div><strong>Luyện tập cùng AI</strong><span>Giải thích tiếng Việt · Trình độ {level} · Hội thoại thực hành</span></div></div><div className="chat-messages">{messages.map((message, i) => <article key={i} className={`chat-message ${message.role === 'user' ? 'chat-user' : 'chat-ai'}`}><span>{message.content}</span>{message.role === 'assistant' && i > 0 && <button aria-label="Nghe câu trả lời" onClick={() => speak(message.content)}><Volume2 size={13} /></button>}</article>)}{busy && <div className="chat-message chat-ai chat-typing">Gia sư đang suy nghĩ…</div>}</div><div className="quick-prompts">{['Giải thích thì hiện tại đơn', 'Let’s practise speaking', 'Sửa lỗi câu của mình'].map((prompt) => <button key={prompt} onClick={() => setInput(prompt)}>{prompt}</button>)}</div><form className="chat-form" onSubmit={send}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Nhập tin nhắn bằng tiếng Việt hoặc tiếng Anh…" /><button aria-label="Gửi tin nhắn" disabled={busy || !input.trim()}><Send size={17} /></button></form><small className="api-note">Cấu hình <code>OPENAI_API_KEY</code> trên server để bật phản hồi AI. Không chia sẻ thông tin cá nhân.</small></Modal>;
+  const [messages, setMessages] = useState([
+    {
+      role: 'assistant',
+      content: `Xin chào! Mình là Gia sư AI của Lingua, luôn đồng hành cùng bạn ở trình độ **${level}**.\n\nBạn có thể hỏi mình về **ngữ pháp**, **sửa lỗi câu**, **từ vựng CNTT**, hoặc gõ tiếng Anh để luyện đàm thoại nhé!`,
+    },
+  ]);
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [provider, setProvider] = useState(() => {
+    try { return localStorage.getItem('lingua-ai-provider') || 'builtin'; } catch { return 'builtin'; }
+  });
+  const [customKey, setCustomKey] = useState(() => {
+    try { return localStorage.getItem('lingua-ai-key') || ''; } catch { return ''; }
+  });
+  const [savedNotice, setSavedNotice] = useState('');
+
+  const saveAiSettings = (event) => {
+    event.preventDefault();
+    try {
+      localStorage.setItem('lingua-ai-provider', provider);
+      localStorage.setItem('lingua-ai-key', customKey.trim());
+      setSavedNotice('Đã lưu cấu hình AI!');
+      setTimeout(() => setSavedNotice(''), 2500);
+      setShowSettings(false);
+    } catch {
+      setSavedNotice('Không thể lưu cài đặt.');
+    }
+  };
+
+  const send = async (event) => {
+    event.preventDefault();
+    const text = input.trim();
+    if (!text || busy) return;
+    const conversation = [...messages, { role: 'user', content: text }];
+    setMessages(conversation);
+    setInput('');
+    setBusy(true);
+    try {
+      const result = await callAITutor({ messages: conversation, level });
+      setMessages((current) => [...current, { role: 'assistant', content: result.reply }]);
+    } catch {
+      setMessages((current) => [
+        ...current,
+        {
+          role: 'assistant',
+          content: 'Xin lỗi, mình đang gặp trục trặc tạm thời. Bạn hãy thử gửi lại câu hỏi nhé!',
+        },
+      ]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const providerLabel = provider === 'gemini' ? 'Google Gemini' : provider === 'openai' ? 'OpenAI' : provider === 'groq' ? 'Groq' : 'AI Tích hợp sẵn';
+
+  return (
+    <Modal title="Gia sư AI · Lingua" onClose={onClose} wide>
+      <div className="tutor-intro">
+        <span className="tutor-avatar"><Sparkles size={19} /></span>
+        <div style={{ flex: 1 }}>
+          <strong>Luyện tập cùng AI</strong>
+          <span>Trình độ {level} · {providerLabel}</span>
+        </div>
+        <button
+          type="button"
+          className="icon-button"
+          title="Cài đặt mô hình AI"
+          aria-label="Cài đặt mô hình AI"
+          onClick={() => setShowSettings(!showSettings)}
+        >
+          <Settings size={18} />
+        </button>
+      </div>
+
+      {showSettings && (
+        <form className="tutor-settings-panel" onSubmit={saveAiSettings}>
+          <div className="settings-header">
+            <strong>Cấu hình nguồn AI</strong>
+            <small>Mặc định sử dụng AI tích hợp sẵn, hoàn toàn miễn phí và không cần API key.</small>
+          </div>
+          <label>
+            Nhà cung cấp:
+            <select value={provider} onChange={(e) => setProvider(e.target.value)}>
+              <option value="builtin">Trí tuệ tích hợp Lingua (Miễn phí 100% - Khuyên dùng)</option>
+              <option value="gemini">Google Gemini (Miễn phí từ AI Studio)</option>
+              <option value="openai">OpenAI (GPT-4o-mini / GPT-4o)</option>
+              <option value="groq">Groq (Llama-3.3-70B - Tốc độ cao)</option>
+            </select>
+          </label>
+          {provider !== 'builtin' && (
+            <label>
+              API Key ({provider === 'gemini' ? 'Từ aistudio.google.com' : 'Khóa bí mật'}):
+              <input
+                type="password"
+                value={customKey}
+                onChange={(e) => setCustomKey(e.target.value)}
+                placeholder={provider === 'gemini' ? 'AIzaSy...' : 'sk-...'}
+                autoComplete="off"
+              />
+            </label>
+          )}
+          <div className="settings-actions">
+            <button type="submit" className="primary-button">Lưu cài đặt</button>
+            <button type="button" className="secondary-button" onClick={() => setShowSettings(false)}>Đóng</button>
+          </div>
+          {savedNotice && <small className="settings-saved">{savedNotice}</small>}
+        </form>
+      )}
+
+      <div className="chat-messages">
+        {messages.map((message, i) => (
+          <article key={i} className={`chat-message ${message.role === 'user' ? 'chat-user' : 'chat-ai'}`}>
+            <span style={{ whiteSpace: 'pre-wrap' }}>{message.content}</span>
+            {message.role === 'assistant' && i > 0 && (
+              <button aria-label="Nghe câu trả lời" onClick={() => speak(message.content)}>
+                <Volume2 size={13} />
+              </button>
+            )}
+          </article>
+        ))}
+        {busy && <div className="chat-message chat-ai chat-typing">Gia sư đang suy nghĩ…</div>}
+      </div>
+
+      <div className="quick-prompts">
+        {[
+          'Giải thích thì hiện tại đơn',
+          'Sửa lỗi: I go to work yesterday',
+          'Let’s practise speaking',
+          '5 từ vựng IT thông dụng',
+          'Câu điều kiện loại 2',
+        ].map((prompt) => (
+          <button key={prompt} type="button" onClick={() => setInput(prompt)}>
+            {prompt}
+          </button>
+        ))}
+      </div>
+
+      <form className="chat-form" onSubmit={send}>
+        <input
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder="Nhập tin nhắn bằng tiếng Việt hoặc tiếng Anh…"
+        />
+        <button aria-label="Gửi tin nhắn" disabled={busy || !input.trim()}>
+          <Send size={17} />
+        </button>
+      </form>
+    </Modal>
+  );
 }
 
 function SpeechPractice({ phrase }) {
