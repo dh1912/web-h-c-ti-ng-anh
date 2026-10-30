@@ -54,7 +54,7 @@ export default async function handler(req, res) {
         const name = typeof data.name === 'string' ? data.name.trim() : '';
         if (name.length < 2 || name.length > 60) return json(res, 400, { error: 'Họ tên cần từ 2 đến 60 ký tự.' });
         const rows = await sql`INSERT INTO users (name, email, password_hash) VALUES (${name}, ${email}, ${await bcrypt.hash(password, 12)}) ON CONFLICT (email) DO NOTHING RETURNING id, name, email`;
-        if (!rows.length) return json(res, 409, { error: 'Adresa email này đã được đăng ký.' });
+        if (!rows.length) return json(res, 409, { error: 'Địa chỉ email này đã được đăng ký.' });
         user = rows[0];
       } else {
         const rows = await sql`SELECT id, name, email, password_hash FROM users WHERE email = ${email} LIMIT 1`;

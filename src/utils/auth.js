@@ -1,6 +1,6 @@
 const USERS_KEY = 'lingua-users-v1';
 const SESSION_KEY = 'lingua-session-v1';
-const API_ENABLED = import.meta.env.VITE_AUTH_MODE === 'production';
+export const API_ENABLED = import.meta.env.VITE_AUTH_MODE === 'production';
 
 async function request(path, options = {}) {
   let response;
@@ -61,7 +61,7 @@ export function loadSession() {
 async function registerLocally({ name, email, password }) {
   const normalizedEmail = email.trim().toLowerCase();
   const users = readUsers();
-  if (users.some((user) => user.email === normalizedEmail)) throw new Error('Adresa email này đã được đăng ký.');
+  if (users.some((user) => user.email === normalizedEmail)) throw new Error('Địa chỉ email này đã được đăng ký.');
   const credentials = await hashPassword(password);
   const user = { name: name.trim(), email: normalizedEmail, ...credentials, createdAt: new Date().toISOString() };
   try {
@@ -105,5 +105,4 @@ export async function logoutRemote() {
   if (!API_ENABLED) { logoutUser(); return; }
   await request('/api/auth?action=logout', { method: 'POST', body: '{}' });
 }
-
-export { API_ENABLED };
+
