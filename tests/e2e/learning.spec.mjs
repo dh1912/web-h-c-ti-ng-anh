@@ -10,7 +10,7 @@ test('dashboard, placement and lesson lock',async({page})=>{
   await page.locator('.search-results button').first().click();
   await expect(page.locator('.lesson-tabs')).toHaveCount(0);
   await page.getByRole('textbox',{name:'Tìm kiếm bài học'}).fill('');
-  await page.getByRole('button',{name:'Bắt đầu test xếp lớp'}).click();
+  await page.getByRole('button',{name:'Bắt đầu kiểm tra xếp lớp'}).click();
   for(let i=0;i<20;i++){
     await page.locator('.answer-option').first().click();
     await page.getByRole('button',{name:i===19?'Xem kết quả':'Câu tiếp theo'}).click();
@@ -31,7 +31,7 @@ test('separate demo accounts, guest and legacy progress',async({page})=>{
     await expect(page.locator('.auth-card')).toHaveCount(0);
   }
   await register('a@example.test');
-  await page.getByRole('button',{name:'Bắt đầu test xếp lớp'}).click();
+  await page.getByRole('button',{name:'Bắt đầu kiểm tra xếp lớp'}).click();
   for(let i=0;i<20;i++){
     await page.locator('.answer-option').first().click();
     await page.getByRole('button',{name:i===19?'Xem kết quả':'Câu tiếp theo'}).click();
@@ -41,7 +41,7 @@ test('separate demo accounts, guest and legacy progress',async({page})=>{
   await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();
   await page.getByRole('button',{name:/Đăng xuất/i}).first().click();
   await register('b@example.test');
-  await expect(page.getByRole('button',{name:'Bắt đầu test xếp lớp'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Bắt đầu kiểm tra xếp lớp'})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1:a%40example.test')).xp)).toBe(20);
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1')).xp)).toBe(999);
 });

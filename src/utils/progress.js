@@ -5,11 +5,11 @@ export async function loadRemoteProgress(email) {
   const response = await fetch('/api/progress?action=progress', { credentials: 'include', signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error('Không tải được tiến độ.');
   const { progress, revision, email: owner } = await response.json();
-  if (owner !== email) throw new Error('Account changed');
-  if (!Number.isSafeInteger(revision) || revision < 0) throw new Error('Invalid server revision');
+  if (owner !== email) throw new Error('Tài khoản đã thay đổi');
+  if (!Number.isSafeInteger(revision) || revision < 0) throw new Error('Phiên bản dữ liệu máy chủ không hợp lệ');
   if (progress === null) return { progress: null, revision };
   const merged = { ...initialProgress, ...progress };
-  if (!progress || typeof progress !== 'object' || Array.isArray(progress) || !validProgress(merged)) throw new Error('Invalid server progress; original data retained');
+  if (!progress || typeof progress !== 'object' || Array.isArray(progress) || !validProgress(merged)) throw new Error('Tiến độ máy chủ không hợp lệ; bản gốc được giữ lại');
   return { progress: merged, revision };
 }
 export async function submitLessonGrade(email,unitId,answers,attemptId) {

@@ -54,7 +54,7 @@ export function createAuthHandler({ getSql = () => neon(process.env.DATABASE_URL
 let schemaPromise;
 return async function handler(req, res) {
   if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return json(res, 405, { error: 'Phương thức không được hỗ trợ.' }, { Allow: 'GET, POST, PUT, DELETE' });
-  if (!requestOriginAllowed(req)) return json(res,403,{error:'Origin not allowed.'});
+  if (!requestOriginAllowed(req)) return json(res,403,{error:'Nguồn yêu cầu không được phép.'});
   if (!configured()) return json(res, 503, { error: 'Máy chủ chưa cấu hình DATABASE_URL.' });
   try {
     const sql = getSql();
@@ -62,7 +62,7 @@ return async function handler(req, res) {
     const url = new URL(req.url, 'http://localhost');
     const action = url.searchParams.get('action') || (url.pathname==='/api/progress'?'progress':url.pathname.startsWith('/api/auth/')?url.pathname.split('/').pop():null);
     const data = req.method === 'GET' ? {} : await bodyOf(req);
-    if (!data || typeof data !== 'object' || Array.isArray(data)) return json(res, 400, { error: 'Invalid JSON body.' });
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return json(res, 400, { error: 'Dữ liệu JSON không hợp lệ.' });
 
     if (req.method==='POST' && action==='recover') {
       const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
@@ -80,7 +80,7 @@ return async function handler(req, res) {
       const password = typeof data.password === 'string' ? data.password : '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || password.length < 8 || password.length > 128 || (action === 'register' && Buffer.byteLength(password, 'utf8') > 72)) return json(res, 400, { error: 'Email hoặc mật khẩu không hợp lệ.' });
       const bucket = hashToken('auth:' + email);
-      if (!await takeRateLimit(sql,bucket)) return json(res, 429, { error: 'Too many attempts. Try again later.' }, { 'Retry-After': '900' });
+      if (!await takeRateLimit(sql,bucket)) return json(res, 429, { error: 'Quá nhiều lần thử. Vui lòng thử lại sau.' }, { 'Retry-After': '900' });
       let user;
       if (action === 'register') {
         const name = typeof data.name === 'string' ? data.name.trim() : '';
@@ -131,12 +131,12 @@ return async function handler(req, res) {
     if (action === 'lesson-grade' && req.method === 'POST') {
       if (data.email !== user.email) return json(res, 409, { error: 'Tài khoản đã thay đổi.' });
       const { unitId, answers, attemptId } = data;
-      if (typeof attemptId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(attemptId)) return json(res, 400, {error:'Invalid attempt ID.'});
+      if (typeof attemptId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(attemptId)) return json(res, 400, {error:'Mã lần làm bài không hợp lệ.'});
       const graded = gradeLesson(unitId, answers);
-      if (!graded) return json(res, 400, {error:'Invalid lesson or answers.'});
+      if (!graded) return json(res, 400, {error:'Bài học hoặc câu trả lời không hợp lệ.'});
       const existing = await sql`SELECT unit_id, score, correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`;
       if (existing.length) {
-        if (existing[0].unit_id !== unitId) return json(res, 409, {error:'Attempt ID already used.'});
+        if (existing[0].unit_id !== unitId) return json(res, 409, {error:'Mã lần làm bài đã được sử dụng.'});
         return json(res, 200, {score:Number(existing[0].score),correctCount:Number(existing[0].correct_count)});
       }
       if (!await takeRateLimit(sql,hashToken('lesson:'+user.email),60)) return json(res,429,{error:'Quá nhiều lần nộp bài.'});
@@ -146,7 +146,7 @@ return async function handler(req, res) {
       if (graded.prerequisite && (best.unitScores[graded.prerequisite]||0)<70) return json(res,403,{error:'Hãy hoàn thành bài trước.'});
       const rows = await sql`INSERT INTO lesson_attempts (user_id,attempt_id,unit_id,score,correct_count) VALUES (${user.id},${attemptId},${unitId},${graded.score},${graded.correctCount}) ON CONFLICT (user_id,attempt_id) DO NOTHING RETURNING unit_id,score,correct_count`;
       const saved=rows[0] || (await sql`SELECT unit_id,score,correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`)[0];
-      if (saved.unit_id!==unitId) return json(res,409,{error:'Attempt ID already used.'});
+      if (saved.unit_id!==unitId) return json(res,409,{error:'Mã lần làm bài đã được sử dụng.'});
       return json(res,200,{score:Number(saved.score),correctCount:Number(saved.correct_count)});
     }
     if (action === 'progress' && req.method === 'GET') {
@@ -158,16 +158,16 @@ return async function handler(req, res) {
     }
     if (action === 'progress' && req.method === 'PUT') {
       let progress = data.progress;
-      if (data.email !== user.email) return json(res, 409, { error: 'Account changed. Reload before syncing.' });
-      if (!validProgress(progress) || !validRevision(data.revision)) return json(res, 400, { error: 'Invalid progress or revision.' });
+      if (data.email !== user.email) return json(res, 409, { error: 'Tài khoản đã thay đổi. Vui lòng tải lại trước khi đồng bộ.' });
+      if (!validProgress(progress) || !validRevision(data.revision)) return json(res, 400, { error: 'Tiến độ hoặc phiên bản dữ liệu không hợp lệ.' });
       if (!progress || typeof progress !== 'object' || Array.isArray(progress) || JSON.stringify(progress).length > 1_000_000) return json(res, 400, { error: 'Dữ liệu tiến độ không hợp lệ.' });
       const old = await sql`SELECT progress FROM learning_progress WHERE user_id=${user.id}`;
       const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       const authoritative=mergeVerifiedScores(old[0]?.progress,verified);
-      if (!acceptsScoreClaims(progress,authoritative)) return json(res,400,{error:'Lesson scores must be verified by the server.'});
+      if (!acceptsScoreClaims(progress,authoritative)) return json(res,400,{error:'Điểm bài học phải được máy chủ xác nhận.'});
       progress={...progress,...authoritative};
       const rows = data.revision === 0 ? await sql`INSERT INTO learning_progress (user_id, progress, updated_at, revision) VALUES (${user.id}, ${JSON.stringify(progress)}::jsonb, NOW(), 1) ON CONFLICT (user_id) DO NOTHING RETURNING revision` : await sql`UPDATE learning_progress SET progress = ${JSON.stringify(progress)}::jsonb, updated_at = NOW(), revision = revision + 1 WHERE user_id = ${user.id} AND revision = ${data.revision} RETURNING revision`;
-      if (!rows.length) return json(res, 409, { error: 'Progress changed on another device.' });
+      if (!rows.length) return json(res, 409, { error: 'Tiến độ đã thay đổi trên thiết bị khác.' });
       return json(res, 200, { ok: true, revision: Number(rows[0].revision) });
     }
     return json(res, 404, { error: 'API không tồn tại.' });

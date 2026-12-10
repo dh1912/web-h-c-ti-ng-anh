@@ -252,7 +252,7 @@
       [
        "usually",
        "/ˈjuːʒuəli/",
-       "thường xuyên",
+       "thường, thường xuyên",
        "I usually walk to work."
       ],
       [
@@ -539,7 +539,7 @@
      ],
      "grammar": {
       "title": "Thì quá khứ đơn và quá khứ tiếp diễn",
-      "explanation": "Quá khứ đơn kể hành động đã xong; quá khứ tiếp diễn diễn tả hành động đang xảy ra khi một sự kiện khác xen vào.",
+      "explanation": "Thì quá khứ đơn diễn tả hành động đã kết thúc; quá khứ tiếp diễn diễn tả hành động đang xảy ra khi một sự kiện khác xen vào.",
       "examples": [
        "I was walking when it started to rain.",
        "She visited Hanoi last year.",
@@ -652,7 +652,7 @@
      ],
      "grammar": {
       "title": "Động từ khuyết thiếu: should, must, have to",
-      "explanation": "Should dùng để khuyên; must diễn đạt sự cần thiết mạnh; have to nói nghĩa vụ hoặc quy định.",
+      "explanation": "Should dùng để khuyên; must diễn đạt sự bắt buộc hoặc cần thiết; have to diễn tả nghĩa vụ, thường do hoàn cảnh hoặc quy định.",
       "examples": [
        "You should drink more water.",
        "You must stop if you feel pain.",
@@ -1005,7 +1005,7 @@
      ],
      "grammar": {
       "title": "Cấu trúc nhấn mạnh và đảo ngữ",
-      "explanation": "Đảo trợ động từ lên trước chủ ngữ sau cụm phủ định đầu câu để tạo nhấn mạnh trang trọng.",
+      "explanation": "Khi đặt một số cụm từ phủ định hoặc hạn định ở đầu câu, đảo trợ động từ lên trước chủ ngữ để nhấn mạnh trong văn phong trang trọng.",
       "examples": [
        "Rarely have we seen such change.",
        "Not only did she explain the issue, but she offered a solution.",
@@ -1232,7 +1232,7 @@
       [
        "consequential",
        "/ˌkɒnsɪˈkwenʃl/",
-       "quan trọng, hệ quả lớn",
+       "quan trọng, có hệ quả lớn",
        "These are consequential choices."
       ]
      ],

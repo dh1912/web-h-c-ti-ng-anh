@@ -19,12 +19,15 @@
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "test:pwa": "playwright test --config playwright.pwa.config.mjs",
-    "verify": "npm run lint && npm run build && npm test && npm run test:e2e && npm run test:pwa"
+    "verify": "npm run lint && npm run build && npm test && npm run test:e2e && npm run test:pwa && npm run test:product",
+    "test:product": "playwright test --config playwright.product.config.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/core": "8.6.3",
     "@capacitor/ios": "8.6.3",
+    "@fontsource-variable/noto-sans": "5.3.1",
+    "@fontsource/be-vietnam-pro": "5.3.1",
     "@neondatabase/serverless": "^1.2.0",
     "@vitejs/plugin-react": "6.1.2",
     "bcryptjs": "^3.0.3",

@@ -48,3 +48,12 @@ See DEPLOYMENT.md for limitations and safe rollout steps.
 - Capacitor 8.6.3; cap copy android: PASS. Not an APK build.
 - Neon, real AI provider, online production E2E and native compilation are not verified. No live data was migrated.
 - Dependency overrides for Capacitor CLI's tar and glob are scoped; native compilation and template creation remain staging checks.
+
+## Typography and product verification (2026-12-10)
+- Be Vietnam Pro (Latin, extended Latin, Vietnamese, weights 400–800) and Noto Sans Variable are bundled through Fontsource; no external CDN needed. Font licenses are included.
+- Browser CDP confirmed the Vietnamese sample and curriculum IPA characters use bundled custom fonts without system fallback. Main UI sizes use rem; Vietnamese messages and selected teaching terms were revised.
+- All text assets pass UTF-8 and common encoding-corruption regression tests. This does not prove every sentence is linguistically perfect.
+- Product Playwright suite: 6/6; six main screens at 1440x900, 768x1024, 390x844, and 320x640; enlarged type and dark-mode checks on Profile; all 24 units and 120 exercises in General and IT English completed in demo mode (1800 XP).
+- Final npm run verify: exit 0; 24/24 unit/integration, 4/4 demo E2E, 1/1 PWA offline, 6/6 product tests. npm audit: 0 reported vulnerabilities. Build retains two non-blocking Lucide directive warnings.
+- Prior CI for bc82365: completed successfully (run 48583464886). New product checks are included in CI; the new remote run must be confirmed separately.
+- No real Neon staging, AI credentials, native SDKs or public deployment were available. Browser viewport emulation is not native device testing. Production gate remains open; no live user data changed.

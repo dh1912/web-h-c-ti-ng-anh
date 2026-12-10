@@ -33,7 +33,7 @@ async function hashPassword(password) {
     const bits = await globalThis.crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, key, 256);
     return { salt: Array.from(salt, (byte) => byte.toString(16).padStart(2, '0')).join(''), hash: Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, '0')).join('') };
   }
-  throw new Error('Web Crypto is required to create an offline account.');
+  throw new Error('Trình duyệt cần hỗ trợ Web Crypto để tạo tài khoản ngoại tuyến.');
 }
 
 async function verifyPassword(password, salt, expected) {

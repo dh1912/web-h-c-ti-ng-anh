@@ -479,13 +479,13 @@
       [
        "stack trace",
        "/stæk treɪs/",
-       "chuỗi lời gọi khi lỗi xảy ra",
+       "dấu vết ngăn xếp lời gọi khi xảy ra lỗi",
        "The stack trace points to an unhandled exception."
       ],
       [
        "breakpoint",
        "/ˈbreɪkpɔɪnt/",
-       "điểm dừng debug",
+       "điểm dừng khi gỡ lỗi",
        "Set a breakpoint before the parser mutates the input."
       ],
       [
@@ -497,7 +497,7 @@
       [
        "exception",
        "/ɪkˈsepʃn/",
-       "ngoại lệ runtime",
+       "ngoại lệ khi chạy chương trình",
        "The exception is swallowed instead of being propagated."
       ],
       [
@@ -549,7 +549,7 @@
      "reading": {
       "title": "Incident excerpt",
       "code": "Symptom: p95 latency increased after the release.\nEvidence: The trace shows repeated cache misses.\nRoot cause: A cache key changed during refactoring.\nAction: Add a regression test and restore the previous key format.",
-      "explanation": "P95 latency là độ trễ mà 95% request thấp hơn; cache miss là lần truy cập không tìm thấy dữ liệu."
+      "explanation": "P95 latency là ngưỡng độ trễ mà khoảng 95% yêu cầu có độ trễ không vượt quá; cache miss là lần truy cập không tìm thấy dữ liệu."
      },
      "exercises": [
       {
@@ -633,13 +633,13 @@
       [
        "coverage",
        "/ˈkʌvərɪdʒ/",
-       "độ bao phủ test",
+       "độ bao phủ kiểm thử",
        "Coverage misses the new error path."
       ],
       [
        "flaky test",
        "/ˈfleɪki test/",
-       "test không ổn định",
+       "ca kiểm thử không ổn định",
        "A flaky test should be investigated, not retried forever."
       ],
       [
@@ -667,7 +667,7 @@
      "reading": {
       "title": "CI policy",
       "code": "Pull request opened\n  -> lint and type-check\n  -> unit and integration tests\n  -> build signed artifact\n  -> deploy to staging\n  -> require health checks before production",
-      "explanation": "Health check là kiểm tra trạng thái ứng dụng trước khi nhận traffic."
+      "explanation": "Health check là kiểm tra trạng thái ứng dụng trước khi nhận lưu lượng truy cập."
      },
      "exercises": [
       {
@@ -858,7 +858,7 @@
       [
        "request signature",
        "/rɪˈkwest ˈsɪɡnətʃə/",
-       "chữ ký request",
+       "chữ ký yêu cầu",
        "The request signature protects the payload from tampering."
       ],
       [
@@ -870,7 +870,7 @@
       [
        "schema validation",
        "/ˈskiːmə ˌvælɪˈdeɪʃn/",
-       "kiểm tra schema",
+       "kiểm tra lược đồ dữ liệu",
        "Schema validation rejects malformed payloads at the boundary."
       ],
       [
@@ -882,7 +882,7 @@
       [
        "exponential backoff",
        "/ˌekspəˈnenʃl ˈbækɒf/",
-       "backoff tăng theo cấp số nhân",
+       "thời gian chờ tăng theo cấp số nhân",
        "Retry with exponential backoff and jitter."
       ],
       [
@@ -1089,13 +1089,13 @@
       [
        "amortized complexity",
        "/ˈæmətaɪzd kəmˈpleksəti/",
-       "độ phức tạp khấu hao",
+       "độ phức tạp khấu hao (amortized complexity)",
        "Dynamic arrays provide constant amortized append time."
       ],
       [
        "race condition",
        "/reɪs kənˌdɪʃn/",
-       "điều kiện tranh chấp",
+       "điều kiện tranh chấp (race condition)",
        "The race condition appears only under concurrent writes."
       ],
       [
