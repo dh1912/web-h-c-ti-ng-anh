@@ -1,7 +1,9 @@
 import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
 import { validProgress, validRevision } from '../src/utils/progress-validation.js';
+import { trustedClientIp } from '../server/client-ip.js';
 import { requestOriginAllowed } from '../server/request-security.js';
+import { readVerifiedXp } from '../server/xp-ledger.js';
 import { initialProgress } from '../src/utils/progress.js';
 import { gradeLesson, mergeVerifiedScores, acceptsScoreClaims } from '../server/lesson-scoring.js';
 import { createHash, randomBytes } from 'node:crypto';
@@ -48,9 +50,11 @@ async function ensureSchema(sql) {
   await sql`CREATE TABLE IF NOT EXISTS auth_rate_limits (bucket TEXT PRIMARY KEY, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`;
   await sql`CREATE TABLE IF NOT EXISTS lesson_attempts (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, attempt_id UUID NOT NULL, unit_id TEXT NOT NULL, score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100), correct_count INTEGER NOT NULL CHECK (correct_count >= 0), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (user_id,attempt_id))`;
   await sql`CREATE INDEX IF NOT EXISTS lesson_attempts_user_unit_idx ON lesson_attempts(user_id,unit_id)`;
+  await sql`CREATE TABLE IF NOT EXISTS xp_baselines (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, legacy_progress JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
+
 }
 
-export function createAuthHandler({ getSql = () => neon(process.env.DATABASE_URL), configured = () => Boolean(process.env.DATABASE_URL), autoSchema = () => process.env.LINGUA_AUTO_SCHEMA !== 'false' } = {}) {
+export function createAuthHandler({ getSql = () => neon(process.env.DATABASE_URL), configured = () => Boolean(process.env.DATABASE_URL), autoSchema = () => process.env.LINGUA_AUTO_SCHEMA !== 'false', getClientIp = trustedClientIp } = {}) {
 let schemaPromise;
 return async function handler(req, res) {
   if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return json(res, 405, { error: 'Phương thức không được hỗ trợ.' }, { Allow: 'GET, POST, PUT, DELETE' });
@@ -64,6 +68,10 @@ return async function handler(req, res) {
     const data = req.method === 'GET' ? {} : await bodyOf(req);
     if (!data || typeof data !== 'object' || Array.isArray(data)) return json(res, 400, { error: 'Dữ liệu JSON không hợp lệ.' });
 
+    if(req.method==='POST'&&['register','login','recover'].includes(action)){
+      const ip=getClientIp(req);
+      if(ip&&!await takeRateLimit(sql,hashToken('network:'+ip),60))return json(res,429,{error:'Quá nhiều yêu cầu từ kết nối này. Vui lòng thử lại sau.'},{'Retry-After':'900'});
+    }
     if (req.method==='POST' && action==='recover') {
       const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
       const code=typeof data.code==='string'?data.code.trim():'';
@@ -137,23 +145,25 @@ return async function handler(req, res) {
       const existing = await sql`SELECT unit_id, score, correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`;
       if (existing.length) {
         if (existing[0].unit_id !== unitId) return json(res, 409, {error:'Mã lần làm bài đã được sử dụng.'});
-        return json(res, 200, {score:Number(existing[0].score),correctCount:Number(existing[0].correct_count)});
+        return json(res, 200, {score:Number(existing[0].score),correctCount:Number(existing[0].correct_count),xp:await readVerifiedXp(sql,user.id)});
       }
       if (!await takeRateLimit(sql,hashToken('lesson:'+user.email),60)) return json(res,429,{error:'Quá nhiều lần nộp bài.'});
       const old = await sql`SELECT progress FROM learning_progress WHERE user_id=${user.id}`;
       const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       const best=mergeVerifiedScores(old[0]?.progress,verified);
       if (graded.prerequisite && (best.unitScores[graded.prerequisite]||0)<70) return json(res,403,{error:'Hãy hoàn thành bài trước.'});
+      await readVerifiedXp(sql,user.id,verified);
       const rows = await sql`INSERT INTO lesson_attempts (user_id,attempt_id,unit_id,score,correct_count) VALUES (${user.id},${attemptId},${unitId},${graded.score},${graded.correctCount}) ON CONFLICT (user_id,attempt_id) DO NOTHING RETURNING unit_id,score,correct_count`;
       const saved=rows[0] || (await sql`SELECT unit_id,score,correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`)[0];
       if (saved.unit_id!==unitId) return json(res,409,{error:'Mã lần làm bài đã được sử dụng.'});
-      return json(res,200,{score:Number(saved.score),correctCount:Number(saved.correct_count)});
+      return json(res,200,{score:Number(saved.score),correctCount:Number(saved.correct_count),xp:await readVerifiedXp(sql,user.id)});
     }
     if (action === 'progress' && req.method === 'GET') {
       const rows = await sql`SELECT progress, revision FROM learning_progress WHERE user_id = ${user.id} LIMIT 1`;
       const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       const old = rows[0]?.progress ?? null;
-      const progress = old || verified.length ? { ...initialProgress, ...old, ...mergeVerifiedScores(old, verified) } : null;
+      const xp=await readVerifiedXp(sql,user.id,verified);
+      const progress = old || verified.length ? { ...initialProgress, ...old, ...mergeVerifiedScores(old, verified),xp } : null;
       return json(res, 200, { progress, revision: Number(rows[0]?.revision ?? 0), email: user.email });
     }
     if (action === 'progress' && req.method === 'PUT') {
@@ -165,10 +175,11 @@ return async function handler(req, res) {
       const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       const authoritative=mergeVerifiedScores(old[0]?.progress,verified);
       if (!acceptsScoreClaims(progress,authoritative)) return json(res,400,{error:'Điểm bài học phải được máy chủ xác nhận.'});
-      progress={...progress,...authoritative};
+      const xp=await readVerifiedXp(sql,user.id,verified);
+      progress={...progress,...authoritative,xp};
       const rows = data.revision === 0 ? await sql`INSERT INTO learning_progress (user_id, progress, updated_at, revision) VALUES (${user.id}, ${JSON.stringify(progress)}::jsonb, NOW(), 1) ON CONFLICT (user_id) DO NOTHING RETURNING revision` : await sql`UPDATE learning_progress SET progress = ${JSON.stringify(progress)}::jsonb, updated_at = NOW(), revision = revision + 1 WHERE user_id = ${user.id} AND revision = ${data.revision} RETURNING revision`;
       if (!rows.length) return json(res, 409, { error: 'Tiến độ đã thay đổi trên thiết bị khác.' });
-      return json(res, 200, { ok: true, revision: Number(rows[0].revision) });
+      return json(res, 200, { ok: true, revision: Number(rows[0].revision), xp });
     }
     return json(res, 404, { error: 'API không tồn tại.' });
   } catch (error) {

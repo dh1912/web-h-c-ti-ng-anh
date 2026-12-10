@@ -7,14 +7,14 @@ async function request(path, options = {}) {
   try { response = await fetch(path, { credentials: 'include', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json', ...options.headers }, ...options }); }
   catch { throw new Error('Không kết nối được máy chủ. Kiểm tra kết nối mạng và thử lại.'); }
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'Yêu cầu thất bại. Vui lòng thử lại.');
+  if (!response.ok) {const error=new Error(data.error || 'Yêu cầu thất bại. Vui lòng thử lại.');error.status=response.status;throw error;}
   return data;
 }
 
 export async function restoreSession() {
   if (!API_ENABLED) return loadSession();
   try { const { user } = await request('/api/auth?action=session'); return user; }
-  catch { return null; }
+  catch(error) { if(error.status===401)return null;throw error; }
 }
 
 function readUsers() {

@@ -37,16 +37,18 @@ export function preserveLocalProgress(account, incoming) {
   } catch { /* Do not remove original data. */ return false; }
   return true;
 }
-export function exportProgressBackup(account) {
+export function exportProgressBackup(account,current) {
   const key = progressKey(account);
   const records = [];
-  for (let i = 0; i < localStorage.length; i++) {
+  try { for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k === key || k?.startsWith(key + ':recovery:') || (!account && k === STORAGE_KEY)) {
+    if (k === key || k === key+':pending-v2' || k?.startsWith(key + ':recovery:') || (!account && k === STORAGE_KEY)) {
       const raw = localStorage.getItem(k);
-      try { records.push({ key: k, progress: JSON.parse(raw) }); } catch { records.push({ key: k, raw }); }
+      try { const parsed=JSON.parse(raw);records.push({ key:k===key+':pending-v2'?key+':recovery:pending':k, progress:k===key+':pending-v2'?parsed.progress:parsed }); } catch { records.push({ key: k, raw }); }
     }
   }
+  } catch { /* export in-memory state even when browser storage is unavailable */ }
+  if(current&&validProgress(current))records.push({key:key+':recovery:current',progress:current});
   const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a'); link.href = url; link.download = 'lingua-progress-backup.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);

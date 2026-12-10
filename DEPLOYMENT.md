@@ -19,7 +19,7 @@ The unit/integration suite uses an isolated embedded PostgreSQL (PGlite) and a s
 ## Upgrade safely: do not point preview at production data
 1. Back up the existing Neon database using the owner's approved backup mechanism. Verify that the backup can be restored. Do not export private user data into Git.
 2. Create a separate staging database/Neon branch. Set Preview environment variables to staging only. Review its data access and privacy settings.
-3. Apply SQL migrations in lexical order: 000_base.sql, 001_progress_revision_and_limits.sql, 002_lesson_attempts.sql, 003_recovery.sql, 004_tutor_daily.sql. These are additive and tested for repeat execution in PGlite. No migration drops a table or deletes learning progress.
+3. Apply SQL migrations in lexical order: 000_base.sql, 001_progress_revision_and_limits.sql, 002_lesson_attempts.sql, 003_recovery.sql, 004_tutor_daily.sql, 005_verified_xp.sql. These are additive and tested for repeat execution in PGlite. No migration drops a table or deletes learning progress.
 4. Set server-only `DATABASE_URL`, optional `OPENAI_API_KEY` and `OPENAI_MODEL` or `GEMINI_API_KEY` and a supported `GEMINI_MODEL`. Configure `VITE_AUTH_MODE=production` for the browser build. Set `LINGUA_AUTO_SCHEMA=false` after migrations have been applied and use a least-privilege runtime database role.
 5. Optional server AI limits: `TUTOR_DAILY_USER_LIMIT=100`, `TUTOR_DAILY_GLOBAL_LIMIT=1000`. These count requests, not tokens or dollars. Also configure provider-side billing controls.
 6. Deploy the branch to staging using the Vercel configuration; verify HTTPS cookies, registration/login/logout, password change, recovery code, grade submission, two-browser progress conflict, AI response/fallback, and PWA updates.
@@ -32,8 +32,10 @@ Saved browser AI credentials from older versions are intentionally cleared to re
 
 ## Known release boundaries
 - PGlite validates SQL and API logic but does not validate the Neon network driver, Vercel deployment environment, or HTTPS cookie configuration. Staging is required.
-- Lesson grades are recalculated by the server, and unverified unit score increases are rejected. This is a self-study product, not a secure exam: answer keys remain available to the client for feedback/offline practice; XP, placement and review metrics are client-managed. Existing progress is retained.
+- Lesson grades are recalculated by the server, and unverified unit score increases are rejected. This is a self-study product, not a secure exam: answer keys remain available to the client for feedback/offline practice; New authenticated lesson XP is server-derived; placement and review metrics remain client-managed. Existing progress is retained.
 - Recovery-code functionality does not verify email ownership. Real email verification/reset would require an approved email provider. Add edge/WAF anti-abuse rules for broader distributed attacks.
 - PWA supports offline cached learning in guest/demo mode. Authenticated server-grade submission and cloud synchronization require connectivity.
 - Native Capacitor projects are present. Mobile browser/PWA is the supported online route until Android and iOS builds, microphone behavior, and secure native backend connectivity are verified. No APK/IPA or store acceptance is implied.
 - A rule-based tutor is the fallback, not an LLM. Provider model availability, cost, and latency must be verified in staging.
+
+See UPGRADE_V1_1_V1_2.md for the next release gates.

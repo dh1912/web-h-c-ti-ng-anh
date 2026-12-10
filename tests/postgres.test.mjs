@@ -47,7 +47,7 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
       assert.equal((await put(alice.cookie,a,0,{...initialProgress,xp:-1})).status,400);
       assert.equal((await put(alice.cookie,b,0,initialProgress)).status,409);
       const first=await put(alice.cookie,a,0,{...initialProgress,xp:20});
-      assert.equal(first.status,200);assert.equal(first.body.revision,1);
+      assert.equal(first.status,200);assert.equal(first.body.revision,1);assert.equal(first.body.xp,0);
       assert.equal((await get(bob.cookie)).body.progress,null);
       const concurrent=await Promise.all([put(alice.cookie,a,1,{...initialProgress,xp:30}),put(alice.cookie,a,1,{...initialProgress,xp:40})]);
       assert.deepEqual(concurrent.map(r=>r.status).sort(),[200,409]);
@@ -90,9 +90,9 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
       assert.equal((await grade(u1,['wrong'])).status,400);
       const id=randomUUID(), answers=u1.exercises.map(e=>e.answer); answers[0]='not correct';
       const first=await grade(u1,answers,id);
-      assert.equal(first.status,200);assert.equal(first.body.score,80);
+      assert.equal(first.status,200);assert.equal(first.body.score,80);assert.equal(first.body.xp,65);
       const repeat=await grade(u1,u1.exercises.map(e=>e.answer),id);
-      assert.equal(repeat.body.score,80);
+      assert.equal(repeat.body.score,80);assert.equal(repeat.body.xp,65);
       assert.equal((await grade(u2,u2.exercises.map(e=>e.answer),id)).status,409);
       const current=await request(auth,{action:'progress',cookie:alice.cookie});
       assert.equal(current.body.progress.unitScores[u1.id],80);
@@ -101,6 +101,17 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
       assert.equal((await request(auth,{method:'PUT',action:'progress',cookie:alice.cookie,body:{email:a,revision:current.body.revision,progress:forged}})).status,400);
       assert.equal((await grade(u2,u2.exercises.map(e=>e.answer))).status,200);
       assert.equal((await sql`SELECT COUNT(*)::int AS n FROM lesson_attempts WHERE user_id=(SELECT id FROM users WHERE email=${a})`)[0].n,2);
+    });
+    await t.test('XP tampering is ignored, repeat grades are not rewarded and legacy migration retains balances',async()=>{
+      const current=await request(auth,{action:'progress',cookie:alice.cookie});
+      assert.equal(current.body.progress.xp,140);
+      const forged=await request(auth,{method:'PUT',action:'progress',cookie:alice.cookie,body:{email:a,revision:current.body.revision,progress:{...current.body.progress,xp:999999}}});
+      assert.equal(forged.status,200);assert.equal(forged.body.xp,140);
+      assert.equal((await request(auth,{action:'progress',cookie:alice.cookie})).body.progress.xp,140);
+      const course=JSON.parse(readFileSync(new URL('../src/data/course.json',import.meta.url),'utf8'));
+      const unit=course.levels[0].units[1];
+      const replay=await request(auth,{method:'POST',action:'lesson-grade',cookie:alice.cookie,body:{email:a,unitId:unit.id,answers:unit.exercises.map(e=>e.answer),attemptId:randomUUID()}});
+      assert.equal(replay.status,200);assert.equal(replay.body.xp,140);
     });
     await t.test('password change, one-time recovery and session revocation preserve progress',async()=>{
       const second=await request(auth,{method:'POST',action:'login',body:{email:a,password}});
@@ -129,11 +140,41 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
       assert.equal(r.status,403);
       assert.equal((await request(auth,{action:'session',cookie:alice.cookie})).status,200);
     });
+    await t.test('readiness checks the migrated database and network rate limit cannot be bypassed by changing email',async()=>{
+      const {createHealthHandler}=await import('../api/health.js');
+      const health=createHealthHandler({configured:()=>true,getSql:()=>sql});
+      const ready=await request(health);
+      assert.equal(ready.status,200);assert.equal(ready.body.database,'ready');
+      assert.equal((await request(createHealthHandler({configured:()=>false}))).status,503);
+      const networkAuth=createAuthHandler({configured:()=>true,getSql:()=>sql,getClientIp:()=> '127.0.0.2'});
+      for(let i=0;i<60;i++){
+        const r=await request(networkAuth,{method:'POST',action:'login',body:{email:'invalid-'+i}});
+        assert.equal(r.status,400);
+      }
+      assert.equal((await request(networkAuth,{method:'POST',action:'login',body:{email:'another-invalid'}})).status,429);
+    });
     await t.test('additive migrations preserve existing records and are idempotent',async()=>{
       const before=await sql`SELECT progress,revision FROM learning_progress`;
-      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
+      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
       assert.deepEqual(await sql`SELECT progress,revision FROM learning_progress`,before);
       assert.equal((await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n,2);
     });
   } finally {await db.close();}
+});
+
+test('upgrade seeds legacy XP balance without changing old progress rows',async()=>{
+ const db=new PGlite();
+ try{
+  for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql'])await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
+  const sql=makeSql(db);
+  const [u]=await sql`INSERT INTO users(name,email,password_hash) VALUES ('Legacy','legacy@example.test','test-placeholder') RETURNING id`;
+  const old={...initialProgress,xp:876,unitScores:{'A1-U1':80},completedUnits:['A1-U1']};
+  await sql`INSERT INTO learning_progress(user_id,progress,revision) VALUES (${u.id},${JSON.stringify(old)}::jsonb,7)`;
+  await db.exec(readFileSync(new URL('../database/migrations/005_verified_xp.sql',import.meta.url),'utf8'));
+  const {readVerifiedXp}=await import('../server/xp-ledger.js');
+  assert.equal(await readVerifiedXp(sql,u.id),876);
+  assert.deepEqual((await sql`SELECT progress,revision FROM learning_progress WHERE user_id=${u.id}`)[0].progress,old);
+  await db.exec(readFileSync(new URL('../database/migrations/005_verified_xp.sql',import.meta.url),'utf8'));
+  assert.equal(await readVerifiedXp(sql,u.id),876);
+ }finally{await db.close();}
 });
