@@ -1,0 +1,23 @@
+// Validate the public progress document without trusting its client-side scores.
+const levels = new Set(['A1','A2','B1','B2','C1','C2']);
+const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const integer = (v,max=100000000) => Number.isSafeInteger(v) && v>=0 && v<=max;
+const str = (v,max=200) => typeof v==='string' && v.length>0 && v.length<=max;
+const date = v => typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+const list = (v,check,max=10000) => Array.isArray(v) && v.length<=max && v.every(check);
+const dict = (v,check) => object(v) && Object.keys(v).length<=10000 && Object.entries(v).every(([k,val])=>str(k) && !['__proto__','constructor','prototype'].includes(k) && check(val,k));
+const unit = v => typeof v==='string' && /^(IT-)?(A1|A2|B1|B2|C1|C2)-U\d+$/.test(v);
+export function validProgress(p) {
+  if (!object(p) || JSON.stringify(p).length>1000000) return false;
+  return integer(p.xp) && integer(p.streak) && integer(p.studyMinutes) &&
+    (p.lastStudyDate===null || date(p.lastStudyDate)) && list(p.studyDays,date) &&
+    dict(p.dailyMinutes,(v,k)=>date(k)&&integer(v,1440)) &&
+    integer(p.dailyGoal,1440) && p.dailyGoal>0 && levels.has(p.level) &&
+    list(p.completedUnits,unit) && dict(p.unitScores,(v,k)=>unit(k)&&integer(v,100)) &&
+    list(p.learnedWords,v=>str(v)) && dict(p.reviews,v=>object(v)&&integer(v.interval,36500)&&integer(v.repetitions,10000)&&date(v.due)&&date(v.lastReviewed)) &&
+    (p.placementLevel===null || levels.has(p.placementLevel)) && typeof p.placementCompleted==='boolean' &&
+    list(p.scores,v=>object(v)&&str(v.date,40)&&integer(v.score,100)&&(v.mistakes===undefined||integer(v.mistakes))) &&
+    (p.studyRemainderSeconds===undefined||integer(p.studyRemainderSeconds,59)) && (p.dailyRemainderSeconds===undefined||dict(p.dailyRemainderSeconds,(v,k)=>date(k)&&integer(v,59))) &&
+    (p.rewardedExercises===undefined || dict(p.rewardedExercises,(v,k)=>v===true && /^(IT-)?(A1|A2|B1|B2|C1|C2)-U\d+:\d+$/.test(k)));
+}
+export function validRevision(value) { return Number.isSafeInteger(value) && value>=0; }

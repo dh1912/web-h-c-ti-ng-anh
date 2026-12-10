@@ -1,5 +1,9 @@
 import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
+import { validProgress, validRevision } from '../src/utils/progress-validation.js';
+import { requestOriginAllowed } from '../server/request-security.js';
+import { initialProgress } from '../src/utils/progress.js';
+import { gradeLesson, mergeVerifiedScores, acceptsScoreClaims } from '../server/lesson-scoring.js';
 import { createHash, randomBytes } from 'node:crypto';
 
 const COOKIE = 'lingua_session';
@@ -17,7 +21,7 @@ function json(res, status, body, headers = {}) {
 async function bodyOf(req) {
   if (req.body && typeof req.body === 'object') return req.body;
   let raw = '';
-  for await (const chunk of req) { raw += chunk; if (raw.length > 20_000) throw new Error('TOO_LARGE'); }
+  for await (const chunk of req) { raw += chunk; if (raw.length > 1_000_000) throw new Error('TOO_LARGE'); }
   return raw ? JSON.parse(raw) : {};
 }
 
@@ -28,27 +32,55 @@ function cookies(req) {
 const cookieOptions = (maxAge) => `${COOKIE}=; Path=/; HttpOnly; ${process.env.NODE_ENV === 'production' ? 'Secure; ' : ''}SameSite=Lax; Max-Age=${maxAge}`;
 const hashToken = (token) => createHash('sha256').update(token).digest('hex');
 
-async function ensureSchema(sql) {
-  await sql`CREATE TABLE IF NOT EXISTS users (id BIGSERIAL PRIMARY KEY, name VARCHAR(60) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
-  await sql`CREATE TABLE IF NOT EXISTS sessions (token_hash CHAR(64) PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at TIMESTAMPTZ NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
-  await sql`CREATE INDEX IF NOT EXISTS sessions_expires_at_idx ON sessions (expires_at)`;
-  await sql`CREATE TABLE IF NOT EXISTS learning_progress (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, progress JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
+const validNewPassword = value => typeof value==='string' && value.length>=8 && value.length<=128 && Buffer.byteLength(value,'utf8')<=72;
+async function takeRateLimit(sql,bucket,max=10){
+  const rows=await sql`INSERT INTO auth_rate_limits (bucket, window_start, calls) VALUES (${bucket}, NOW(), 1) ON CONFLICT (bucket) DO UPDATE SET calls = CASE WHEN auth_rate_limits.window_start < NOW() - INTERVAL '15 minutes' THEN 1 ELSE auth_rate_limits.calls + 1 END, window_start = CASE WHEN auth_rate_limits.window_start < NOW() - INTERVAL '15 minutes' THEN NOW() ELSE auth_rate_limits.window_start END WHERE auth_rate_limits.window_start < NOW() - INTERVAL '15 minutes' OR auth_rate_limits.calls < ${max} RETURNING calls`;
+  return rows.length>0;
 }
 
-export default async function handler(req, res) {
+async function ensureSchema(sql) {
+  await sql`CREATE TABLE IF NOT EXISTS users (id BIGSERIAL PRIMARY KEY, name VARCHAR(60) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_code_hash CHAR(64)`;
+  await sql`CREATE TABLE IF NOT EXISTS sessions (token_hash CHAR(64) PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at TIMESTAMPTZ NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
+  await sql`CREATE INDEX IF NOT EXISTS sessions_expires_at_idx ON sessions (expires_at)`;
+  await sql`CREATE TABLE IF NOT EXISTS learning_progress (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, progress JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), revision BIGINT NOT NULL DEFAULT 1)`;
+  await sql`ALTER TABLE learning_progress ADD COLUMN IF NOT EXISTS revision BIGINT NOT NULL DEFAULT 1`;
+  await sql`CREATE TABLE IF NOT EXISTS auth_rate_limits (bucket TEXT PRIMARY KEY, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`;
+  await sql`CREATE TABLE IF NOT EXISTS lesson_attempts (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, attempt_id UUID NOT NULL, unit_id TEXT NOT NULL, score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100), correct_count INTEGER NOT NULL CHECK (correct_count >= 0), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (user_id,attempt_id))`;
+  await sql`CREATE INDEX IF NOT EXISTS lesson_attempts_user_unit_idx ON lesson_attempts(user_id,unit_id)`;
+}
+
+export function createAuthHandler({ getSql = () => neon(process.env.DATABASE_URL), configured = () => Boolean(process.env.DATABASE_URL), autoSchema = () => process.env.LINGUA_AUTO_SCHEMA !== 'false' } = {}) {
+let schemaPromise;
+return async function handler(req, res) {
   if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return json(res, 405, { error: 'Phương thức không được hỗ trợ.' }, { Allow: 'GET, POST, PUT, DELETE' });
-  if (!process.env.DATABASE_URL) return json(res, 503, { error: 'Máy chủ chưa cấu hình DATABASE_URL.' });
+  if (!requestOriginAllowed(req)) return json(res,403,{error:'Origin not allowed.'});
+  if (!configured()) return json(res, 503, { error: 'Máy chủ chưa cấu hình DATABASE_URL.' });
   try {
-    const sql = neon(process.env.DATABASE_URL);
-    await ensureSchema(sql);
+    const sql = getSql();
+    if (autoSchema()) { schemaPromise ??= ensureSchema(sql).catch(error => { schemaPromise = undefined; throw error; }); await schemaPromise; }
     const url = new URL(req.url, 'http://localhost');
-    const action = url.searchParams.get('action');
+    const action = url.searchParams.get('action') || (url.pathname==='/api/progress'?'progress':url.pathname.startsWith('/api/auth/')?url.pathname.split('/').pop():null);
     const data = req.method === 'GET' ? {} : await bodyOf(req);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return json(res, 400, { error: 'Invalid JSON body.' });
+
+    if (req.method==='POST' && action==='recover') {
+      const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
+      const code=typeof data.code==='string'?data.code.trim():'';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||!/^[A-Za-z0-9_-]{43}$/.test(code)||!validNewPassword(data.newPassword)) return json(res,400,{error:'Thông tin khôi phục không hợp lệ.'});
+      if (!await takeRateLimit(sql,hashToken('recover:'+email))) return json(res,429,{error:'Quá nhiều lần thử.'},{'Retry-After':'900'});
+      const hash=await bcrypt.hash(data.newPassword,12);
+      const rows=await sql`WITH changed AS (UPDATE users SET password_hash=${hash},recovery_code_hash=NULL WHERE email=${email} AND recovery_code_hash=${hashToken(code)} RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed)) SELECT id FROM changed`;
+      if (!rows.length) return json(res,400,{error:'Mã khôi phục không hợp lệ hoặc đã được sử dụng.'});
+      return json(res,200,{ok:true},{'Set-Cookie':cookieOptions(0)});
+    }
 
     if (req.method === 'POST' && (action === 'register' || action === 'login')) {
       const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
       const password = typeof data.password === 'string' ? data.password : '';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || password.length < 8 || password.length > 128) return json(res, 400, { error: 'Email hoặc mật khẩu không hợp lệ.' });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || password.length < 8 || password.length > 128 || (action === 'register' && Buffer.byteLength(password, 'utf8') > 72)) return json(res, 400, { error: 'Email hoặc mật khẩu không hợp lệ.' });
+      const bucket = hashToken('auth:' + email);
+      if (!await takeRateLimit(sql,bucket)) return json(res, 429, { error: 'Too many attempts. Try again later.' }, { 'Retry-After': '900' });
       let user;
       if (action === 'register') {
         const name = typeof data.name === 'string' ? data.name.trim() : '';
@@ -75,24 +107,79 @@ export default async function handler(req, res) {
     const session = await sql`SELECT users.id, users.name, users.email FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ${hashToken(token)} AND sessions.expires_at > NOW() LIMIT 1`;
     if (!session.length) return json(res, 401, { error: 'Phiên đăng nhập đã hết hạn.' }, { 'Set-Cookie': cookieOptions(0) });
     const user = session[0];
+    if (req.method==='POST' && ['password-change','recovery-code'].includes(action)) {
+      if(data.email!==user.email) return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      if(typeof data.currentPassword!=='string'||data.currentPassword.length>128||data.currentPassword.length<8) return json(res,400,{error:'Mật khẩu hiện tại không hợp lệ.'});
+      if(!await takeRateLimit(sql,hashToken('security:'+user.email))) return json(res,429,{error:'Quá nhiều lần thử.'},{'Retry-After':'900'});
+      const rows=await sql`SELECT password_hash FROM users WHERE id=${user.id}`;
+      const oldHash=rows[0]?.password_hash;
+      if(!oldHash||!await bcrypt.compare(data.currentPassword,oldHash)) return json(res,401,{error:'Mật khẩu hiện tại không đúng.'});
+      if(action==='recovery-code'){
+        const code=randomBytes(32).toString('base64url');
+        const changed=await sql`UPDATE users SET recovery_code_hash=${hashToken(code)} WHERE id=${user.id} AND password_hash=${oldHash} RETURNING id`;
+        if(!changed.length)return json(res,409,{error:'Mật khẩu đã thay đổi.'});
+        return json(res,200,{code});
+      }
+      if(!validNewPassword(data.newPassword))return json(res,400,{error:'Mật khẩu mới cần từ 8 ký tự và tối đa 72 byte UTF-8.'});
+      const newHash=await bcrypt.hash(data.newPassword,12);
+      const changed=await sql`WITH changed AS (UPDATE users SET password_hash=${newHash},recovery_code_hash=NULL WHERE id=${user.id} AND password_hash=${oldHash} RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed) AND token_hash<>${hashToken(token)}) SELECT id FROM changed`;
+      if(!changed.length)return json(res,409,{error:'Mật khẩu đã thay đổi.'});
+      return json(res,200,{ok:true});
+    }
+
     if (req.method === 'GET' && action === 'session') return json(res, 200, { user: { name: user.name, email: user.email } });
+    if (action === 'lesson-grade' && req.method === 'POST') {
+      if (data.email !== user.email) return json(res, 409, { error: 'Tài khoản đã thay đổi.' });
+      const { unitId, answers, attemptId } = data;
+      if (typeof attemptId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(attemptId)) return json(res, 400, {error:'Invalid attempt ID.'});
+      const graded = gradeLesson(unitId, answers);
+      if (!graded) return json(res, 400, {error:'Invalid lesson or answers.'});
+      const existing = await sql`SELECT unit_id, score, correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`;
+      if (existing.length) {
+        if (existing[0].unit_id !== unitId) return json(res, 409, {error:'Attempt ID already used.'});
+        return json(res, 200, {score:Number(existing[0].score),correctCount:Number(existing[0].correct_count)});
+      }
+      if (!await takeRateLimit(sql,hashToken('lesson:'+user.email),60)) return json(res,429,{error:'Quá nhiều lần nộp bài.'});
+      const old = await sql`SELECT progress FROM learning_progress WHERE user_id=${user.id}`;
+      const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
+      const best=mergeVerifiedScores(old[0]?.progress,verified);
+      if (graded.prerequisite && (best.unitScores[graded.prerequisite]||0)<70) return json(res,403,{error:'Hãy hoàn thành bài trước.'});
+      const rows = await sql`INSERT INTO lesson_attempts (user_id,attempt_id,unit_id,score,correct_count) VALUES (${user.id},${attemptId},${unitId},${graded.score},${graded.correctCount}) ON CONFLICT (user_id,attempt_id) DO NOTHING RETURNING unit_id,score,correct_count`;
+      const saved=rows[0] || (await sql`SELECT unit_id,score,correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`)[0];
+      if (saved.unit_id!==unitId) return json(res,409,{error:'Attempt ID already used.'});
+      return json(res,200,{score:Number(saved.score),correctCount:Number(saved.correct_count)});
+    }
     if (action === 'progress' && req.method === 'GET') {
-      const rows = await sql`SELECT progress FROM learning_progress WHERE user_id = ${user.id} LIMIT 1`;
-      return json(res, 200, { progress: rows[0]?.progress ?? null });
+      const rows = await sql`SELECT progress, revision FROM learning_progress WHERE user_id = ${user.id} LIMIT 1`;
+      const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
+      const old = rows[0]?.progress ?? null;
+      const progress = old || verified.length ? { ...initialProgress, ...old, ...mergeVerifiedScores(old, verified) } : null;
+      return json(res, 200, { progress, revision: Number(rows[0]?.revision ?? 0), email: user.email });
     }
     if (action === 'progress' && req.method === 'PUT') {
-      const progress = data.progress;
+      let progress = data.progress;
+      if (data.email !== user.email) return json(res, 409, { error: 'Account changed. Reload before syncing.' });
+      if (!validProgress(progress) || !validRevision(data.revision)) return json(res, 400, { error: 'Invalid progress or revision.' });
       if (!progress || typeof progress !== 'object' || Array.isArray(progress) || JSON.stringify(progress).length > 1_000_000) return json(res, 400, { error: 'Dữ liệu tiến độ không hợp lệ.' });
-      await sql`INSERT INTO learning_progress (user_id, progress, updated_at) VALUES (${user.id}, ${JSON.stringify(progress)}::jsonb, NOW()) ON CONFLICT (user_id) DO UPDATE SET progress = EXCLUDED.progress, updated_at = NOW()`;
-      return json(res, 200, { ok: true });
+      const old = await sql`SELECT progress FROM learning_progress WHERE user_id=${user.id}`;
+      const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
+      const authoritative=mergeVerifiedScores(old[0]?.progress,verified);
+      if (!acceptsScoreClaims(progress,authoritative)) return json(res,400,{error:'Lesson scores must be verified by the server.'});
+      progress={...progress,...authoritative};
+      const rows = data.revision === 0 ? await sql`INSERT INTO learning_progress (user_id, progress, updated_at, revision) VALUES (${user.id}, ${JSON.stringify(progress)}::jsonb, NOW(), 1) ON CONFLICT (user_id) DO NOTHING RETURNING revision` : await sql`UPDATE learning_progress SET progress = ${JSON.stringify(progress)}::jsonb, updated_at = NOW(), revision = revision + 1 WHERE user_id = ${user.id} AND revision = ${data.revision} RETURNING revision`;
+      if (!rows.length) return json(res, 409, { error: 'Progress changed on another device.' });
+      return json(res, 200, { ok: true, revision: Number(rows[0].revision) });
     }
     return json(res, 404, { error: 'API không tồn tại.' });
   } catch (error) {
     if (error.message === 'TOO_LARGE') return json(res, 413, { error: 'Yêu cầu quá lớn.' });
     if (error instanceof SyntaxError) return json(res, 400, { error: 'JSON không hợp lệ.' });
-    console.error('Auth API error:', error);
+    console.error('Auth API error:', error?.code || error?.name || 'UnknownError');
     return json(res, 500, { error: 'Lỗi máy chủ. Vui lòng thử lại.' });
   }
 }
+
+}
+export default createAuthHandler();
 
 export const config = { api: { bodyParser: { sizeLimit: '1mb' } } };

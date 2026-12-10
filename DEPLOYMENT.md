@@ -1,8 +1,39 @@
-# Neon + Vercel deployment
+# Lingua: deployment and data-safe upgrade
 
-1. In Vercel, import this project and use the included `vercel.json` configuration (Vite builds to `dist`; API functions are under `api/`).
-2. In the Vercel project **Settings → Environment Variables**, add `DATABASE_URL` using the Neon connection string, and `VITE_AUTH_MODE=production`. Add both for Production and Preview as needed. Never use the URL in a `VITE_` variable or commit it.
-3. Redeploy after setting variables. The API creates its PostgreSQL tables/indexes on first request. The runtime PostgreSQL role needs permission to create tables/indexes, or have an administrator provision them first.
-4. Test account registration, login, logout, progress save, and login from a second browser/device. Existing local demo accounts/progress do not automatically transfer; sign up and progress on the server is account-specific.
+## Requirements
+- Node.js 22 or later, npm, Git.
+- Vercel for the hosted web/API, Neon PostgreSQL for server accounts.
+- Android SDK/JDK and a Mac with Xcode are separate requirements for native builds.
 
-`npm run dev:full` can run the combined local server, which reads `.env` if present. Do not expose `.env`. Production sessions use a random opaque HttpOnly, Secure, SameSite cookie; only its SHA-256 digest is stored in PostgreSQL. Passwords are hashed with bcrypt.
+## Local development
+- `npm ci`
+- `npm run dev`: local demo (accounts and progress on this device).
+- `npm run dev:full`: build and serve the app plus Node API on loopback port 4174.
+- `npm run lint`, `npm run build`, `npm test`.
+- `npx playwright install chromium`, then `npm run test:e2e` and `npm run test:pwa`.
+- On Windows with Edge installed, set `$env:PW_CHANNEL='msedge'` to use Edge instead.
+- `npm audit`: review the complete dependency tree, including development tools.
+
+The unit/integration suite uses an isolated embedded PostgreSQL (PGlite) and a stub AI provider. It does not need Neon or a real AI key. The Playwright demo tests use temporary browser contexts, not existing user profiles.
+
+## Upgrade safely: do not point preview at production data
+1. Back up the existing Neon database using the owner's approved backup mechanism. Verify that the backup can be restored. Do not export private user data into Git.
+2. Create a separate staging database/Neon branch. Set Preview environment variables to staging only. Review its data access and privacy settings.
+3. Apply SQL migrations in lexical order: 000_base.sql, 001_progress_revision_and_limits.sql, 002_lesson_attempts.sql, 003_recovery.sql, 004_tutor_daily.sql. These are additive and tested for repeat execution in PGlite. No migration drops a table or deletes learning progress.
+4. Set server-only `DATABASE_URL`, optional `OPENAI_API_KEY` and `OPENAI_MODEL` or `GEMINI_API_KEY` and a supported `GEMINI_MODEL`. Configure `VITE_AUTH_MODE=production` for the browser build. Set `LINGUA_AUTO_SCHEMA=false` after migrations have been applied and use a least-privilege runtime database role.
+5. Optional server AI limits: `TUTOR_DAILY_USER_LIMIT=100`, `TUTOR_DAILY_GLOBAL_LIMIT=1000`. These count requests, not tokens or dollars. Also configure provider-side billing controls.
+6. Deploy the branch to staging using the Vercel configuration; verify HTTPS cookies, registration/login/logout, password change, recovery code, grade submission, two-browser progress conflict, AI response/fallback, and PWA updates.
+7. Roll out frontend and backend together. The new progress protocol requires email and revision and does not accept old clients' blind writes. Old clients should refresh to the new build before resuming synchronization. Never migrate the production database until staging and backup checks pass.
+
+## User data and recovery
+The shared legacy localStorage key `lingua-progress-v1` is retained without automatically assigning it to an account. New local data is keyed by normalized account email or guest. Export from the Profile page; a legacy copy can be exported in guest mode. Demo-mode import accepts only records matching the active identity (or guest legacy data) and preserves the current copy before replacing it. In production a revision mismatch returns 409 and pauses sync; the local copy is retained, backed up on reload, and can be exported for manual reconciliation. It is not silently merged into the server account. New servers verify lesson scores; existing scores remain legacy data. Production reset is intentionally not exposed. Recovery uses a pre-generated single-use code; this is not email verification or email password reset. If the user did not save a recovery code, there is no automatic recovery route. Changing a password invalidates the existing recovery code and other sessions.
+
+Saved browser AI credentials from older versions are intentionally cleared to remove persistent secrets. Demo personal provider keys are kept only in memory and must be entered again after a reload. Hosted production uses server credentials only.
+
+## Known release boundaries
+- PGlite validates SQL and API logic but does not validate the Neon network driver, Vercel deployment environment, or HTTPS cookie configuration. Staging is required.
+- Lesson grades are recalculated by the server, and unverified unit score increases are rejected. This is a self-study product, not a secure exam: answer keys remain available to the client for feedback/offline practice; XP, placement and review metrics are client-managed. Existing progress is retained.
+- Recovery-code functionality does not verify email ownership. Real email verification/reset would require an approved email provider. Add edge/WAF anti-abuse rules for broader distributed attacks.
+- PWA supports offline cached learning in guest/demo mode. Authenticated server-grade submission and cloud synchronization require connectivity.
+- Native Capacitor projects are present. Mobile browser/PWA is the supported online route until Android and iOS builds, microphone behavior, and secure native backend connectivity are verified. No APK/IPA or store acceptance is implied.
+- A rule-based tutor is the fallback, not an LLM. Provider model availability, cost, and latency must be verified in staging.

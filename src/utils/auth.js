@@ -4,7 +4,7 @@ export const API_ENABLED = import.meta.env.VITE_AUTH_MODE === 'production';
 
 async function request(path, options = {}) {
   let response;
-  try { response = await fetch(path, { credentials: 'include', headers: { 'Content-Type': 'application/json', ...options.headers }, ...options }); }
+  try { response = await fetch(path, { credentials: 'include', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json', ...options.headers }, ...options }); }
   catch { throw new Error('Không kết nối được máy chủ. Kiểm tra kết nối mạng và thử lại.'); }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || 'Yêu cầu thất bại. Vui lòng thử lại.');
@@ -33,14 +33,11 @@ async function hashPassword(password) {
     const bits = await globalThis.crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, key, 256);
     return { salt: Array.from(salt, (byte) => byte.toString(16).padStart(2, '0')).join(''), hash: Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, '0')).join('') };
   }
-  // Non-cryptographic fallback is only for local/offline demo use.
-  let hash = 2166136261;
-  for (const char of password) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
-  return { salt: 'local-demo', hash: (hash >>> 0).toString(16) };
+  throw new Error('Web Crypto is required to create an offline account.');
 }
 
 async function verifyPassword(password, salt, expected) {
-  if (salt === 'local-demo') return (await hashPassword(password)).hash === expected;
+  if (salt === 'local-demo') { let hash = 2166136261; for (const char of password) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619); return (hash >>> 0).toString(16) === expected; }
   if (!globalThis.crypto?.subtle) return false;
   const key = await globalThis.crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
   const saltBytes = new Uint8Array(salt.match(/.{2}/g).map((byte) => Number.parseInt(byte, 16)));
@@ -78,6 +75,7 @@ async function loginLocally({ email, password }) {
   const normalizedEmail = email.trim().toLowerCase();
   const user = readUsers().find((item) => item.email === normalizedEmail);
   if (!user || !await verifyPassword(password, user.salt, user.hash)) throw new Error('Email hoặc mật khẩu không chính xác.');
+  if(user.salt==='local-demo'&&globalThis.crypto?.subtle){try{const credentials=await hashPassword(password);localStorage.setItem(USERS_KEY,JSON.stringify(readUsers().map(u=>u.email===user.email?{...u,...credentials}:u)));}catch{/* keep old account if upgrade cannot be saved */}}
   const session = { name: user.name, email: user.email };
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
@@ -101,8 +99,17 @@ export async function loginUser(credentials) {
   return (await request('/api/auth?action=login', { method: 'POST', body: JSON.stringify(credentials) })).user;
 }
 
+export async function changePassword(email,currentPassword,newPassword) {
+  return request('/api/auth?action=password-change',{method:'POST',body:JSON.stringify({email,currentPassword,newPassword})});
+}
+export async function createRecoveryCode(email,currentPassword) {
+  return request('/api/auth?action=recovery-code',{method:'POST',body:JSON.stringify({email,currentPassword})});
+}
+export async function recoverAccount(email,code,newPassword) {
+  return request('/api/auth?action=recover',{method:'POST',body:JSON.stringify({email,code,newPassword})});
+}
 export async function logoutRemote() {
   if (!API_ENABLED) { logoutUser(); return; }
   await request('/api/auth?action=logout', { method: 'POST', body: '{}' });
 }
-
+

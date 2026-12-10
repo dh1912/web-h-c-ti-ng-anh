@@ -1,12 +1,37 @@
+import { neon } from '@neondatabase/serverless';
+import { createHash } from 'node:crypto';
+import { requestOriginAllowed } from '../server/request-security.js';
 // Vercel serverless API proxy. Supports OPENAI_API_KEY and GEMINI_API_KEY.
-export default async function handler(request, response) {
+export function createTutorHandler({ getSql = () => neon(process.env.DATABASE_URL), configured = () => Boolean(process.env.DATABASE_URL), autoSchema = () => process.env.LINGUA_AUTO_SCHEMA !== 'false', providerFetch = (...args) => fetch(...args) } = {}) {
+let quotaSchema;
+return async function handler(request, response) {
   if (request.method !== 'POST') return response.status(405).json({ error: 'Phương thức không được hỗ trợ.' });
 
+  response.setHeader?.('Cache-Control','no-store');
+  if (!requestOriginAllowed(request)) return response.status(403).json({error:'Origin not allowed.'});
+  if (!configured()) return response.status(503).json({ error: 'Server authentication unavailable.' });
+  const token = /(?:^|;\s*)lingua_session=([^;]+)/.exec(request.headers?.cookie || '')?.[1];
+  if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return response.status(401).json({ error: 'Login required.' });
+  try {
+    const sql = getSql();
+    const hash = createHash('sha256').update(token).digest('hex');
+    const rows = await sql`SELECT user_id FROM sessions WHERE token_hash = ${hash} AND expires_at > NOW()`;
+    if (!rows.length) return response.status(401).json({ error: 'Login required.' });
+    if (autoSchema()) { quotaSchema ??= (async()=>{ await sql`CREATE TABLE IF NOT EXISTS tutor_quota (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`; await sql`CREATE TABLE IF NOT EXISTS tutor_quota_daily (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, day DATE NOT NULL, calls INTEGER NOT NULL, PRIMARY KEY(user_id,day))`; await sql`CREATE TABLE IF NOT EXISTS tutor_service_daily (day DATE PRIMARY KEY, calls INTEGER NOT NULL)`; })().catch(error => { quotaSchema = undefined; throw error; }); await quotaSchema; }
+    const quota = await sql`INSERT INTO tutor_quota (user_id, window_start, calls) VALUES (${rows[0].user_id}, NOW(), 1) ON CONFLICT (user_id) DO UPDATE SET calls = CASE WHEN tutor_quota.window_start < NOW() - INTERVAL '1 minute' THEN 1 ELSE tutor_quota.calls + 1 END, window_start = CASE WHEN tutor_quota.window_start < NOW() - INTERVAL '1 minute' THEN NOW() ELSE tutor_quota.window_start END WHERE tutor_quota.window_start < NOW() - INTERVAL '1 minute' OR tutor_quota.calls < 10 RETURNING calls`;
+    if (!quota.length) return response.status(429).json({ error: 'Too many requests.' });
+    const accountCap=Number(process.env.TUTOR_DAILY_USER_LIMIT||100), serviceCap=Number(process.env.TUTOR_DAILY_GLOBAL_LIMIT||1000);
+    if(!Number.isSafeInteger(accountCap)||accountCap<1||!Number.isSafeInteger(serviceCap)||serviceCap<1)return response.status(503).json({error:'Invalid AI quota configuration.'});
+    const daily=await sql`INSERT INTO tutor_quota_daily(user_id,day,calls) VALUES (${rows[0].user_id},CURRENT_DATE,1) ON CONFLICT(user_id,day) DO UPDATE SET calls=tutor_quota_daily.calls+1 WHERE tutor_quota_daily.calls<${accountCap} RETURNING calls`;
+    if(!daily.length)return response.status(429).json({error:'Daily account quota reached.'});
+    const global=await sql`INSERT INTO tutor_service_daily(day,calls) VALUES (CURRENT_DATE,1) ON CONFLICT(day) DO UPDATE SET calls=tutor_service_daily.calls+1 WHERE tutor_service_daily.calls<${serviceCap} RETURNING calls`;
+    if(!global.length)return response.status(429).json({error:'Daily service quota reached.'});
+  } catch { return response.status(503).json({ error: 'Authentication unavailable.' }); }
   let data = request.body;
   if (!data || typeof data !== 'object') {
     try {
       let raw = '';
-      for await (const chunk of request) raw += chunk;
+      for await (const chunk of request) { raw += chunk; if (raw.length > 100000) return response.status(413).json({ error: 'Request too large.' }); }
       data = raw ? JSON.parse(raw) : {};
     } catch { data = {}; }
   }
@@ -15,7 +40,7 @@ export default async function handler(request, response) {
   if (!Array.isArray(messages) || !['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(level)) {
     return response.status(400).json({ error: 'Dữ liệu hội thoại không hợp lệ.' });
   }
-  const safeMessages = messages.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12);
+  const safeMessages = messages.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, 4000) }));
   if (!safeMessages.length) return response.status(400).json({ error: 'Vui lòng nhập tin nhắn.' });
 
   const systemPrompt = `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`;
@@ -25,9 +50,10 @@ export default async function handler(request, response) {
     try {
       const model = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
       const promptText = safeMessages.map((m) => `${m.role === 'user' ? 'Học viên' : 'Gia sư'}: ${m.content}`).join('\n\n');
-      const geminiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
+      const geminiRes = await providerFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000),
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key':process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           contents: [{ parts: [{ text: promptText }] }],
           systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -37,7 +63,7 @@ export default async function handler(request, response) {
       const reply = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
       if (reply) return response.status(200).json({ reply, provider: 'gemini' });
     } catch (err) {
-      console.error('Gemini proxy error:', err);
+      console.error('Gemini proxy error:', err?.name || 'UnknownError');
     }
   }
 
@@ -45,8 +71,9 @@ export default async function handler(request, response) {
   if (process.env.OPENAI_API_KEY) {
     try {
       const baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
-      const result = await fetch(`${baseUrl}/chat/completions`, {
+      const result = await providerFetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
         body: JSON.stringify({
           model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
@@ -59,7 +86,7 @@ export default async function handler(request, response) {
         }),
       });
       const openAiData = await result.json();
-      if (!result.ok) return response.status(result.status === 429 ? 429 : 502).json({ error: openAiData.error?.message || 'Dịch vụ AI tạm thời không khả dụng.' });
+      if (!result.ok) return response.status(result.status === 429 ? 429 : 502).json({ error: 'Dịch vụ AI tạm thời không khả dụng.' });
       return response.status(200).json({ reply: openAiData.choices?.[0]?.message?.content || 'Mình chưa có câu trả lời. Bạn thử hỏi lại nhé.', provider: 'openai' });
     } catch {
       return response.status(502).json({ error: 'Không kết nối được dịch vụ gia sư AI.' });
@@ -68,3 +95,7 @@ export default async function handler(request, response) {
 
   return response.status(503).json({ error: 'Thiếu OPENAI_API_KEY hoặc GEMINI_API_KEY phía máy chủ.', fallback: true });
 }
+
+}
+export default createTutorHandler();
+export const config = { api: { bodyParser: { sizeLimit: '100kb' } } };

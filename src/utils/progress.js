@@ -1,35 +1,106 @@
+import { validProgress } from './progress-validation.js';
 export const STORAGE_KEY = 'lingua-progress-v1';
-export const initialProgress = { xp: 0, streak: 0, lastStudyDate: null, studyDays: [], studyMinutes: 0, dailyMinutes: {}, dailyGoal: 20, level: 'A1', completedUnits: [], unitScores: {}, learnedWords: [], reviews: {}, placementLevel: null, placementCompleted: false, scores: [] };
-export async function loadRemoteProgress() {
-  const response = await fetch('/api/progress?action=progress', { credentials: 'include' });
+export const initialProgress = { xp: 0, streak: 0, lastStudyDate: null, studyDays: [], studyMinutes: 0, dailyMinutes: {}, dailyGoal: 20, level: 'A1', completedUnits: [], unitScores: {}, learnedWords: [], reviews: {}, placementLevel: null, placementCompleted: false, scores: [], rewardedExercises: {} };
+export async function loadRemoteProgress(email) {
+  const response = await fetch('/api/progress?action=progress', { credentials: 'include', signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error('Không tải được tiến độ.');
-  const { progress } = await response.json();
-  return progress && typeof progress === 'object' ? { ...initialProgress, ...progress } : null;
+  const { progress, revision, email: owner } = await response.json();
+  if (owner !== email) throw new Error('Account changed');
+  if (!Number.isSafeInteger(revision) || revision < 0) throw new Error('Invalid server revision');
+  if (progress === null) return { progress: null, revision };
+  const merged = { ...initialProgress, ...progress };
+  if (!progress || typeof progress !== 'object' || Array.isArray(progress) || !validProgress(merged)) throw new Error('Invalid server progress; original data retained');
+  return { progress: merged, revision };
 }
-export async function saveRemoteProgress(progress) {
-  const response = await fetch('/api/progress?action=progress', { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ progress }) });
-  if (!response.ok) throw new Error('Không đồng bộ được tiến độ.');
+export async function submitLessonGrade(email,unitId,answers,attemptId) {
+  const response=await fetch('/api/auth?action=lesson-grade',{method:'POST',credentials:'include',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,unitId,answers,attemptId})});
+  const result=await response.json();
+  if(!response.ok || !Number.isInteger(result.score)) throw new Error(result.error || 'Không thể chấm điểm trên máy chủ.');
+  return result;
 }
-export function loadProgress() {
-  try { return { ...initialProgress, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+export async function saveRemoteProgress(progress, email, revision) {
+  const response = await fetch('/api/progress?action=progress', { method: 'PUT', credentials: 'include', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ progress, email, revision }) });
+  if (!response.ok) { const error = new Error('Không đồng bộ được tiến độ.'); error.status = response.status; throw error; }
+  return (await response.json()).revision;
+}
+export function progressKey(account) { return account?.email ? STORAGE_KEY + ':' + encodeURIComponent(account.email.trim().toLowerCase()) : STORAGE_KEY + ':guest'; }
+export function preserveLocalProgress(account, incoming) {
+  try {
+    const key = progressKey(account);
+    const raw = localStorage.getItem(key);
+    if (raw && raw !== JSON.stringify(incoming)) {
+      for(let i=0;i<localStorage.length;i++){const existing=localStorage.key(i);if(existing?.startsWith(key+':recovery:')&&localStorage.getItem(existing)===raw)return true;}
+      const backup = key + ':recovery:' + Date.now();
+      localStorage.setItem(backup, raw);
+      if (localStorage.getItem(backup) !== raw) return false;
+    }
+  } catch { /* Do not remove original data. */ return false; }
+  return true;
+}
+export function exportProgressBackup(account) {
+  const key = progressKey(account);
+  const records = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k === key || k?.startsWith(key + ':recovery:') || (!account && k === STORAGE_KEY)) {
+      const raw = localStorage.getItem(k);
+      try { records.push({ key: k, progress: JSON.parse(raw) }); } catch { records.push({ key: k, raw }); }
+    }
+  }
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a'); link.href = url; link.download = 'lingua-progress-backup.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export function readBackupRecords(account,text) {
+  if(typeof text!=='string'||text.length>5000000)throw new Error('Tệp sao lưu quá lớn.');
+  const parsed=JSON.parse(text);
+  if(!Array.isArray(parsed.records))throw new Error('Định dạng sao lưu không hợp lệ.');
+  const key=progressKey(account);
+  return parsed.records.filter(r=>r&&r.progress&&typeof r.progress==='object'&&!Array.isArray(r.progress)&&typeof r.key==='string'&&(r.key===key||r.key.startsWith(key+':recovery:')||(!account&&r.key===STORAGE_KEY)))
+    .map(r=>({...r,progress:{...initialProgress,...r.progress}})).filter(r=>validProgress(r.progress));
+}
+export function loadProgress(account) {
+  try { const parsed = { ...initialProgress, ...JSON.parse(localStorage.getItem(progressKey(account)) || '{}') }; return validProgress(parsed) ? parsed : { ...initialProgress }; }
   catch { return { ...initialProgress }; }
 }
-export function saveProgress(progress) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); return true; } catch { return false; }
+export function saveProgress(progress, account) {
+  try {
+    const key=progressKey(account), raw=localStorage.getItem(key);
+    if(raw){let valid=false;try{valid=validProgress({...initialProgress,...JSON.parse(raw)});}catch{/* malformed old data */}
+      if(!valid&&!preserveLocalProgress(account,progress))return false;
+    }
+    localStorage.setItem(key,JSON.stringify(progress));return true;
+  }catch{return false;}
 }
 export function dayKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
-export function addStudy(progress, minutes = 1) {
-  const today = dayKey();
+export function addStudy(progress, minutes = 1, date = new Date()) {
+  const today = dayKey(date);
   const dailyMinutes = { ...(progress.dailyMinutes || {}), [today]: (progress.dailyMinutes?.[today] || 0) + minutes };
   if (progress.lastStudyDate === today) return { ...progress, studyMinutes: progress.studyMinutes + minutes, dailyMinutes };
-  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+  const yesterday = new Date(date); yesterday.setDate(yesterday.getDate() - 1);
   const streak = progress.lastStudyDate === dayKey(yesterday) ? progress.streak + 1 : 1;
   return { ...progress, studyMinutes: progress.studyMinutes + minutes, dailyMinutes, streak, lastStudyDate: today, studyDays: [...new Set([...progress.studyDays, today])] };
 }
+export function recordStudySeconds(progress,seconds,date=new Date()) {
+  if(!Number.isSafeInteger(seconds)||seconds<=0)return progress;
+  const key=dayKey(date);
+  const base=addStudy(progress,0,date);
+  const total=(base.studyRemainderSeconds||0)+seconds;
+  const daily=(base.dailyRemainderSeconds?.[key]||0)+seconds;
+  return {...base,studyMinutes:base.studyMinutes+Math.floor(total/60),studyRemainderSeconds:total%60,
+    dailyMinutes:{...base.dailyMinutes,[key]:Math.min(1440,(base.dailyMinutes[key]||0)+Math.floor(daily/60))},
+    dailyRemainderSeconds:{...base.dailyRemainderSeconds,[key]:daily%60}};
+}
 export function eligibleUnit(level, unit, progress) {
   const index = level.units.findIndex((item) => item.id === unit.id);
+  if (index < 0) return false;
   if (index === 0) return true;
   return (progress.unitScores[level.units[index - 1].id] || 0) >= 70;
+}
+export function rewardExercise(progress, unitId, index) {
+  const key = unitId + ':' + index;
+  if (progress.rewardedExercises?.[key] || progress.completedUnits.includes(unitId)) return progress;
+  return { ...progress, xp: progress.xp + 10, rewardedExercises: { ...progress.rewardedExercises, [key]: true } };
 }
 export function reviewInterval(quality, previousInterval = 0, repetitions = 0) {
   if (quality < 3) return { interval: 1, repetitions: 0 };

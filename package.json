@@ -5,22 +5,26 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-sw.mjs",
     "preview": "vite preview",
     "start:api": "node api/server.mjs",
-    "dev:full": "node api/server.mjs",
-    "vercel-build": "vite build",
+    "dev:full": "npm run build && node api/server.mjs",
+    "vercel-build": "npm run build",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "cap:sync": "npm run build && cap sync",
     "cap:open:android": "cap open android",
-    "cap:open:ios": "cap open ios"
+    "cap:open:ios": "cap open ios",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:pwa": "playwright test --config playwright.pwa.config.mjs",
+    "verify": "npm run lint && npm run build && npm test && npm run test:e2e && npm run test:pwa"
   },
   "dependencies": {
-    "@capacitor/android": "^8.5.3",
-    "@capacitor/core": "^8.5.3",
-    "@capacitor/ios": "^8.5.3",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
     "@neondatabase/serverless": "^1.2.0",
     "@vitejs/plugin-react": "6.1.2",
     "bcryptjs": "^3.0.3",
@@ -30,12 +34,25 @@
     "vite": "8.3.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.5.3",
+    "@capacitor/cli": "8.6.3",
+    "@electric-sql/pglite": "^0.6.3",
     "@eslint/js": "9.39.1",
+    "@playwright/test": "^1.65.2",
     "eslint": "9.39.1",
     "eslint-plugin-react-hooks": "7.0.1",
     "eslint-plugin-react-refresh": "0.4.24",
     "globals": "16.5.0",
     "prettier": "3.7.4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "8.0.2",
+      "rimraf": {
+        "glob": "14.0.6"
+      }
+    }
   }
 }

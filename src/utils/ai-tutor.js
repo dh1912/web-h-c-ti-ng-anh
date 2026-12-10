@@ -273,18 +273,23 @@ function getStored(key, fallback = '') {
   }
 }
 
+let aiSettings={provider:'builtin',key:''};
+export function getAiSettings(){return {...aiSettings};}
+export function setAiSettings(provider,key){aiSettings={provider,key:provider==='builtin'?'':key.trim()};}
+export function clearAiSettings(){aiSettings={provider:'builtin',key:''};}
+export function clearPersistedAiKeys(){try{localStorage.removeItem('lingua-ai-key');sessionStorage.removeItem('lingua-ai-key');}catch{/* browser storage unavailable */}}
 export async function callAITutor({ messages, level = 'A1' }) {
-  const provider = getStored('lingua-ai-provider', 'builtin').toLowerCase();
-  const customKey = getStored('lingua-ai-key', '').trim();
+  const {provider,key:customKey}=aiSettings;
 
   // Mode 1: Direct Google Gemini API (Free tier from Google AI Studio)
   if (provider === 'gemini' && customKey) {
     try {
       const model = getStored('lingua-ai-model', 'gemini-1.5-flash');
       const promptText = messages.map((m) => `${m.role === 'user' ? 'Học viên' : 'Gia sư'}: ${m.content}`).join('\n\n');
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(customKey)}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000),
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key':customKey },
         body: JSON.stringify({
           contents: [{ parts: [{ text: promptText }] }],
           systemInstruction: {
@@ -315,6 +320,7 @@ export async function callAITutor({ messages, level = 'A1' }) {
 
       const response = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${customKey}`,
@@ -339,18 +345,17 @@ export async function callAITutor({ messages, level = 'A1' }) {
 
   // Mode 3: Try backend server proxy /api/tutor (Vercel serverless)
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const signal=AbortSignal.timeout(22000);
     const response = await fetch('/api/tutor', {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages: messages.slice(-12), level }),
-      signal: controller.signal,
+      signal,
     });
-    clearTimeout(timeout);
     if (response.ok) {
       const data = await response.json();
-      if (data.reply) return { reply: data.reply, source: 'server' };
+      if (data.reply) return { reply: data.reply, source: data.provider || 'server' };
     }
   } catch {
     // Offline, capacitor, or no server key -> use built-in engine

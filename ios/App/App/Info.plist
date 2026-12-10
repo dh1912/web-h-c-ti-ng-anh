@@ -22,7 +22,11 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>LSRequiresIPhoneOS</key>
+	<key>NSMicrophoneUsageDescription</key>
+    <string>Lingua uses the microphone for optional English speaking practice.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Lingua uses speech recognition to compare your spoken words with practice sentences.</string>
+    <key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
