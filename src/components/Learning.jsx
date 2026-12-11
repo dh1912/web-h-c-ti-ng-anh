@@ -1,27 +1,18 @@
+import Modal from './ui/Modal.jsx';
 import {submitOrQueueActivity} from '../utils/activity-outbox.js';
 import {matchesAnswer} from '../utils/answer-matching.js';
 import {currentStreak,learningStatistics} from '../utils/learning-stats.js';
 import {questionBank} from '../data/placement-bank.js';
 import itCourse from '../data/it-course.json';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, AudioLines, BookOpen, Check, CheckCircle2, Clock3, Headphones, Lightbulb, LockKeyhole, Mic, RotateCcw, Send, Settings, Sparkles, Trophy, Volume2, X } from 'lucide-react';
 import { CEFR_COURSE } from '../data/course-data.js';
 import { recommendLevel, wordMatchScore } from '../utils/learning-algorithms.js';
 import {queueLesson,acknowledgeLesson} from '../utils/offline-store.js';
 import {isRetryable} from '../utils/sync-journal.js';
-import { addStudy, eligibleUnit, reviewInterval, rewardExercise, submitLessonGrade, readBackupRecords, initialProgress } from '../utils/progress.js';
-import { callAITutor, getAiSettings, setAiSettings } from '../utils/ai-tutor.js';
-import { AccountSecurity } from './AccountSecurity.jsx';
-import {IndependentExam} from './IndependentExam.jsx';
+import { addStudy, eligibleUnit, reviewInterval, rewardExercise, submitLessonGrade } from '../utils/progress.js';
+import {speak} from '../utils/speech.js';
 
-
-function speak(text, rate = 0.85) {
-  if (!('speechSynthesis' in window)) return false;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US'; utterance.rate = rate; window.speechSynthesis.speak(utterance);
-  return true;
-}
 
 export function PlacementTest({ onComplete, onClose, serverEmail }) {
 
@@ -122,157 +113,6 @@ export function VocabularyReview({ progress, setProgress, onClose, verifiedXp = 
   return <Modal title="Ôn tập từ vựng" onClose={onClose}><div className="review-progress">TỪ {reviewedCount + 1} / {reviewedCount + due.length}<span>Spaced repetition · Ôn theo trí nhớ</span></div><button className={`flashcard ${flipped ? 'flashcard-flipped' : ''}`} onClick={() => setFlipped(!flipped)}><span className="eyebrow muted-eyebrow">{flipped ? 'NGHĨA TIẾNG VIỆT' : word.unit.toUpperCase()}</span>{flipped ? <><strong>{word.meaning}</strong><p>{word.example}</p><span className="ipa">{word.ipa}</span></> : <><strong>{word.word}</strong><span className="ipa">{word.ipa}</span><Volume2 size={20} onClick={(event) => { event.stopPropagation(); speak(word.word); }} /><small>Chạm để xem nghĩa</small></>}</button>{flipped && <div className="review-ratings"><span>Bạn nhớ từ này?</span>{serverEmail&&<label>Nhập lại từ tiếng Anh để nhận XP xác minh<input className="exercise-input" autoComplete="off" value={recall} onChange={e=>setRecall(e.target.value)} maxLength={200}/></label>}{recallError&&<p role="alert">{recallError}</p>}<div><button disabled={recallBusy} onClick={() => rate(1)}><RotateCcw size={15} /> Ôn lại sớm</button><button disabled={recallBusy||(Boolean(serverEmail)&&!recall.trim())} onClick={() => rate(4)}><CheckCircle2 size={15} /> Đã nhớ</button></div></div>}</Modal>;
 }
 
-export function AITutor({ level, onClose, production = false }) {
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      content: `Xin chào! Mình là Gia sư AI của Lingua, luôn đồng hành cùng bạn ở trình độ **${level}**.\n\nBạn có thể hỏi mình về **ngữ pháp**, **sửa lỗi câu**, **từ vựng CNTT**, hoặc gõ tiếng Anh để luyện đàm thoại nhé!`,
-    },
-  ]);
-  const [input, setInput] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-  const [provider, setProvider] = useState(()=>production?'builtin':getAiSettings().provider);
-  const [customKey, setCustomKey] = useState(()=>production?'':getAiSettings().key);
-  const [savedNotice, setSavedNotice] = useState('');
-
-  const saveAiSettings = (event) => {
-    event.preventDefault();
-    try {
-      setAiSettings(production?'builtin':provider,production?'':customKey);
-      setSavedNotice('Đã lưu cấu hình AI!');
-      setTimeout(() => setSavedNotice(''), 2500);
-      setShowSettings(false);
-    } catch {
-      setSavedNotice('Không thể lưu cài đặt.');
-    }
-  };
-
-  const send = async (event) => {
-    event.preventDefault();
-    const text = input.trim();
-    if (!text || busy) return;
-    const conversation = [...messages, { role: 'user', content: text }];
-    setMessages(conversation);
-    setInput('');
-    setBusy(true);
-    try {
-      const result = await callAITutor({ messages: conversation, level });
-      setMessages((current) => [...current, { role: 'assistant', content: result.reply, source:result.source }]);
-    } catch {
-      setMessages((current) => [
-        ...current,
-        {
-          role: 'assistant',
-          content: 'Xin lỗi, mình đang gặp trục trặc tạm thời. Bạn hãy thử gửi lại câu hỏi nhé!',
-        },
-      ]);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const providerLabel = production?'Máy chủ / trợ lý theo luật':provider === 'gemini' ? 'Google Gemini' : provider === 'openai' ? 'OpenAI' : provider === 'groq' ? 'Groq' : 'Máy chủ / trợ lý theo luật';
-
-  return (
-    <Modal title="Gia sư AI · Lingua" onClose={onClose} wide>
-      <div className="tutor-intro">
-        <span className="tutor-avatar"><Sparkles size={19} /></span>
-        <div style={{ flex: 1 }}>
-          <strong>Luyện tập cùng AI</strong>
-          <span>Trình độ {level} · {providerLabel}</span>
-        </div>
-        {!production && <button
-          type="button"
-          className="icon-button"
-          title="Cài đặt mô hình AI"
-          aria-label="Cài đặt mô hình AI"
-          onClick={() => setShowSettings(!showSettings)}
-        >
-          <Settings size={18} />
-        </button>}
-      </div>
-
-      {showSettings && (
-        <form className="tutor-settings-panel" onSubmit={saveAiSettings}>
-          <div className="settings-header">
-            <strong>Cấu hình nguồn AI</strong>
-            <small>Chế độ mặc định gọi máy chủ khi khả dụng, nếu không sẽ dùng trợ lý theo luật. Khóa cá nhân chỉ giữ trong RAM của trang; nhà cung cấp có thể tính phí.</small>
-          </div>
-          <label>
-            Nhà cung cấp:
-            <select value={provider} onChange={(e) => setProvider(e.target.value)}>
-              <option value="builtin">Máy chủ / trợ lý theo luật (mặc định)</option>
-              <option value="gemini">Google Gemini (khóa cá nhân)</option>
-              <option value="openai">OpenAI (GPT-4o-mini / GPT-4o)</option>
-              <option value="groq">Groq (Llama-3.3-70B - Tốc độ cao)</option>
-            </select>
-          </label>
-          {provider !== 'builtin' && (
-            <label>
-              API Key ({provider === 'gemini' ? 'Từ aistudio.google.com' : 'Khóa bí mật'}):
-              <input
-                type="password"
-                value={customKey}
-                onChange={(e) => setCustomKey(e.target.value)}
-                placeholder={provider === 'gemini' ? 'AIzaSy...' : 'sk-...'}
-                autoComplete="off"
-              />
-            </label>
-          )}
-          <div className="settings-actions">
-            <button type="submit" className="primary-button">Lưu cài đặt</button>
-            <button type="button" className="secondary-button" onClick={() => setShowSettings(false)}>Đóng</button>
-          </div>
-          {savedNotice && <small className="settings-saved">{savedNotice}</small>}
-        </form>
-      )}
-
-      <p className="quiet-hint">Tin nhắn có thể được gửi tới nhà cung cấp AI. Không nhập mật khẩu, mã khôi phục hoặc thông tin nhạy cảm.</p>
-      <div className="chat-messages">
-        {messages.map((message, i) => (
-          <article key={i} className={`chat-message ${message.role === 'user' ? 'chat-user' : 'chat-ai'}`}>
-            <span style={{ whiteSpace: 'pre-wrap' }}>{message.content}</span>
-            {message.source && <small className="ai-source">Nguồn: {message.source==='builtin'?'Trợ lý theo quy tắc (ngoại tuyến)':message.source}</small>}
-            {message.role === 'assistant' && i > 0 && (
-              <button aria-label="Nghe câu trả lời" onClick={() => speak(message.content)}>
-                <Volume2 size={13} />
-              </button>
-            )}
-          </article>
-        ))}
-        {busy && <div className="chat-message chat-ai chat-typing">Gia sư đang suy nghĩ…</div>}
-      </div>
-
-      <div className="quick-prompts">
-        {[
-          'Giải thích thì hiện tại đơn',
-          'Sửa lỗi: I go to work yesterday',
-          'Let’s practise speaking',
-          '5 từ vựng IT thông dụng',
-          'Câu điều kiện loại 2',
-        ].map((prompt) => (
-          <button key={prompt} type="button" onClick={() => setInput(prompt)}>
-            {prompt}
-          </button>
-        ))}
-      </div>
-
-      <form className="chat-form" onSubmit={send}>
-        <input
-          value={input}
-          maxLength={4000}
-          onChange={(event) => setInput(event.target.value)}
-          placeholder="Nhập tin nhắn bằng tiếng Việt hoặc tiếng Anh…"
-        />
-        <button aria-label="Gửi tin nhắn" disabled={busy || !input.trim()}>
-          <Send size={17} />
-        </button>
-      </form>
-    </Modal>
-  );
-}
-
 function SpeechPractice({ phrase }) {
   const [state, setState] = useState('');
   const start = () => { const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SpeechRecognition) { setState('Trình duyệt chưa hỗ trợ nhận dạng giọng nói. Hãy dùng Chrome và cho phép microphone.'); return; } const recognition = new SpeechRecognition(); recognition.lang = 'en-US'; recognition.interimResults = false; recognition.onresult = (event) => { const heard = event.results[0][0].transcript; const similarity=wordMatchScore(phrase,heard); setState(`Bạn nói: “${heard}” · Độ khớp chuỗi từ: ${similarity}%. Đây là phản hồi tham khảo, không thay thế đánh giá phát âm chuyên sâu.`); }; recognition.onerror = (event) => setState(`Không nhận được giọng nói (${event.error}). Vui lòng kiểm tra quyền microphone.`); recognition.start(); };
@@ -289,16 +129,6 @@ export function ProgressPage({ progress, onPlacement, onReview }) {
   return <section className="feature-page"><div className="feature-title"><span className="eyebrow muted-eyebrow">TỔNG QUAN CÁ NHÂN</span><h2>Tiến độ học tập</h2><p>Theo dõi sự tiến bộ của bạn từng ngày — mỗi phút học đều có giá trị.</p></div><div className="feature-stats"><article><Clock3 /><span>Thời gian học</span><strong>{Math.floor(progress.studyMinutes / 60)}g {progress.studyMinutes % 60}p</strong></article><article><BookOpen /><span>Từ đã học</span><strong>{learned}</strong></article><article><Trophy /><span>Kinh nghiệm</span><strong>{progress.xp} XP</strong></article><article><span className="flame-stat">✳</span><span>Chuỗi học</span><strong>{currentStreak(progress)} ngày</strong></article></div><div className="panel feature-panel"><div className="section-heading"><div><span className="eyebrow muted-eyebrow">KẾT QUẢ GẦN ĐÂY</span><h3>Điểm kiểm tra</h3></div><span className="level-name">{scores.length} bài gần nhất</span></div>{scores.length ? <div className="score-chart">{scores.map((item, index) => <div className="score-column" key={`${index}-${item.date}`}><strong>{item.score}%</strong><i style={{ height: `${Math.max(8, item.score)}%` }} /><span>{item.date}</span></div>)}</div> : <div className="empty-state"><Trophy size={27} /><span>Hoàn thành bài kiểm tra trong unit để xem điểm số tại đây.</span></div>}</div><div className="panel feature-panel"><h3>Thống kê chi tiết</h3><p>Bài đã hoàn thành: {learningStatistics(progress).completed} · Điểm trung bình (điểm cao nhất từng bài): {learningStatistics(progress).averageScore??'—'} · Lịch ôn đến hạn: {learningStatistics(progress).reviewDue} · Hôm nay: {learningStatistics(progress).todayMinutes} phút</p></div><div className="feature-actions"><button className="primary-button" onClick={onPlacement}>Làm test xếp lớp <ArrowRight size={16} /></button><button className="secondary-button" onClick={onReview}>Ôn từ đến hạn <AudioLines size={16} /></button></div></section>;
 }
 
-function BackupRestore({account,onRestore}) {
-  const [records,setRecords]=useState([]);const [index,setIndex]=useState('');const [error,setError]=useState('');
-  return <section className="backup-restore"><label>Chọn tệp sao lưu tiến độ<input type="file" accept="application/json,.json" onChange={async e=>{setError('');setRecords([]);setIndex('');const file=e.target.files?.[0];if(!file)return;try{if(file.size>5000000)throw new Error('Tệp quá lớn.');const found=readBackupRecords(account,await file.text());setRecords(found);if(!found.length)setError('Không có bản sao hợp lệ thuộc tài khoản hiện tại.');}catch(err){setError(err.message);}}}/></label>{records.length>0&&<><select aria-label="Bản sao cần khôi phục" value={index} onChange={e=>setIndex(e.target.value)}><option value="">Chọn bản sao</option>{records.map((r,i)=><option key={i} value={i}>Bản {i+1}: {r.progress.xp} XP · {r.progress.studyMinutes} phút</option>)}</select><button type="button" className="secondary-button" disabled={index===''} onClick={()=>{if(window.confirm('Khôi phục bản đã chọn? Tiến độ hiện tại sẽ được lưu vào bản sao trước.'))onRestore(records[Number(index)].progress);}}>Khôi phục bản sao</button></>}{error&&<p role="alert">{error}</p>}</section>;
-}
-export function ProfilePage({ progress, setProgress, account, production = false, onLogout, textScale = 'normal', onTextScale = () => {}, onExportBackup = () => {}, onRestoreBackup = () => {} }) {
-  const name = account?.name?.trim() || 'Người học';
-  const initials = name.trim().split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
-  return <section className="feature-page"><div className="feature-title"><span className="eyebrow muted-eyebrow">HỒ SƠ NGƯỜI HỌC</span><h2>Xin chào, {name} 👋</h2><p>{production ? 'Tiến độ của bạn được đồng bộ an toàn giữa các thiết bị.' : 'Tiến độ cá nhân được lưu riêng trên thiết bị này.'}</p></div><div className="panel profile-settings"><div className="profile-large"><span className="avatar">{initials}</span><div><strong>{name}</strong><span>Người học tiếng Anh · Cấp độ {progress.level}{account?.email ? ` · ${account.email}` : ''}</span></div></div><button className="secondary-button" onClick={onExportBackup}>Xuất bản sao tiến độ</button>{(!production||account) && <BackupRestore key={account?.email || 'guest'} account={account} onRestore={onRestoreBackup} />}<label className="goal-setting">Cỡ chữ giao diện <select value={textScale} onChange={(event) => onTextScale(event.target.value)}><option value="normal">Mặc định</option><option value="large">Lớn</option><option value="larger">Rất lớn</option></select></label><label className="goal-setting">Mục tiêu học tập mỗi ngày <select value={progress.dailyGoal} onChange={(event) => setProgress((p) => ({ ...p, dailyGoal: Number(event.target.value) }))}><option value={10}>10 phút</option><option value={20}>20 phút</option><option value={30}>30 phút</option><option value={60}>60 phút</option></select></label><div className="privacy-note"><CheckCircle2 size={18} /> {production ? 'Tiến độ được đồng bộ an toàn giữa các thiết bị.' : 'Tiến độ và dữ liệu học tập được lưu trên trình duyệt. Xóa dữ liệu trình duyệt sẽ xóa tiến độ.'}</div>{!production && <button className="secondary-button" onClick={() => { if (window.confirm('Đặt lại tiến độ học tập trên thiết bị? Bản hiện tại sẽ được sao lưu trước.')) onRestoreBackup({...initialProgress}); }}>Đặt lại tiến độ</button>}{production && account && <><AccountSecurity key={account.email} account={account} /><IndependentExam key={'exam:'+account.email} account={account}/></>}{account && <button className="secondary-button" onClick={onLogout}>Đăng xuất</button>}</div></section>;
-}
-
 export function Roadmap({ progress, onOpenLesson, onPlacement, onLevel, itLevels = [] }) {
   const [branch, setBranch] = useState('General English');
   const [selected, setSelected] = useState(progress.level);
@@ -312,9 +142,4 @@ export function Roadmap({ progress, onOpenLesson, onPlacement, onLevel, itLevels
     if (nextBranch === 'General English') onLevel(nextLevel?.id || 'A1');
   };
   return <section className="feature-page"><div className="feature-title"><span className="eyebrow muted-eyebrow">HỌC THEO KHUNG CEFR</span><h2>Lộ trình học của bạn</h2><p>Mỗi nhánh có 2 unit ở từng cấp, mỗi unit gồm 10 từ, ngữ pháp, kỹ năng và 5 bài tập. Đạt 70% để mở khóa unit tiếp theo.</p></div><div className="branch-select"><button className={branch === 'General English' ? 'branch-active' : ''} onClick={() => changeBranch('General English')}><BookOpen size={17}/> General English</button><button className={branch === 'IT English' ? 'branch-active' : ''} onClick={() => changeBranch('IT English')}><span className="terminal-mark">&gt;_</span> IT English <span className="new-tag">IT</span></button></div><div className="roadmap-level-select">{levels.map((item) => <button className={selected === item.id ? 'roadmap-selected' : ''} style={{ '--level': item.color }} key={item.id} onClick={() => { setSelected(item.id); if (branch === 'General English') onLevel(item.id); }}>{item.id}<span>{item.name}</span></button>)}</div><div className="roadmap-header"><div><span className="eyebrow muted-eyebrow">{branch === 'IT English' ? 'IT ENGLISH · ' : ''}CẤP ĐỘ ĐANG HỌC</span><h3>{level.id} · {level.name}</h3></div><button className="secondary-button" onClick={onPlacement}>Làm test xếp lớp</button></div><div className="roadmap-units">{level.units.map((unit, index) => { const unlocked = eligibleUnit(level, unit, progress); const score = progress.unitScores[unit.id] || 0; return <article className={`roadmap-unit ${unlocked ? '' : 'roadmap-locked'}`} key={unit.id}><span className="unit-index">{String(index + 1).padStart(2, '0')}</span><div className="unit-main"><span className="eyebrow muted-eyebrow">UNIT {index + 1} · {unit.theme}</span><strong>{unit.title}</strong><span>{unit.vocabulary.length} từ vựng · 1 chủ điểm ngữ pháp · nghe, đọc, nói, viết</span></div><div className="unit-status">{score > 0 && <span>{score}%</span>}{unlocked ? <button className="primary-button" onClick={() => onOpenLesson(level, unit)}>{score ? 'Tiếp tục' : 'Bắt đầu'} <ArrowRight size={14} /></button> : <span className="locked-label"><LockKeyhole size={14} /> Cần đạt 70% unit trước</span>}</div></article>; })}</div></section>;
-}
-
-function Modal({ title, children, onClose, wide = false }) {
-  useEffect(() => { const onKey = (event) => { if (event.key === 'Escape') onClose(); }; window.addEventListener('keydown', onKey); const old = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = old; }; }, [onClose]);
-  return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><section className={`modal-card ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}><header className="modal-header"><h2>{title}</h2><button aria-label="Đóng" className="icon-button" onClick={onClose}><X size={19} /></button></header><div className="modal-body">{children}</div></section></div>;
 }

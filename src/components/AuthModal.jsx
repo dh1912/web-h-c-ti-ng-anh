@@ -1,3 +1,4 @@
+import {useDialogFocus} from '../hooks/useDialogFocus.js';
 import { useState } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound, X } from 'lucide-react';
 
@@ -9,6 +10,7 @@ export default function AuthModal({ onClose, onSubmit, onSwitch, mode, notice = 
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const ref=useDialogFocus(onClose,!busy);
   const isRegister = mode === 'register';
 
   async function handleSubmit(event) {
@@ -21,7 +23,7 @@ export default function AuthModal({ onClose, onSubmit, onSwitch, mode, notice = 
     finally { setBusy(false); }
   }
 
-  return <div className="auth-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) onClose(); }}><section className="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="auth-close" type="button" aria-label="Đóng" onClick={onClose}><X size={19} /></button><span className="auth-brand"><span className="brand-icon"><Mail size={19} /></span> lingua<span className="brand-dot">.</span></span><span className="eyebrow muted-eyebrow">TÀI KHOẢN HỌC TẬP</span><h2 id="auth-title">{isRegister ? 'Tạo tài khoản' : 'Chào mừng trở lại'}</h2><p className="auth-intro">{isRegister ? 'Lưu tiến độ học tập và tiếp tục hành trình của bạn.' : 'Đăng nhập để tiếp tục hành trình học tiếng Anh.'}</p>
+  return <div className="auth-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) onClose(); }}><section ref={ref} tabIndex={-1} className="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="auth-close" type="button" aria-label="Đóng" disabled={busy} onClick={onClose}><X size={19} /></button><span className="auth-brand"><span className="brand-icon"><Mail size={19} /></span> lingua<span className="brand-dot">.</span></span><span className="eyebrow muted-eyebrow">TÀI KHOẢN HỌC TẬP</span><h2 id="auth-title">{isRegister ? 'Tạo tài khoản' : 'Chào mừng trở lại'}</h2><p className="auth-intro">{isRegister ? 'Lưu tiến độ học tập và tiếp tục hành trình của bạn.' : 'Đăng nhập để tiếp tục hành trình học tiếng Anh.'}</p>
     <form className="auth-form" onSubmit={handleSubmit}>
       {isRegister && <label>Họ và tên<span className="auth-input-wrap"><UserRound size={17} /><input autoComplete="name" required minLength={2} maxLength={60} value={name} onChange={(event) => setName(event.target.value)} placeholder="Tên của bạn" /></span></label>}
       <label>Email<span className="auth-input-wrap"><Mail size={17} /><input type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="ban@email.com" /></span></label>

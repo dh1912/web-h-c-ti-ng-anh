@@ -16,9 +16,16 @@ jobs:
       - run: npm run build
       - run: npm run test:exam-dist
       - run: npm run test:coverage
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
       - run: npm run test:pwa
       - run: npm run test:product
       - run: npm run test:sync-ui
+      - run: npm run test:frontend
+      - run: npm run test:frontend
+        env:
+          PW_BROWSER: firefox
+      - run: npm run test:frontend
+        env:
+          PW_BROWSER: webkit
       - run: npm audit --audit-level=low

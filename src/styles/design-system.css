@@ -1,0 +1,61 @@
+/* v1.4 design tokens and accessible interaction overrides */
+:root{
+ --ui-text:#25302f;--ui-muted:#52645a;--ui-action:#306448;--ui-soft:#e9f2ec;
+ --ui-soft-text:#315b42;--ui-border:#cbd7ce;--ui-danger:#9d332b;
+ --ui-focus:#256949;--ui-touch:44px;
+}
+.app-shell{--muted:var(--ui-muted);--green-dark:var(--ui-action);--line:var(--ui-border);color:var(--text)}
+.theme-dark{--ui-text:#e7ece8;--ui-muted:#b4c2b9;--ui-action:#9fd5ae;--ui-soft:#2b3c32;--ui-soft-text:#c8e5d0;--ui-border:#526259;--ui-danger:#ffb8ad;--ui-focus:#9fd5ae;--green:#79b78d;color-scheme:dark}
+:where(.app-shell) :focus-visible{outline:3px solid var(--ui-focus);outline-offset:3px}
+.stat-caption,.muted-eyebrow,.sidebar-label,.welcome-subtitle,.chart-note,.chart-column>span,.level-name,.lesson-unit,.lesson-footer>span,.quiet-hint,.unit-count,.profile-copy small,.footer-note,.search-button input::placeholder,.search-empty,.hero-meta,.hero-corner-label,.skill-tags span,.feature-title>p,.word-example,.ipa,.profile-settings label{color:var(--ui-muted)}
+.text-link,.lesson-footer button,.help-card button,.nav-link.selected,.mobile-bottom-nav button.selected,.level-link.current-level,.secondary-button{color:var(--ui-action)}
+.level-card,.level-card-top,.level-card-bottom,.level-card-top>span,.level-card-bottom>span{color:var(--ui-text)}
+.trend,.new-tag,.level-code,.level-current,.branch-select .branch-active,.cheat-filters .filter-active{background:var(--ui-soft);color:var(--ui-soft-text)}
+.theme-dark .hero-meta,.theme-dark .hero-kicker,.theme-dark .skill-tags span,.theme-dark .help-card p,.theme-dark .auth-local-note,.theme-dark .auth-intro,.theme-dark .level-link,.theme-dark .profile-copy small,.theme-dark .word-example,.theme-dark .lesson-details p,.theme-dark .profile-large small,.theme-dark .period-select{color:var(--ui-muted)}
+.theme-dark .level-link.current-level,.theme-dark .nav-link.selected,.theme-dark .text-link,.theme-dark .lesson-footer button,.theme-dark .secondary-button,.theme-dark .help-card button{color:var(--ui-action)}
+.theme-dark .goal-icon,.theme-dark .level-current,.theme-dark .level-code,.theme-dark .trend,.theme-dark .new-tag,.theme-dark .level-name,.theme-dark .branch-select .branch-active,.theme-dark .cheat-filters .filter-active{background:var(--ui-soft);color:var(--ui-soft-text)}
+.theme-dark .auth-card,.theme-dark .modal-card,.theme-dark .auth-input-wrap,.theme-dark input,.theme-dark select,.theme-dark textarea,.theme-dark .answer-option,.theme-dark .exercise-input,.theme-dark .skill-practice,.theme-dark .vocabulary-card,.theme-dark .roadmap-unit,.theme-dark .exam-questions fieldset,.theme-dark .chat-user,.theme-dark .install-help-card{background:var(--surface);color:var(--text);border-color:var(--line)}
+.theme-dark .answer-option.answer-correct,.theme-dark .correct-feedback{background:#28392b;color:#c8e5d0}
+.theme-dark .answer-option.answer-wrong,.theme-dark .incorrect-feedback{background:#3c2d29;color:#ffb8ad}
+.primary-button,.hero-button,.auth-submit,.chat-form>button{background:#326951;color:white}
+.theme-dark .primary-button,.theme-dark .hero-button,.theme-dark .auth-submit,.theme-dark .chat-form>button{background:#39774f;color:white}
+.search-field{display:flex;align-items:center;gap:8px}.mobile-search-trigger,.mobile-search-close{display:none}
+.search-results .search-selected{background:var(--ui-soft);color:var(--ui-soft-text)}
+.search-button{height:44px}.search-button input{font-size:1rem}.search-results button{min-height:44px}
+.modal-card:focus,.auth-card:focus,.install-help-card:focus{outline:none}
+.modal-header{position:sticky;top:0;z-index:2;background:var(--surface)}
+.mobile-bottom-nav button{font-size:.8125rem}
+.primary-button,.secondary-button,.cheat-filters button,.branch-select button,.roadmap-level-select button,.quick-prompts button,.answer-option,.lesson-tabs button{min-height:44px}
+.feature-title p{max-width:70ch}.chat-messages{overflow-wrap:anywhere}.exam-questions label{min-height:44px}
+@media(max-width:760px){
+ .mobile-search-trigger{display:grid;width:44px;height:44px;place-items:center}
+ .search-wrapper:not(.search-open) .search-field,.search-wrapper:not(.search-open) .search-results{display:none}
+ .search-wrapper.search-open .search-field{position:fixed;inset:6px 8px auto;z-index:35;background:var(--surface);padding:5px;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+ .search-wrapper.search-open .search-button{width:auto;flex:1;min-width:0;justify-content:flex-start;padding:0 12px;border:1px solid var(--line);height:44px}
+ .search-wrapper.search-open .search-button input{width:100%;min-width:0;flex:1}
+ .mobile-search-close{display:grid;width:44px;height:44px;place-items:center}
+ .search-wrapper.search-open .search-results{position:fixed;inset:65px 8px auto;width:auto;max-height:65dvh;z-index:36}
+ .topbar-actions{gap:4px}.mobile-menu,.theme-toggle,.notification-button,.top-avatar{min-width:44px;min-height:44px}
+ .mobile-bottom-nav button{font-size:.8125rem}
+ .sidebar:not(.sidebar-open){visibility:hidden}.sidebar.sidebar-open{visibility:visible}
+ .profile-settings .account-security{padding:12px;min-width:0}
+}
+@media(max-width:360px){.breadcrumb{display:none}.topbar-actions{gap:3px}}
+
+.feature-search{display:grid;gap:8px;margin:16px 0;max-width:38rem}.profile-settings>h3{margin:16px 0 4px;font-size:1.05rem}.exam-summary{position:sticky;top:0;background:var(--surface);padding:12px;border:1px solid var(--line);border-radius:8px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}.exam-questions legend small{color:var(--muted)}
+
+/* Follow-up from axe-core across all primary routes. */
+.nav-link,.breadcrumb,.search-button kbd,.welcome-row .eyebrow,.goal-pill,.stat-label,.lesson-details>p,.period-select,.level-link{color:var(--ui-muted)}
+.nav-link.selected,.level-link.current-level{background:var(--ui-soft);color:var(--ui-action)}
+.roadmap-level-select>button{color:var(--ui-text)}
+.roadmap-level-select>button.roadmap-selected{background:var(--ui-soft);color:var(--ui-soft-text);border-color:var(--ui-action)}
+.unit-index,.locked-label,.privacy-note{background:var(--ui-soft);color:var(--ui-soft-text)}
+.roadmap-locked{opacity:1}
+.roadmap-locked .unit-main>span,.roadmap-locked .unit-index{color:var(--ui-muted)}
+.profile-large>.avatar,.avatar{color:#604934}
+.theme-dark .current-level{background:var(--ui-soft);color:var(--ui-action)}
+.theme-dark .roadmap-level-select>button{color:var(--ui-text)}
+.theme-dark .roadmap-level-select>button.roadmap-selected{color:var(--ui-soft-text)}
+.theme-dark .roadmap-locked .unit-index,.theme-dark .roadmap-locked .unit-main>span,.theme-dark .locked-label{color:var(--ui-muted)}
+
+.app-shell .roadmap-unit .locked-label,.app-shell .quiz-progress-row>strong{color:var(--ui-action)}

@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests/frontend',timeout:45000,workers:1,use:{baseURL:'http://127.0.0.1:5193',browserName:process.env.PW_BROWSER||'chromium',channel:process.env.PW_BROWSER&&process.env.PW_BROWSER!=='chromium'?undefined:process.env.PW_CHANNEL||undefined,colorScheme:'light',reducedMotion:'reduce'},webServer:{command:'npm run preview -- --host 127.0.0.1 --port 5193 --strictPort',url:'http://127.0.0.1:5193',reuseExistingServer:false},reporter:'list'});

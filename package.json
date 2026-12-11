@@ -19,12 +19,14 @@
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "test:pwa": "playwright test --config playwright.pwa.config.mjs",
-    "verify": "npm run lint && npm run build && npm run test:exam-dist && npm test && npm run test:e2e && npm run test:pwa && npm run test:product && npm run test:sync-ui",
+    "verify": "npm run lint && npm run build && npm run test:exam-dist && npm test && npm run test:e2e && npm run test:pwa && npm run test:product && npm run test:sync-ui && npm run test:frontend",
     "test:product": "playwright test --config playwright.product.config.mjs",
     "test:sync-ui": "playwright test --config playwright.sync.config.mjs",
     "test:coverage": "node --experimental-test-coverage --test-coverage-lines=90 --test-coverage-exclude=tests/** --test tests/*.test.mjs",
     "test:load:local": "node scripts/load-local.mjs",
-    "test:exam-dist": "node scripts/check-exam-dist.mjs"
+    "test:exam-dist": "node scripts/check-exam-dist.mjs",
+    "test:frontend": "playwright test --config playwright.frontend.config.mjs",
+    "test:visual": "playwright test --config playwright.visual.config.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
@@ -41,6 +43,7 @@
     "vite": "8.3.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@capacitor/cli": "8.6.3",
     "@electric-sql/pglite": "^0.6.3",
     "@eslint/js": "9.39.1",
