@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../helpers/coverage-fixture.mjs';
 import AxeBuilder from '@axe-core/playwright';
 const names=['Trang chủ','Lộ trình học','Sổ tay lập trình','Gia sư AI','Tiến độ','Hồ sơ'];
 const scan=async page=>{const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();return result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,message:n.failureSummary}))}));};

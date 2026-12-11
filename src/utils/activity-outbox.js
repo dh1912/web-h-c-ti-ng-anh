@@ -1,5 +1,6 @@
 import {queueActivity,listQueuedActivities,acknowledgeActivity} from './offline-store.js';
-import {submitLearningActivity,addStudy,dayKey,reviewInterval} from './progress.js';
+import {scheduleReview} from './fsrs-review.js';
+import {submitLearningActivity,addStudy,dayKey} from './progress.js';
 import {isRetryable} from './sync-journal.js';
 export async function submitOrQueueActivity(email,action,payload,{submit=submitLearningActivity}={}){
  const account={email},eventId=globalThis.crypto.randomUUID();
@@ -37,6 +38,6 @@ export function applyVerifiedActivity(progress,item,result,date=new Date()){
  if(!result.correct)return next;
  const word=item.payload.word,today=dayKey(date),old=next.reviews[word];
  if(old?.lastReviewed===today)return next;
- const schedule=reviewInterval(4,old?.interval||0,old?.repetitions||0),due=new Date(date);due.setDate(due.getDate()+schedule.interval);
- return {...addStudy(next,0,date),learnedWords:[...new Set([...next.learnedWords,word])],reviews:{...next.reviews,[word]:{...schedule,due:dayKey(due),lastReviewed:today}}};
+ const schedule=scheduleReview(old,item.payload.quality??4,date);
+ return {...addStudy(next,0,date),learnedWords:[...new Set([...next.learnedWords,word])],reviews:{...next.reviews,[word]:schedule}};
 }

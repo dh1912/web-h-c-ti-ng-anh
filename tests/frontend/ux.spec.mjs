@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../helpers/coverage-fixture.mjs';
 async function open(page){await page.goto('/');await expect(page.locator('.app-shell')).toBeVisible();}
 test('mobile search expands and opens lesson with keyboard',async({page})=>{
  await page.setViewportSize({width:390,height:844});await open(page);

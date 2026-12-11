@@ -1,5 +1,5 @@
 import {storedProgress} from '../helpers/browser-storage.mjs';
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../helpers/coverage-fixture.mjs';
 import {readFileSync} from 'node:fs';
 const general=JSON.parse(readFileSync(new URL('../../src/data/course.json',import.meta.url),'utf8'));
 const it=JSON.parse(readFileSync(new URL('../../src/data/it-course.json',import.meta.url),'utf8'));
@@ -43,7 +43,7 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]){
   await inspect(page);
  });
 }
-test('all 24 General and IT units complete with verified local results',async({page})=>{
+test('all General and IT units complete with verified local results',async({page})=>{
  await page.goto('/');
  for(const level of [...general.levels,...it.levels]){
   for(const unit of level.units){
@@ -60,7 +60,7 @@ test('all 24 General and IT units complete with verified local results',async({p
    await page.getByRole('button',{name:'Hoàn tất',exact:true}).click();
   }
  }
- await expect.poll(()=>storedProgress(page).then(p=>p?.completedUnits.length)).toBe(24);
+ await expect.poll(()=>storedProgress(page).then(p=>p?.completedUnits.length)).toBe([...general.levels,...it.levels].reduce((n,l)=>n+l.units.length,0));
  const p=await storedProgress(page);
- expect(p.completedUnits.length).toBe(24);expect(p.xp).toBe(1800);
+ expect(p.completedUnits.length).toBe([...general.levels,...it.levels].reduce((n,l)=>n+l.units.length,0));expect(p.xp).toBe([...general.levels,...it.levels].reduce((n,l)=>n+l.units.length*75,0));
 });

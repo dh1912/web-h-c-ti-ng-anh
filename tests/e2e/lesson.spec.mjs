@@ -1,5 +1,5 @@
 import {storedProgress} from '../helpers/browser-storage.mjs';
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../helpers/coverage-fixture.mjs';
 import { readFileSync } from 'node:fs';
 const course=JSON.parse(readFileSync(new URL('../../src/data/course.json',import.meta.url),'utf8'));
 const unit=course.levels[0].units[0];

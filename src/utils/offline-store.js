@@ -35,7 +35,7 @@ export async function persistSnapshot(account,snapshot){
   const read=store.get(key);
   read.onsuccess=()=>{
    const previous=read.result;
-   if(previous&&previous.updatedAt>snapshot.updatedAt){done(false);return;}
+   if(previous&&previous.updatedAt>snapshot.updatedAt){if(JSON.stringify(previous.progress)!==JSON.stringify(snapshot.progress))store.put({...snapshot,key:"archive:"+email+":"+crypto.randomUUID(),owner:email,kind:"archive"});done(false);return;}
    if(previous&&previous.writer!==snapshot.writer&&JSON.stringify(previous.progress)!==JSON.stringify(snapshot.progress)){
     store.put({...previous,key:'archive:'+email+':'+crypto.randomUUID(),kind:'archive'});
    }
@@ -160,4 +160,18 @@ export async function persistCurrentProgress(account,progress,{pending=false,rev
    };
   };
  });
+}
+const PREFERENCE_KEY='preferences:device';
+const validPreference=(key,value)=>key==='theme'?['light','dark',null].includes(value):key==='textScale'?['normal','large','larger'].includes(value):key==='installRecorded'?typeof value==='boolean':false;
+export async function readDevicePreferences(storage){
+ const record=await transaction('readonly',(store,done)=>{const req=store.get(PREFERENCE_KEY);req.onsuccess=()=>done(req.result);});
+ if(record)return record.value;
+ let legacy={};
+ try{const ls=storage??globalThis.localStorage;const theme=ls.getItem('lingua-theme'),scale=ls.getItem('lingua-text-scale');if(validPreference('theme',theme))legacy.theme=theme;if(validPreference('textScale',scale))legacy.textScale=scale;legacy.installRecorded=ls.getItem('lingua-install-recorded')==='true';}catch{/* legacy inaccessible */}
+ return transaction('readwrite',(store,done)=>{const read=store.get(PREFERENCE_KEY);read.onsuccess=()=>{if(read.result){done(read.result.value);return;}store.put({key:PREFERENCE_KEY,owner:'@device',kind:'preferences',value:legacy});done(legacy);};});
+}
+export async function writeDevicePreference(key,value){
+ if(!validPreference(key,value))throw Error('Invalid device preference');
+ await readDevicePreferences();
+ return transaction('readwrite',(store,done)=>{const read=store.get(PREFERENCE_KEY);read.onsuccess=()=>{store.put({...read.result,value:{...read.result.value,[key]:value}});done(true);};});
 }

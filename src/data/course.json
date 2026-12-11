@@ -1,1402 +1,1900 @@
 {
- "levels": [
-  {
-   "id": "A1",
-   "name": "Mới bắt đầu",
-   "color": "#66a88f",
-   "units": [
+  "levels": [
     {
-     "id": "A1-U1",
-     "title": "Hello, nice to meet you",
-     "theme": "Chào hỏi và giới thiệu",
-     "vocabulary": [
-      [
-       "hello",
-       "/həˈləʊ/",
-       "xin chào",
-       "Hello, Anna!"
-      ],
-      [
-       "name",
-       "/neɪm/",
-       "tên",
-       "My name is Ben."
-      ],
-      [
-       "from",
-       "/frɒm/",
-       "đến từ",
-       "I am from Vietnam."
-      ],
-      [
-       "student",
-       "/ˈstjuːdnt/",
-       "học sinh, sinh viên",
-       "I am a student."
-      ],
-      [
-       "teacher",
-       "/ˈtiːtʃə/",
-       "giáo viên",
-       "She is my teacher."
-      ],
-      [
-       "friend",
-       "/frend/",
-       "bạn bè",
-       "He is my friend."
-      ],
-      [
-       "city",
-       "/ˈsɪti/",
-       "thành phố",
-       "I live in a big city."
-      ],
-      [
-       "happy",
-       "/ˈhæpi/",
-       "vui vẻ",
-       "I am happy today."
-      ],
-      [
-       "meet",
-       "/miːt/",
-       "gặp",
-       "Nice to meet you."
-      ],
-      [
-       "goodbye",
-       "/ˌɡʊdˈbaɪ/",
-       "tạm biệt",
-       "Goodbye, see you soon."
+      "id": "A1",
+      "name": "Mới bắt đầu",
+      "color": "#66a88f",
+      "units": [
+        {
+          "id": "A1-U1",
+          "title": "Hello, nice to meet you",
+          "theme": "Chào hỏi và giới thiệu",
+          "vocabulary": [
+            [
+              "hello",
+              "/həˈləʊ/",
+              "xin chào",
+              "Hello, Anna!"
+            ],
+            [
+              "name",
+              "/neɪm/",
+              "tên",
+              "My name is Ben."
+            ],
+            [
+              "from",
+              "/frɒm/",
+              "đến từ",
+              "I am from Vietnam."
+            ],
+            [
+              "student",
+              "/ˈstjuːdnt/",
+              "học sinh, sinh viên",
+              "I am a student."
+            ],
+            [
+              "teacher",
+              "/ˈtiːtʃə/",
+              "giáo viên",
+              "She is my teacher."
+            ],
+            [
+              "friend",
+              "/frend/",
+              "bạn bè",
+              "He is my friend."
+            ],
+            [
+              "city",
+              "/ˈsɪti/",
+              "thành phố",
+              "I live in a big city."
+            ],
+            [
+              "happy",
+              "/ˈhæpi/",
+              "vui vẻ",
+              "I am happy today."
+            ],
+            [
+              "meet",
+              "/miːt/",
+              "gặp",
+              "Nice to meet you."
+            ],
+            [
+              "goodbye",
+              "/ˌɡʊdˈbaɪ/",
+              "tạm biệt",
+              "Goodbye, see you soon."
+            ]
+          ],
+          "grammar": {
+            "title": "Động từ to be: am / is / are",
+            "explanation": "Dùng am với I, is với he/she/it và are với you/we/they. Dạng phủ định thêm not sau động từ.",
+            "examples": [
+              "I am Mai.",
+              "She is a teacher.",
+              "They are not at home."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I ___ Linh.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": "am"
+            },
+            {
+              "type": "fill",
+              "prompt": "She ___ my friend.",
+              "answer": "is"
+            },
+            {
+              "type": "choice",
+              "prompt": "Chọn nghĩa của ‘goodbye’.",
+              "options": [
+                "xin chào",
+                "tạm biệt",
+                "cảm ơn"
+              ],
+              "answer": "tạm biệt"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: from / am / I / Vietnam",
+              "answer": "I am from Vietnam"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Nice to meet you"
+            }
+          ]
+        },
+        {
+          "id": "A1-U2",
+          "title": "My family and home",
+          "theme": "Gia đình và nhà cửa",
+          "vocabulary": [
+            [
+              "family",
+              "/ˈfæməli/",
+              "gia đình",
+              "My family is small."
+            ],
+            [
+              "mother",
+              "/ˈmʌðə/",
+              "mẹ",
+              "My mother is kind."
+            ],
+            [
+              "father",
+              "/ˈfɑːðə/",
+              "bố",
+              "My father likes tea."
+            ],
+            [
+              "sister",
+              "/ˈsɪstə/",
+              "chị/em gái",
+              "I have one sister."
+            ],
+            [
+              "brother",
+              "/ˈbrʌðə/",
+              "anh/em trai",
+              "My brother is funny."
+            ],
+            [
+              "house",
+              "/haʊs/",
+              "ngôi nhà",
+              "Our house is near here."
+            ],
+            [
+              "room",
+              "/ruːm/",
+              "phòng",
+              "My room is clean."
+            ],
+            [
+              "kitchen",
+              "/ˈkɪtʃɪn/",
+              "nhà bếp",
+              "We eat in the kitchen."
+            ],
+            [
+              "small",
+              "/smɔːl/",
+              "nhỏ",
+              "It is a small house."
+            ],
+            [
+              "live",
+              "/lɪv/",
+              "sống",
+              "I live with my family."
+            ]
+          ],
+          "grammar": {
+            "title": "There is / There are",
+            "explanation": "Dùng There is với một người/vật, There are với danh từ số nhiều để nói có gì ở đâu.",
+            "examples": [
+              "There is a kitchen.",
+              "There are two bedrooms.",
+              "Is there a garden?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "There ___ a kitchen.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": "is"
+            },
+            {
+              "type": "fill",
+              "prompt": "There ___ two rooms.",
+              "answer": "are"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Mother’ có nghĩa là gì?",
+              "options": [
+                "mẹ",
+                "chị gái",
+                "bố"
+              ],
+              "answer": "mẹ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: a / is / There / garden",
+              "answer": "There is a garden"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "My family is small"
+            }
+          ]
+        },
+        {
+          "id": "A1-U3",
+          "title": "At the café",
+          "theme": "Gọi món tại quán",
+          "vocabulary": [
+            [
+              "menu",
+              "/ˈmenjuː/",
+              "thực đơn",
+              "Can I see the menu?"
+            ],
+            [
+              "tea",
+              "/tiː/",
+              "trà",
+              "I drink tea."
+            ],
+            [
+              "cup",
+              "/kʌp/",
+              "tách",
+              "A cup of tea, please."
+            ],
+            [
+              "bill",
+              "/bɪl/",
+              "hóa đơn",
+              "Can I have the bill?"
+            ],
+            [
+              "water",
+              "/ˈwɔːtə/",
+              "nước",
+              "I would like water."
+            ]
+          ],
+          "grammar": {
+            "title": "Can I have…?",
+            "explanation": "Dùng Can I have + danh từ để gọi món lịch sự.",
+            "examples": [
+              "Can I have a cup of tea?",
+              "I would like some water."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Can I ___ a cup of tea?",
+              "options": [
+                "have",
+                "has",
+                "having"
+              ],
+              "answer": "have"
+            },
+            {
+              "type": "fill",
+              "prompt": "I would ___ some water. (like)",
+              "answer": "like"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “menu” là gì?",
+              "options": [
+                "trà",
+                "thực đơn",
+                "tách"
+              ],
+              "answer": "thực đơn"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: I / have / a / cup / of / tea / Can",
+              "answer": "Can I have a cup of tea"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Can I have the bill"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Động từ to be: am / is / are",
-      "explanation": "Dùng am với I, is với he/she/it và are với you/we/they. Dạng phủ định thêm not sau động từ.",
-      "examples": [
-       "I am Mai.",
-       "She is a teacher.",
-       "They are not at home."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "I ___ Linh.",
-       "options": [
-        "am",
-        "is",
-        "are"
-       ],
-       "answer": "am"
-      },
-      {
-       "type": "fill",
-       "prompt": "She ___ my friend.",
-       "answer": "is"
-      },
-      {
-       "type": "choice",
-       "prompt": "Chọn nghĩa của ‘goodbye’.",
-       "options": [
-        "xin chào",
-        "tạm biệt",
-        "cảm ơn"
-       ],
-       "answer": "tạm biệt"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: from / am / I / Vietnam",
-       "answer": "I am from Vietnam"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Nice to meet you"
-      }
-     ]
     },
     {
-     "id": "A1-U2",
-     "title": "My family and home",
-     "theme": "Gia đình và nhà cửa",
-     "vocabulary": [
-      [
-       "family",
-       "/ˈfæməli/",
-       "gia đình",
-       "My family is small."
-      ],
-      [
-       "mother",
-       "/ˈmʌðə/",
-       "mẹ",
-       "My mother is kind."
-      ],
-      [
-       "father",
-       "/ˈfɑːðə/",
-       "bố",
-       "My father likes tea."
-      ],
-      [
-       "sister",
-       "/ˈsɪstə/",
-       "chị/em gái",
-       "I have one sister."
-      ],
-      [
-       "brother",
-       "/ˈbrʌðə/",
-       "anh/em trai",
-       "My brother is funny."
-      ],
-      [
-       "house",
-       "/haʊs/",
-       "ngôi nhà",
-       "Our house is near here."
-      ],
-      [
-       "room",
-       "/ruːm/",
-       "phòng",
-       "My room is clean."
-      ],
-      [
-       "kitchen",
-       "/ˈkɪtʃɪn/",
-       "nhà bếp",
-       "We eat in the kitchen."
-      ],
-      [
-       "small",
-       "/smɔːl/",
-       "nhỏ",
-       "It is a small house."
-      ],
-      [
-       "live",
-       "/lɪv/",
-       "sống",
-       "I live with my family."
+      "id": "A2",
+      "name": "Sơ cấp",
+      "color": "#e8a75a",
+      "units": [
+        {
+          "id": "A2-U1",
+          "title": "A day in my life",
+          "theme": "Thói quen hằng ngày",
+          "vocabulary": [
+            [
+              "wake up",
+              "/weɪk ʌp/",
+              "thức dậy",
+              "I wake up at seven."
+            ],
+            [
+              "usually",
+              "/ˈjuːʒuəli/",
+              "thường, thường xuyên",
+              "I usually walk to work."
+            ],
+            [
+              "breakfast",
+              "/ˈbrekfəst/",
+              "bữa sáng",
+              "I have breakfast at home."
+            ],
+            [
+              "commute",
+              "/kəˈmjuːt/",
+              "đi làm/đi học",
+              "I commute by bus."
+            ],
+            [
+              "busy",
+              "/ˈbɪzi/",
+              "bận rộn",
+              "Monday is always busy."
+            ],
+            [
+              "finish",
+              "/ˈfɪnɪʃ/",
+              "kết thúc",
+              "I finish work at five."
+            ],
+            [
+              "exercise",
+              "/ˈeksəsaɪz/",
+              "tập thể dục",
+              "She exercises every morning."
+            ],
+            [
+              "relax",
+              "/rɪˈlæks/",
+              "thư giãn",
+              "I relax after dinner."
+            ],
+            [
+              "sometimes",
+              "/ˈsʌmtaɪmz/",
+              "đôi khi",
+              "Sometimes I read at night."
+            ],
+            [
+              "routine",
+              "/ruːˈtiːn/",
+              "thói quen",
+              "My routine is quite simple."
+            ]
+          ],
+          "grammar": {
+            "title": "Thì hiện tại đơn và trạng từ tần suất",
+            "explanation": "Diễn tả thói quen. Thêm -s/-es với he/she/it. Trạng từ tần suất đứng trước động từ thường.",
+            "examples": [
+              "She works every day.",
+              "I usually have breakfast at home.",
+              "He doesn't commute by car."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "She ___ up at six every day.",
+              "options": [
+                "wake",
+                "wakes",
+                "waking"
+              ],
+              "answer": "wakes"
+            },
+            {
+              "type": "fill",
+              "prompt": "I usually ___ breakfast at home. (have)",
+              "answer": "have"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Commute’ nghĩa là gì?",
+              "options": [
+                "thư giãn",
+                "đi làm/đi học",
+                "tập thể dục"
+              ],
+              "answer": "đi làm/đi học"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: usually / coffee / drinks / She",
+              "answer": "She usually drinks coffee",
+              "acceptedAnswers": [
+                "Usually she drinks coffee"
+              ]
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "I finish work at five"
+            }
+          ]
+        },
+        {
+          "id": "A2-U2",
+          "title": "Plans for the weekend",
+          "theme": "Kế hoạch cuối tuần",
+          "vocabulary": [
+            [
+              "plan",
+              "/plæn/",
+              "kế hoạch",
+              "We have a plan for Sunday."
+            ],
+            [
+              "visit",
+              "/ˈvɪzɪt/",
+              "thăm",
+              "I will visit my aunt."
+            ],
+            [
+              "museum",
+              "/mjuːˈziːəm/",
+              "bảo tàng",
+              "Let's visit the museum."
+            ],
+            [
+              "perhaps",
+              "/pəˈhæps/",
+              "có lẽ",
+              "Perhaps we can go tomorrow."
+            ],
+            [
+              "outside",
+              "/ˌaʊtˈsaɪd/",
+              "bên ngoài",
+              "It is sunny outside."
+            ],
+            [
+              "invite",
+              "/ɪnˈvaɪt/",
+              "mời",
+              "I will invite my friends."
+            ],
+            [
+              "decide",
+              "/dɪˈsaɪd/",
+              "quyết định",
+              "We can decide later."
+            ],
+            [
+              "tomorrow",
+              "/təˈmɒrəʊ/",
+              "ngày mai",
+              "She is free tomorrow."
+            ],
+            [
+              "ticket",
+              "/ˈtɪkɪt/",
+              "vé",
+              "I bought two tickets."
+            ],
+            [
+              "together",
+              "/təˈɡeðə/",
+              "cùng nhau",
+              "Let's go together."
+            ]
+          ],
+          "grammar": {
+            "title": "Tương lai gần: be going to",
+            "explanation": "Dùng am/is/are going to + động từ nguyên mẫu cho kế hoạch hoặc dự định đã có.",
+            "examples": [
+              "I'm going to visit my aunt.",
+              "Are they going to come?",
+              "We aren't going to stay home."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We ___ going to visit the museum.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": "are"
+            },
+            {
+              "type": "fill",
+              "prompt": "I am going to ___ my friend. (visit)",
+              "answer": "visit"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Perhaps’ nghĩa là gì?",
+              "options": [
+                "chắc chắn",
+                "có lẽ",
+                "ngày mai"
+              ],
+              "answer": "có lẽ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: going / They / travel / are / to",
+              "answer": "They are going to travel"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Let's go together tomorrow"
+            }
+          ]
+        },
+        {
+          "id": "A2-U3",
+          "title": "Finding your way",
+          "theme": "Hỏi và chỉ đường",
+          "vocabulary": [
+            [
+              "corner",
+              "/ˈkɔːnə/",
+              "góc đường",
+              "Turn at the corner."
+            ],
+            [
+              "opposite",
+              "/ˈɒpəzɪt/",
+              "đối diện",
+              "The café is opposite the bank."
+            ],
+            [
+              "station",
+              "/ˈsteɪʃn/",
+              "nhà ga",
+              "Where is the station?"
+            ],
+            [
+              "straight",
+              "/streɪt/",
+              "thẳng",
+              "Go straight."
+            ],
+            [
+              "bridge",
+              "/brɪdʒ/",
+              "cầu",
+              "Walk across the bridge."
+            ]
+          ],
+          "grammar": {
+            "title": "Giới từ chỉ vị trí",
+            "explanation": "Dùng next to, opposite, between để mô tả vị trí.",
+            "examples": [
+              "The bank is opposite the station.",
+              "Turn left at the corner."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The bank is ___ the station. (đối diện)",
+              "options": [
+                "opposite",
+                "between",
+                "under"
+              ],
+              "answer": "opposite"
+            },
+            {
+              "type": "fill",
+              "prompt": "Turn ___ at the corner. (trái)",
+              "answer": "left"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “corner” là gì?",
+              "options": [
+                "đối diện",
+                "góc đường",
+                "nhà ga"
+              ],
+              "answer": "góc đường"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: bank / is / opposite / the / station / The",
+              "answer": "The bank is opposite the station"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Go straight"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "There is / There are",
-      "explanation": "Dùng There is với một người/vật, There are với danh từ số nhiều để nói có gì ở đâu.",
-      "examples": [
-       "There is a kitchen.",
-       "There are two bedrooms.",
-       "Is there a garden?"
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "There ___ a kitchen.",
-       "options": [
-        "is",
-        "are",
-        "am"
-       ],
-       "answer": "is"
-      },
-      {
-       "type": "fill",
-       "prompt": "There ___ two rooms.",
-       "answer": "are"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Mother’ có nghĩa là gì?",
-       "options": [
-        "mẹ",
-        "chị gái",
-        "bố"
-       ],
-       "answer": "mẹ"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: a / is / There / garden",
-       "answer": "There is a garden"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "My family is small"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "A2",
-   "name": "Sơ cấp",
-   "color": "#e8a75a",
-   "units": [
-    {
-     "id": "A2-U1",
-     "title": "A day in my life",
-     "theme": "Thói quen hằng ngày",
-     "vocabulary": [
-      [
-       "wake up",
-       "/weɪk ʌp/",
-       "thức dậy",
-       "I wake up at seven."
-      ],
-      [
-       "usually",
-       "/ˈjuːʒuəli/",
-       "thường, thường xuyên",
-       "I usually walk to work."
-      ],
-      [
-       "breakfast",
-       "/ˈbrekfəst/",
-       "bữa sáng",
-       "I have breakfast at home."
-      ],
-      [
-       "commute",
-       "/kəˈmjuːt/",
-       "đi làm/đi học",
-       "I commute by bus."
-      ],
-      [
-       "busy",
-       "/ˈbɪzi/",
-       "bận rộn",
-       "Monday is always busy."
-      ],
-      [
-       "finish",
-       "/ˈfɪnɪʃ/",
-       "kết thúc",
-       "I finish work at five."
-      ],
-      [
-       "exercise",
-       "/ˈeksəsaɪz/",
-       "tập thể dục",
-       "She exercises every morning."
-      ],
-      [
-       "relax",
-       "/rɪˈlæks/",
-       "thư giãn",
-       "I relax after dinner."
-      ],
-      [
-       "sometimes",
-       "/ˈsʌmtaɪmz/",
-       "đôi khi",
-       "Sometimes I read at night."
-      ],
-      [
-       "routine",
-       "/ruːˈtiːn/",
-       "thói quen",
-       "My routine is quite simple."
-      ]
-     ],
-     "grammar": {
-      "title": "Thì hiện tại đơn và trạng từ tần suất",
-      "explanation": "Diễn tả thói quen. Thêm -s/-es với he/she/it. Trạng từ tần suất đứng trước động từ thường.",
-      "examples": [
-       "She works every day.",
-       "I usually have breakfast at home.",
-       "He doesn't commute by car."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "She ___ up at six every day.",
-       "options": [
-        "wake",
-        "wakes",
-        "waking"
-       ],
-       "answer": "wakes"
-      },
-      {
-       "type": "fill",
-       "prompt": "I usually ___ breakfast at home. (have)",
-       "answer": "have"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Commute’ nghĩa là gì?",
-       "options": [
-        "thư giãn",
-        "đi làm/đi học",
-        "tập thể dục"
-       ],
-       "answer": "đi làm/đi học"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: usually / coffee / drinks / She",
-       "answer": "She usually drinks coffee", "acceptedAnswers": ["Usually she drinks coffee"]
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "I finish work at five"
-      }
-     ]
     },
     {
-     "id": "A2-U2",
-     "title": "Plans for the weekend",
-     "theme": "Kế hoạch cuối tuần",
-     "vocabulary": [
-      [
-       "plan",
-       "/plæn/",
-       "kế hoạch",
-       "We have a plan for Sunday."
-      ],
-      [
-       "visit",
-       "/ˈvɪzɪt/",
-       "thăm",
-       "I will visit my aunt."
-      ],
-      [
-       "museum",
-       "/mjuːˈziːəm/",
-       "bảo tàng",
-       "Let's visit the museum."
-      ],
-      [
-       "perhaps",
-       "/pəˈhæps/",
-       "có lẽ",
-       "Perhaps we can go tomorrow."
-      ],
-      [
-       "outside",
-       "/ˌaʊtˈsaɪd/",
-       "bên ngoài",
-       "It is sunny outside."
-      ],
-      [
-       "invite",
-       "/ɪnˈvaɪt/",
-       "mời",
-       "I will invite my friends."
-      ],
-      [
-       "decide",
-       "/dɪˈsaɪd/",
-       "quyết định",
-       "We can decide later."
-      ],
-      [
-       "tomorrow",
-       "/təˈmɒrəʊ/",
-       "ngày mai",
-       "She is free tomorrow."
-      ],
-      [
-       "ticket",
-       "/ˈtɪkɪt/",
-       "vé",
-       "I bought two tickets."
-      ],
-      [
-       "together",
-       "/təˈɡeðə/",
-       "cùng nhau",
-       "Let's go together."
+      "id": "B1",
+      "name": "Trung cấp",
+      "color": "#7886d9",
+      "units": [
+        {
+          "id": "B1-U1",
+          "title": "Stories from the past",
+          "theme": "Kỷ niệm và trải nghiệm",
+          "vocabulary": [
+            [
+              "memory",
+              "/ˈmeməri/",
+              "ký ức",
+              "It is a happy memory."
+            ],
+            [
+              "journey",
+              "/ˈdʒɜːni/",
+              "hành trình",
+              "Our journey took two days."
+            ],
+            [
+              "discover",
+              "/dɪˈskʌvə/",
+              "khám phá",
+              "We discovered a quiet beach."
+            ],
+            [
+              "experience",
+              "/ɪkˈspɪəriəns/",
+              "trải nghiệm",
+              "It was a wonderful experience."
+            ],
+            [
+              "suddenly",
+              "/ˈsʌdənli/",
+              "đột nhiên",
+              "Suddenly, it started raining."
+            ],
+            [
+              "realize",
+              "/ˈrɪəlaɪz/",
+              "nhận ra",
+              "I realized I was lost."
+            ],
+            [
+              "although",
+              "/ɔːlˈðəʊ/",
+              "mặc dù",
+              "Although tired, we continued."
+            ],
+            [
+              "instead",
+              "/ɪnˈsted/",
+              "thay vào đó",
+              "We walked instead of driving."
+            ],
+            [
+              "souvenir",
+              "/ˌsuːvəˈnɪə/",
+              "quà lưu niệm",
+              "I bought a small souvenir."
+            ],
+            [
+              "adventure",
+              "/ədˈventʃə/",
+              "cuộc phiêu lưu",
+              "It was a real adventure."
+            ]
+          ],
+          "grammar": {
+            "title": "Thì quá khứ đơn và quá khứ tiếp diễn",
+            "explanation": "Thì quá khứ đơn diễn tả hành động đã kết thúc; quá khứ tiếp diễn diễn tả hành động đang xảy ra khi một sự kiện khác xen vào.",
+            "examples": [
+              "I was walking when it started to rain.",
+              "She visited Hanoi last year.",
+              "They were talking at eight."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I ___ when you called.",
+              "options": [
+                "slept",
+                "was sleeping",
+                "sleep"
+              ],
+              "answer": "was sleeping"
+            },
+            {
+              "type": "fill",
+              "prompt": "They ___ (visit) Hue last summer.",
+              "answer": "visited"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Suddenly’ nghĩa là gì?",
+              "options": [
+                "đột nhiên",
+                "thay vào đó",
+                "mặc dù"
+              ],
+              "answer": "đột nhiên"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: raining / was / when / walking / It / I / started",
+              "answer": "I was walking when it started raining",
+              "acceptedAnswers": [
+                "It started raining when I was walking"
+              ]
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "It was a wonderful experience"
+            }
+          ]
+        },
+        {
+          "id": "B1-U2",
+          "title": "Healthy choices",
+          "theme": "Sức khỏe và lối sống",
+          "vocabulary": [
+            [
+              "balanced",
+              "/ˈbælənst/",
+              "cân bằng",
+              "Eat a balanced diet."
+            ],
+            [
+              "avoid",
+              "/əˈvɔɪd/",
+              "tránh",
+              "Try to avoid too much sugar."
+            ],
+            [
+              "habit",
+              "/ˈhæbɪt/",
+              "thói quen",
+              "Walking is a healthy habit."
+            ],
+            [
+              "advice",
+              "/ədˈvaɪs/",
+              "lời khuyên",
+              "My doctor gave me advice."
+            ],
+            [
+              "ingredient",
+              "/ɪnˈɡriːdiənt/",
+              "thành phần",
+              "Check each ingredient carefully."
+            ],
+            [
+              "reduce",
+              "/rɪˈdjuːs/",
+              "giảm",
+              "We should reduce salt."
+            ],
+            [
+              "regular",
+              "/ˈreɡjələ/",
+              "đều đặn",
+              "Regular exercise helps."
+            ],
+            [
+              "energy",
+              "/ˈenədʒi/",
+              "năng lượng",
+              "Fruit gives you energy."
+            ],
+            [
+              "symptom",
+              "/ˈsɪmptəm/",
+              "triệu chứng",
+              "A cough is a common symptom."
+            ],
+            [
+              "well-being",
+              "/ˌwel ˈbiːɪŋ/",
+              "sức khỏe toàn diện",
+              "Sleep supports your well-being."
+            ]
+          ],
+          "grammar": {
+            "title": "Động từ khuyết thiếu: should, must, have to",
+            "explanation": "Should dùng để khuyên; must diễn đạt sự bắt buộc hoặc cần thiết; have to diễn tả nghĩa vụ, thường do hoàn cảnh hoặc quy định.",
+            "examples": [
+              "You should drink more water.",
+              "You must stop if you feel pain.",
+              "I have to take this medicine."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "You ___ eat more vegetables. (lời khuyên)",
+              "options": [
+                "should",
+                "mustn't",
+                "has"
+              ],
+              "answer": "should"
+            },
+            {
+              "type": "fill",
+              "prompt": "We have to ___ sugar. (reduce)",
+              "answer": "reduce"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Avoid’ nghĩa là gì?",
+              "options": [
+                "cân bằng",
+                "tránh",
+                "năng lượng"
+              ],
+              "answer": "tránh"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: water / should / drink / You / more",
+              "answer": "You should drink more water"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Regular exercise gives you energy"
+            }
+          ]
+        },
+        {
+          "id": "B1-U3",
+          "title": "Making arrangements",
+          "theme": "Sắp xếp lịch hẹn",
+          "vocabulary": [
+            [
+              "appointment",
+              "/əˈpɔɪntmənt/",
+              "cuộc hẹn",
+              "I have an appointment."
+            ],
+            [
+              "reschedule",
+              "/ˌriːˈʃedjuːl/",
+              "đổi lịch",
+              "Can we reschedule the meeting?"
+            ],
+            [
+              "available",
+              "/əˈveɪləbl/",
+              "rảnh",
+              "Are you available tomorrow?"
+            ],
+            [
+              "confirm",
+              "/kənˈfɜːm/",
+              "xác nhận",
+              "Please confirm the time."
+            ],
+            [
+              "convenient",
+              "/kənˈviːniənt/",
+              "thuận tiện",
+              "Is Friday convenient?"
+            ]
+          ],
+          "grammar": {
+            "title": "Hiện tại tiếp diễn chỉ kế hoạch",
+            "explanation": "Dùng am/is/are + V-ing với kế hoạch đã sắp xếp trong tương lai.",
+            "examples": [
+              "I am meeting my tutor tomorrow.",
+              "We are leaving at nine."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We ___ meeting at ten.",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": "are"
+            },
+            {
+              "type": "fill",
+              "prompt": "She is ___ (meet) us tomorrow.",
+              "answer": "meeting"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “appointment” là gì?",
+              "options": [
+                "đổi lịch",
+                "cuộc hẹn",
+                "rảnh"
+              ],
+              "answer": "cuộc hẹn"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: am / meeting / my / tutor / tomorrow / I",
+              "answer": "I am meeting my tutor tomorrow"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Please confirm the time"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Tương lai gần: be going to",
-      "explanation": "Dùng am/is/are going to + động từ nguyên mẫu cho kế hoạch hoặc dự định đã có.",
-      "examples": [
-       "I'm going to visit my aunt.",
-       "Are they going to come?",
-       "We aren't going to stay home."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "We ___ going to visit the museum.",
-       "options": [
-        "is",
-        "are",
-        "am"
-       ],
-       "answer": "are"
-      },
-      {
-       "type": "fill",
-       "prompt": "I am going to ___ my friend. (visit)",
-       "answer": "visit"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Perhaps’ nghĩa là gì?",
-       "options": [
-        "chắc chắn",
-        "có lẽ",
-        "ngày mai"
-       ],
-       "answer": "có lẽ"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: going / They / travel / are / to",
-       "answer": "They are going to travel"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Let's go together tomorrow"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "B1",
-   "name": "Trung cấp",
-   "color": "#7886d9",
-   "units": [
-    {
-     "id": "B1-U1",
-     "title": "Stories from the past",
-     "theme": "Kỷ niệm và trải nghiệm",
-     "vocabulary": [
-      [
-       "memory",
-       "/ˈmeməri/",
-       "ký ức",
-       "It is a happy memory."
-      ],
-      [
-       "journey",
-       "/ˈdʒɜːni/",
-       "hành trình",
-       "Our journey took two days."
-      ],
-      [
-       "discover",
-       "/dɪˈskʌvə/",
-       "khám phá",
-       "We discovered a quiet beach."
-      ],
-      [
-       "experience",
-       "/ɪkˈspɪəriəns/",
-       "trải nghiệm",
-       "It was a wonderful experience."
-      ],
-      [
-       "suddenly",
-       "/ˈsʌdənli/",
-       "đột nhiên",
-       "Suddenly, it started raining."
-      ],
-      [
-       "realize",
-       "/ˈrɪəlaɪz/",
-       "nhận ra",
-       "I realized I was lost."
-      ],
-      [
-       "although",
-       "/ɔːlˈðəʊ/",
-       "mặc dù",
-       "Although tired, we continued."
-      ],
-      [
-       "instead",
-       "/ɪnˈsted/",
-       "thay vào đó",
-       "We walked instead of driving."
-      ],
-      [
-       "souvenir",
-       "/ˌsuːvəˈnɪə/",
-       "quà lưu niệm",
-       "I bought a small souvenir."
-      ],
-      [
-       "adventure",
-       "/ədˈventʃə/",
-       "cuộc phiêu lưu",
-       "It was a real adventure."
-      ]
-     ],
-     "grammar": {
-      "title": "Thì quá khứ đơn và quá khứ tiếp diễn",
-      "explanation": "Thì quá khứ đơn diễn tả hành động đã kết thúc; quá khứ tiếp diễn diễn tả hành động đang xảy ra khi một sự kiện khác xen vào.",
-      "examples": [
-       "I was walking when it started to rain.",
-       "She visited Hanoi last year.",
-       "They were talking at eight."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "I ___ when you called.",
-       "options": [
-        "slept",
-        "was sleeping",
-        "sleep"
-       ],
-       "answer": "was sleeping"
-      },
-      {
-       "type": "fill",
-       "prompt": "They ___ (visit) Hue last summer.",
-       "answer": "visited"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Suddenly’ nghĩa là gì?",
-       "options": [
-        "đột nhiên",
-        "thay vào đó",
-        "mặc dù"
-       ],
-       "answer": "đột nhiên"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: raining / was / when / walking / It / I / started",
-       "answer": "I was walking when it started raining", "acceptedAnswers": ["It started raining when I was walking"]
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "It was a wonderful experience"
-      }
-     ]
     },
     {
-     "id": "B1-U2",
-     "title": "Healthy choices",
-     "theme": "Sức khỏe và lối sống",
-     "vocabulary": [
-      [
-       "balanced",
-       "/ˈbælənst/",
-       "cân bằng",
-       "Eat a balanced diet."
-      ],
-      [
-       "avoid",
-       "/əˈvɔɪd/",
-       "tránh",
-       "Try to avoid too much sugar."
-      ],
-      [
-       "habit",
-       "/ˈhæbɪt/",
-       "thói quen",
-       "Walking is a healthy habit."
-      ],
-      [
-       "advice",
-       "/ədˈvaɪs/",
-       "lời khuyên",
-       "My doctor gave me advice."
-      ],
-      [
-       "ingredient",
-       "/ɪnˈɡriːdiənt/",
-       "thành phần",
-       "Check each ingredient carefully."
-      ],
-      [
-       "reduce",
-       "/rɪˈdjuːs/",
-       "giảm",
-       "We should reduce salt."
-      ],
-      [
-       "regular",
-       "/ˈreɡjələ/",
-       "đều đặn",
-       "Regular exercise helps."
-      ],
-      [
-       "energy",
-       "/ˈenədʒi/",
-       "năng lượng",
-       "Fruit gives you energy."
-      ],
-      [
-       "symptom",
-       "/ˈsɪmptəm/",
-       "triệu chứng",
-       "A cough is a common symptom."
-      ],
-      [
-       "well-being",
-       "/ˌwel ˈbiːɪŋ/",
-       "sức khỏe toàn diện",
-       "Sleep supports your well-being."
+      "id": "B2",
+      "name": "Trung cao cấp",
+      "color": "#d87986",
+      "units": [
+        {
+          "id": "B2-U1",
+          "title": "The changing workplace",
+          "theme": "Công việc hiện đại",
+          "vocabulary": [
+            [
+              "flexible",
+              "/ˈfleksəbl/",
+              "linh hoạt",
+              "Flexible hours improve morale."
+            ],
+            [
+              "collaborate",
+              "/kəˈlæbəreɪt/",
+              "hợp tác",
+              "Teams collaborate across borders."
+            ],
+            [
+              "deadline",
+              "/ˈdedlaɪn/",
+              "hạn chót",
+              "We met the project deadline."
+            ],
+            [
+              "efficient",
+              "/ɪˈfɪʃənt/",
+              "hiệu quả",
+              "The new system is efficient."
+            ],
+            [
+              "negotiate",
+              "/nɪˈɡəʊʃieɪt/",
+              "đàm phán",
+              "They negotiated a fair salary."
+            ],
+            [
+              "remote",
+              "/rɪˈməʊt/",
+              "từ xa",
+              "Remote work suits her."
+            ],
+            [
+              "priority",
+              "/praɪˈɒrəti/",
+              "ưu tiên",
+              "Safety is our top priority."
+            ],
+            [
+              "feedback",
+              "/ˈfiːdbæk/",
+              "phản hồi",
+              "Constructive feedback helps."
+            ],
+            [
+              "colleague",
+              "/ˈkɒliːɡ/",
+              "đồng nghiệp",
+              "My colleague shared the report."
+            ],
+            [
+              "outcome",
+              "/ˈaʊtkʌm/",
+              "kết quả",
+              "The outcome exceeded expectations."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu bị động",
+            "explanation": "Dùng be + quá khứ phân từ khi muốn nhấn mạnh đối tượng chịu tác động hơn người thực hiện.",
+            "examples": [
+              "The report was written yesterday.",
+              "New staff are trained each month.",
+              "The plan will be reviewed."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The report ___ yesterday.",
+              "options": [
+                "wrote",
+                "was written",
+                "is writing"
+              ],
+              "answer": "was written"
+            },
+            {
+              "type": "fill",
+              "prompt": "New staff ___ trained monthly. (be)",
+              "answer": "are"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Deadline’ nghĩa là gì?",
+              "options": [
+                "phản hồi",
+                "hạn chót",
+                "đồng nghiệp"
+              ],
+              "answer": "hạn chót"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: reviewed / will / The / be / plan",
+              "answer": "The plan will be reviewed"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Constructive feedback helps teams improve"
+            }
+          ]
+        },
+        {
+          "id": "B2-U2",
+          "title": "Technology and society",
+          "theme": "Công nghệ và xã hội",
+          "vocabulary": [
+            [
+              "innovation",
+              "/ˌɪnəˈveɪʃn/",
+              "đổi mới",
+              "Innovation can solve problems."
+            ],
+            [
+              "privacy",
+              "/ˈprɪvəsi/",
+              "quyền riêng tư",
+              "Privacy matters online."
+            ],
+            [
+              "accessible",
+              "/əkˈsesəbl/",
+              "dễ tiếp cận",
+              "The service is accessible to all."
+            ],
+            [
+              "impact",
+              "/ˈɪmpækt/",
+              "tác động",
+              "Technology has a wide impact."
+            ],
+            [
+              "reliable",
+              "/rɪˈlaɪəbl/",
+              "đáng tin cậy",
+              "Choose a reliable source."
+            ],
+            [
+              "concern",
+              "/kənˈsɜːn/",
+              "mối lo ngại",
+              "Security is a major concern."
+            ],
+            [
+              "device",
+              "/dɪˈvaɪs/",
+              "thiết bị",
+              "Each device is connected."
+            ],
+            [
+              "benefit",
+              "/ˈbenɪfɪt/",
+              "lợi ích",
+              "The benefits are clear."
+            ],
+            [
+              "challenge",
+              "/ˈtʃælɪndʒ/",
+              "thách thức",
+              "Access remains a challenge."
+            ],
+            [
+              "artificial",
+              "/ˌɑːtɪˈfɪʃl/",
+              "nhân tạo",
+              "Artificial intelligence is developing."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu điều kiện loại 1 và 2",
+            "explanation": "Loại 1: If + hiện tại đơn, will + động từ (khả năng có thật). Loại 2: If + quá khứ đơn, would + động từ (giả định).",
+            "examples": [
+              "If we update it, it will be safer.",
+              "If I had time, I would learn to code.",
+              "What would happen if it failed?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "If we update it, it ___ safer.",
+              "options": [
+                "will be",
+                "would be",
+                "was"
+              ],
+              "answer": "will be"
+            },
+            {
+              "type": "fill",
+              "prompt": "If I ___ more time, I would volunteer. (have)",
+              "answer": "had"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Reliable’ nghĩa là gì?",
+              "options": [
+                "đáng tin cậy",
+                "nhân tạo",
+                "dễ tiếp cận"
+              ],
+              "answer": "đáng tin cậy"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: had / travel / would / I / time / If / I",
+              "answer": "If I had time I would travel"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Privacy matters when we use technology"
+            }
+          ]
+        },
+        {
+          "id": "B2-U3",
+          "title": "Giving constructive feedback",
+          "theme": "Góp ý xây dựng",
+          "vocabulary": [
+            [
+              "constructive",
+              "/kənˈstrʌktɪv/",
+              "mang tính xây dựng",
+              "Give constructive feedback."
+            ],
+            [
+              "clarify",
+              "/ˈklærɪfaɪ/",
+              "làm rõ",
+              "Could you clarify this point?"
+            ],
+            [
+              "specific",
+              "/spəˈsɪfɪk/",
+              "cụ thể",
+              "Be specific about the issue."
+            ],
+            [
+              "revise",
+              "/rɪˈvaɪz/",
+              "chỉnh sửa",
+              "Revise the introduction."
+            ],
+            [
+              "suggestion",
+              "/səˈdʒestʃən/",
+              "đề xuất",
+              "Thank you for the suggestion."
+            ]
+          ],
+          "grammar": {
+            "title": "Modal verbs: could, might",
+            "explanation": "Dùng could và might để đề xuất một cách lịch sự, tránh khẳng định quá mạnh.",
+            "examples": [
+              "You could clarify the main point.",
+              "It might help to add an example."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "You could ___ the main point.",
+              "options": [
+                "clarify",
+                "clarifies",
+                "clarifying"
+              ],
+              "answer": "clarify"
+            },
+            {
+              "type": "fill",
+              "prompt": "It might ___ to add an example. (help)",
+              "answer": "help"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “constructive” là gì?",
+              "options": [
+                "làm rõ",
+                "mang tính xây dựng",
+                "cụ thể"
+              ],
+              "answer": "mang tính xây dựng"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: could / clarify / the / main / point / You",
+              "answer": "You could clarify the main point"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Be specific about the issue"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Động từ khuyết thiếu: should, must, have to",
-      "explanation": "Should dùng để khuyên; must diễn đạt sự bắt buộc hoặc cần thiết; have to diễn tả nghĩa vụ, thường do hoàn cảnh hoặc quy định.",
-      "examples": [
-       "You should drink more water.",
-       "You must stop if you feel pain.",
-       "I have to take this medicine."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "You ___ eat more vegetables. (lời khuyên)",
-       "options": [
-        "should",
-        "mustn't",
-        "has"
-       ],
-       "answer": "should"
-      },
-      {
-       "type": "fill",
-       "prompt": "We have to ___ sugar. (reduce)",
-       "answer": "reduce"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Avoid’ nghĩa là gì?",
-       "options": [
-        "cân bằng",
-        "tránh",
-        "năng lượng"
-       ],
-       "answer": "tránh"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: water / should / drink / You / more",
-       "answer": "You should drink more water"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Regular exercise gives you energy"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "B2",
-   "name": "Trung cao cấp",
-   "color": "#d87986",
-   "units": [
-    {
-     "id": "B2-U1",
-     "title": "The changing workplace",
-     "theme": "Công việc hiện đại",
-     "vocabulary": [
-      [
-       "flexible",
-       "/ˈfleksəbl/",
-       "linh hoạt",
-       "Flexible hours improve morale."
-      ],
-      [
-       "collaborate",
-       "/kəˈlæbəreɪt/",
-       "hợp tác",
-       "Teams collaborate across borders."
-      ],
-      [
-       "deadline",
-       "/ˈdedlaɪn/",
-       "hạn chót",
-       "We met the project deadline."
-      ],
-      [
-       "efficient",
-       "/ɪˈfɪʃənt/",
-       "hiệu quả",
-       "The new system is efficient."
-      ],
-      [
-       "negotiate",
-       "/nɪˈɡəʊʃieɪt/",
-       "đàm phán",
-       "They negotiated a fair salary."
-      ],
-      [
-       "remote",
-       "/rɪˈməʊt/",
-       "từ xa",
-       "Remote work suits her."
-      ],
-      [
-       "priority",
-       "/praɪˈɒrəti/",
-       "ưu tiên",
-       "Safety is our top priority."
-      ],
-      [
-       "feedback",
-       "/ˈfiːdbæk/",
-       "phản hồi",
-       "Constructive feedback helps."
-      ],
-      [
-       "colleague",
-       "/ˈkɒliːɡ/",
-       "đồng nghiệp",
-       "My colleague shared the report."
-      ],
-      [
-       "outcome",
-       "/ˈaʊtkʌm/",
-       "kết quả",
-       "The outcome exceeded expectations."
-      ]
-     ],
-     "grammar": {
-      "title": "Câu bị động",
-      "explanation": "Dùng be + quá khứ phân từ khi muốn nhấn mạnh đối tượng chịu tác động hơn người thực hiện.",
-      "examples": [
-       "The report was written yesterday.",
-       "New staff are trained each month.",
-       "The plan will be reviewed."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "The report ___ yesterday.",
-       "options": [
-        "wrote",
-        "was written",
-        "is writing"
-       ],
-       "answer": "was written"
-      },
-      {
-       "type": "fill",
-       "prompt": "New staff ___ trained monthly. (be)",
-       "answer": "are"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Deadline’ nghĩa là gì?",
-       "options": [
-        "phản hồi",
-        "hạn chót",
-        "đồng nghiệp"
-       ],
-       "answer": "hạn chót"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: reviewed / will / The / be / plan",
-       "answer": "The plan will be reviewed"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Constructive feedback helps teams improve"
-      }
-     ]
     },
     {
-     "id": "B2-U2",
-     "title": "Technology and society",
-     "theme": "Công nghệ và xã hội",
-     "vocabulary": [
-      [
-       "innovation",
-       "/ˌɪnəˈveɪʃn/",
-       "đổi mới",
-       "Innovation can solve problems."
-      ],
-      [
-       "privacy",
-       "/ˈprɪvəsi/",
-       "quyền riêng tư",
-       "Privacy matters online."
-      ],
-      [
-       "accessible",
-       "/əkˈsesəbl/",
-       "dễ tiếp cận",
-       "The service is accessible to all."
-      ],
-      [
-       "impact",
-       "/ˈɪmpækt/",
-       "tác động",
-       "Technology has a wide impact."
-      ],
-      [
-       "reliable",
-       "/rɪˈlaɪəbl/",
-       "đáng tin cậy",
-       "Choose a reliable source."
-      ],
-      [
-       "concern",
-       "/kənˈsɜːn/",
-       "mối lo ngại",
-       "Security is a major concern."
-      ],
-      [
-       "device",
-       "/dɪˈvaɪs/",
-       "thiết bị",
-       "Each device is connected."
-      ],
-      [
-       "benefit",
-       "/ˈbenɪfɪt/",
-       "lợi ích",
-       "The benefits are clear."
-      ],
-      [
-       "challenge",
-       "/ˈtʃælɪndʒ/",
-       "thách thức",
-       "Access remains a challenge."
-      ],
-      [
-       "artificial",
-       "/ˌɑːtɪˈfɪʃl/",
-       "nhân tạo",
-       "Artificial intelligence is developing."
+      "id": "C1",
+      "name": "Nâng cao",
+      "color": "#56a9bb",
+      "units": [
+        {
+          "id": "C1-U1",
+          "title": "The art of persuasion",
+          "theme": "Lập luận và thuyết phục",
+          "vocabulary": [
+            [
+              "compelling",
+              "/kəmˈpelɪŋ/",
+              "thuyết phục",
+              "She made a compelling case."
+            ],
+            [
+              "assertion",
+              "/əˈsɜːʃn/",
+              "khẳng định",
+              "The assertion needs evidence."
+            ],
+            [
+              "counterargument",
+              "/ˈkaʊntərɑːɡjumənt/",
+              "lập luận phản bác",
+              "Address the counterargument directly."
+            ],
+            [
+              "nuance",
+              "/ˈnjuːɑːns/",
+              "sắc thái tinh tế",
+              "The issue requires nuance."
+            ],
+            [
+              "rhetoric",
+              "/ˈretərɪk/",
+              "nghệ thuật hùng biện",
+              "Effective rhetoric can inspire."
+            ],
+            [
+              "concede",
+              "/kənˈsiːd/",
+              "thừa nhận",
+              "I concede your main point."
+            ],
+            [
+              "premise",
+              "/ˈpremɪs/",
+              "tiền đề",
+              "The argument rests on a premise."
+            ],
+            [
+              "scrutinize",
+              "/ˈskruːtənaɪz/",
+              "xem xét kỹ",
+              "Readers scrutinize the evidence."
+            ],
+            [
+              "coherent",
+              "/kəʊˈhɪərənt/",
+              "mạch lạc",
+              "Her presentation was coherent."
+            ],
+            [
+              "persuasive",
+              "/pəˈsweɪsɪv/",
+              "có sức thuyết phục",
+              "Use persuasive, precise language."
+            ]
+          ],
+          "grammar": {
+            "title": "Cấu trúc nhấn mạnh và đảo ngữ",
+            "explanation": "Khi đặt một số cụm từ phủ định hoặc hạn định ở đầu câu, đảo trợ động từ lên trước chủ ngữ để nhấn mạnh trong văn phong trang trọng.",
+            "examples": [
+              "Rarely have we seen such change.",
+              "Not only did she explain the issue, but she offered a solution.",
+              "Only then did I understand."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Rarely ___ we seen such evidence.",
+              "options": [
+                "have",
+                "did",
+                "are"
+              ],
+              "answer": "have"
+            },
+            {
+              "type": "fill",
+              "prompt": "Not only ___ she explain, but she persuaded us. (do)",
+              "answer": "did"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Scrutinize’ gần nghĩa với gì?",
+              "options": [
+                "xem xét kỹ",
+                "thừa nhận",
+                "truyền cảm hứng"
+              ],
+              "answer": "xem xét kỹ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: such / seen / Rarely / change / have / we",
+              "answer": "Rarely have we seen such change"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "A coherent argument acknowledges nuance"
+            }
+          ]
+        },
+        {
+          "id": "C1-U2",
+          "title": "Language, culture and identity",
+          "theme": "Ngôn ngữ và bản sắc",
+          "vocabulary": [
+            [
+              "heritage",
+              "/ˈherɪtɪdʒ/",
+              "di sản",
+              "Language is part of our heritage."
+            ],
+            [
+              "identity",
+              "/aɪˈdentəti/",
+              "bản sắc",
+              "Identity can be shaped by language."
+            ],
+            [
+              "dialect",
+              "/ˈdaɪəlekt/",
+              "phương ngữ",
+              "The dialect varies by region."
+            ],
+            [
+              "preservation",
+              "/ˌprezəˈveɪʃn/",
+              "sự bảo tồn",
+              "Preservation requires community effort."
+            ],
+            [
+              "convey",
+              "/kənˈveɪ/",
+              "truyền tải",
+              "Words convey more than meaning."
+            ],
+            [
+              "context",
+              "/ˈkɒntekst/",
+              "ngữ cảnh",
+              "Context affects interpretation."
+            ],
+            [
+              "marginalize",
+              "/ˈmɑːdʒɪnəlaɪz/",
+              "gạt ra bên lề",
+              "Policies should not marginalize speakers."
+            ],
+            [
+              "intergenerational",
+              "/ˌɪntədʒenəˈreɪʃənl/",
+              "liên thế hệ",
+              "Intergenerational learning preserves stories."
+            ],
+            [
+              "belonging",
+              "/bɪˈlɒŋɪŋ/",
+              "cảm giác thuộc về",
+              "Language creates belonging."
+            ],
+            [
+              "profound",
+              "/prəˈfaʊnd/",
+              "sâu sắc",
+              "Migration has a profound impact."
+            ]
+          ],
+          "grammar": {
+            "title": "Mệnh đề quan hệ nâng cao",
+            "explanation": "Dùng which/whose/where để bổ sung thông tin chính xác; mệnh đề không xác định thường được ngăn bằng dấu phẩy.",
+            "examples": [
+              "The archive, which opened in 1920, is still active.",
+              "She met a writer whose work explores identity.",
+              "This is the village where he grew up."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The archive, ___ opened in 1920, is still active.",
+              "options": [
+                "which",
+                "whose",
+                "where"
+              ],
+              "answer": "which"
+            },
+            {
+              "type": "fill",
+              "prompt": "She met an author ___ work explores culture. (whose/which)",
+              "answer": "whose"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Heritage’ nghĩa là gì?",
+              "options": [
+                "di sản",
+                "ngữ cảnh",
+                "phương ngữ"
+              ],
+              "answer": "di sản"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: This / is / a / village / where / he / grew / up",
+              "answer": "This is a village where he grew up"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Language can create a profound sense of belonging"
+            }
+          ]
+        },
+        {
+          "id": "C1-U3",
+          "title": "Evaluating evidence",
+          "theme": "Đánh giá chứng cứ",
+          "vocabulary": [
+            [
+              "inference",
+              "/ˈɪnfərəns/",
+              "suy luận",
+              "This inference needs support."
+            ],
+            [
+              "corroborate",
+              "/kəˈrɒbəreɪt/",
+              "củng cố bằng chứng",
+              "Other studies corroborate the finding."
+            ],
+            [
+              "tentative",
+              "/ˈtentətɪv/",
+              "tạm thời",
+              "This is a tentative conclusion."
+            ],
+            [
+              "bias",
+              "/ˈbaɪəs/",
+              "thiên lệch",
+              "Consider selection bias."
+            ],
+            [
+              "plausible",
+              "/ˈplɔːzəbl/",
+              "hợp lý, có vẻ đúng",
+              "The explanation is plausible."
+            ]
+          ],
+          "grammar": {
+            "title": "Hedging trong văn viết",
+            "explanation": "Dùng suggests, appears to, may để diễn đạt kết luận có mức độ chắc chắn phù hợp.",
+            "examples": [
+              "The evidence suggests a connection.",
+              "The findings appear to support the claim."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The findings appear ___ support the claim.",
+              "options": [
+                "to",
+                "for",
+                "with"
+              ],
+              "answer": "to"
+            },
+            {
+              "type": "fill",
+              "prompt": "The evidence ___ (suggest) a connection.",
+              "answer": "suggests"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “inference” là gì?",
+              "options": [
+                "củng cố bằng chứng",
+                "suy luận",
+                "tạm thời"
+              ],
+              "answer": "suy luận"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: evidence / suggests / a / connection / The",
+              "answer": "The evidence suggests a connection"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "This is a tentative conclusion"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Câu điều kiện loại 1 và 2",
-      "explanation": "Loại 1: If + hiện tại đơn, will + động từ (khả năng có thật). Loại 2: If + quá khứ đơn, would + động từ (giả định).",
-      "examples": [
-       "If we update it, it will be safer.",
-       "If I had time, I would learn to code.",
-       "What would happen if it failed?"
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "If we update it, it ___ safer.",
-       "options": [
-        "will be",
-        "would be",
-        "was"
-       ],
-       "answer": "will be"
-      },
-      {
-       "type": "fill",
-       "prompt": "If I ___ more time, I would volunteer. (have)",
-       "answer": "had"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Reliable’ nghĩa là gì?",
-       "options": [
-        "đáng tin cậy",
-        "nhân tạo",
-        "dễ tiếp cận"
-       ],
-       "answer": "đáng tin cậy"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: had / travel / would / I / time / If / I",
-       "answer": "If I had time I would travel"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Privacy matters when we use technology"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "C1",
-   "name": "Nâng cao",
-   "color": "#56a9bb",
-   "units": [
-    {
-     "id": "C1-U1",
-     "title": "The art of persuasion",
-     "theme": "Lập luận và thuyết phục",
-     "vocabulary": [
-      [
-       "compelling",
-       "/kəmˈpelɪŋ/",
-       "thuyết phục",
-       "She made a compelling case."
-      ],
-      [
-       "assertion",
-       "/əˈsɜːʃn/",
-       "khẳng định",
-       "The assertion needs evidence."
-      ],
-      [
-       "counterargument",
-       "/ˈkaʊntərɑːɡjumənt/",
-       "lập luận phản bác",
-       "Address the counterargument directly."
-      ],
-      [
-       "nuance",
-       "/ˈnjuːɑːns/",
-       "sắc thái tinh tế",
-       "The issue requires nuance."
-      ],
-      [
-       "rhetoric",
-       "/ˈretərɪk/",
-       "nghệ thuật hùng biện",
-       "Effective rhetoric can inspire."
-      ],
-      [
-       "concede",
-       "/kənˈsiːd/",
-       "thừa nhận",
-       "I concede your main point."
-      ],
-      [
-       "premise",
-       "/ˈpremɪs/",
-       "tiền đề",
-       "The argument rests on a premise."
-      ],
-      [
-       "scrutinize",
-       "/ˈskruːtənaɪz/",
-       "xem xét kỹ",
-       "Readers scrutinize the evidence."
-      ],
-      [
-       "coherent",
-       "/kəʊˈhɪərənt/",
-       "mạch lạc",
-       "Her presentation was coherent."
-      ],
-      [
-       "persuasive",
-       "/pəˈsweɪsɪv/",
-       "có sức thuyết phục",
-       "Use persuasive, precise language."
-      ]
-     ],
-     "grammar": {
-      "title": "Cấu trúc nhấn mạnh và đảo ngữ",
-      "explanation": "Khi đặt một số cụm từ phủ định hoặc hạn định ở đầu câu, đảo trợ động từ lên trước chủ ngữ để nhấn mạnh trong văn phong trang trọng.",
-      "examples": [
-       "Rarely have we seen such change.",
-       "Not only did she explain the issue, but she offered a solution.",
-       "Only then did I understand."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "Rarely ___ we seen such evidence.",
-       "options": [
-        "have",
-        "did",
-        "are"
-       ],
-       "answer": "have"
-      },
-      {
-       "type": "fill",
-       "prompt": "Not only ___ she explain, but she persuaded us. (do)",
-       "answer": "did"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Scrutinize’ gần nghĩa với gì?",
-       "options": [
-        "xem xét kỹ",
-        "thừa nhận",
-        "truyền cảm hứng"
-       ],
-       "answer": "xem xét kỹ"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: such / seen / Rarely / change / have / we",
-       "answer": "Rarely have we seen such change"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "A coherent argument acknowledges nuance"
-      }
-     ]
     },
     {
-     "id": "C1-U2",
-     "title": "Language, culture and identity",
-     "theme": "Ngôn ngữ và bản sắc",
-     "vocabulary": [
-      [
-       "heritage",
-       "/ˈherɪtɪdʒ/",
-       "di sản",
-       "Language is part of our heritage."
-      ],
-      [
-       "identity",
-       "/aɪˈdentəti/",
-       "bản sắc",
-       "Identity can be shaped by language."
-      ],
-      [
-       "dialect",
-       "/ˈdaɪəlekt/",
-       "phương ngữ",
-       "The dialect varies by region."
-      ],
-      [
-       "preservation",
-       "/ˌprezəˈveɪʃn/",
-       "sự bảo tồn",
-       "Preservation requires community effort."
-      ],
-      [
-       "convey",
-       "/kənˈveɪ/",
-       "truyền tải",
-       "Words convey more than meaning."
-      ],
-      [
-       "context",
-       "/ˈkɒntekst/",
-       "ngữ cảnh",
-       "Context affects interpretation."
-      ],
-      [
-       "marginalize",
-       "/ˈmɑːdʒɪnəlaɪz/",
-       "gạt ra bên lề",
-       "Policies should not marginalize speakers."
-      ],
-      [
-       "intergenerational",
-       "/ˌɪntədʒenəˈreɪʃənl/",
-       "liên thế hệ",
-       "Intergenerational learning preserves stories."
-      ],
-      [
-       "belonging",
-       "/bɪˈlɒŋɪŋ/",
-       "cảm giác thuộc về",
-       "Language creates belonging."
-      ],
-      [
-       "profound",
-       "/prəˈfaʊnd/",
-       "sâu sắc",
-       "Migration has a profound impact."
+      "id": "C2",
+      "name": "Thành thạo",
+      "color": "#ac83ca",
+      "units": [
+        {
+          "id": "C2-U1",
+          "title": "Ethics in a changing world",
+          "theme": "Đạo đức và xã hội",
+          "vocabulary": [
+            [
+              "integrity",
+              "/ɪnˈteɡrəti/",
+              "tính chính trực",
+              "Integrity underpins public trust."
+            ],
+            [
+              "accountability",
+              "/əˌkaʊntəˈbɪləti/",
+              "trách nhiệm giải trình",
+              "Accountability improves governance."
+            ],
+            [
+              "dilemma",
+              "/dɪˈlemə/",
+              "tình thế khó xử",
+              "The proposal raises an ethical dilemma."
+            ],
+            [
+              "equitable",
+              "/ˈekwɪtəbl/",
+              "công bằng",
+              "Resources should be distributed equitably."
+            ],
+            [
+              "scrutiny",
+              "/ˈskruːtəni/",
+              "sự xem xét kỹ lưỡng",
+              "The decision faced public scrutiny."
+            ],
+            [
+              "unprecedented",
+              "/ʌnˈpresɪdentɪd/",
+              "chưa từng có",
+              "The crisis brought unprecedented change."
+            ],
+            [
+              "imperative",
+              "/ɪmˈperətɪv/",
+              "điều cấp thiết",
+              "Transparency is an imperative."
+            ],
+            [
+              "reconcile",
+              "/ˈrekənsaɪl/",
+              "dung hòa",
+              "We must reconcile competing interests."
+            ],
+            [
+              "proliferation",
+              "/prəˌlɪfəˈreɪʃn/",
+              "sự gia tăng nhanh",
+              "The proliferation of data raises concerns."
+            ],
+            [
+              "consequential",
+              "/ˌkɒnsɪˈkwenʃl/",
+              "quan trọng, có hệ quả lớn",
+              "These are consequential choices."
+            ]
+          ],
+          "grammar": {
+            "title": "Đảo ngữ giả định trang trọng",
+            "explanation": "Trong văn phong trang trọng, đảo Had/Were/Should lên đầu mệnh đề điều kiện và bỏ if.",
+            "examples": [
+              "Had we known, we would have acted.",
+              "Were the policy to change, the impact would be significant.",
+              "Should you require assistance, contact us."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ we known earlier, we would have responded.",
+              "options": [
+                "Had",
+                "Have",
+                "Were"
+              ],
+              "answer": "Had"
+            },
+            {
+              "type": "fill",
+              "prompt": "Should you ___ assistance, contact us. (require)",
+              "answer": "require"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Accountability’ nghĩa là gì?",
+              "options": [
+                "trách nhiệm giải trình",
+                "tình thế khó xử",
+                "sự gia tăng"
+              ],
+              "answer": "trách nhiệm giải trình"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: known / Had / we / acted / would / we / have",
+              "answer": "Had we known we would have acted"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Transparency is an ethical imperative"
+            }
+          ]
+        },
+        {
+          "id": "C2-U2",
+          "title": "Ideas that shape the future",
+          "theme": "Tư tưởng và tương lai",
+          "vocabulary": [
+            [
+              "paradigm",
+              "/ˈpærədaɪm/",
+              "hệ hình",
+              "The discovery shifted the paradigm."
+            ],
+            [
+              "elucidate",
+              "/ɪˈluːsɪdeɪt/",
+              "làm sáng tỏ",
+              "The study elucidates this relationship."
+            ],
+            [
+              "juxtapose",
+              "/ˌdʒʌkstəˈpəʊz/",
+              "đặt cạnh để đối chiếu",
+              "The essay juxtaposes two approaches."
+            ],
+            [
+              "pervasive",
+              "/pəˈveɪsɪv/",
+              "lan rộng, phổ biến",
+              "Digital media is pervasive."
+            ],
+            [
+              "ambiguous",
+              "/æmˈbɪɡjuəs/",
+              "mơ hồ",
+              "The findings remain ambiguous."
+            ],
+            [
+              "synthesize",
+              "/ˈsɪnθəsaɪz/",
+              "tổng hợp",
+              "The paper synthesizes recent research."
+            ],
+            [
+              "inevitably",
+              "/ɪnˈevɪtəbli/",
+              "không thể tránh khỏi",
+              "Innovation inevitably raises questions."
+            ],
+            [
+              "salient",
+              "/ˈseɪliənt/",
+              "nổi bật, quan trọng",
+              "The salient point was overlooked."
+            ],
+            [
+              "intrinsic",
+              "/ɪnˈtrɪnsɪk/",
+              "vốn có",
+              "Curiosity has intrinsic value."
+            ],
+            [
+              "transformative",
+              "/trænsˈfɔːmətɪv/",
+              "mang tính chuyển đổi",
+              "Education can be transformative."
+            ]
+          ],
+          "grammar": {
+            "title": "Nhấn mạnh với cleft sentences",
+            "explanation": "Cấu trúc It is/was ... that và What ... is giúp làm nổi bật thông tin quan trọng trong câu.",
+            "examples": [
+              "It was curiosity that drove the discovery.",
+              "What matters is how we respond.",
+              "It is this assumption that we must examine."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "It was curiosity ___ drove the discovery.",
+              "options": [
+                "that",
+                "what",
+                "who"
+              ],
+              "answer": "that"
+            },
+            {
+              "type": "fill",
+              "prompt": "What ___ is how we respond. (matter)",
+              "answer": "matters"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Salient’ nghĩa gần nhất là gì?",
+              "options": [
+                "nổi bật, quan trọng",
+                "mơ hồ",
+                "vốn có"
+              ],
+              "answer": "nổi bật, quan trọng"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: that / It / assumption / this / examine / is / we / must",
+              "answer": "It is this assumption that we must examine"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Education can be profoundly transformative"
+            }
+          ]
+        },
+        {
+          "id": "C2-U3",
+          "title": "Nuanced disagreement",
+          "theme": "Phản biện có sắc thái",
+          "vocabulary": [
+            [
+              "concession",
+              "/kənˈseʃn/",
+              "sự nhượng bộ",
+              "Make a concession before rebutting."
+            ],
+            [
+              "rebuttal",
+              "/rɪˈbʌtl/",
+              "lời phản bác",
+              "The rebuttal addresses the evidence."
+            ],
+            [
+              "caveat",
+              "/ˈkæviæt/",
+              "điều lưu ý",
+              "There is one important caveat."
+            ],
+            [
+              "nuance",
+              "/ˈnjuːɑːns/",
+              "sắc thái",
+              "The analysis captures this nuance."
+            ],
+            [
+              "qualified",
+              "/ˈkwɒlɪfaɪd/",
+              "có điều kiện",
+              "Offer a qualified endorsement."
+            ]
+          ],
+          "grammar": {
+            "title": "Đảo ngữ với concessive expressions",
+            "explanation": "Cấu trúc Adjective + though/as + subject + verb biểu thị sự nhượng bộ trong văn phong trang trọng.",
+            "examples": [
+              "Compelling though the argument is, it has limitations.",
+              "Persuasive as the proposal may be, it needs evidence."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Compelling ___ the argument is, it has limitations.",
+              "options": [
+                "though",
+                "because",
+                "unless"
+              ],
+              "answer": "though"
+            },
+            {
+              "type": "fill",
+              "prompt": "Persuasive as the proposal may ___, it needs evidence. (be)",
+              "answer": "be"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “concession” là gì?",
+              "options": [
+                "lời phản bác",
+                "sự nhượng bộ",
+                "điều lưu ý"
+              ],
+              "answer": "sự nhượng bộ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: though / the / argument / is, / it / has / limitations / Compelling",
+              "answer": "Compelling though the argument is, it has limitations"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "There is one important caveat"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Mệnh đề quan hệ nâng cao",
-      "explanation": "Dùng which/whose/where để bổ sung thông tin chính xác; mệnh đề không xác định thường được ngăn bằng dấu phẩy.",
-      "examples": [
-       "The archive, which opened in 1920, is still active.",
-       "She met a writer whose work explores identity.",
-       "This is the village where he grew up."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "The archive, ___ opened in 1920, is still active.",
-       "options": [
-        "which",
-        "whose",
-        "where"
-       ],
-       "answer": "which"
-      },
-      {
-       "type": "fill",
-       "prompt": "She met an author ___ work explores culture. (whose/which)",
-       "answer": "whose"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Heritage’ nghĩa là gì?",
-       "options": [
-        "di sản",
-        "ngữ cảnh",
-        "phương ngữ"
-       ],
-       "answer": "di sản"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: This / is / a / village / where / he / grew / up",
-       "answer": "This is a village where he grew up"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Language can create a profound sense of belonging"
-      }
-     ]
     }
-   ]
-  },
-  {
-   "id": "C2",
-   "name": "Thành thạo",
-   "color": "#ac83ca",
-   "units": [
-    {
-     "id": "C2-U1",
-     "title": "Ethics in a changing world",
-     "theme": "Đạo đức và xã hội",
-     "vocabulary": [
-      [
-       "integrity",
-       "/ɪnˈteɡrəti/",
-       "tính chính trực",
-       "Integrity underpins public trust."
-      ],
-      [
-       "accountability",
-       "/əˌkaʊntəˈbɪləti/",
-       "trách nhiệm giải trình",
-       "Accountability improves governance."
-      ],
-      [
-       "dilemma",
-       "/dɪˈlemə/",
-       "tình thế khó xử",
-       "The proposal raises an ethical dilemma."
-      ],
-      [
-       "equitable",
-       "/ˈekwɪtəbl/",
-       "công bằng",
-       "Resources should be distributed equitably."
-      ],
-      [
-       "scrutiny",
-       "/ˈskruːtəni/",
-       "sự xem xét kỹ lưỡng",
-       "The decision faced public scrutiny."
-      ],
-      [
-       "unprecedented",
-       "/ʌnˈpresɪdentɪd/",
-       "chưa từng có",
-       "The crisis brought unprecedented change."
-      ],
-      [
-       "imperative",
-       "/ɪmˈperətɪv/",
-       "điều cấp thiết",
-       "Transparency is an imperative."
-      ],
-      [
-       "reconcile",
-       "/ˈrekənsaɪl/",
-       "dung hòa",
-       "We must reconcile competing interests."
-      ],
-      [
-       "proliferation",
-       "/prəˌlɪfəˈreɪʃn/",
-       "sự gia tăng nhanh",
-       "The proliferation of data raises concerns."
-      ],
-      [
-       "consequential",
-       "/ˌkɒnsɪˈkwenʃl/",
-       "quan trọng, có hệ quả lớn",
-       "These are consequential choices."
-      ]
-     ],
-     "grammar": {
-      "title": "Đảo ngữ giả định trang trọng",
-      "explanation": "Trong văn phong trang trọng, đảo Had/Were/Should lên đầu mệnh đề điều kiện và bỏ if.",
-      "examples": [
-       "Had we known, we would have acted.",
-       "Were the policy to change, the impact would be significant.",
-       "Should you require assistance, contact us."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "___ we known earlier, we would have responded.",
-       "options": [
-        "Had",
-        "Have",
-        "Were"
-       ],
-       "answer": "Had"
-      },
-      {
-       "type": "fill",
-       "prompt": "Should you ___ assistance, contact us. (require)",
-       "answer": "require"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Accountability’ nghĩa là gì?",
-       "options": [
-        "trách nhiệm giải trình",
-        "tình thế khó xử",
-        "sự gia tăng"
-       ],
-       "answer": "trách nhiệm giải trình"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: known / Had / we / acted / would / we / have",
-       "answer": "Had we known we would have acted"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Transparency is an ethical imperative"
-      }
-     ]
-    },
-    {
-     "id": "C2-U2",
-     "title": "Ideas that shape the future",
-     "theme": "Tư tưởng và tương lai",
-     "vocabulary": [
-      [
-       "paradigm",
-       "/ˈpærədaɪm/",
-       "hệ hình",
-       "The discovery shifted the paradigm."
-      ],
-      [
-       "elucidate",
-       "/ɪˈluːsɪdeɪt/",
-       "làm sáng tỏ",
-       "The study elucidates this relationship."
-      ],
-      [
-       "juxtapose",
-       "/ˌdʒʌkstəˈpəʊz/",
-       "đặt cạnh để đối chiếu",
-       "The essay juxtaposes two approaches."
-      ],
-      [
-       "pervasive",
-       "/pəˈveɪsɪv/",
-       "lan rộng, phổ biến",
-       "Digital media is pervasive."
-      ],
-      [
-       "ambiguous",
-       "/æmˈbɪɡjuəs/",
-       "mơ hồ",
-       "The findings remain ambiguous."
-      ],
-      [
-       "synthesize",
-       "/ˈsɪnθəsaɪz/",
-       "tổng hợp",
-       "The paper synthesizes recent research."
-      ],
-      [
-       "inevitably",
-       "/ɪnˈevɪtəbli/",
-       "không thể tránh khỏi",
-       "Innovation inevitably raises questions."
-      ],
-      [
-       "salient",
-       "/ˈseɪliənt/",
-       "nổi bật, quan trọng",
-       "The salient point was overlooked."
-      ],
-      [
-       "intrinsic",
-       "/ɪnˈtrɪnsɪk/",
-       "vốn có",
-       "Curiosity has intrinsic value."
-      ],
-      [
-       "transformative",
-       "/trænsˈfɔːmətɪv/",
-       "mang tính chuyển đổi",
-       "Education can be transformative."
-      ]
-     ],
-     "grammar": {
-      "title": "Nhấn mạnh với cleft sentences",
-      "explanation": "Cấu trúc It is/was ... that và What ... is giúp làm nổi bật thông tin quan trọng trong câu.",
-      "examples": [
-       "It was curiosity that drove the discovery.",
-       "What matters is how we respond.",
-       "It is this assumption that we must examine."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "It was curiosity ___ drove the discovery.",
-       "options": [
-        "that",
-        "what",
-        "who"
-       ],
-       "answer": "that"
-      },
-      {
-       "type": "fill",
-       "prompt": "What ___ is how we respond. (matter)",
-       "answer": "matters"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Salient’ nghĩa gần nhất là gì?",
-       "options": [
-        "nổi bật, quan trọng",
-        "mơ hồ",
-        "vốn có"
-       ],
-       "answer": "nổi bật, quan trọng"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: that / It / assumption / this / examine / is / we / must",
-       "answer": "It is this assumption that we must examine"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Education can be profoundly transformative"
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

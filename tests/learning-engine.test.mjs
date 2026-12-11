@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import 'fake-indexeddb/auto';
+import {scheduleReview} from '../src/utils/fsrs-review.js';
+import {adaptiveNext,recordPractice,mergePractice,practiceSummary,capstoneQuestions,nextRecommendation} from '../src/utils/learning-engine.js';
+import {initialProgress} from '../src/utils/progress.js';
+import {validProgress} from '../src/utils/progress-validation.js';
+import {readDevicePreferences,writeDevicePreference} from '../src/utils/offline-store.js';
+import general from '../src/data/course.json' with {type:'json'};
+import it from '../src/data/it-course.json' with {type:'json'};
+import {gradeLesson} from '../server/lesson-scoring.js';
+test('FSRS preserves legacy schedule until reviewed; serializable card and repeat',()=>{
+ const legacy={interval:10,repetitions:3,due:'2026-12-12',lastReviewed:'2026-12-02'};
+ const now=new Date(2026,11,12,12),first=scheduleReview(legacy,3,now);
+ assert.equal(legacy.due,'2026-12-12');assert.equal(first.repetitions,4);assert.ok(first.fsrsCard.stability>0);
+ const next=scheduleReview(JSON.parse(JSON.stringify(first)),1,new Date(first.fsrsCard.due));
+ assert.ok(next.fsrsCard.lapses>0);assert.ok(next.interval>=1);
+ for(const rating of [2,4])assert.ok(scheduleReview({},rating,now).interval>=1);
+ assert.ok(validProgress({...initialProgress,reviews:{hello:next}}));
+ assert.equal(validProgress({...initialProgress,reviews:{hello:{...next,fsrsCard:{difficulty:999}}}}),false);
+});
+test('adaptive next adjusts difficulty and never repeats IDs',()=>{
+ const pool=['A1','A2','B1','B2','C1','C2'].map((b,i)=>['q',[],0,'',b,i]);
+ assert.equal(adaptiveNext(pool,[],null,false)[4],'B1');
+ assert.equal(adaptiveNext(pool,[2],pool[2],true)[4],'B2');
+ assert.equal(adaptiveNext(pool,[2],pool[2],false)[4],'A2');
+ assert.equal(adaptiveNext(pool,[0,1,2,3,4,5],pool[5],true),null);
+});
+test('practice results merge and correct mistakes without altering verified XP',()=>{
+ const u=general.levels[0].units[0],at='2026-12-11T01:00:00.000Z',later='2026-12-11T02:00:00.000Z';
+ let p=recordPractice(initialProgress,u.id,0,false,at);
+ p=recordPractice(p,u.id,2,true,at);p=recordPractice(p,u.id,3,true,at);p=recordPractice(p,u.id,4,false,at);
+ assert.equal(practiceSummary(p,general.levels).mistakes.length,2);
+ assert.equal(practiceSummary(p,general.levels).skills.listening.total,1);
+ const fixed=recordPractice(p,u.id,0,true,later);
+ assert.equal(practiceSummary(fixed,general.levels).mistakes.length,1);
+ assert.equal(fixed.xp,0);assert.ok(validProgress(fixed));
+ assert.equal(mergePractice(p.practiceResults,fixed.practiceResults)[u.id+':0'].correct,true);
+ assert.equal(mergePractice(p.practiceResults,{...fixed.practiceResults,[u.id+':0']:{correct:true,at,mistakes:0}})[u.id+':0'].correct,false);
+ assert.equal(nextRecommendation(initialProgress,general.levels).unit.id,'A1-U1');
+ assert.equal(nextRecommendation({...initialProgress,completedUnits:[u.id],unitScores:{[u.id]:100}},general.levels).unit.id,'A1-U2');
+ const all={...initialProgress,completedUnits:general.levels[0].units.map(u=>u.id),unitScores:{'A1-U1':100,'A1-U2':70,'A1-U3':90}};
+ assert.equal(nextRecommendation(all,general.levels).unit.id,'A1-U2');
+ assert.equal(capstoneQuestions(general.levels[0]).length,12);
+});
+test('all catalog units grade correctly and preserve five exercise contract',()=>{
+ for(const level of [...general.levels,...it.levels])for(const u of level.units){
+ const result=gradeLesson(u.id,u.exercises.map(e=>e.answer));assert.equal(result.score,100);assert.equal(result.correctCount,5);
+ }
+});
+test('device preferences migrate once and write without legacy storage',async()=>{
+ const old={getItem:k=>({'lingua-theme':'dark','lingua-text-scale':'larger','lingua-install-recorded':'true'})[k]};
+ assert.deepEqual(await readDevicePreferences(old),{theme:'dark',textScale:'larger',installRecorded:true});
+ await writeDevicePreference('theme','light');await writeDevicePreference('textScale','normal');
+ assert.deepEqual(await readDevicePreferences(old),{theme:'light',textScale:'normal',installRecorded:true});
+ await assert.rejects(()=>writeDevicePreference('invalid','x'));
+});

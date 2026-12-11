@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../helpers/coverage-fixture.mjs';
 import {storedProgress} from '../helpers/browser-storage.mjs';
 test('guest learning persists after reload with localStorage unavailable',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Storage disabled','SecurityError');}}));

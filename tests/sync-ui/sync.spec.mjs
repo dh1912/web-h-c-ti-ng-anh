@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../helpers/coverage-fixture.mjs';
 const email='ui-fixture@example.test';
 const initial={xp:0,streak:0,lastStudyDate:null,studyDays:[],studyMinutes:0,dailyMinutes:{},dailyGoal:20,level:'A1',completedUnits:[],unitScores:{},learnedWords:[],reviews:{},placementLevel:null,placementCompleted:false,scores:[],rewardedExercises:{}};
 async function mockApi(page){

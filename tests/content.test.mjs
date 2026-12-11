@@ -11,16 +11,16 @@ test('all text assets are valid UTF-8 and free of common encoding corruption',()
   assert.doesNotMatch(text,/\uFFFD|Ã[\u0080-\u00BF]|Â[\u0080-\u00BF]|á[º»]|Ä[\u0080-\u00BF]|Æ[\u0080-\u00BF]|â[€™œ]/,p);
  }
 });
-test('course catalog integrity: 24 units, 240 vocabulary entries, 120 exercises',()=>{
+test('course catalog integrity: 36 units, 300 vocabulary entries, 180 exercises',()=>{
  const ids=new Set();let vocabulary=0,exercises=0;
  for(const p of ['src/data/course.json','src/data/it-course.json']){
   const c=JSON.parse(readFileSync(p,'utf8'));assert.deepEqual(c.levels.map(l=>l.id),['A1','A2','B1','B2','C1','C2']);
   for(const l of c.levels)for(const u of l.units){
    assert.ok(!ids.has(u.id),u.id);ids.add(u.id);assert.ok(u.title&&u.theme&&u.grammar.title&&u.grammar.explanation);
-   assert.equal(u.vocabulary.length,10);assert.equal(u.exercises.length,5);
+   assert.equal(u.vocabulary.length,u.id.endsWith("-U3")?5:10);assert.equal(u.exercises.length,5);
    for(const w of u.vocabulary){assert.equal(w.length,4);assert.ok(w.every(x=>typeof x==='string'&&x.trim()));vocabulary++;}
    for(const e of u.exercises){assert.ok(['choice','fill','order','listening'].includes(e.type));assert.ok(e.prompt&&e.answer);if(e.type==='choice')assert.ok(e.options.includes(e.answer));exercises++;}
   }
  }
- assert.equal(ids.size,24);assert.equal(vocabulary,240);assert.equal(exercises,120);
+ assert.equal(ids.size,36);assert.equal(vocabulary,300);assert.equal(exercises,180);
 });

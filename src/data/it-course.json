@@ -1,1442 +1,1938 @@
 {
- "levels": [
-  {
-   "id": "A1",
-   "name": "Mới bắt đầu",
-   "color": "#66a88f",
-   "units": [
+  "levels": [
     {
-     "id": "IT-A1-U1",
-     "title": "My computer and me",
-     "theme": "Phần cứng và giới thiệu nghề nghiệp",
-     "vocabulary": [
-      [
-       "computer",
-       "/kəmˈpjuːtə/",
-       "máy tính",
-       "I use a computer at work."
-      ],
-      [
-       "keyboard",
-       "/ˈkiːbɔːd/",
-       "bàn phím",
-       "My keyboard is on the desk."
-      ],
-      [
-       "screen",
-       "/skriːn/",
-       "màn hình",
-       "The screen is bright."
-      ],
-      [
-       "mouse",
-       "/maʊs/",
-       "chuột máy tính",
-       "Move the mouse to the left."
-      ],
-      [
-       "laptop",
-       "/ˈlæptɒp/",
-       "máy tính xách tay",
-       "I carry my laptop to class."
-      ],
-      [
-       "phone",
-       "/fəʊn/",
-       "điện thoại",
-       "I test the app on my phone."
-      ],
-      [
-       "cable",
-       "/ˈkeɪbl/",
-       "dây cáp",
-       "Connect the cable to the laptop."
-      ],
-      [
-       "button",
-       "/ˈbʌtn/",
-       "nút",
-       "Click the blue button."
-      ],
-      [
-       "engineer",
-       "/ˌendʒɪˈnɪə/",
-       "kỹ sư",
-       "I am a software engineer."
-      ],
-      [
-       "team",
-       "/tiːm/",
-       "nhóm",
-       "I work with a small team."
+      "id": "A1",
+      "name": "Mới bắt đầu",
+      "color": "#66a88f",
+      "units": [
+        {
+          "id": "IT-A1-U1",
+          "title": "My computer and me",
+          "theme": "Phần cứng và giới thiệu nghề nghiệp",
+          "vocabulary": [
+            [
+              "computer",
+              "/kəmˈpjuːtə/",
+              "máy tính",
+              "I use a computer at work."
+            ],
+            [
+              "keyboard",
+              "/ˈkiːbɔːd/",
+              "bàn phím",
+              "My keyboard is on the desk."
+            ],
+            [
+              "screen",
+              "/skriːn/",
+              "màn hình",
+              "The screen is bright."
+            ],
+            [
+              "mouse",
+              "/maʊs/",
+              "chuột máy tính",
+              "Move the mouse to the left."
+            ],
+            [
+              "laptop",
+              "/ˈlæptɒp/",
+              "máy tính xách tay",
+              "I carry my laptop to class."
+            ],
+            [
+              "phone",
+              "/fəʊn/",
+              "điện thoại",
+              "I test the app on my phone."
+            ],
+            [
+              "cable",
+              "/ˈkeɪbl/",
+              "dây cáp",
+              "Connect the cable to the laptop."
+            ],
+            [
+              "button",
+              "/ˈbʌtn/",
+              "nút",
+              "Click the blue button."
+            ],
+            [
+              "engineer",
+              "/ˌendʒɪˈnɪə/",
+              "kỹ sư",
+              "I am a software engineer."
+            ],
+            [
+              "team",
+              "/tiːm/",
+              "nhóm",
+              "I work with a small team."
+            ]
+          ],
+          "grammar": {
+            "title": "Giới thiệu công việc với to be",
+            "explanation": "Dùng I am để giới thiệu bản thân và nghề nghiệp: I am a developer. Đừng quên a/an trước danh từ nghề nghiệp số ít.",
+            "examples": [
+              "I am a software developer.",
+              "She is an engineer.",
+              "We are a small team."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I ___ a software engineer.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": "am"
+            },
+            {
+              "type": "fill",
+              "prompt": "She is ___ IT student. (a/an)",
+              "answer": "an"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Keyboard’ nghĩa là gì?",
+              "options": [
+                "bàn phím",
+                "màn hình",
+                "dây cáp"
+              ],
+              "answer": "bàn phím"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: team / a / We / small / are",
+              "answer": "We are a small team"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "I work with a small team"
+            }
+          ]
+        },
+        {
+          "id": "IT-A1-U2",
+          "title": "Accounts and passwords",
+          "theme": "Phần mềm, internet và bảo mật cơ bản",
+          "vocabulary": [
+            [
+              "software",
+              "/ˈsɒftweə/",
+              "phần mềm",
+              "This software is easy to use."
+            ],
+            [
+              "account",
+              "/əˈkaʊnt/",
+              "tài khoản",
+              "I have a work account."
+            ],
+            [
+              "password",
+              "/ˈpɑːswɜːd/",
+              "mật khẩu",
+              "My password is strong."
+            ],
+            [
+              "email",
+              "/ˈiːmeɪl/",
+              "thư điện tử",
+              "I check my email every day."
+            ],
+            [
+              "website",
+              "/ˈwebsaɪt/",
+              "trang web",
+              "The company website is new."
+            ],
+            [
+              "internet",
+              "/ˈɪntənet/",
+              "mạng Internet",
+              "The internet is fast today."
+            ],
+            [
+              "screen",
+              "/skriːn/",
+              "màn hình",
+              "I read the message on the screen."
+            ],
+            [
+              "file",
+              "/faɪl/",
+              "tệp",
+              "Open the file, please."
+            ],
+            [
+              "save",
+              "/seɪv/",
+              "lưu",
+              "Save the file now."
+            ],
+            [
+              "log in",
+              "/lɒɡ ɪn/",
+              "đăng nhập",
+              "I log in to my account."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu mệnh lệnh trong hướng dẫn",
+            "explanation": "Dùng động từ nguyên mẫu để đưa ra chỉ dẫn. Dùng Don't + động từ để nhắc không làm việc gì.",
+            "examples": [
+              "Open the application.",
+              "Save your file.",
+              "Don't share your password."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ your file before closing.",
+              "options": [
+                "Save",
+                "Saves",
+                "Saving"
+              ],
+              "answer": "Save"
+            },
+            {
+              "type": "fill",
+              "prompt": "Don't ___ your password. (share)",
+              "answer": "share"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Log in’ nghĩa là gì?",
+              "options": [
+                "đăng nhập",
+                "lưu lại",
+                "đăng xuất"
+              ],
+              "answer": "đăng nhập"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: password / share / Don't / your",
+              "answer": "Don't share your password"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Open the application and log in"
+            }
+          ]
+        },
+        {
+          "id": "IT-A1-U3",
+          "title": "Files and folders",
+          "theme": "Tệp và thư mục",
+          "vocabulary": [
+            [
+              "folder",
+              "/ˈfəʊldə/",
+              "thư mục",
+              "Create a new folder."
+            ],
+            [
+              "document",
+              "/ˈdɒkjumənt/",
+              "tài liệu",
+              "Open the document."
+            ],
+            [
+              "rename",
+              "/ˌriːˈneɪm/",
+              "đổi tên",
+              "Rename the file."
+            ],
+            [
+              "copy",
+              "/ˈkɒpi/",
+              "sao chép",
+              "Copy the text."
+            ],
+            [
+              "delete",
+              "/dɪˈliːt/",
+              "xóa",
+              "Do not delete the file."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu mệnh lệnh",
+            "explanation": "Dùng động từ nguyên mẫu để mô tả thao tác trên máy tính.",
+            "examples": [
+              "Create a new folder.",
+              "Open the document."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ a new folder.",
+              "options": [
+                "Create",
+                "Creates",
+                "Creating"
+              ],
+              "answer": "Create"
+            },
+            {
+              "type": "fill",
+              "prompt": "Do not ___ the file. (delete)",
+              "answer": "delete"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “folder” là gì?",
+              "options": [
+                "tài liệu",
+                "thư mục",
+                "đổi tên"
+              ],
+              "answer": "thư mục"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: a / new / folder / Create",
+              "answer": "Create a new folder"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Open the document"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Giới thiệu công việc với to be",
-      "explanation": "Dùng I am để giới thiệu bản thân và nghề nghiệp: I am a developer. Đừng quên a/an trước danh từ nghề nghiệp số ít.",
-      "examples": [
-       "I am a software developer.",
-       "She is an engineer.",
-       "We are a small team."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "I ___ a software engineer.",
-       "options": [
-        "am",
-        "is",
-        "are"
-       ],
-       "answer": "am"
-      },
-      {
-       "type": "fill",
-       "prompt": "She is ___ IT student. (a/an)",
-       "answer": "an"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Keyboard’ nghĩa là gì?",
-       "options": [
-        "bàn phím",
-        "màn hình",
-        "dây cáp"
-       ],
-       "answer": "bàn phím"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: team / a / We / small / are",
-       "answer": "We are a small team"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "I work with a small team"
-      }
-     ]
     },
     {
-     "id": "IT-A1-U2",
-     "title": "Accounts and passwords",
-     "theme": "Phần mềm, internet và bảo mật cơ bản",
-     "vocabulary": [
-      [
-       "software",
-       "/ˈsɒftweə/",
-       "phần mềm",
-       "This software is easy to use."
-      ],
-      [
-       "account",
-       "/əˈkaʊnt/",
-       "tài khoản",
-       "I have a work account."
-      ],
-      [
-       "password",
-       "/ˈpɑːswɜːd/",
-       "mật khẩu",
-       "My password is strong."
-      ],
-      [
-       "email",
-       "/ˈiːmeɪl/",
-       "thư điện tử",
-       "I check my email every day."
-      ],
-      [
-       "website",
-       "/ˈwebsaɪt/",
-       "trang web",
-       "The company website is new."
-      ],
-      [
-       "internet",
-       "/ˈɪntənet/",
-       "mạng Internet",
-       "The internet is fast today."
-      ],
-      [
-       "screen",
-       "/skriːn/",
-       "màn hình",
-       "I read the message on the screen."
-      ],
-      [
-       "file",
-       "/faɪl/",
-       "tệp",
-       "Open the file, please."
-      ],
-      [
-       "save",
-       "/seɪv/",
-       "lưu",
-       "Save the file now."
-      ],
-      [
-       "log in",
-       "/lɒɡ ɪn/",
-       "đăng nhập",
-       "I log in to my account."
+      "id": "A2",
+      "name": "Sơ cấp",
+      "color": "#e8a75a",
+      "units": [
+        {
+          "id": "IT-A2-U1",
+          "title": "Apps, files and the web",
+          "theme": "Ứng dụng và tệp tin",
+          "vocabulary": [
+            [
+              "application",
+              "/ˌæplɪˈkeɪʃn/",
+              "ứng dụng",
+              "This application runs on Android."
+            ],
+            [
+              "browser",
+              "/ˈbraʊzə/",
+              "trình duyệt",
+              "Open the page in your browser."
+            ],
+            [
+              "download",
+              "/ˌdaʊnˈləʊd/",
+              "tải xuống",
+              "Download the latest application."
+            ],
+            [
+              "upload",
+              "/ˌʌpˈləʊd/",
+              "tải lên",
+              "Upload your file here."
+            ],
+            [
+              "folder",
+              "/ˈfəʊldə/",
+              "thư mục",
+              "Put the image in this folder."
+            ],
+            [
+              "update",
+              "/ˈʌpdeɪt/",
+              "cập nhật",
+              "Update the app every month."
+            ],
+            [
+              "button",
+              "/ˈbʌtn/",
+              "nút",
+              "Click the submit button."
+            ],
+            [
+              "page",
+              "/peɪdʒ/",
+              "trang",
+              "This page loads quickly."
+            ],
+            [
+              "search",
+              "/sɜːtʃ/",
+              "tìm kiếm",
+              "Search for the documentation online."
+            ],
+            [
+              "version",
+              "/ˈvɜːʃn/",
+              "phiên bản",
+              "I use the latest version."
+            ]
+          ],
+          "grammar": {
+            "title": "Can, can't và chỉ dẫn đơn giản",
+            "explanation": "Dùng can/can't + động từ nguyên mẫu để mô tả chức năng hoặc khả năng. Don't + động từ để đưa ra chỉ dẫn phủ định.",
+            "examples": [
+              "You can upload a file.",
+              "The app can't open this image.",
+              "Don't close the page."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "You ___ upload a document here.",
+              "options": [
+                "can",
+                "are",
+                "does"
+              ],
+              "answer": "can"
+            },
+            {
+              "type": "fill",
+              "prompt": "The app can't ___ this file. (open)",
+              "answer": "open"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Download’ nghĩa là gì?",
+              "options": [
+                "tải xuống",
+                "tải lên",
+                "tìm kiếm"
+              ],
+              "answer": "tải xuống"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: latest / Download / version / the",
+              "answer": "Download the latest version"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "This application runs in your browser"
+            }
+          ]
+        },
+        {
+          "id": "IT-A2-U2",
+          "title": "Working with a tech team",
+          "theme": "Giới thiệu công việc và giao tiếp nhóm",
+          "vocabulary": [
+            [
+              "developer",
+              "/dɪˈveləpə/",
+              "lập trình viên",
+              "I am a junior developer."
+            ],
+            [
+              "designer",
+              "/dɪˈzaɪnə/",
+              "nhà thiết kế",
+              "The designer works with our team."
+            ],
+            [
+              "project",
+              "/ˈprɒdʒekt/",
+              "dự án",
+              "Our project starts in June."
+            ],
+            [
+              "meeting",
+              "/ˈmiːtɪŋ/",
+              "cuộc họp",
+              "We have a meeting on Monday."
+            ],
+            [
+              "task",
+              "/tɑːsk/",
+              "nhiệm vụ",
+              "My task is to test the form."
+            ],
+            [
+              "help",
+              "/help/",
+              "giúp đỡ",
+              "Can you help me with this task?"
+            ],
+            [
+              "start",
+              "/stɑːt/",
+              "bắt đầu",
+              "The project starts today."
+            ],
+            [
+              "finish",
+              "/ˈfɪnɪʃ/",
+              "hoàn thành",
+              "We finish the meeting at noon."
+            ],
+            [
+              "together",
+              "/təˈɡeðə/",
+              "cùng nhau",
+              "We work together on the app."
+            ],
+            [
+              "question",
+              "/ˈkwestʃən/",
+              "câu hỏi",
+              "I have a question about the project."
+            ]
+          ],
+          "grammar": {
+            "title": "Can / could để nhờ giúp đỡ",
+            "explanation": "Dùng Can you…? cho lời nhờ thân thiện; Could you…? lịch sự hơn trong email và trao đổi công việc.",
+            "examples": [
+              "Can you help me with this task?",
+              "Could you check the latest version?",
+              "Could we discuss the project?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ you help me with this task?",
+              "options": [
+                "Can",
+                "Are",
+                "Do"
+              ],
+              "answer": "Can"
+            },
+            {
+              "type": "fill",
+              "prompt": "Could you ___ the new version? (check)",
+              "answer": "check"
+            },
+            {
+              "type": "choice",
+              "prompt": "‘Meeting’ nghĩa là gì?",
+              "options": [
+                "cuộc họp",
+                "dự án",
+                "câu hỏi"
+              ],
+              "answer": "cuộc họp"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: Can / you / help / me / with / this / task",
+              "answer": "Can you help me with this task"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "We work together on the project"
+            }
+          ]
+        },
+        {
+          "id": "IT-A2-U3",
+          "title": "Reporting a bug",
+          "theme": "Báo cáo lỗi phần mềm",
+          "vocabulary": [
+            [
+              "bug",
+              "/bʌɡ/",
+              "lỗi phần mềm",
+              "I found a bug."
+            ],
+            [
+              "crash",
+              "/kræʃ/",
+              "bị sập",
+              "The app may crash."
+            ],
+            [
+              "reproduce",
+              "/ˌriːprəˈdjuːs/",
+              "tái hiện",
+              "Can you reproduce the bug?"
+            ],
+            [
+              "expected",
+              "/ɪkˈspektɪd/",
+              "mong đợi",
+              "Describe the expected result."
+            ],
+            [
+              "actual",
+              "/ˈæktʃuəl/",
+              "thực tế",
+              "Describe the actual result."
+            ]
+          ],
+          "grammar": {
+            "title": "Past simple cho lỗi đã xảy ra",
+            "explanation": "Dùng quá khứ đơn để nêu các bước tái hiện đã thực hiện.",
+            "examples": [
+              "I clicked Save and the app crashed.",
+              "The error appeared after login."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I clicked Save and the app ___.",
+              "options": [
+                "crashed",
+                "crash",
+                "crashing"
+              ],
+              "answer": "crashed"
+            },
+            {
+              "type": "fill",
+              "prompt": "The error ___ (appear) yesterday.",
+              "answer": "appeared"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “bug” là gì?",
+              "options": [
+                "bị sập",
+                "lỗi phần mềm",
+                "tái hiện"
+              ],
+              "answer": "lỗi phần mềm"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: clicked / Save / and / the / app / crashed / I",
+              "answer": "I clicked Save and the app crashed"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Describe the expected result"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Câu mệnh lệnh trong hướng dẫn",
-      "explanation": "Dùng động từ nguyên mẫu để đưa ra chỉ dẫn. Dùng Don't + động từ để nhắc không làm việc gì.",
-      "examples": [
-       "Open the application.",
-       "Save your file.",
-       "Don't share your password."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "___ your file before closing.",
-       "options": [
-        "Save",
-        "Saves",
-        "Saving"
-       ],
-       "answer": "Save"
-      },
-      {
-       "type": "fill",
-       "prompt": "Don't ___ your password. (share)",
-       "answer": "share"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Log in’ nghĩa là gì?",
-       "options": [
-        "đăng nhập",
-        "lưu lại",
-        "đăng xuất"
-       ],
-       "answer": "đăng nhập"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: password / share / Don't / your",
-       "answer": "Don't share your password"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Open the application and log in"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "A2",
-   "name": "Sơ cấp",
-   "color": "#e8a75a",
-   "units": [
-    {
-     "id": "IT-A2-U1",
-     "title": "Apps, files and the web",
-     "theme": "Ứng dụng và tệp tin",
-     "vocabulary": [
-      [
-       "application",
-       "/ˌæplɪˈkeɪʃn/",
-       "ứng dụng",
-       "This application runs on Android."
-      ],
-      [
-       "browser",
-       "/ˈbraʊzə/",
-       "trình duyệt",
-       "Open the page in your browser."
-      ],
-      [
-       "download",
-       "/ˌdaʊnˈləʊd/",
-       "tải xuống",
-       "Download the latest application."
-      ],
-      [
-       "upload",
-       "/ˌʌpˈləʊd/",
-       "tải lên",
-       "Upload your file here."
-      ],
-      [
-       "folder",
-       "/ˈfəʊldə/",
-       "thư mục",
-       "Put the image in this folder."
-      ],
-      [
-       "update",
-       "/ˈʌpdeɪt/",
-       "cập nhật",
-       "Update the app every month."
-      ],
-      [
-       "button",
-       "/ˈbʌtn/",
-       "nút",
-       "Click the submit button."
-      ],
-      [
-       "page",
-       "/peɪdʒ/",
-       "trang",
-       "This page loads quickly."
-      ],
-      [
-       "search",
-       "/sɜːtʃ/",
-       "tìm kiếm",
-       "Search for the documentation online."
-      ],
-      [
-       "version",
-       "/ˈvɜːʃn/",
-       "phiên bản",
-       "I use the latest version."
-      ]
-     ],
-     "grammar": {
-      "title": "Can, can't và chỉ dẫn đơn giản",
-      "explanation": "Dùng can/can't + động từ nguyên mẫu để mô tả chức năng hoặc khả năng. Don't + động từ để đưa ra chỉ dẫn phủ định.",
-      "examples": [
-       "You can upload a file.",
-       "The app can't open this image.",
-       "Don't close the page."
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "You ___ upload a document here.",
-       "options": [
-        "can",
-        "are",
-        "does"
-       ],
-       "answer": "can"
-      },
-      {
-       "type": "fill",
-       "prompt": "The app can't ___ this file. (open)",
-       "answer": "open"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Download’ nghĩa là gì?",
-       "options": [
-        "tải xuống",
-        "tải lên",
-        "tìm kiếm"
-       ],
-       "answer": "tải xuống"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: latest / Download / version / the",
-       "answer": "Download the latest version"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "This application runs in your browser"
-      }
-     ]
     },
     {
-     "id": "IT-A2-U2",
-     "title": "Working with a tech team",
-     "theme": "Giới thiệu công việc và giao tiếp nhóm",
-     "vocabulary": [
-      [
-       "developer",
-       "/dɪˈveləpə/",
-       "lập trình viên",
-       "I am a junior developer."
-      ],
-      [
-       "designer",
-       "/dɪˈzaɪnə/",
-       "nhà thiết kế",
-       "The designer works with our team."
-      ],
-      [
-       "project",
-       "/ˈprɒdʒekt/",
-       "dự án",
-       "Our project starts in June."
-      ],
-      [
-       "meeting",
-       "/ˈmiːtɪŋ/",
-       "cuộc họp",
-       "We have a meeting on Monday."
-      ],
-      [
-       "task",
-       "/tɑːsk/",
-       "nhiệm vụ",
-       "My task is to test the form."
-      ],
-      [
-       "help",
-       "/help/",
-       "giúp đỡ",
-       "Can you help me with this task?"
-      ],
-      [
-       "start",
-       "/stɑːt/",
-       "bắt đầu",
-       "The project starts today."
-      ],
-      [
-       "finish",
-       "/ˈfɪnɪʃ/",
-       "hoàn thành",
-       "We finish the meeting at noon."
-      ],
-      [
-       "together",
-       "/təˈɡeðə/",
-       "cùng nhau",
-       "We work together on the app."
-      ],
-      [
-       "question",
-       "/ˈkwestʃən/",
-       "câu hỏi",
-       "I have a question about the project."
+      "id": "B1",
+      "name": "Trung cấp",
+      "color": "#7886d9",
+      "units": [
+        {
+          "id": "IT-B1-U1",
+          "title": "Debugging and observability",
+          "theme": "Phân tích lỗi, log và tìm nguyên nhân gốc",
+          "vocabulary": [
+            [
+              "stack trace",
+              "/stæk treɪs/",
+              "dấu vết ngăn xếp lời gọi khi xảy ra lỗi",
+              "The stack trace points to an unhandled exception."
+            ],
+            [
+              "breakpoint",
+              "/ˈbreɪkpɔɪnt/",
+              "điểm dừng khi gỡ lỗi",
+              "Set a breakpoint before the parser mutates the input."
+            ],
+            [
+              "log level",
+              "/lɒɡ ˈlevl/",
+              "mức ghi log",
+              "Increase the log level while reproducing the timeout."
+            ],
+            [
+              "exception",
+              "/ɪkˈsepʃn/",
+              "ngoại lệ khi chạy chương trình",
+              "The exception is swallowed instead of being propagated."
+            ],
+            [
+              "null pointer",
+              "/nʌl ˈpɔɪntə/",
+              "con trỏ null",
+              "A null pointer occurs when the optional profile is accessed."
+            ],
+            [
+              "reproduce",
+              "/ˌriːprəˈdjuːs/",
+              "tái hiện lỗi",
+              "We cannot reproduce the issue outside production."
+            ],
+            [
+              "root cause",
+              "/ruːt kɔːz/",
+              "nguyên nhân gốc",
+              "The postmortem distinguishes the root cause from the symptom."
+            ],
+            [
+              "hotfix",
+              "/ˈhɒtfɪks/",
+              "bản sửa khẩn cấp",
+              "We deployed a hotfix while the permanent fix was reviewed."
+            ],
+            [
+              "monitoring",
+              "/ˈmɒnɪtərɪŋ/",
+              "giám sát",
+              "Monitoring detected a gradual increase in failed requests."
+            ],
+            [
+              "regression",
+              "/rɪˈɡreʃn/",
+              "lỗi phát sinh sau thay đổi",
+              "The regression appeared after the parser refactor."
+            ]
+          ],
+          "grammar": {
+            "title": "Điều kiện, nguyên nhân và báo cáo lỗi",
+            "explanation": "Dùng if/unless để mô tả điều kiện tái hiện; past perfect để phân biệt nguyên nhân xảy ra trước; passive reporting để viết bug report khách quan.",
+            "examples": [
+              "If the cache had expired, the request would have reached the database.",
+              "The failure was traced to an unhandled exception.",
+              "Unless we increase the log level, the root cause may remain unclear."
+            ]
+          },
+          "reading": {
+            "title": "Incident excerpt",
+            "code": "Symptom: p95 latency increased after the release.\nEvidence: The trace shows repeated cache misses.\nRoot cause: A cache key changed during refactoring.\nAction: Add a regression test and restore the previous key format.",
+            "explanation": "P95 latency là ngưỡng độ trễ mà khoảng 95% yêu cầu có độ trễ không vượt quá; cache miss là lần truy cập không tìm thấy dữ liệu."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The stack trace ___ the failure to the parser.",
+              "options": [
+                "traces",
+                "is tracing",
+                "has trace"
+              ],
+              "answer": "traces"
+            },
+            {
+              "type": "fill",
+              "prompt": "If the issue cannot be ___, collect production logs. (reproduce)",
+              "answer": "reproduced"
+            },
+            {
+              "type": "choice",
+              "prompt": "Which action helps find the root cause?",
+              "options": [
+                "Ignore the symptom",
+                "Inspect correlated traces and logs",
+                "Delete the failing test"
+              ],
+              "answer": "Inspect correlated traces and logs"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: The / failure / was / traced / to / a / cache / miss",
+              "answer": "The failure was traced to a cache miss"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The stack trace points to an unhandled exception"
+            }
+          ]
+        },
+        {
+          "id": "IT-B1-U2",
+          "title": "Git workflows and CI pipelines",
+          "theme": "Quy trình Git, kiểm thử tự động và phát hành",
+          "vocabulary": [
+            [
+              "branch protection",
+              "/brɑːntʃ prəˈtekʃn/",
+              "bảo vệ nhánh",
+              "Branch protection requires an approved review."
+            ],
+            [
+              "rebase",
+              "/ˌriːˈbeɪs/",
+              "đặt lại nhánh trên nền mới",
+              "Rebase the feature branch before the final review."
+            ],
+            [
+              "cherry-pick",
+              "/ˈtʃeri pɪk/",
+              "chọn áp dụng một commit",
+              "We cherry-picked the security fix into maintenance."
+            ],
+            [
+              "pipeline",
+              "/ˈpaɪplaɪn/",
+              "chuỗi bước CI/CD",
+              "The pipeline blocks deployment if tests fail."
+            ],
+            [
+              "artifact",
+              "/ˈɑːtɪfækt/",
+              "sản phẩm đầu ra build",
+              "The signed artifact is uploaded to the registry."
+            ],
+            [
+              "linting",
+              "/ˈlɪntɪŋ/",
+              "kiểm tra quy tắc mã",
+              "Linting catches unreachable branches."
+            ],
+            [
+              "coverage",
+              "/ˈkʌvərɪdʒ/",
+              "độ bao phủ kiểm thử",
+              "Coverage misses the new error path."
+            ],
+            [
+              "flaky test",
+              "/ˈfleɪki test/",
+              "ca kiểm thử không ổn định",
+              "A flaky test should be investigated, not retried forever."
+            ],
+            [
+              "rollback",
+              "/ˈrəʊlbæk/",
+              "hoàn tác phát hành",
+              "The deployment was rolled back after the health check failed."
+            ],
+            [
+              "release candidate",
+              "/rɪˈliːs ˌkændɪdət/",
+              "bản ứng viên phát hành",
+              "The release candidate passed the integration suite."
+            ]
+          ],
+          "grammar": {
+            "title": "Bị động và modal trong quy trình phát hành",
+            "explanation": "Dùng passive voice để mô tả pipeline; should/must/may để diễn đạt policy, mức bắt buộc và rủi ro trong quy trình release.",
+            "examples": [
+              "The artifact must be signed before it is deployed.",
+              "The feature branch should be rebased before review.",
+              "The deployment may be rolled back if the health check fails."
+            ]
+          },
+          "reading": {
+            "title": "CI policy",
+            "code": "Pull request opened\n  -> lint and type-check\n  -> unit and integration tests\n  -> build signed artifact\n  -> deploy to staging\n  -> require health checks before production",
+            "explanation": "Health check là kiểm tra trạng thái ứng dụng trước khi nhận lưu lượng truy cập."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The release artifact must be ___ before deployment.",
+              "options": [
+                "signed",
+                "signing",
+                "sign"
+              ],
+              "answer": "signed"
+            },
+            {
+              "type": "fill",
+              "prompt": "The feature branch should be ___. (rebase)",
+              "answer": "rebased"
+            },
+            {
+              "type": "choice",
+              "prompt": "What is a flaky test?",
+              "options": [
+                "A test that always passes",
+                "A test with inconsistent results",
+                "A formatting-only test"
+              ],
+              "answer": "A test with inconsistent results"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: The / pipeline / blocks / deployment / if / tests / fail",
+              "answer": "The pipeline blocks deployment if tests fail",
+              "acceptedAnswers": [
+                "If tests fail the pipeline blocks deployment",
+                "If tests fail, the pipeline blocks deployment"
+              ]
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The signed artifact is deployed to staging"
+            }
+          ]
+        },
+        {
+          "id": "IT-B1-U3",
+          "title": "Working with Git",
+          "theme": "Làm việc với Git",
+          "vocabulary": [
+            [
+              "branch",
+              "/brɑːntʃ/",
+              "nhánh",
+              "Create a feature branch."
+            ],
+            [
+              "commit",
+              "/kəˈmɪt/",
+              "lần ghi thay đổi",
+              "Write a clear commit message."
+            ],
+            [
+              "merge",
+              "/mɜːdʒ/",
+              "hợp nhất",
+              "Merge the approved branch."
+            ],
+            [
+              "conflict",
+              "/ˈkɒnflɪkt/",
+              "xung đột",
+              "Resolve the conflict."
+            ],
+            [
+              "repository",
+              "/rɪˈpɒzɪtəri/",
+              "kho mã nguồn",
+              "Clone the repository."
+            ]
+          ],
+          "grammar": {
+            "title": "Present perfect báo cáo tiến độ",
+            "explanation": "Dùng have/has + past participle để báo cáo công việc đã hoàn thành liên quan hiện tại.",
+            "examples": [
+              "I have pushed the changes.",
+              "She has reviewed the pull request."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I have ___ the changes.",
+              "options": [
+                "pushed",
+                "push",
+                "pushing"
+              ],
+              "answer": "pushed"
+            },
+            {
+              "type": "fill",
+              "prompt": "She has ___ (review) the pull request.",
+              "answer": "reviewed"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “branch” là gì?",
+              "options": [
+                "lần ghi thay đổi",
+                "nhánh",
+                "hợp nhất"
+              ],
+              "answer": "nhánh"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: have / pushed / the / changes / I",
+              "answer": "I have pushed the changes"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Resolve the conflict"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Can / could để nhờ giúp đỡ",
-      "explanation": "Dùng Can you…? cho lời nhờ thân thiện; Could you…? lịch sự hơn trong email và trao đổi công việc.",
-      "examples": [
-       "Can you help me with this task?",
-       "Could you check the latest version?",
-       "Could we discuss the project?"
-      ]
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "___ you help me with this task?",
-       "options": [
-        "Can",
-        "Are",
-        "Do"
-       ],
-       "answer": "Can"
-      },
-      {
-       "type": "fill",
-       "prompt": "Could you ___ the new version? (check)",
-       "answer": "check"
-      },
-      {
-       "type": "choice",
-       "prompt": "‘Meeting’ nghĩa là gì?",
-       "options": [
-        "cuộc họp",
-        "dự án",
-        "câu hỏi"
-       ],
-       "answer": "cuộc họp"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: Can / you / help / me / with / this / task",
-       "answer": "Can you help me with this task"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "We work together on the project"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "B1",
-   "name": "Trung cấp",
-   "color": "#7886d9",
-   "units": [
-    {
-     "id": "IT-B1-U1",
-     "title": "Debugging and observability",
-     "theme": "Phân tích lỗi, log và tìm nguyên nhân gốc",
-     "vocabulary": [
-      [
-       "stack trace",
-       "/stæk treɪs/",
-       "dấu vết ngăn xếp lời gọi khi xảy ra lỗi",
-       "The stack trace points to an unhandled exception."
-      ],
-      [
-       "breakpoint",
-       "/ˈbreɪkpɔɪnt/",
-       "điểm dừng khi gỡ lỗi",
-       "Set a breakpoint before the parser mutates the input."
-      ],
-      [
-       "log level",
-       "/lɒɡ ˈlevl/",
-       "mức ghi log",
-       "Increase the log level while reproducing the timeout."
-      ],
-      [
-       "exception",
-       "/ɪkˈsepʃn/",
-       "ngoại lệ khi chạy chương trình",
-       "The exception is swallowed instead of being propagated."
-      ],
-      [
-       "null pointer",
-       "/nʌl ˈpɔɪntə/",
-       "con trỏ null",
-       "A null pointer occurs when the optional profile is accessed."
-      ],
-      [
-       "reproduce",
-       "/ˌriːprəˈdjuːs/",
-       "tái hiện lỗi",
-       "We cannot reproduce the issue outside production."
-      ],
-      [
-       "root cause",
-       "/ruːt kɔːz/",
-       "nguyên nhân gốc",
-       "The postmortem distinguishes the root cause from the symptom."
-      ],
-      [
-       "hotfix",
-       "/ˈhɒtfɪks/",
-       "bản sửa khẩn cấp",
-       "We deployed a hotfix while the permanent fix was reviewed."
-      ],
-      [
-       "monitoring",
-       "/ˈmɒnɪtərɪŋ/",
-       "giám sát",
-       "Monitoring detected a gradual increase in failed requests."
-      ],
-      [
-       "regression",
-       "/rɪˈɡreʃn/",
-       "lỗi phát sinh sau thay đổi",
-       "The regression appeared after the parser refactor."
-      ]
-     ],
-     "grammar": {
-      "title": "Điều kiện, nguyên nhân và báo cáo lỗi",
-      "explanation": "Dùng if/unless để mô tả điều kiện tái hiện; past perfect để phân biệt nguyên nhân xảy ra trước; passive reporting để viết bug report khách quan.",
-      "examples": [
-       "If the cache had expired, the request would have reached the database.",
-       "The failure was traced to an unhandled exception.",
-       "Unless we increase the log level, the root cause may remain unclear."
-      ]
-     },
-     "reading": {
-      "title": "Incident excerpt",
-      "code": "Symptom: p95 latency increased after the release.\nEvidence: The trace shows repeated cache misses.\nRoot cause: A cache key changed during refactoring.\nAction: Add a regression test and restore the previous key format.",
-      "explanation": "P95 latency là ngưỡng độ trễ mà khoảng 95% yêu cầu có độ trễ không vượt quá; cache miss là lần truy cập không tìm thấy dữ liệu."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "The stack trace ___ the failure to the parser.",
-       "options": [
-        "traces",
-        "is tracing",
-        "has trace"
-       ],
-       "answer": "traces"
-      },
-      {
-       "type": "fill",
-       "prompt": "If the issue cannot be ___, collect production logs. (reproduce)",
-       "answer": "reproduced"
-      },
-      {
-       "type": "choice",
-       "prompt": "Which action helps find the root cause?",
-       "options": [
-        "Ignore the symptom",
-        "Inspect correlated traces and logs",
-        "Delete the failing test"
-       ],
-       "answer": "Inspect correlated traces and logs"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: The / failure / was / traced / to / a / cache / miss",
-       "answer": "The failure was traced to a cache miss"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The stack trace points to an unhandled exception"
-      }
-     ]
     },
     {
-     "id": "IT-B1-U2",
-     "title": "Git workflows and CI pipelines",
-     "theme": "Quy trình Git, kiểm thử tự động và phát hành",
-     "vocabulary": [
-      [
-       "branch protection",
-       "/brɑːntʃ prəˈtekʃn/",
-       "bảo vệ nhánh",
-       "Branch protection requires an approved review."
-      ],
-      [
-       "rebase",
-       "/ˌriːˈbeɪs/",
-       "đặt lại nhánh trên nền mới",
-       "Rebase the feature branch before the final review."
-      ],
-      [
-       "cherry-pick",
-       "/ˈtʃeri pɪk/",
-       "chọn áp dụng một commit",
-       "We cherry-picked the security fix into maintenance."
-      ],
-      [
-       "pipeline",
-       "/ˈpaɪplaɪn/",
-       "chuỗi bước CI/CD",
-       "The pipeline blocks deployment if tests fail."
-      ],
-      [
-       "artifact",
-       "/ˈɑːtɪfækt/",
-       "sản phẩm đầu ra build",
-       "The signed artifact is uploaded to the registry."
-      ],
-      [
-       "linting",
-       "/ˈlɪntɪŋ/",
-       "kiểm tra quy tắc mã",
-       "Linting catches unreachable branches."
-      ],
-      [
-       "coverage",
-       "/ˈkʌvərɪdʒ/",
-       "độ bao phủ kiểm thử",
-       "Coverage misses the new error path."
-      ],
-      [
-       "flaky test",
-       "/ˈfleɪki test/",
-       "ca kiểm thử không ổn định",
-       "A flaky test should be investigated, not retried forever."
-      ],
-      [
-       "rollback",
-       "/ˈrəʊlbæk/",
-       "hoàn tác phát hành",
-       "The deployment was rolled back after the health check failed."
-      ],
-      [
-       "release candidate",
-       "/rɪˈliːs ˌkændɪdət/",
-       "bản ứng viên phát hành",
-       "The release candidate passed the integration suite."
+      "id": "B2",
+      "name": "Trung cao cấp",
+      "color": "#d87986",
+      "units": [
+        {
+          "id": "IT-B2-U1",
+          "title": "Architecture and scalability",
+          "theme": "Kiến trúc có khả năng mở rộng và chịu lỗi",
+          "vocabulary": [
+            [
+              "idempotency key",
+              "/ˌɪdəmˈpəʊtənsi kiː/",
+              "khóa chống xử lý lặp",
+              "The idempotency key prevents a retried payment from being charged twice."
+            ],
+            [
+              "tail latency",
+              "/teɪl ˈleɪtənsi/",
+              "độ trễ ở phần đuôi phân phối",
+              "The redesign reduced tail latency at the ninety-ninth percentile."
+            ],
+            [
+              "throughput",
+              "/ˈθruːpʊt/",
+              "lưu lượng xử lý",
+              "The benchmark measures throughput under sustained concurrent load."
+            ],
+            [
+              "circuit breaker",
+              "/ˈsɜːkɪt ˌbreɪkə/",
+              "cơ chế ngắt mạch",
+              "The circuit breaker isolates an unhealthy dependency."
+            ],
+            [
+              "load shedding",
+              "/ləʊd ˈʃedɪŋ/",
+              "loại bỏ tải có chủ đích",
+              "Load shedding protects critical traffic during a spike."
+            ],
+            [
+              "eventual consistency",
+              "/ɪˈventʃuəl kənˈsɪstənsi/",
+              "nhất quán sau cùng",
+              "Eventual consistency is acceptable for the activity feed."
+            ],
+            [
+              "horizontal scaling",
+              "/ˌhɒrɪˈzɒntl ˈskeɪlɪŋ/",
+              "mở rộng theo chiều ngang",
+              "Horizontal scaling adds instances instead of enlarging one machine."
+            ],
+            [
+              "fault tolerance",
+              "/fɔːlt ˈtɒlərəns/",
+              "khả năng chịu lỗi",
+              "Fault tolerance requires the service to degrade gracefully."
+            ],
+            [
+              "cache invalidation",
+              "/kæʃ ɪnˌvælɪˈdeɪʃn/",
+              "vô hiệu hóa bộ nhớ đệm",
+              "Cache invalidation runs when the underlying record changes."
+            ],
+            [
+              "backpressure",
+              "/ˈbækˌpreʃə/",
+              "cơ chế phản áp",
+              "Backpressure prevents a fast producer from overwhelming the consumer."
+            ]
+          ],
+          "grammar": {
+            "title": "Hedging và diễn đạt trade-off trong design review",
+            "explanation": "Dùng although/whereas để đối chiếu trade-off; may/can be expected to để tránh khẳng định tuyệt đối; participle clauses giúp viết design note cô đọng.",
+            "examples": [
+              "Although horizontal scaling improves throughput, it increases coordination cost.",
+              "The cache may be expected to reduce tail latency.",
+              "Having detected overload, the gateway begins shedding non-critical traffic."
+            ]
+          },
+          "reading": {
+            "title": "Scalability decision record",
+            "code": "Decision: Introduce a circuit breaker around the recommendation service.\nRationale: Isolate failures and protect the checkout path.\nTrade-off: Recommendations may be stale during an outage.\nFallback: Return a cached response when the dependency is unavailable.",
+            "explanation": "Fallback là phương án dự phòng; stale response là phản hồi cũ nhưng vẫn có thể sử dụng."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Which property prevents a retried payment from producing a duplicate charge?",
+              "options": [
+                "Idempotency",
+                "Throughput",
+                "Backpressure"
+              ],
+              "answer": "Idempotency"
+            },
+            {
+              "type": "fill",
+              "prompt": "Although the service is read-heavy, it may need horizontal ___. (scale)",
+              "answer": "scaling"
+            },
+            {
+              "type": "choice",
+              "prompt": "What is the main purpose of a circuit breaker?",
+              "options": [
+                "Compress responses",
+                "Stop calls to an unhealthy dependency",
+                "Increase storage"
+              ],
+              "answer": "Stop calls to an unhealthy dependency"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: Load / shedding / protects / critical / traffic / during / overload",
+              "answer": "Load shedding protects critical traffic during overload"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The circuit breaker isolates failures from the checkout path"
+            }
+          ]
+        },
+        {
+          "id": "IT-B2-U2",
+          "title": "API security and reliability",
+          "theme": "Bảo mật API, retry và cam kết độ tin cậy",
+          "vocabulary": [
+            [
+              "OAuth scope",
+              "/ˈəʊɔːθ skəʊp/",
+              "phạm vi quyền OAuth",
+              "The token should request only the scopes it needs."
+            ],
+            [
+              "rate limiting",
+              "/reɪt ˈlɪmɪtɪŋ/",
+              "giới hạn tần suất",
+              "Rate limiting reduces abuse but must allow legitimate bursts."
+            ],
+            [
+              "nonce",
+              "/nɒns/",
+              "giá trị dùng một lần",
+              "The server rejects a request if its nonce has been used."
+            ],
+            [
+              "request signature",
+              "/rɪˈkwest ˈsɪɡnətʃə/",
+              "chữ ký yêu cầu",
+              "The request signature protects the payload from tampering."
+            ],
+            [
+              "replay attack",
+              "/ˈriːpleɪ əˌtæk/",
+              "tấn công phát lại",
+              "A nonce and timestamp mitigate a replay attack."
+            ],
+            [
+              "schema validation",
+              "/ˈskiːmə ˌvælɪˈdeɪʃn/",
+              "kiểm tra lược đồ dữ liệu",
+              "Schema validation rejects malformed payloads at the boundary."
+            ],
+            [
+              "cursor pagination",
+              "/ˈkɜːsə ˌpædʒɪˈneɪʃn/",
+              "phân trang bằng cursor",
+              "Cursor pagination remains stable as records are inserted."
+            ],
+            [
+              "exponential backoff",
+              "/ˌekspəˈnenʃl ˈbækɒf/",
+              "thời gian chờ tăng theo cấp số nhân",
+              "Retry with exponential backoff and jitter."
+            ],
+            [
+              "error budget",
+              "/ˈerə ˈbʌdʒɪt/",
+              "ngân sách lỗi",
+              "The incident consumed most of the quarterly error budget."
+            ],
+            [
+              "threat model",
+              "/θret ˈmɒdl/",
+              "mô hình mối đe dọa",
+              "The threat model identifies privilege-escalation risks."
+            ]
+          ],
+          "grammar": {
+            "title": "Điều kiện hỗn hợp và ngôn ngữ chính sách bảo mật",
+            "explanation": "Dùng unless/provided that để đặt điều kiện; must/should/may để phân biệt policy, recommendation và rủi ro; mixed conditional để phân tích nguyên nhân–hậu quả.",
+            "examples": [
+              "The endpoint may be exposed provided that rate limiting is enforced.",
+              "Had the client validated the nonce, the replay attack would not have succeeded.",
+              "If the service had respected its error budget, the release would not be paused now."
+            ]
+          },
+          "reading": {
+            "title": "API security review",
+            "code": "Threat: Replayed signed requests.\nControl: Bind each signature to a timestamp and nonce.\nResidual risk: Clock drift may reject valid clients.\nMitigation: Allow bounded tolerance and monitor rejection rates.",
+            "explanation": "Residual risk là rủi ro còn lại sau khi áp dụng biện pháp kiểm soát; clock drift là sai lệch đồng hồ."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "A nonce is primarily used to help prevent a ___ attack.",
+              "options": [
+                "replay",
+                "compression",
+                "pagination"
+              ],
+              "answer": "replay"
+            },
+            {
+              "type": "fill",
+              "prompt": "Clients should retry with exponential ___. (backoff)",
+              "answer": "backoff"
+            },
+            {
+              "type": "choice",
+              "prompt": "Why should an API request minimum OAuth scopes?",
+              "options": [
+                "To reduce privilege exposure",
+                "To increase payload size",
+                "To disable validation"
+              ],
+              "answer": "To reduce privilege exposure"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: Schema / validation / rejects / malformed / payloads / at / the / boundary",
+              "answer": "Schema validation rejects malformed payloads at the boundary"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The request signature protects the payload from tampering"
+            }
+          ]
+        },
+        {
+          "id": "IT-B2-U3",
+          "title": "Database reliability",
+          "theme": "Độ tin cậy cơ sở dữ liệu",
+          "vocabulary": [
+            [
+              "transaction",
+              "/trænˈzækʃn/",
+              "giao dịch",
+              "Start a transaction."
+            ],
+            [
+              "rollback",
+              "/ˈrəʊlbæk/",
+              "hoàn tác",
+              "A rollback reverses uncommitted changes."
+            ],
+            [
+              "constraint",
+              "/kənˈstreɪnt/",
+              "ràng buộc",
+              "The constraint prevents invalid data."
+            ],
+            [
+              "replica",
+              "/ˈreplɪkə/",
+              "bản sao",
+              "The replica serves read requests."
+            ],
+            [
+              "integrity",
+              "/ɪnˈteɡrəti/",
+              "tính toàn vẹn",
+              "Maintain data integrity."
+            ]
+          ],
+          "grammar": {
+            "title": "Bị động với modal verbs",
+            "explanation": "Dùng must/should + be + past participle để nêu yêu cầu kỹ thuật.",
+            "examples": [
+              "Backups should be tested regularly.",
+              "Transactions must be committed atomically."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Backups should ___ tested regularly.",
+              "options": [
+                "be",
+                "been",
+                "being"
+              ],
+              "answer": "be"
+            },
+            {
+              "type": "fill",
+              "prompt": "Transactions must be ___ (commit) atomically.",
+              "answer": "committed"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “transaction” là gì?",
+              "options": [
+                "hoàn tác",
+                "giao dịch",
+                "ràng buộc"
+              ],
+              "answer": "giao dịch"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: should / be / tested / regularly / Backups",
+              "answer": "Backups should be tested regularly"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Maintain data integrity"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Bị động và modal trong quy trình phát hành",
-      "explanation": "Dùng passive voice để mô tả pipeline; should/must/may để diễn đạt policy, mức bắt buộc và rủi ro trong quy trình release.",
-      "examples": [
-       "The artifact must be signed before it is deployed.",
-       "The feature branch should be rebased before review.",
-       "The deployment may be rolled back if the health check fails."
-      ]
-     },
-     "reading": {
-      "title": "CI policy",
-      "code": "Pull request opened\n  -> lint and type-check\n  -> unit and integration tests\n  -> build signed artifact\n  -> deploy to staging\n  -> require health checks before production",
-      "explanation": "Health check là kiểm tra trạng thái ứng dụng trước khi nhận lưu lượng truy cập."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "The release artifact must be ___ before deployment.",
-       "options": [
-        "signed",
-        "signing",
-        "sign"
-       ],
-       "answer": "signed"
-      },
-      {
-       "type": "fill",
-       "prompt": "The feature branch should be ___. (rebase)",
-       "answer": "rebased"
-      },
-      {
-       "type": "choice",
-       "prompt": "What is a flaky test?",
-       "options": [
-        "A test that always passes",
-        "A test with inconsistent results",
-        "A formatting-only test"
-       ],
-       "answer": "A test with inconsistent results"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: The / pipeline / blocks / deployment / if / tests / fail",
-       "answer": "The pipeline blocks deployment if tests fail", "acceptedAnswers": ["If tests fail the pipeline blocks deployment", "If tests fail, the pipeline blocks deployment"]
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The signed artifact is deployed to staging"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "B2",
-   "name": "Trung cao cấp",
-   "color": "#d87986",
-   "units": [
-    {
-     "id": "IT-B2-U1",
-     "title": "Architecture and scalability",
-     "theme": "Kiến trúc có khả năng mở rộng và chịu lỗi",
-     "vocabulary": [
-      [
-       "idempotency key",
-       "/ˌɪdəmˈpəʊtənsi kiː/",
-       "khóa chống xử lý lặp",
-       "The idempotency key prevents a retried payment from being charged twice."
-      ],
-      [
-       "tail latency",
-       "/teɪl ˈleɪtənsi/",
-       "độ trễ ở phần đuôi phân phối",
-       "The redesign reduced tail latency at the ninety-ninth percentile."
-      ],
-      [
-       "throughput",
-       "/ˈθruːpʊt/",
-       "lưu lượng xử lý",
-       "The benchmark measures throughput under sustained concurrent load."
-      ],
-      [
-       "circuit breaker",
-       "/ˈsɜːkɪt ˌbreɪkə/",
-       "cơ chế ngắt mạch",
-       "The circuit breaker isolates an unhealthy dependency."
-      ],
-      [
-       "load shedding",
-       "/ləʊd ˈʃedɪŋ/",
-       "loại bỏ tải có chủ đích",
-       "Load shedding protects critical traffic during a spike."
-      ],
-      [
-       "eventual consistency",
-       "/ɪˈventʃuəl kənˈsɪstənsi/",
-       "nhất quán sau cùng",
-       "Eventual consistency is acceptable for the activity feed."
-      ],
-      [
-       "horizontal scaling",
-       "/ˌhɒrɪˈzɒntl ˈskeɪlɪŋ/",
-       "mở rộng theo chiều ngang",
-       "Horizontal scaling adds instances instead of enlarging one machine."
-      ],
-      [
-       "fault tolerance",
-       "/fɔːlt ˈtɒlərəns/",
-       "khả năng chịu lỗi",
-       "Fault tolerance requires the service to degrade gracefully."
-      ],
-      [
-       "cache invalidation",
-       "/kæʃ ɪnˌvælɪˈdeɪʃn/",
-       "vô hiệu hóa bộ nhớ đệm",
-       "Cache invalidation runs when the underlying record changes."
-      ],
-      [
-       "backpressure",
-       "/ˈbækˌpreʃə/",
-       "cơ chế phản áp",
-       "Backpressure prevents a fast producer from overwhelming the consumer."
-      ]
-     ],
-     "grammar": {
-      "title": "Hedging và diễn đạt trade-off trong design review",
-      "explanation": "Dùng although/whereas để đối chiếu trade-off; may/can be expected to để tránh khẳng định tuyệt đối; participle clauses giúp viết design note cô đọng.",
-      "examples": [
-       "Although horizontal scaling improves throughput, it increases coordination cost.",
-       "The cache may be expected to reduce tail latency.",
-       "Having detected overload, the gateway begins shedding non-critical traffic."
-      ]
-     },
-     "reading": {
-      "title": "Scalability decision record",
-      "code": "Decision: Introduce a circuit breaker around the recommendation service.\nRationale: Isolate failures and protect the checkout path.\nTrade-off: Recommendations may be stale during an outage.\nFallback: Return a cached response when the dependency is unavailable.",
-      "explanation": "Fallback là phương án dự phòng; stale response là phản hồi cũ nhưng vẫn có thể sử dụng."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "Which property prevents a retried payment from producing a duplicate charge?",
-       "options": [
-        "Idempotency",
-        "Throughput",
-        "Backpressure"
-       ],
-       "answer": "Idempotency"
-      },
-      {
-       "type": "fill",
-       "prompt": "Although the service is read-heavy, it may need horizontal ___. (scale)",
-       "answer": "scaling"
-      },
-      {
-       "type": "choice",
-       "prompt": "What is the main purpose of a circuit breaker?",
-       "options": [
-        "Compress responses",
-        "Stop calls to an unhealthy dependency",
-        "Increase storage"
-       ],
-       "answer": "Stop calls to an unhealthy dependency"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: Load / shedding / protects / critical / traffic / during / overload",
-       "answer": "Load shedding protects critical traffic during overload"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The circuit breaker isolates failures from the checkout path"
-      }
-     ]
     },
     {
-     "id": "IT-B2-U2",
-     "title": "API security and reliability",
-     "theme": "Bảo mật API, retry và cam kết độ tin cậy",
-     "vocabulary": [
-      [
-       "OAuth scope",
-       "/ˈəʊɔːθ skəʊp/",
-       "phạm vi quyền OAuth",
-       "The token should request only the scopes it needs."
-      ],
-      [
-       "rate limiting",
-       "/reɪt ˈlɪmɪtɪŋ/",
-       "giới hạn tần suất",
-       "Rate limiting reduces abuse but must allow legitimate bursts."
-      ],
-      [
-       "nonce",
-       "/nɒns/",
-       "giá trị dùng một lần",
-       "The server rejects a request if its nonce has been used."
-      ],
-      [
-       "request signature",
-       "/rɪˈkwest ˈsɪɡnətʃə/",
-       "chữ ký yêu cầu",
-       "The request signature protects the payload from tampering."
-      ],
-      [
-       "replay attack",
-       "/ˈriːpleɪ əˌtæk/",
-       "tấn công phát lại",
-       "A nonce and timestamp mitigate a replay attack."
-      ],
-      [
-       "schema validation",
-       "/ˈskiːmə ˌvælɪˈdeɪʃn/",
-       "kiểm tra lược đồ dữ liệu",
-       "Schema validation rejects malformed payloads at the boundary."
-      ],
-      [
-       "cursor pagination",
-       "/ˈkɜːsə ˌpædʒɪˈneɪʃn/",
-       "phân trang bằng cursor",
-       "Cursor pagination remains stable as records are inserted."
-      ],
-      [
-       "exponential backoff",
-       "/ˌekspəˈnenʃl ˈbækɒf/",
-       "thời gian chờ tăng theo cấp số nhân",
-       "Retry with exponential backoff and jitter."
-      ],
-      [
-       "error budget",
-       "/ˈerə ˈbʌdʒɪt/",
-       "ngân sách lỗi",
-       "The incident consumed most of the quarterly error budget."
-      ],
-      [
-       "threat model",
-       "/θret ˈmɒdl/",
-       "mô hình mối đe dọa",
-       "The threat model identifies privilege-escalation risks."
+      "id": "C1",
+      "name": "Cao cấp",
+      "color": "#b67acb",
+      "units": [
+        {
+          "id": "IT-C1-U1",
+          "title": "Distributed systems and data consistency",
+          "theme": "Hệ thống phân tán, đồng bộ dữ liệu và độ tin cậy",
+          "vocabulary": [
+            [
+              "distributed system",
+              "/dɪˈstrɪbjətɪd ˈsɪstəm/",
+              "hệ thống phân tán",
+              "A distributed system must tolerate partial failures."
+            ],
+            [
+              "quorum",
+              "/ˈkwɔːrəm/",
+              "số nút tối thiểu đồng thuận",
+              "The write requires a quorum of replicas."
+            ],
+            [
+              "leader election",
+              "/ˈliːdə ɪˈlekʃn/",
+              "bầu chọn leader",
+              "Leader election occurs when the coordinator becomes unavailable."
+            ],
+            [
+              "split brain",
+              "/splɪt breɪn/",
+              "trạng thái phân vùng có nhiều leader",
+              "Fencing prevents a split-brain condition."
+            ],
+            [
+              "replication lag",
+              "/ˌreplɪˈkeɪʃn læɡ/",
+              "độ trễ sao chép",
+              "Replication lag caused the read-after-write inconsistency."
+            ],
+            [
+              "consensus",
+              "/kənˈsensəs/",
+              "đồng thuận",
+              "The protocol reaches consensus before committing the entry."
+            ],
+            [
+              "partition tolerance",
+              "/pɑːˈtɪʃn ˈtɒlərəns/",
+              "khả năng chịu phân vùng mạng",
+              "Partition tolerance is essential when links can fail."
+            ],
+            [
+              "read-after-write consistency",
+              "/riːd ˈɑːftə raɪt kənˈsɪstənsi/",
+              "nhất quán đọc sau ghi",
+              "The client expects read-after-write consistency for its profile."
+            ],
+            [
+              "clock skew",
+              "/klɒk skjuː/",
+              "độ lệch đồng hồ",
+              "Clock skew can invalidate an otherwise valid lease."
+            ],
+            [
+              "graceful degradation",
+              "/ˈɡreɪsfl ˌdiːɡrəˈdeɪʃn/",
+              "suy giảm có kiểm soát",
+              "Graceful degradation keeps search available during an outage."
+            ]
+          ],
+          "grammar": {
+            "title": "Nguyên nhân, hệ quả và điều kiện trong distributed systems",
+            "explanation": "Dùng provided that, even though, unless và consequently để mô tả điều kiện vận hành; dùng nominalisation để viết design proposal chính xác.",
+            "examples": [
+              "Provided that a quorum is available, the write can be committed.",
+              "Even though replication lag is temporary, it can violate user expectations.",
+              "The coordinator failed; consequently, a new leader was elected."
+            ]
+          },
+          "reading": {
+            "title": "Consistency design note",
+            "code": "Requirement: Profile updates should be visible to the same user immediately.\nConstraint: Replicas may experience temporary lag.\nDecision: Route a user to the primary after a write.\nFallback: Degrade to a stale read if the primary is unavailable.",
+            "explanation": "Primary là nút chính nhận ghi; stale read là dữ liệu đọc có thể chưa mới nhất."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "What is required before a quorum-based write can commit?",
+              "options": [
+                "Enough replicas acknowledge the write",
+                "Every cache is deleted",
+                "The client changes its password"
+              ],
+              "answer": "Enough replicas acknowledge the write"
+            },
+            {
+              "type": "fill",
+              "prompt": "The service should degrade ___ during a regional outage. (graceful)",
+              "answer": "gracefully"
+            },
+            {
+              "type": "choice",
+              "prompt": "What can replication lag cause?",
+              "options": [
+                "Read-after-write inconsistency",
+                "A smaller binary",
+                "Faster compilation"
+              ],
+              "answer": "Read-after-write inconsistency"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: A / new / leader / was / elected / after / the / failure",
+              "answer": "A new leader was elected after the failure"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Clock skew can invalidate an otherwise valid lease"
+            }
+          ]
+        },
+        {
+          "id": "IT-C1-U2",
+          "title": "Technical interviews and documentation",
+          "theme": "Phỏng vấn kỹ thuật và tài liệu",
+          "vocabulary": [
+            [
+              "invariant",
+              "/ɪnˈveəriənt/",
+              "bất biến phải luôn đúng",
+              "The invariant guarantees that a balance cannot become negative."
+            ],
+            [
+              "amortized complexity",
+              "/ˈæmətaɪzd kəmˈpleksəti/",
+              "độ phức tạp khấu hao (amortized complexity)",
+              "Dynamic arrays provide constant amortized append time."
+            ],
+            [
+              "race condition",
+              "/reɪs kənˌdɪʃn/",
+              "điều kiện tranh chấp (race condition)",
+              "The race condition appears only under concurrent writes."
+            ],
+            [
+              "deadlock",
+              "/ˈdedlɒk/",
+              "bế tắc",
+              "The lock ordering was changed to prevent a deadlock."
+            ],
+            [
+              "atomicity",
+              "/ˌætəˈmɪsəti/",
+              "tính nguyên tử",
+              "The transaction requires atomicity across both tables."
+            ],
+            [
+              "idempotent",
+              "/ˌɪdəmpəˈtənt/",
+              "có tính xử lý lặp an toàn",
+              "The PUT operation is idempotent by design."
+            ],
+            [
+              "backward compatibility",
+              "/ˈbækwəd kəmˌpætəˈbɪləti/",
+              "tương thích ngược",
+              "The migration preserves backward compatibility for older clients."
+            ],
+            [
+              "deprecation policy",
+              "/ˌdeprəˈkeɪʃn ˈpɒləsi/",
+              "chính sách ngừng hỗ trợ",
+              "The deprecation policy gives consumers six months to migrate."
+            ],
+            [
+              "design rationale",
+              "/dɪˈzaɪn ˌræʃəˈnɑːl/",
+              "lý do thiết kế",
+              "The design rationale records rejected alternatives."
+            ],
+            [
+              "contention",
+              "/kənˈtenʃn/",
+              "tranh chấp tài nguyên",
+              "Lock contention increases as the number of workers grows."
+            ]
+          ],
+          "grammar": {
+            "title": "Diễn đạt giả định, ràng buộc và phản biện kỹ thuật",
+            "explanation": "Dùng inversion, mixed conditionals và reporting verbs để lập luận chính xác; phân biệt assumption, constraint, evidence và implication trong design review.",
+            "examples": [
+              "Only after the lock order was changed did the deadlock disappear.",
+              "Were the invariant to be violated, the transaction would have to be rolled back.",
+              "The evidence suggests that the bottleneck is contention rather than computation."
+            ]
+          },
+          "reading": {
+            "title": "Concurrency design note",
+            "code": "Constraint: Multiple workers may update the same aggregate.\nInvariant: The balance must never be negative.\nRisk: A race condition could bypass the validation step.\nMitigation: Serialize writes and enforce the invariant in the transaction.",
+            "explanation": "Serialize writes là tuần tự hóa thao tác ghi; contention là tranh chấp tài nguyên."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Which property means an operation can be safely repeated?",
+              "options": [
+                "Idempotent",
+                "Atomicity",
+                "Deprecated"
+              ],
+              "answer": "Idempotent"
+            },
+            {
+              "type": "fill",
+              "prompt": "The transaction must preserve the balance ___. (invariant)",
+              "answer": "invariant"
+            },
+            {
+              "type": "choice",
+              "prompt": "What is a race condition?",
+              "options": [
+                "A compile-time type error",
+                "A result dependent on timing between concurrent operations",
+                "A slow query"
+              ],
+              "answer": "A result dependent on timing between concurrent operations"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: Only / after / the / lock / order / changed / did / the / deadlock / disappear",
+              "answer": "Only after the lock order changed did the deadlock disappear"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The migration preserves backward compatibility for older clients"
+            }
+          ]
+        },
+        {
+          "id": "IT-C1-U3",
+          "title": "System design trade-offs",
+          "theme": "Đánh đổi trong thiết kế hệ thống",
+          "vocabulary": [
+            [
+              "throughput",
+              "/ˈθruːpʊt/",
+              "thông lượng",
+              "Measure request throughput."
+            ],
+            [
+              "latency",
+              "/ˈleɪtənsi/",
+              "độ trễ",
+              "Reduce response latency."
+            ],
+            [
+              "bottleneck",
+              "/ˈbɒtlnek/",
+              "điểm nghẽn",
+              "Identify the bottleneck."
+            ],
+            [
+              "scalability",
+              "/ˌskeɪləˈbɪləti/",
+              "khả năng mở rộng",
+              "Evaluate scalability."
+            ],
+            [
+              "trade-off",
+              "/ˈtreɪd ɒf/",
+              "sự đánh đổi",
+              "Explain the trade-off."
+            ]
+          ],
+          "grammar": {
+            "title": "Conditionals mô tả đánh đổi",
+            "explanation": "Dùng if + hiện tại đơn, may/will + động từ để mô tả hệ quả có điều kiện.",
+            "examples": [
+              "If traffic increases, latency may rise.",
+              "If we cache responses, database load may decrease."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "If traffic increases, latency may ___.",
+              "options": [
+                "rise",
+                "rises",
+                "rising"
+              ],
+              "answer": "rise"
+            },
+            {
+              "type": "fill",
+              "prompt": "If we ___ (cache) responses, database load may decrease.",
+              "answer": "cache"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “throughput” là gì?",
+              "options": [
+                "độ trễ",
+                "thông lượng",
+                "điểm nghẽn"
+              ],
+              "answer": "thông lượng"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: traffic / increases, / latency / may / rise / If",
+              "answer": "If traffic increases, latency may rise"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Identify the bottleneck"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Điều kiện hỗn hợp và ngôn ngữ chính sách bảo mật",
-      "explanation": "Dùng unless/provided that để đặt điều kiện; must/should/may để phân biệt policy, recommendation và rủi ro; mixed conditional để phân tích nguyên nhân–hậu quả.",
-      "examples": [
-       "The endpoint may be exposed provided that rate limiting is enforced.",
-       "Had the client validated the nonce, the replay attack would not have succeeded.",
-       "If the service had respected its error budget, the release would not be paused now."
-      ]
-     },
-     "reading": {
-      "title": "API security review",
-      "code": "Threat: Replayed signed requests.\nControl: Bind each signature to a timestamp and nonce.\nResidual risk: Clock drift may reject valid clients.\nMitigation: Allow bounded tolerance and monitor rejection rates.",
-      "explanation": "Residual risk là rủi ro còn lại sau khi áp dụng biện pháp kiểm soát; clock drift là sai lệch đồng hồ."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "A nonce is primarily used to help prevent a ___ attack.",
-       "options": [
-        "replay",
-        "compression",
-        "pagination"
-       ],
-       "answer": "replay"
-      },
-      {
-       "type": "fill",
-       "prompt": "Clients should retry with exponential ___. (backoff)",
-       "answer": "backoff"
-      },
-      {
-       "type": "choice",
-       "prompt": "Why should an API request minimum OAuth scopes?",
-       "options": [
-        "To reduce privilege exposure",
-        "To increase payload size",
-        "To disable validation"
-       ],
-       "answer": "To reduce privilege exposure"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: Schema / validation / rejects / malformed / payloads / at / the / boundary",
-       "answer": "Schema validation rejects malformed payloads at the boundary"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The request signature protects the payload from tampering"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "C1",
-   "name": "Cao cấp",
-   "color": "#b67acb",
-   "units": [
-    {
-     "id": "IT-C1-U1",
-     "title": "Distributed systems and data consistency",
-     "theme": "Hệ thống phân tán, đồng bộ dữ liệu và độ tin cậy",
-     "vocabulary": [
-      [
-       "distributed system",
-       "/dɪˈstrɪbjətɪd ˈsɪstəm/",
-       "hệ thống phân tán",
-       "A distributed system must tolerate partial failures."
-      ],
-      [
-       "quorum",
-       "/ˈkwɔːrəm/",
-       "số nút tối thiểu đồng thuận",
-       "The write requires a quorum of replicas."
-      ],
-      [
-       "leader election",
-       "/ˈliːdə ɪˈlekʃn/",
-       "bầu chọn leader",
-       "Leader election occurs when the coordinator becomes unavailable."
-      ],
-      [
-       "split brain",
-       "/splɪt breɪn/",
-       "trạng thái phân vùng có nhiều leader",
-       "Fencing prevents a split-brain condition."
-      ],
-      [
-       "replication lag",
-       "/ˌreplɪˈkeɪʃn læɡ/",
-       "độ trễ sao chép",
-       "Replication lag caused the read-after-write inconsistency."
-      ],
-      [
-       "consensus",
-       "/kənˈsensəs/",
-       "đồng thuận",
-       "The protocol reaches consensus before committing the entry."
-      ],
-      [
-       "partition tolerance",
-       "/pɑːˈtɪʃn ˈtɒlərəns/",
-       "khả năng chịu phân vùng mạng",
-       "Partition tolerance is essential when links can fail."
-      ],
-      [
-       "read-after-write consistency",
-       "/riːd ˈɑːftə raɪt kənˈsɪstənsi/",
-       "nhất quán đọc sau ghi",
-       "The client expects read-after-write consistency for its profile."
-      ],
-      [
-       "clock skew",
-       "/klɒk skjuː/",
-       "độ lệch đồng hồ",
-       "Clock skew can invalidate an otherwise valid lease."
-      ],
-      [
-       "graceful degradation",
-       "/ˈɡreɪsfl ˌdiːɡrəˈdeɪʃn/",
-       "suy giảm có kiểm soát",
-       "Graceful degradation keeps search available during an outage."
-      ]
-     ],
-     "grammar": {
-      "title": "Nguyên nhân, hệ quả và điều kiện trong distributed systems",
-      "explanation": "Dùng provided that, even though, unless và consequently để mô tả điều kiện vận hành; dùng nominalisation để viết design proposal chính xác.",
-      "examples": [
-       "Provided that a quorum is available, the write can be committed.",
-       "Even though replication lag is temporary, it can violate user expectations.",
-       "The coordinator failed; consequently, a new leader was elected."
-      ]
-     },
-     "reading": {
-      "title": "Consistency design note",
-      "code": "Requirement: Profile updates should be visible to the same user immediately.\nConstraint: Replicas may experience temporary lag.\nDecision: Route a user to the primary after a write.\nFallback: Degrade to a stale read if the primary is unavailable.",
-      "explanation": "Primary là nút chính nhận ghi; stale read là dữ liệu đọc có thể chưa mới nhất."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "What is required before a quorum-based write can commit?",
-       "options": [
-        "Enough replicas acknowledge the write",
-        "Every cache is deleted",
-        "The client changes its password"
-       ],
-       "answer": "Enough replicas acknowledge the write"
-      },
-      {
-       "type": "fill",
-       "prompt": "The service should degrade ___ during a regional outage. (graceful)",
-       "answer": "gracefully"
-      },
-      {
-       "type": "choice",
-       "prompt": "What can replication lag cause?",
-       "options": [
-        "Read-after-write inconsistency",
-        "A smaller binary",
-        "Faster compilation"
-       ],
-       "answer": "Read-after-write inconsistency"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: A / new / leader / was / elected / after / the / failure",
-       "answer": "A new leader was elected after the failure"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "Clock skew can invalidate an otherwise valid lease"
-      }
-     ]
     },
     {
-     "id": "IT-C1-U2",
-     "title": "Technical interviews and documentation",
-     "theme": "Phỏng vấn kỹ thuật và tài liệu",
-     "vocabulary": [
-      [
-       "invariant",
-       "/ɪnˈveəriənt/",
-       "bất biến phải luôn đúng",
-       "The invariant guarantees that a balance cannot become negative."
-      ],
-      [
-       "amortized complexity",
-       "/ˈæmətaɪzd kəmˈpleksəti/",
-       "độ phức tạp khấu hao (amortized complexity)",
-       "Dynamic arrays provide constant amortized append time."
-      ],
-      [
-       "race condition",
-       "/reɪs kənˌdɪʃn/",
-       "điều kiện tranh chấp (race condition)",
-       "The race condition appears only under concurrent writes."
-      ],
-      [
-       "deadlock",
-       "/ˈdedlɒk/",
-       "bế tắc",
-       "The lock ordering was changed to prevent a deadlock."
-      ],
-      [
-       "atomicity",
-       "/ˌætəˈmɪsəti/",
-       "tính nguyên tử",
-       "The transaction requires atomicity across both tables."
-      ],
-      [
-       "idempotent",
-       "/ˌɪdəmpəˈtənt/",
-       "có tính xử lý lặp an toàn",
-       "The PUT operation is idempotent by design."
-      ],
-      [
-       "backward compatibility",
-       "/ˈbækwəd kəmˌpætəˈbɪləti/",
-       "tương thích ngược",
-       "The migration preserves backward compatibility for older clients."
-      ],
-      [
-       "deprecation policy",
-       "/ˌdeprəˈkeɪʃn ˈpɒləsi/",
-       "chính sách ngừng hỗ trợ",
-       "The deprecation policy gives consumers six months to migrate."
-      ],
-      [
-       "design rationale",
-       "/dɪˈzaɪn ˌræʃəˈnɑːl/",
-       "lý do thiết kế",
-       "The design rationale records rejected alternatives."
-      ],
-      [
-       "contention",
-       "/kənˈtenʃn/",
-       "tranh chấp tài nguyên",
-       "Lock contention increases as the number of workers grows."
+      "id": "C2",
+      "name": "Thành thạo",
+      "color": "#ac83ca",
+      "units": [
+        {
+          "id": "IT-C2-U1",
+          "title": "Whitepapers and research findings",
+          "theme": "Đọc whitepaper và bài nghiên cứu",
+          "vocabulary": [
+            [
+              "causal inference",
+              "/ˈkɔːzl ˈɪnfərəns/",
+              "suy luận nhân quả",
+              "The study does not establish causal inference from observational data."
+            ],
+            [
+              "selection bias",
+              "/sɪˈlekʃn baɪəs/",
+              "thiên lệch chọn mẫu",
+              "Selection bias may explain the positive outcomes."
+            ],
+            [
+              "confidence interval",
+              "/ˈkɒnfɪdəns ˌɪntəvl/",
+              "khoảng tin cậy",
+              "The confidence interval widens with a smaller sample."
+            ],
+            [
+              "statistical significance",
+              "/stəˈtɪstɪkl sɪɡˈnɪfɪkəns/",
+              "ý nghĩa thống kê",
+              "Statistical significance does not imply practical value."
+            ],
+            [
+              "ablation study",
+              "/əˈbleɪʃn ˈstʌdi/",
+              "thí nghiệm loại bỏ thành phần",
+              "The ablation study isolates each feature contribution."
+            ],
+            [
+              "distribution shift",
+              "/ˌdɪstrɪˈbjuːʃn ʃɪft/",
+              "thay đổi phân phối dữ liệu",
+              "The model degrades under distribution shift."
+            ],
+            [
+              "external validity",
+              "/ɪkˈstɜːnl vəˈlɪdəti/",
+              "giá trị ngoại suy",
+              "External validity remains uncertain across populations."
+            ],
+            [
+              "sensitivity analysis",
+              "/ˌsensəˈtɪvəti əˈnæləsɪs/",
+              "phân tích độ nhạy",
+              "Sensitivity analysis tests dependence on one assumption."
+            ],
+            [
+              "reproducible pipeline",
+              "/ˌriːprəˈdjuːsəbl ˈpaɪplaɪn/",
+              "pipeline tái lập được",
+              "A reproducible pipeline records data, code and environment versions."
+            ],
+            [
+              "confounding variable",
+              "/kənˈfaʊndɪŋ ˈveəriəbl/",
+              "biến gây nhiễu",
+              "The analysis controls for a plausible confounding variable."
+            ]
+          ],
+          "grammar": {
+            "title": "Ngôn ngữ học thuật thận trọng và bằng chứng",
+            "explanation": "Dùng may, appears to, is consistent with và does not establish để phân biệt bằng chứng với kết luận nhân quả.",
+            "examples": [
+              "The result appears to be consistent with the proposed mechanism.",
+              "The experiment does not establish a causal relationship.",
+              "The effect may be attributable to a distribution shift."
+            ]
+          },
+          "reading": {
+            "title": "Evaluation methodology",
+            "code": "Design: Compare the intervention with a pre-registered baseline.\nAnalysis: Report confidence intervals, effect sizes and ablations.\nCaveat: The sample may not represent production traffic.\nConclusion: The result is promising but does not establish external validity.",
+            "explanation": "Caveat là điều cần lưu ý; external validity là khả năng áp dụng kết quả sang bối cảnh khác."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Which term describes a variable that distorts an observed relationship?",
+              "options": [
+                "Confounding variable",
+                "Baseline",
+                "Artifact"
+              ],
+              "answer": "Confounding variable"
+            },
+            {
+              "type": "fill",
+              "prompt": "The result does not ___ a causal relationship. (establish)",
+              "answer": "establish"
+            },
+            {
+              "type": "choice",
+              "prompt": "Why report a confidence interval?",
+              "options": [
+                "To show uncertainty around an estimate",
+                "To remove all bias",
+                "To guarantee causality"
+              ],
+              "answer": "To show uncertainty around an estimate"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: The / result / does / not / establish / causality",
+              "answer": "The result does not establish causality"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The evidence is consistent with the proposed mechanism"
+            }
+          ]
+        },
+        {
+          "id": "IT-C2-U2",
+          "title": "Negotiating technical decisions",
+          "theme": "Tranh luận kỹ thuật và hợp tác quốc tế",
+          "vocabulary": [
+            [
+              "architectural decision record",
+              "/ˌɑːkɪˈtektʃərəl dɪˈsɪʒn ˈrekɔːd/",
+              "biên bản quyết định kiến trúc",
+              "The architectural decision record explains rejected alternatives."
+            ],
+            [
+              "blast radius",
+              "/blɑːst ˈreɪdiəs/",
+              "phạm vi ảnh hưởng sự cố",
+              "Feature flags reduce the blast radius of a risky release."
+            ],
+            [
+              "failure domain",
+              "/ˈfeɪljə dəˈmeɪn/",
+              "miền lỗi",
+              "Replicas should span independent failure domains."
+            ],
+            [
+              "operational maturity",
+              "/ˌɒpəˈreɪʃənl məˈtjʊərəti/",
+              "độ trưởng thành vận hành",
+              "Operational maturity includes tested recovery procedures."
+            ],
+            [
+              "organisational coupling",
+              "/ˌɔːɡənaɪˈzeɪʃənl ˈkʌplɪŋ/",
+              "liên kết giữa tổ chức",
+              "Organisational coupling can slow cross-team decisions."
+            ],
+            [
+              "socio-technical system",
+              "/ˌsəʊsiəʊ ˈteknɪkl ˈsɪstəm/",
+              "hệ thống xã hội-kỹ thuật",
+              "A socio-technical system includes people and processes."
+            ],
+            [
+              "reversibility",
+              "/rɪˌvɜːsəˈbɪləti/",
+              "khả năng hoàn tác",
+              "We favour reversibility during the experimental migration."
+            ],
+            [
+              "governance boundary",
+              "/ˈɡʌvənəns ˈbaʊndri/",
+              "ranh giới quản trị",
+              "The governance boundary defines production approval."
+            ],
+            [
+              "resilience posture",
+              "/rɪˈzɪliəns ˈpɒstʃə/",
+              "trạng thái chống chịu",
+              "The review identified gaps in the resilience posture."
+            ],
+            [
+              "second-order effect",
+              "/ˌsekənd ˈɔːdə ɪˈfekt/",
+              "tác động bậc hai",
+              "The team considered second-order effects on support workload."
+            ]
+          ],
+          "grammar": {
+            "title": "Nhượng bộ, phản biện và ngôn ngữ ra quyết định",
+            "explanation": "Dùng notwithstanding, insofar as, even if và cấu trúc danh hóa để diễn đạt trade-off và tác động bậc hai.",
+            "examples": [
+              "Notwithstanding the lower cost, the option increases operational risk.",
+              "The proposal is viable insofar as ownership is explicit.",
+              "Even if the migration succeeds, second-order effects must be monitored."
+            ]
+          },
+          "reading": {
+            "title": "Architecture governance note",
+            "code": "Option A lowers immediate cost but increases organisational coupling.\nOption B preserves reversibility and limits the blast radius.\nRecommendation: Adopt Option B, subject to explicit ownership and quarterly resilience reviews.",
+            "explanation": "Reversibility là khả năng hoàn tác; blast radius là phạm vi ảnh hưởng của sự cố."
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "What does blast radius refer to?",
+              "options": [
+                "The scope of impact from a failure",
+                "The speed of a query",
+                "The cost of a developer"
+              ],
+              "answer": "The scope of impact from a failure"
+            },
+            {
+              "type": "fill",
+              "prompt": "The proposal is viable ___ as ownership is explicit. (insofar)",
+              "answer": "insofar"
+            },
+            {
+              "type": "choice",
+              "prompt": "Why is reversibility valuable in an experimental migration?",
+              "options": [
+                "It makes rollback possible",
+                "It removes all operational risk",
+                "It prevents monitoring"
+              ],
+              "answer": "It makes rollback possible"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: The / review / identified / gaps / in / resilience",
+              "answer": "The review identified gaps in resilience"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The recommendation is subject to a resilience review"
+            }
+          ]
+        },
+        {
+          "id": "IT-C2-U3",
+          "title": "Incident postmortems",
+          "theme": "Báo cáo sau sự cố",
+          "vocabulary": [
+            [
+              "mitigation",
+              "/ˌmɪtɪˈɡeɪʃn/",
+              "biện pháp giảm thiểu",
+              "Document the mitigation."
+            ],
+            [
+              "regression",
+              "/rɪˈɡreʃn/",
+              "lỗi hồi quy",
+              "The release introduced a regression."
+            ],
+            [
+              "root cause",
+              "/ruːt kɔːz/",
+              "nguyên nhân gốc",
+              "Identify the root cause."
+            ],
+            [
+              "remediation",
+              "/rɪˌmiːdiˈeɪʃn/",
+              "biện pháp khắc phục",
+              "Track remediation tasks."
+            ],
+            [
+              "postmortem",
+              "/ˌpəʊstˈmɔːtəm/",
+              "báo cáo sau sự cố",
+              "Write a blameless postmortem."
+            ]
+          ],
+          "grammar": {
+            "title": "Mixed conditional và giả định quá khứ",
+            "explanation": "Dùng Had + chủ ngữ + past participle thay If + past perfect, theo sau would have + past participle cho giả định trái quá khứ.",
+            "examples": [
+              "Had the alert fired earlier, we would have investigated sooner.",
+              "Had the backup succeeded, recovery would have been faster."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Had the alert fired earlier, we would have ___ sooner.",
+              "options": [
+                "investigated",
+                "investigate",
+                "investigating"
+              ],
+              "answer": "investigated"
+            },
+            {
+              "type": "fill",
+              "prompt": "Had the backup ___ (succeed), recovery would have been faster.",
+              "answer": "succeeded"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “mitigation” là gì?",
+              "options": [
+                "lỗi hồi quy",
+                "biện pháp giảm thiểu",
+                "nguyên nhân gốc"
+              ],
+              "answer": "biện pháp giảm thiểu"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: the / alert / fired / earlier, / we / would / have / investigated / sooner / Had",
+              "answer": "Had the alert fired earlier, we would have investigated sooner"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Identify the root cause"
+            }
+          ]
+        }
       ]
-     ],
-     "grammar": {
-      "title": "Diễn đạt giả định, ràng buộc và phản biện kỹ thuật",
-      "explanation": "Dùng inversion, mixed conditionals và reporting verbs để lập luận chính xác; phân biệt assumption, constraint, evidence và implication trong design review.",
-      "examples": [
-       "Only after the lock order was changed did the deadlock disappear.",
-       "Were the invariant to be violated, the transaction would have to be rolled back.",
-       "The evidence suggests that the bottleneck is contention rather than computation."
-      ]
-     },
-     "reading": {
-      "title": "Concurrency design note",
-      "code": "Constraint: Multiple workers may update the same aggregate.\nInvariant: The balance must never be negative.\nRisk: A race condition could bypass the validation step.\nMitigation: Serialize writes and enforce the invariant in the transaction.",
-      "explanation": "Serialize writes là tuần tự hóa thao tác ghi; contention là tranh chấp tài nguyên."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "Which property means an operation can be safely repeated?",
-       "options": [
-        "Idempotent",
-        "Atomicity",
-        "Deprecated"
-       ],
-       "answer": "Idempotent"
-      },
-      {
-       "type": "fill",
-       "prompt": "The transaction must preserve the balance ___. (invariant)",
-       "answer": "invariant"
-      },
-      {
-       "type": "choice",
-       "prompt": "What is a race condition?",
-       "options": [
-        "A compile-time type error",
-        "A result dependent on timing between concurrent operations",
-        "A slow query"
-       ],
-       "answer": "A result dependent on timing between concurrent operations"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: Only / after / the / lock / order / changed / did / the / deadlock / disappear",
-       "answer": "Only after the lock order changed did the deadlock disappear"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The migration preserves backward compatibility for older clients"
-      }
-     ]
     }
-   ]
-  },
-  {
-   "id": "C2",
-   "name": "Thành thạo",
-   "color": "#ac83ca",
-   "units": [
-    {
-     "id": "IT-C2-U1",
-     "title": "Whitepapers and research findings",
-     "theme": "Đọc whitepaper và bài nghiên cứu",
-     "vocabulary": [
-      [
-       "causal inference",
-       "/ˈkɔːzl ˈɪnfərəns/",
-       "suy luận nhân quả",
-       "The study does not establish causal inference from observational data."
-      ],
-      [
-       "selection bias",
-       "/sɪˈlekʃn baɪəs/",
-       "thiên lệch chọn mẫu",
-       "Selection bias may explain the positive outcomes."
-      ],
-      [
-       "confidence interval",
-       "/ˈkɒnfɪdəns ˌɪntəvl/",
-       "khoảng tin cậy",
-       "The confidence interval widens with a smaller sample."
-      ],
-      [
-       "statistical significance",
-       "/stəˈtɪstɪkl sɪɡˈnɪfɪkəns/",
-       "ý nghĩa thống kê",
-       "Statistical significance does not imply practical value."
-      ],
-      [
-       "ablation study",
-       "/əˈbleɪʃn ˈstʌdi/",
-       "thí nghiệm loại bỏ thành phần",
-       "The ablation study isolates each feature contribution."
-      ],
-      [
-       "distribution shift",
-       "/ˌdɪstrɪˈbjuːʃn ʃɪft/",
-       "thay đổi phân phối dữ liệu",
-       "The model degrades under distribution shift."
-      ],
-      [
-       "external validity",
-       "/ɪkˈstɜːnl vəˈlɪdəti/",
-       "giá trị ngoại suy",
-       "External validity remains uncertain across populations."
-      ],
-      [
-       "sensitivity analysis",
-       "/ˌsensəˈtɪvəti əˈnæləsɪs/",
-       "phân tích độ nhạy",
-       "Sensitivity analysis tests dependence on one assumption."
-      ],
-      [
-       "reproducible pipeline",
-       "/ˌriːprəˈdjuːsəbl ˈpaɪplaɪn/",
-       "pipeline tái lập được",
-       "A reproducible pipeline records data, code and environment versions."
-      ],
-      [
-       "confounding variable",
-       "/kənˈfaʊndɪŋ ˈveəriəbl/",
-       "biến gây nhiễu",
-       "The analysis controls for a plausible confounding variable."
-      ]
-     ],
-     "grammar": {
-      "title": "Ngôn ngữ học thuật thận trọng và bằng chứng",
-      "explanation": "Dùng may, appears to, is consistent with và does not establish để phân biệt bằng chứng với kết luận nhân quả.",
-      "examples": [
-       "The result appears to be consistent with the proposed mechanism.",
-       "The experiment does not establish a causal relationship.",
-       "The effect may be attributable to a distribution shift."
-      ]
-     },
-     "reading": {
-      "title": "Evaluation methodology",
-      "code": "Design: Compare the intervention with a pre-registered baseline.\nAnalysis: Report confidence intervals, effect sizes and ablations.\nCaveat: The sample may not represent production traffic.\nConclusion: The result is promising but does not establish external validity.",
-      "explanation": "Caveat là điều cần lưu ý; external validity là khả năng áp dụng kết quả sang bối cảnh khác."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "Which term describes a variable that distorts an observed relationship?",
-       "options": [
-        "Confounding variable",
-        "Baseline",
-        "Artifact"
-       ],
-       "answer": "Confounding variable"
-      },
-      {
-       "type": "fill",
-       "prompt": "The result does not ___ a causal relationship. (establish)",
-       "answer": "establish"
-      },
-      {
-       "type": "choice",
-       "prompt": "Why report a confidence interval?",
-       "options": [
-        "To show uncertainty around an estimate",
-        "To remove all bias",
-        "To guarantee causality"
-       ],
-       "answer": "To show uncertainty around an estimate"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: The / result / does / not / establish / causality",
-       "answer": "The result does not establish causality"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The evidence is consistent with the proposed mechanism"
-      }
-     ]
-    },
-    {
-     "id": "IT-C2-U2",
-     "title": "Negotiating technical decisions",
-     "theme": "Tranh luận kỹ thuật và hợp tác quốc tế",
-     "vocabulary": [
-      [
-       "architectural decision record",
-       "/ˌɑːkɪˈtektʃərəl dɪˈsɪʒn ˈrekɔːd/",
-       "biên bản quyết định kiến trúc",
-       "The architectural decision record explains rejected alternatives."
-      ],
-      [
-       "blast radius",
-       "/blɑːst ˈreɪdiəs/",
-       "phạm vi ảnh hưởng sự cố",
-       "Feature flags reduce the blast radius of a risky release."
-      ],
-      [
-       "failure domain",
-       "/ˈfeɪljə dəˈmeɪn/",
-       "miền lỗi",
-       "Replicas should span independent failure domains."
-      ],
-      [
-       "operational maturity",
-       "/ˌɒpəˈreɪʃənl məˈtjʊərəti/",
-       "độ trưởng thành vận hành",
-       "Operational maturity includes tested recovery procedures."
-      ],
-      [
-       "organisational coupling",
-       "/ˌɔːɡənaɪˈzeɪʃənl ˈkʌplɪŋ/",
-       "liên kết giữa tổ chức",
-       "Organisational coupling can slow cross-team decisions."
-      ],
-      [
-       "socio-technical system",
-       "/ˌsəʊsiəʊ ˈteknɪkl ˈsɪstəm/",
-       "hệ thống xã hội-kỹ thuật",
-       "A socio-technical system includes people and processes."
-      ],
-      [
-       "reversibility",
-       "/rɪˌvɜːsəˈbɪləti/",
-       "khả năng hoàn tác",
-       "We favour reversibility during the experimental migration."
-      ],
-      [
-       "governance boundary",
-       "/ˈɡʌvənəns ˈbaʊndri/",
-       "ranh giới quản trị",
-       "The governance boundary defines production approval."
-      ],
-      [
-       "resilience posture",
-       "/rɪˈzɪliəns ˈpɒstʃə/",
-       "trạng thái chống chịu",
-       "The review identified gaps in the resilience posture."
-      ],
-      [
-       "second-order effect",
-       "/ˌsekənd ˈɔːdə ɪˈfekt/",
-       "tác động bậc hai",
-       "The team considered second-order effects on support workload."
-      ]
-     ],
-     "grammar": {
-      "title": "Nhượng bộ, phản biện và ngôn ngữ ra quyết định",
-      "explanation": "Dùng notwithstanding, insofar as, even if và cấu trúc danh hóa để diễn đạt trade-off và tác động bậc hai.",
-      "examples": [
-       "Notwithstanding the lower cost, the option increases operational risk.",
-       "The proposal is viable insofar as ownership is explicit.",
-       "Even if the migration succeeds, second-order effects must be monitored."
-      ]
-     },
-     "reading": {
-      "title": "Architecture governance note",
-      "code": "Option A lowers immediate cost but increases organisational coupling.\nOption B preserves reversibility and limits the blast radius.\nRecommendation: Adopt Option B, subject to explicit ownership and quarterly resilience reviews.",
-      "explanation": "Reversibility là khả năng hoàn tác; blast radius là phạm vi ảnh hưởng của sự cố."
-     },
-     "exercises": [
-      {
-       "type": "choice",
-       "prompt": "What does blast radius refer to?",
-       "options": [
-        "The scope of impact from a failure",
-        "The speed of a query",
-        "The cost of a developer"
-       ],
-       "answer": "The scope of impact from a failure"
-      },
-      {
-       "type": "fill",
-       "prompt": "The proposal is viable ___ as ownership is explicit. (insofar)",
-       "answer": "insofar"
-      },
-      {
-       "type": "choice",
-       "prompt": "Why is reversibility valuable in an experimental migration?",
-       "options": [
-        "It makes rollback possible",
-        "It removes all operational risk",
-        "It prevents monitoring"
-       ],
-       "answer": "It makes rollback possible"
-      },
-      {
-       "type": "order",
-       "prompt": "Sắp xếp: The / review / identified / gaps / in / resilience",
-       "answer": "The review identified gaps in resilience"
-      },
-      {
-       "type": "listening",
-       "prompt": "Nghe rồi chép lại câu.",
-       "answer": "The recommendation is subject to a resilience review"
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

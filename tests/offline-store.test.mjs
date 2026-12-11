@@ -14,7 +14,7 @@ test('durable transaction retains divergent snapshots and isolates users',async(
  assert.equal((await readSnapshot(account)).progress.xp,40);
  assert.equal(await readSnapshot(other),null);
  assert.ok((await listOfflineRecords(account)).some(r=>r.kind==='archive'&&r.progress.xp===20));
- assert.equal(await persistSnapshot(account,snapshot(old,'first',1)),false);
+ const stale={...old,xp:17};assert.equal(await persistSnapshot(account,snapshot(stale,'first',1)),false);assert.ok((await listOfflineRecords(account)).some(r=>r.kind==='archive'&&r.progress.xp===17));
  assert.equal(await acknowledgeSnapshot(account,old),false);
  assert.equal(await acknowledgeSnapshot(account,next),true);
  assert.equal(await readSnapshot(account),null);

@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:['e2e/*.spec.mjs','frontend/*.spec.mjs','product/*.spec.mjs'],timeout:120000,workers:2,use:{baseURL:'http://127.0.0.1:5198',channel:process.env.PW_CHANNEL||undefined,colorScheme:'light',reducedMotion:'reduce'},webServer:{command:'npm run dev -- --host 127.0.0.1 --port 5198 --strictPort',url:'http://127.0.0.1:5198',reuseExistingServer:false,env:{VITE_AUTH_MODE:'demo',LINGUA_REACT_COVERAGE:'1'}},reporter:'list'});

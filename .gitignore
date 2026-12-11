@@ -10,3 +10,5 @@ ios/App/CapApp-SPM/
 
 playwright-report/
 test-results/
+
+.react-coverage/

@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from '../helpers/coverage-fixture.mjs';
 test('IndexedDB retains pending learning work across reload',async({page,context})=>{
  await page.goto('/');
  const data=await page.evaluate(async()=>{

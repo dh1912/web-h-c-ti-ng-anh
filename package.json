@@ -26,7 +26,8 @@
     "test:load:local": "node scripts/load-local.mjs",
     "test:exam-dist": "node scripts/check-exam-dist.mjs",
     "test:frontend": "playwright test --config playwright.frontend.config.mjs",
-    "test:visual": "playwright test --config playwright.visual.config.mjs"
+    "test:visual": "playwright test --config playwright.visual.config.mjs",
+    "test:react-coverage": "node scripts/measure-react-coverage.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
@@ -40,6 +41,7 @@
     "lucide-react": "1.59.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "ts-fsrs": "5.4.2",
     "vite": "8.3.4"
   },
   "devDependencies": {
@@ -53,6 +55,8 @@
     "eslint-plugin-react-refresh": "0.4.24",
     "fake-indexeddb": "^6.2.9",
     "globals": "16.5.0",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3",
     "prettier": "3.7.4"
   },
   "engines": {
