@@ -1,0 +1,33 @@
+import {test,expect} from '../helpers/coverage-fixture.mjs';
+import {storedProgress} from '../helpers/browser-storage.mjs';
+test('demo account registration, login and logout work with localStorage blocked',async({page})=>{
+ await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Storage disabled','SecurityError');}}));
+ await page.goto('/');await page.getByRole('button',{name:'Mở đăng nhập'}).click();
+ await page.getByRole('button',{name:'Đăng ký',exact:true}).click();
+ await page.locator('input[autocomplete=name]').fill('Demo Fixture');
+ await page.locator('input[autocomplete=email]').fill('idb-demo@example.test');
+ await page.locator('input[autocomplete=new-password]').nth(0).fill('Fixture-only-2026');
+ await page.locator('input[autocomplete=new-password]').nth(1).fill('Fixture-only-2026');
+ await page.getByRole('button',{name:'Tạo tài khoản',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Hồ sơ tài khoản'})).toBeVisible();
+ await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();
+ await page.getByLabel('Mục tiêu học tập mỗi ngày').selectOption('60');
+ await expect.poll(()=>storedProgress(page,'idb-demo@example.test').then(p=>p?.dailyGoal)).toBe(60);
+ await page.reload();await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();
+ await expect(page.getByLabel('Mục tiêu học tập mỗi ngày')).toHaveValue('60');
+ await page.locator('#home').getByRole('button',{name:'Đăng xuất',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Mở đăng nhập'})).toBeVisible();
+ await page.reload();await page.getByRole('button',{name:'Mở đăng nhập'}).click();
+ await page.locator('input[autocomplete=email]').fill('idb-demo@example.test');
+ await page.locator('input[autocomplete=current-password]').fill('wrong-password');
+ await page.locator('.auth-submit').click();await expect(page.getByRole('alert')).toContainText('không chính xác');
+ await page.locator('input[autocomplete=current-password]').fill('Fixture-only-2026');await page.locator('.auth-submit').click();
+ await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();await expect(page.getByLabel('Mục tiêu học tập mỗi ngày')).toHaveValue('60');
+});
+test('legacy demo user and session are imported without deleting original records',async({page})=>{
+ await page.addInitScript(()=>{if(!localStorage.getItem('lingua-users-v1')){localStorage.setItem('lingua-users-v1',JSON.stringify([{name:'Legacy Fixture',email:'legacy@example.test',salt:'local-demo',hash:'fixture-verifier'}]));localStorage.setItem('lingua-session-v1',JSON.stringify({name:'Legacy Fixture',email:'legacy@example.test'}));}});
+ await page.goto('/');await expect(page.getByRole('button',{name:'Hồ sơ tài khoản'})).toBeVisible();
+ await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();await page.locator('#home').getByRole('button',{name:'Đăng xuất',exact:true}).click();await page.reload();
+ await expect(page.getByRole('button',{name:'Mở đăng nhập'})).toBeVisible();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-users-v1'))[0].email)).toBe('legacy@example.test');
+});

@@ -312,6 +312,118 @@
               "answer": "Open the document"
             }
           ]
+        },
+        {
+          "id": "IT-A1-U4",
+          "title": "Using an application",
+          "theme": "Sử dụng ứng dụng",
+          "vocabulary": [
+            [
+              "app",
+              "/æp/",
+              "ứng dụng",
+              "Open the app."
+            ],
+            [
+              "icon",
+              "/ˈaɪkɒn/",
+              "biểu tượng",
+              "Tap the icon."
+            ],
+            [
+              "window",
+              "/ˈwɪndəʊ/",
+              "cửa sổ",
+              "Close the window."
+            ],
+            [
+              "click",
+              "/klɪk/",
+              "nhấp",
+              "Click here."
+            ],
+            [
+              "tap",
+              "/tæp/",
+              "chạm",
+              "Tap the screen."
+            ],
+            [
+              "scroll",
+              "/skrəʊl/",
+              "cuộn",
+              "Scroll down."
+            ],
+            [
+              "search",
+              "/sɜːtʃ/",
+              "tìm kiếm",
+              "Search for a file."
+            ],
+            [
+              "edit",
+              "/ˈedɪt/",
+              "chỉnh sửa",
+              "Edit the text."
+            ],
+            [
+              "download",
+              "/ˌdaʊnˈləʊd/",
+              "tải xuống",
+              "Download the file."
+            ],
+            [
+              "upload",
+              "/ˌʌpˈləʊd/",
+              "tải lên",
+              "Upload a photo."
+            ]
+          ],
+          "grammar": {
+            "title": "Can / cannot",
+            "explanation": "Can + động từ nguyên mẫu mô tả khả năng; cannot/can't chỉ điều không thể làm.",
+            "examples": [
+              "I can open the app.",
+              "You cannot edit this page."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I can ___ the app.",
+              "options": [
+                "opens",
+                "open",
+                "opening"
+              ],
+              "answer": "open"
+            },
+            {
+              "type": "fill",
+              "prompt": "You cannot ___ (edit) this page.",
+              "answer": "edit"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “app” là gì?",
+              "options": [
+                "biểu tượng",
+                "ứng dụng",
+                "cửa sổ"
+              ],
+              "answer": "ứng dụng"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: can / open / the / app / I",
+              "answer": "I can open the app"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Scroll down"
+            }
+          ]
         }
       ]
     },
@@ -625,6 +737,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Describe the expected result"
+            }
+          ]
+        },
+        {
+          "id": "IT-A2-U4",
+          "title": "Helping a user",
+          "theme": "Hỗ trợ người dùng",
+          "vocabulary": [
+            [
+              "restart",
+              "/ˌriːˈstɑːt/",
+              "khởi động lại",
+              "Restart the app."
+            ],
+            [
+              "support",
+              "/səˈpɔːt/",
+              "hỗ trợ",
+              "Contact support."
+            ],
+            [
+              "issue",
+              "/ˈɪʃuː/",
+              "vấn đề",
+              "Describe the issue."
+            ],
+            [
+              "connect",
+              "/kəˈnekt/",
+              "kết nối",
+              "Connect to Wi-Fi."
+            ],
+            [
+              "update",
+              "/ʌpˈdeɪt/",
+              "cập nhật",
+              "Update the application."
+            ],
+            [
+              "settings",
+              "/ˈsetɪŋz/",
+              "cài đặt",
+              "Open the settings."
+            ],
+            [
+              "access",
+              "/ˈækses/",
+              "quyền truy cập",
+              "I need access."
+            ],
+            [
+              "permission",
+              "/pəˈmɪʃn/",
+              "quyền cho phép",
+              "Check the permission."
+            ],
+            [
+              "message",
+              "/ˈmesɪdʒ/",
+              "thông báo",
+              "Read the error message."
+            ],
+            [
+              "solve",
+              "/sɒlv/",
+              "giải quyết",
+              "We can solve this problem."
+            ]
+          ],
+          "grammar": {
+            "title": "Could you / Would you",
+            "explanation": "Could you + động từ nguyên mẫu là yêu cầu lịch sự; would you like + to-infinitive để đề nghị hỗ trợ.",
+            "examples": [
+              "Could you restart the app?",
+              "Would you like to try again?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Could you ___ the app?",
+              "options": [
+                "restart",
+                "restarts",
+                "restarting"
+              ],
+              "answer": "restart"
+            },
+            {
+              "type": "fill",
+              "prompt": "Would you like ___ try again?",
+              "answer": "to"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “restart” là gì?",
+              "options": [
+                "hỗ trợ",
+                "khởi động lại",
+                "vấn đề"
+              ],
+              "answer": "khởi động lại"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: you / restart / the / app / Could",
+              "answer": "Could you restart the app"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Contact support"
             }
           ]
         }
@@ -956,6 +1180,118 @@
               "answer": "Resolve the conflict"
             }
           ]
+        },
+        {
+          "id": "IT-B1-U4",
+          "title": "HTTP and APIs",
+          "theme": "HTTP và API",
+          "vocabulary": [
+            [
+              "endpoint",
+              "/ˈendpɔɪnt/",
+              "điểm cuối API",
+              "Call the endpoint."
+            ],
+            [
+              "request",
+              "/rɪˈkwest/",
+              "yêu cầu",
+              "Send a request."
+            ],
+            [
+              "response",
+              "/rɪˈspɒns/",
+              "phản hồi",
+              "Read the response."
+            ],
+            [
+              "header",
+              "/ˈhedə/",
+              "phần đầu HTTP",
+              "Set the header."
+            ],
+            [
+              "payload",
+              "/ˈpeɪləʊd/",
+              "dữ liệu tải",
+              "Validate the payload."
+            ],
+            [
+              "status code",
+              "/ˈsteɪtəs kəʊd/",
+              "mã trạng thái",
+              "Check the status code."
+            ],
+            [
+              "client",
+              "/ˈklaɪənt/",
+              "máy khách",
+              "The client sends requests."
+            ],
+            [
+              "server",
+              "/ˈsɜːvə/",
+              "máy chủ",
+              "The server returns data."
+            ],
+            [
+              "timeout",
+              "/ˈtaɪmaʊt/",
+              "hết thời gian chờ",
+              "Set a request timeout."
+            ],
+            [
+              "retry",
+              "/ˌriːˈtraɪ/",
+              "thử lại",
+              "Retry after a temporary error."
+            ]
+          ],
+          "grammar": {
+            "title": "Mệnh đề quan hệ xác định",
+            "explanation": "Dùng that/which cho vật, who cho người; mệnh đề xác định bổ sung thông tin cần thiết để nhận diện đối tượng.",
+            "examples": [
+              "An endpoint is a URL that accepts requests.",
+              "A client is a program that sends requests."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "A client is a program ___ sends requests.",
+              "options": [
+                "who",
+                "that",
+                "where"
+              ],
+              "answer": "that"
+            },
+            {
+              "type": "fill",
+              "prompt": "An endpoint is a URL ___ accepts requests. (that)",
+              "answer": "that"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “endpoint” là gì?",
+              "options": [
+                "yêu cầu",
+                "điểm cuối API",
+                "phản hồi"
+              ],
+              "answer": "điểm cuối API"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: endpoint / is / a / URL / that / accepts / requests / An",
+              "answer": "An endpoint is a URL that accepts requests"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Validate the payload"
+            }
+          ]
         }
       ]
     },
@@ -1279,6 +1615,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Maintain data integrity"
+            }
+          ]
+        },
+        {
+          "id": "IT-B2-U4",
+          "title": "Reviewing code",
+          "theme": "Rà soát mã nguồn",
+          "vocabulary": [
+            [
+              "readability",
+              "/ˌriːdəˈbɪləti/",
+              "khả năng đọc hiểu",
+              "Improve code readability."
+            ],
+            [
+              "maintainability",
+              "/meɪnˌteɪnəˈbɪləti/",
+              "khả năng bảo trì",
+              "Consider maintainability."
+            ],
+            [
+              "refactor",
+              "/ˌriːˈfæktə/",
+              "tái cấu trúc mã",
+              "Refactor the helper."
+            ],
+            [
+              "duplicate",
+              "/ˈdjuːplɪkət/",
+              "bản trùng",
+              "Remove the duplicate."
+            ],
+            [
+              "convention",
+              "/kənˈvenʃn/",
+              "quy ước",
+              "Follow the naming convention."
+            ],
+            [
+              "edge case",
+              "/edʒ keɪs/",
+              "trường hợp biên",
+              "Test the edge case."
+            ],
+            [
+              "assertion",
+              "/əˈsɜːʃn/",
+              "khẳng định kiểm thử",
+              "Add an assertion."
+            ],
+            [
+              "reviewer",
+              "/rɪˈvjuːə/",
+              "người rà soát",
+              "The reviewer left a comment."
+            ],
+            [
+              "approval",
+              "/əˈpruːvl/",
+              "sự phê duyệt",
+              "Wait for approval."
+            ],
+            [
+              "revision",
+              "/rɪˈvɪʒn/",
+              "bản chỉnh sửa",
+              "Submit a revision."
+            ]
+          ],
+          "grammar": {
+            "title": "Reported speech trong phản hồi",
+            "explanation": "Dùng said that / suggested that để thuật lại nhận xét; sau suggested có thể dùng chủ ngữ + động từ nguyên mẫu trong cấu trúc trang trọng.",
+            "examples": [
+              "The reviewer suggested that we simplify the function.",
+              "She said that the tests covered the main path."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The reviewer suggested that we ___ the function.",
+              "options": [
+                "simplify",
+                "simplifies",
+                "simplifying"
+              ],
+              "answer": "simplify"
+            },
+            {
+              "type": "fill",
+              "prompt": "She said ___ the tests covered the main path.",
+              "answer": "that"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “readability” là gì?",
+              "options": [
+                "khả năng bảo trì",
+                "khả năng đọc hiểu",
+                "tái cấu trúc mã"
+              ],
+              "answer": "khả năng đọc hiểu"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: reviewer / suggested / that / we / simplify / the / function / The",
+              "answer": "The reviewer suggested that we simplify the function"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Test the edge case"
             }
           ]
         }
@@ -1606,6 +2054,118 @@
               "answer": "Identify the bottleneck"
             }
           ]
+        },
+        {
+          "id": "IT-C1-U4",
+          "title": "Observability and monitoring",
+          "theme": "Quan sát và giám sát hệ thống",
+          "vocabulary": [
+            [
+              "telemetry",
+              "/təˈlemətri/",
+              "dữ liệu đo từ xa",
+              "Collect telemetry from services."
+            ],
+            [
+              "trace",
+              "/treɪs/",
+              "dấu vết xử lý",
+              "Inspect the trace."
+            ],
+            [
+              "span",
+              "/spæn/",
+              "đoạn trong trace",
+              "The span records an operation."
+            ],
+            [
+              "metric",
+              "/ˈmetrɪk/",
+              "chỉ số đo",
+              "Define a useful metric."
+            ],
+            [
+              "threshold",
+              "/ˈθreʃhəʊld/",
+              "ngưỡng",
+              "Configure the alert threshold."
+            ],
+            [
+              "cardinality",
+              "/ˌkɑːdɪˈnæləti/",
+              "số lượng giá trị phân biệt",
+              "Avoid excessive label cardinality."
+            ],
+            [
+              "correlation",
+              "/ˌkɒrəˈleɪʃn/",
+              "sự tương quan",
+              "Check the correlation between errors and latency."
+            ],
+            [
+              "alert",
+              "/əˈlɜːt/",
+              "cảnh báo",
+              "Investigate the alert."
+            ],
+            [
+              "dashboard",
+              "/ˈdæʃbɔːd/",
+              "bảng tổng quan",
+              "Monitor the dashboard."
+            ],
+            [
+              "sampling",
+              "/ˈsɑːmplɪŋ/",
+              "lấy mẫu",
+              "Choose a suitable sampling rate."
+            ]
+          ],
+          "grammar": {
+            "title": "Cụm danh từ và mệnh đề rút gọn",
+            "explanation": "Dùng V-ing để rút gọn mệnh đề quan hệ chủ động; V-ed/V3 cho mệnh đề bị động.",
+            "examples": [
+              "Metrics collected at the gateway reveal traffic patterns.",
+              "Services emitting traces are easier to diagnose."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Metrics ___ at the gateway reveal traffic patterns.",
+              "options": [
+                "collected",
+                "collecting",
+                "collect"
+              ],
+              "answer": "collected"
+            },
+            {
+              "type": "fill",
+              "prompt": "Services ___ (emit) traces are easier to diagnose.",
+              "answer": "emitting"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “telemetry” là gì?",
+              "options": [
+                "dấu vết xử lý",
+                "dữ liệu đo từ xa",
+                "đoạn trong trace"
+              ],
+              "answer": "dữ liệu đo từ xa"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: collected / at / the / gateway / reveal / traffic / patterns / Metrics",
+              "answer": "Metrics collected at the gateway reveal traffic patterns"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Inspect the trace"
+            }
+          ]
         }
       ]
     },
@@ -1929,6 +2489,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Identify the root cause"
+            }
+          ]
+        },
+        {
+          "id": "IT-C2-U4",
+          "title": "Architecture decision records",
+          "theme": "Hồ sơ quyết định kiến trúc",
+          "vocabulary": [
+            [
+              "rationale",
+              "/ˌræʃəˈnɑːl/",
+              "cơ sở lập luận",
+              "Document the rationale."
+            ],
+            [
+              "constraint",
+              "/kənˈstreɪnt/",
+              "ràng buộc",
+              "State each constraint."
+            ],
+            [
+              "irreversible",
+              "/ˌɪrɪˈvɜːsəbl/",
+              "không thể đảo ngược",
+              "Avoid irreversible decisions when uncertain."
+            ],
+            [
+              "consequence",
+              "/ˈkɒnsɪkwəns/",
+              "hệ quả",
+              "Assess the long-term consequence."
+            ],
+            [
+              "viable",
+              "/ˈvaɪəbl/",
+              "khả thi",
+              "The design is viable."
+            ],
+            [
+              "contention",
+              "/kənˈtenʃn/",
+              "sự tranh chấp tài nguyên",
+              "Reduce lock contention."
+            ],
+            [
+              "decoupling",
+              "/diːˈkʌplɪŋ/",
+              "tách phụ thuộc",
+              "Decoupling helps independent deployments."
+            ],
+            [
+              "deprecation",
+              "/ˌdeprɪˈkeɪʃn/",
+              "ngừng khuyến nghị sử dụng",
+              "Plan the deprecation of the API."
+            ],
+            [
+              "idempotency",
+              "/ˌaɪdəmˈpəʊtənsi/",
+              "tính lũy đẳng",
+              "Ensure idempotency for repeated requests."
+            ],
+            [
+              "provision",
+              "/prəˈvɪʒn/",
+              "điều khoản, sự dự liệu",
+              "Make provision for rollback."
+            ]
+          ],
+          "grammar": {
+            "title": "Nhượng bộ và điều kiện giới hạn",
+            "explanation": "Dùng albeit + tính từ/cụm từ để nhượng bộ ngắn gọn; provided that + mệnh đề để nêu điều kiện.",
+            "examples": [
+              "The approach is viable, albeit costly.",
+              "We can adopt the design provided that latency remains acceptable."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The approach is viable, ___ costly.",
+              "options": [
+                "albeit",
+                "because",
+                "unless"
+              ],
+              "answer": "albeit"
+            },
+            {
+              "type": "fill",
+              "prompt": "We can adopt the design provided ___ latency remains acceptable.",
+              "answer": "that"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “rationale” là gì?",
+              "options": [
+                "ràng buộc",
+                "cơ sở lập luận",
+                "không thể đảo ngược"
+              ],
+              "answer": "cơ sở lập luận"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: approach / is / viable, / albeit / costly / The",
+              "answer": "The approach is viable, albeit costly"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Document the rationale"
             }
           ]
         }

@@ -1,5 +1,4 @@
-const USERS_KEY = 'lingua-users-v1';
-const SESSION_KEY = 'lingua-session-v1';
+import {readDemoAuth,registerDemoUser,saveDemoLogin,clearDemoSession} from './demo-auth-store.js';
 export const API_ENABLED = import.meta.env.VITE_AUTH_MODE === 'production';
 
 async function request(path, options = {}) {
@@ -15,15 +14,6 @@ export async function restoreSession() {
   if (!API_ENABLED) return loadSession();
   try { const { user } = await request('/api/auth?action=session'); return user; }
   catch(error) { if(error.status===401)return null;throw error; }
-}
-
-function readUsers() {
-  try {
-    const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-    return Array.isArray(users) ? users : [];
-  } catch {
-    return [];
-  }
 }
 
 async function hashPassword(password) {
@@ -46,49 +36,18 @@ async function verifyPassword(password, salt, expected) {
   return actual === expected;
 }
 
-export function loadSession() {
-  try {
-    const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    return session && typeof session.email === 'string' ? session : null;
-  } catch {
-    return null;
-  }
+export async function loadSession(){return (await readDemoAuth()).session;}
+async function registerLocally({name,email,password}){
+ const credentials=await hashPassword(password);
+ return registerDemoUser({name:name.trim(),email:email.trim().toLowerCase(),...credentials,createdAt:new Date().toISOString()});
 }
-
-async function registerLocally({ name, email, password }) {
-  const normalizedEmail = email.trim().toLowerCase();
-  const users = readUsers();
-  if (users.some((user) => user.email === normalizedEmail)) throw new Error('Địa chỉ email này đã được đăng ký.');
-  const credentials = await hashPassword(password);
-  const user = { name: name.trim(), email: normalizedEmail, ...credentials, createdAt: new Date().toISOString() };
-  try {
-    localStorage.setItem(USERS_KEY, JSON.stringify([...users, user]));
-    const session = { name: user.name, email: user.email };
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    return session;
-  } catch {
-    throw new Error('Không thể lưu tài khoản trên thiết bị này. Hãy kiểm tra dung lượng trình duyệt.');
-  }
+async function loginLocally({email,password}){
+ const user=(await readDemoAuth()).users.find(u=>u.email===email.trim().toLowerCase());
+ if(!user||!await verifyPassword(password,user.salt,user.hash))throw Error('Email hoặc mật khẩu không chính xác.');
+ const upgraded=user.salt==='local-demo'?await hashPassword(password):null;
+ return saveDemoLogin(user,upgraded);
 }
-
-async function loginLocally({ email, password }) {
-  const normalizedEmail = email.trim().toLowerCase();
-  const user = readUsers().find((item) => item.email === normalizedEmail);
-  if (!user || !await verifyPassword(password, user.salt, user.hash)) throw new Error('Email hoặc mật khẩu không chính xác.');
-  if(user.salt==='local-demo'&&globalThis.crypto?.subtle){try{const credentials=await hashPassword(password);localStorage.setItem(USERS_KEY,JSON.stringify(readUsers().map(u=>u.email===user.email?{...u,...credentials}:u)));}catch{/* keep old account if upgrade cannot be saved */}}
-  const session = { name: user.name, email: user.email };
-  try {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    return session;
-  } catch {
-    throw new Error('Không thể lưu phiên đăng nhập trong trình duyệt.');
-  }
-}
-
-export function logoutUser() {
-  try { localStorage.removeItem(SESSION_KEY); } catch { /* Storage unavailable */ }
-}
-
+export async function logoutUser(){await clearDemoSession();}
 export async function registerUser(credentials) {
   if (!API_ENABLED) return registerLocally(credentials);
   return (await request('/api/auth?action=register', { method: 'POST', body: JSON.stringify(credentials) })).user;
@@ -110,7 +69,7 @@ export async function recoverAccount(email,code,newPassword) {
 }
 export function accountSecurityRequest(action,payload){return request('/api/auth?action='+action,payload===undefined?{}:{method:'POST',body:JSON.stringify(payload)});}
 export async function logoutRemote() {
-  if (!API_ENABLED) { logoutUser(); return; }
+  if (!API_ENABLED) { await logoutUser(); return; }
   await request('/api/auth?action=logout', { method: 'POST', body: '{}' });
 }
 

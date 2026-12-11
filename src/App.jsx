@@ -47,7 +47,7 @@ function App() {
   const [preferencesReady,setPreferencesReady]=useState(false);
   useEffect(()=>{let active=true;readDevicePreferences().then(p=>{if(!active)return;if(p.theme){setDark(p.theme==='dark');setThemeExplicit(true);}if(p.textScale)setTextScale(p.textScale);setInstallRecorded(Boolean(p.installRecorded));}).catch(()=>{}).finally(()=>{if(active)setPreferencesReady(true);});return()=>{active=false;};},[]);
   const notify = useCallback((text) => { setNotice(text); window.setTimeout(() => setNotice(''), 3500); }, []);
-  const [account, setAccount] = useState(() => API_ENABLED ? null : loadSession());
+  const [account, setAccount] = useState(null);
   const activeAccount = useRef(account);
   useEffect(()=>{activeAccount.current=account;},[account]);
   const [authMode, setAuthMode] = useState('');
@@ -58,7 +58,7 @@ function App() {
   const [syncTick,setSyncTick]=useState(0);
   const [sessionRetry,setSessionRetry]=useState(0);
   const [sessionError,setSessionError]=useState(false);
-  useEffect(()=>{let cancelled=false;loadStoredProgress(API_ENABLED?null:loadSession()).then(p=>{if(!cancelled)setProgressState(p);}).catch(()=>{if(!cancelled)setSyncStatus('storage-error');}).finally(()=>{if(!cancelled)setStorageReady(true);});return()=>{cancelled=true;};},[setProgressState]);
+  useEffect(()=>{let cancelled=false;(async()=>{const session=API_ENABLED?null:await loadSession();const p=await loadStoredProgress(session);if(!cancelled){activeAccount.current=session;setAccount(session);setProgressState(p);}})().catch(()=>{if(!cancelled)setSyncStatus('storage-error');}).finally(()=>{if(!cancelled)setStorageReady(true);});return()=>{cancelled=true;};},[setProgressState]);
   const initializeSync = useCallback(async (session) => {
     const remote = await loadRemoteProgress(session.email);
     const pending=await readDurablePending(session);

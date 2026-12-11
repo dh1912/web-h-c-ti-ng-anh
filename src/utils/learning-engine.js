@@ -36,3 +36,29 @@ export function nextRecommendation(progress,levels){
  const unit=available.find(u=>!progress.completedUnits.includes(u.id))||available.reduce((a,b)=>(progress.unitScores[a.id]||0)<=(progress.unitScores[b.id]||0)?a:b);
  return {level,unit};
 }
+
+// Prefer exact review timestamps; legacy dates remain valid. On ties retain remote.
+export function mergeReviewSchedules(local={},remote={}){
+ const merged={...remote};
+ for(const [word,review] of Object.entries(local)){
+  const old=merged[word];
+  if(!old||review.lastReviewed>old.lastReviewed||(review.lastReviewed===old.lastReviewed&&review.fsrsCard?.last_review&&review.fsrsCard.last_review>(old.fsrsCard?.last_review||'')))merged[word]=review;
+ }
+ return merged;
+}
+export function dueVocabulary(words,progress,today){
+ const learned=new Set(progress.learnedWords||[]);
+ return words.filter(w=>learned.has(w.word)&&(!progress.reviews[w.word]||progress.reviews[w.word].due<=today))
+ .sort((a,b)=>(progress.reviews[a.word]?.due||'').localeCompare(progress.reviews[b.word]?.due||'')||(progress.reviews[b.word]?.fsrsCard?.difficulty||0)-(progress.reviews[a.word]?.fsrsCard?.difficulty||0));
+}
+
+// Select from the full bank at each step. Reserve enough slots for three questions per band.
+export function nextPlacementQuestion(pool,answered,previousCorrect,total=20){
+ const unused=pool.filter(q=>!answered.some(a=>a[5]===q[5]));
+ const counts=Object.fromEntries(bands.map(b=>[b,answered.filter(q=>q[4]===b).length]));
+ const remaining=total-answered.length;
+ const deficit=bands.reduce((sum,b)=>sum+Math.max(0,3-counts[b]),0);
+ if(remaining<=0)return null;
+ const candidates=remaining<=deficit?unused.filter(q=>counts[q[4]]<3):unused;
+ return adaptiveNext(candidates,[],answered.at(-1),previousCorrect);
+}

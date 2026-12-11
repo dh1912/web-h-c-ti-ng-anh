@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {withAccountSyncLock} from '../utils/sync-journal.js';
 import {drainLessonQueue,applyVerifiedLesson} from '../utils/lesson-outbox.js';
 import {drainActivityQueue,applyVerifiedActivity} from '../utils/activity-outbox.js';
 import {listQueuedActivities,listQueuedLessons} from '../utils/offline-store.js';
@@ -14,9 +15,11 @@ export function useLessonOutbox(account,enabled,setProgress){
     if(navigator.onLine===false){
      const pending=(await listQueuedLessons(account)).length+(await listQueuedActivities(account)).length;if(active)setStatus({owner:account.email,pending,blocked:0});return;
     }
+    await withAccountSyncLock({email:account.email+":outbox"},async()=>{if(!active)return;
     const result=await drainLessonQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedLesson(p,item,grade));}});
     const activities=await drainActivityQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedActivity(p,item,grade));}});
     if(active)setStatus({owner:account.email,pending:result.pending+activities.pending,blocked:result.blocked+activities.blocked});
+    });
    }catch{/* Unsupported/blocked browser storage is handled by the submission UI. */}
    finally{busy=false;}
   };

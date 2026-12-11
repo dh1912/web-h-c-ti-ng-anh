@@ -1,4 +1,4 @@
-import {mergePractice} from './learning-engine.js';
+import {mergePractice,mergeReviewSchedules} from './learning-engine.js';
 import {mergeStudyTime} from './study-events.js';
 import {initialProgress,progressKey} from './progress.js';
 import {validProgress,validRevision} from './progress-validation.js';
@@ -54,7 +54,6 @@ export function resolveSnapshot(remote,pending){
 export function mergeProgressSnapshots(local,remote){
  const server=remote||{...initialProgress};
  const time=mergeStudyTime(local,server);
- const reviews={...server.reviews};
- for(const [word,review] of Object.entries(local.reviews||{}))if(!reviews[word]||review.lastReviewed>reviews[word].lastReviewed)reviews[word]=review;
+ const reviews=mergeReviewSchedules(local.reviews,server.reviews);
  return {...server,...time,reviews,practiceResults:mergePractice(local.practiceResults,server.practiceResults),studyDays:[...new Set([...server.studyDays,...local.studyDays])].sort(),learnedWords:[...new Set([...server.learnedWords,...local.learnedWords])],lastStudyDate:[server.lastStudyDate,local.lastStudyDate].filter(Boolean).sort().at(-1)||null};
 }

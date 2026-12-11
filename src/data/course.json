@@ -312,6 +312,118 @@
               "answer": "Can I have the bill"
             }
           ]
+        },
+        {
+          "id": "A1-U4",
+          "title": "Daily routines",
+          "theme": "Thói quen hằng ngày",
+          "vocabulary": [
+            [
+              "wake up",
+              "/weɪk ʌp/",
+              "thức dậy",
+              "I wake up at six."
+            ],
+            [
+              "breakfast",
+              "/ˈbrekfəst/",
+              "bữa sáng",
+              "We have breakfast at seven."
+            ],
+            [
+              "walk",
+              "/wɔːk/",
+              "đi bộ",
+              "I walk to school."
+            ],
+            [
+              "usually",
+              "/ˈjuːʒuəli/",
+              "thường",
+              "I usually read in the evening."
+            ],
+            [
+              "early",
+              "/ˈɜːli/",
+              "sớm",
+              "He gets up early."
+            ],
+            [
+              "late",
+              "/leɪt/",
+              "muộn",
+              "She is never late."
+            ],
+            [
+              "lunch",
+              "/lʌntʃ/",
+              "bữa trưa",
+              "We eat lunch at noon."
+            ],
+            [
+              "evening",
+              "/ˈiːvnɪŋ/",
+              "buổi tối",
+              "I study in the evening."
+            ],
+            [
+              "sleep",
+              "/sliːp/",
+              "ngủ",
+              "I sleep for eight hours."
+            ],
+            [
+              "weekend",
+              "/ˌwiːkˈend/",
+              "cuối tuần",
+              "I rest at the weekend."
+            ]
+          ],
+          "grammar": {
+            "title": "Hiện tại đơn và trạng từ tần suất",
+            "explanation": "Đặt always, usually, often trước động từ thường, nhưng sau động từ to be. Thêm -s/-es với he, she, it.",
+            "examples": [
+              "I usually get up at seven.",
+              "She walks to school every day."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "She ___ to school every day.",
+              "options": [
+                "walk",
+                "walks",
+                "walking"
+              ],
+              "answer": "walks"
+            },
+            {
+              "type": "fill",
+              "prompt": "I usually ___ (get) up at seven.",
+              "answer": "get"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “wake up” là gì?",
+              "options": [
+                "bữa sáng",
+                "thức dậy",
+                "đi bộ"
+              ],
+              "answer": "thức dậy"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: usually / get / up / at / seven / I",
+              "answer": "I usually get up at seven"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "I study in the evening"
+            }
+          ]
         }
       ]
     },
@@ -628,6 +740,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Go straight"
+            }
+          ]
+        },
+        {
+          "id": "A2-U4",
+          "title": "Shopping and returns",
+          "theme": "Mua sắm và đổi trả",
+          "vocabulary": [
+            [
+              "receipt",
+              "/rɪˈsiːt/",
+              "biên lai",
+              "Keep your receipt."
+            ],
+            [
+              "refund",
+              "/ˈriːfʌnd/",
+              "khoản hoàn tiền",
+              "Can I get a refund?"
+            ],
+            [
+              "size",
+              "/saɪz/",
+              "kích cỡ",
+              "Do you have my size?"
+            ],
+            [
+              "price",
+              "/praɪs/",
+              "giá",
+              "What is the price?"
+            ],
+            [
+              "discount",
+              "/ˈdɪskaʊnt/",
+              "giảm giá",
+              "There is a discount today."
+            ],
+            [
+              "cash",
+              "/kæʃ/",
+              "tiền mặt",
+              "Can I pay in cash?"
+            ],
+            [
+              "change",
+              "/tʃeɪndʒ/",
+              "tiền thừa",
+              "Here is your change."
+            ],
+            [
+              "jacket",
+              "/ˈdʒækɪt/",
+              "áo khoác",
+              "This jacket is too small."
+            ],
+            [
+              "exchange",
+              "/ɪksˈtʃeɪndʒ/",
+              "đổi hàng",
+              "Can I exchange this shirt?"
+            ],
+            [
+              "afford",
+              "/əˈfɔːd/",
+              "có khả năng chi trả",
+              "I cannot afford that coat."
+            ]
+          ],
+          "grammar": {
+            "title": "How much / How many",
+            "explanation": "How much dùng với giá tiền và danh từ không đếm được; how many dùng với danh từ đếm được số nhiều.",
+            "examples": [
+              "How much is this jacket?",
+              "How many bags do you need?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "How ___ bags do you need?",
+              "options": [
+                "much",
+                "many",
+                "long"
+              ],
+              "answer": "many"
+            },
+            {
+              "type": "fill",
+              "prompt": "How ___ is this jacket?",
+              "answer": "much"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “receipt” là gì?",
+              "options": [
+                "khoản hoàn tiền",
+                "biên lai",
+                "kích cỡ"
+              ],
+              "answer": "biên lai"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: much / is / this / jacket / How",
+              "answer": "How much is this jacket"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Keep your receipt"
             }
           ]
         }
@@ -948,6 +1172,118 @@
               "answer": "Please confirm the time"
             }
           ]
+        },
+        {
+          "id": "B1-U4",
+          "title": "Travel problems",
+          "theme": "Giải quyết vấn đề khi đi du lịch",
+          "vocabulary": [
+            [
+              "delay",
+              "/dɪˈleɪ/",
+              "sự chậm trễ",
+              "There was a delay."
+            ],
+            [
+              "cancel",
+              "/ˈkænsl/",
+              "hủy",
+              "They may cancel the flight."
+            ],
+            [
+              "luggage",
+              "/ˈlʌɡɪdʒ/",
+              "hành lý",
+              "My luggage is missing."
+            ],
+            [
+              "reservation",
+              "/ˌrezəˈveɪʃn/",
+              "đặt chỗ",
+              "I have a reservation."
+            ],
+            [
+              "departure",
+              "/dɪˈpɑːtʃə/",
+              "khởi hành",
+              "Check the departure time."
+            ],
+            [
+              "arrival",
+              "/əˈraɪvl/",
+              "đến nơi",
+              "Our arrival was late."
+            ],
+            [
+              "connection",
+              "/kəˈnekʃn/",
+              "chuyến nối tiếp",
+              "We missed our connection."
+            ],
+            [
+              "assistance",
+              "/əˈsɪstəns/",
+              "sự hỗ trợ",
+              "Could I get some assistance?"
+            ],
+            [
+              "alternative",
+              "/ɔːlˈtɜːnətɪv/",
+              "phương án khác",
+              "Is there an alternative route?"
+            ],
+            [
+              "compensation",
+              "/ˌkɒmpenˈseɪʃn/",
+              "bồi thường",
+              "Ask about compensation."
+            ]
+          ],
+          "grammar": {
+            "title": "Past continuous và past simple",
+            "explanation": "Dùng was/were + V-ing cho hành động đang diễn ra; quá khứ đơn cho sự việc xen vào.",
+            "examples": [
+              "I was waiting when the flight was cancelled.",
+              "We were walking when it started to rain."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I was ___ when the flight was cancelled.",
+              "options": [
+                "wait",
+                "waiting",
+                "waited"
+              ],
+              "answer": "waiting"
+            },
+            {
+              "type": "fill",
+              "prompt": "We were walking when it ___ (start) to rain.",
+              "answer": "started"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “delay” là gì?",
+              "options": [
+                "hủy",
+                "sự chậm trễ",
+                "hành lý"
+              ],
+              "answer": "sự chậm trễ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: was / waiting / when / the / flight / was / cancelled / I",
+              "answer": "I was waiting when the flight was cancelled"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "We missed our connection"
+            }
+          ]
         }
       ]
     },
@@ -1261,6 +1597,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Be specific about the issue"
+            }
+          ]
+        },
+        {
+          "id": "B2-U4",
+          "title": "Negotiating a solution",
+          "theme": "Thương lượng giải pháp",
+          "vocabulary": [
+            [
+              "compromise",
+              "/ˈkɒmprəmaɪz/",
+              "thỏa hiệp",
+              "We reached a compromise."
+            ],
+            [
+              "negotiate",
+              "/nɪˈɡəʊʃieɪt/",
+              "thương lượng",
+              "They negotiate the terms."
+            ],
+            [
+              "priority",
+              "/praɪˈɒrəti/",
+              "ưu tiên",
+              "Safety is our priority."
+            ],
+            [
+              "flexible",
+              "/ˈfleksəbl/",
+              "linh hoạt",
+              "We are flexible on timing."
+            ],
+            [
+              "proposal",
+              "/prəˈpəʊzl/",
+              "đề xuất",
+              "Consider the proposal."
+            ],
+            [
+              "condition",
+              "/kənˈdɪʃn/",
+              "điều kiện",
+              "That is our main condition."
+            ],
+            [
+              "mutual",
+              "/ˈmjuːtʃuəl/",
+              "lẫn nhau",
+              "Seek mutual benefit."
+            ],
+            [
+              "resolve",
+              "/rɪˈzɒlv/",
+              "giải quyết",
+              "We can resolve the issue."
+            ],
+            [
+              "acceptable",
+              "/əkˈseptəbl/",
+              "chấp nhận được",
+              "The terms are acceptable."
+            ],
+            [
+              "agreement",
+              "/əˈɡriːmənt/",
+              "thỏa thuận",
+              "We signed an agreement."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu điều kiện loại 2",
+            "explanation": "If + quá khứ đơn, would/could + động từ nguyên mẫu để nói về giả định hoặc đề xuất.",
+            "examples": [
+              "If we had more time, we could test both options.",
+              "If I were you, I would offer a compromise."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "If I were you, I ___ offer a compromise.",
+              "options": [
+                "would",
+                "will",
+                "did"
+              ],
+              "answer": "would"
+            },
+            {
+              "type": "fill",
+              "prompt": "If we ___ (have) more time, we could test both options.",
+              "answer": "had"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “compromise” là gì?",
+              "options": [
+                "thương lượng",
+                "thỏa hiệp",
+                "ưu tiên"
+              ],
+              "answer": "thỏa hiệp"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: we / had / more / time, / we / could / test / both / options / If",
+              "answer": "If we had more time, we could test both options"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "We reached a compromise"
             }
           ]
         }
@@ -1578,6 +2026,118 @@
               "answer": "This is a tentative conclusion"
             }
           ]
+        },
+        {
+          "id": "C1-U4",
+          "title": "Synthesising research",
+          "theme": "Tổng hợp nghiên cứu",
+          "vocabulary": [
+            [
+              "synthesis",
+              "/ˈsɪnθəsɪs/",
+              "sự tổng hợp",
+              "The synthesis connects several studies."
+            ],
+            [
+              "methodology",
+              "/ˌmeθəˈdɒlədʒi/",
+              "phương pháp luận",
+              "Evaluate the methodology."
+            ],
+            [
+              "discrepancy",
+              "/dɪˈskrepənsi/",
+              "sự chênh lệch",
+              "Explain the discrepancy."
+            ],
+            [
+              "converge",
+              "/kənˈvɜːdʒ/",
+              "hội tụ",
+              "The findings converge."
+            ],
+            [
+              "scope",
+              "/skəʊp/",
+              "phạm vi",
+              "Define the scope of the review."
+            ],
+            [
+              "limitation",
+              "/ˌlɪmɪˈteɪʃn/",
+              "hạn chế",
+              "Acknowledge each limitation."
+            ],
+            [
+              "empirical",
+              "/ɪmˈpɪrɪkl/",
+              "dựa trên thực nghiệm",
+              "Use empirical evidence."
+            ],
+            [
+              "replicate",
+              "/ˈreplɪkeɪt/",
+              "lặp lại nghiên cứu",
+              "They attempted to replicate the study."
+            ],
+            [
+              "robust",
+              "/rəʊˈbʌst/",
+              "vững chắc",
+              "The conclusion is robust."
+            ],
+            [
+              "implication",
+              "/ˌɪmplɪˈkeɪʃn/",
+              "hàm ý",
+              "Discuss the practical implication."
+            ]
+          ],
+          "grammar": {
+            "title": "Mệnh đề phân từ",
+            "explanation": "Dùng Having + past participle khi hành động trong mệnh đề rút gọn xảy ra trước hành động chính và hai chủ ngữ giống nhau.",
+            "examples": [
+              "Having reviewed the studies, we identified a gap.",
+              "Having compared the findings, the authors revised their claim."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Having ___ the studies, we identified a gap.",
+              "options": [
+                "review",
+                "reviewed",
+                "reviewing"
+              ],
+              "answer": "reviewed"
+            },
+            {
+              "type": "fill",
+              "prompt": "Having ___ (compare) the findings, the authors revised their claim.",
+              "answer": "compared"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “synthesis” là gì?",
+              "options": [
+                "phương pháp luận",
+                "sự tổng hợp",
+                "sự chênh lệch"
+              ],
+              "answer": "sự tổng hợp"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: reviewed / the / studies, / we / identified / a / gap / Having",
+              "answer": "Having reviewed the studies, we identified a gap"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Evaluate the methodology"
+            }
+          ]
         }
       ]
     },
@@ -1891,6 +2451,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "There is one important caveat"
+            }
+          ]
+        },
+        {
+          "id": "C2-U4",
+          "title": "Rhetoric and ambiguity",
+          "theme": "Tu từ và tính đa nghĩa",
+          "vocabulary": [
+            [
+              "ambiguity",
+              "/ˌæmbɪˈɡjuːəti/",
+              "tính đa nghĩa",
+              "The wording creates ambiguity."
+            ],
+            [
+              "rhetoric",
+              "/ˈretərɪk/",
+              "nghệ thuật tu từ",
+              "Analyse the rhetoric."
+            ],
+            [
+              "equivocal",
+              "/ɪˈkwɪvəkl/",
+              "mơ hồ, không rõ ràng",
+              "The response was equivocal."
+            ],
+            [
+              "presupposition",
+              "/ˌpriːsʌpəˈzɪʃn/",
+              "tiền giả định",
+              "Identify the presupposition."
+            ],
+            [
+              "connotation",
+              "/ˌkɒnəˈteɪʃn/",
+              "nghĩa liên tưởng",
+              "The word has a negative connotation."
+            ],
+            [
+              "irony",
+              "/ˈaɪrəni/",
+              "sự mỉa mai",
+              "The author uses irony."
+            ],
+            [
+              "analogy",
+              "/əˈnælədʒi/",
+              "phép tương tự",
+              "The analogy has limits."
+            ],
+            [
+              "salient",
+              "/ˈseɪliənt/",
+              "nổi bật",
+              "Focus on the salient issue."
+            ],
+            [
+              "undermine",
+              "/ˌʌndəˈmaɪn/",
+              "làm suy yếu",
+              "The contradiction may undermine the claim."
+            ],
+            [
+              "reconcile",
+              "/ˈrekənsaɪl/",
+              "dung hòa",
+              "Reconcile the competing interpretations."
+            ]
+          ],
+          "grammar": {
+            "title": "Đảo ngữ với cụm trạng từ phủ định",
+            "explanation": "Sau Never, Rarely, Not until đặt ở đầu câu, dùng đảo ngữ trợ động từ trước chủ ngữ trong văn phong nhấn mạnh.",
+            "examples": [
+              "Rarely does a single explanation suffice.",
+              "Not until the evidence emerged did the debate change."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Rarely ___ a single explanation suffice.",
+              "options": [
+                "does",
+                "is",
+                "has"
+              ],
+              "answer": "does"
+            },
+            {
+              "type": "fill",
+              "prompt": "Not until the evidence emerged ___ the debate change.",
+              "answer": "did"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “ambiguity” là gì?",
+              "options": [
+                "nghệ thuật tu từ",
+                "tính đa nghĩa",
+                "mơ hồ, không rõ ràng"
+              ],
+              "answer": "tính đa nghĩa"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: does / a / single / explanation / suffice / Rarely",
+              "answer": "Rarely does a single explanation suffice"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Analyse the rhetoric"
             }
           ]
         }

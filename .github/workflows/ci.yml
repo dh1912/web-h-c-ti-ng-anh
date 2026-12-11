@@ -28,4 +28,11 @@ jobs:
       - run: npm run test:frontend
         env:
           PW_BROWSER: webkit
+      - run: npm run test:react-coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: react-source-coverage
+          path: .react-coverage/summary.json
+          include-hidden-files: true
+      - run: npm run test:load:local
       - run: npm audit --audit-level=low

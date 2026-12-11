@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import 'fake-indexeddb/auto';
 import {scheduleReview} from '../src/utils/fsrs-review.js';
-import {adaptiveNext,recordPractice,mergePractice,practiceSummary,capstoneQuestions,nextRecommendation} from '../src/utils/learning-engine.js';
+import {adaptiveNext,recordPractice,mergePractice,practiceSummary,capstoneQuestions,nextRecommendation,mergeReviewSchedules,dueVocabulary,nextPlacementQuestion} from '../src/utils/learning-engine.js';
 import {initialProgress} from '../src/utils/progress.js';
 import {validProgress} from '../src/utils/progress-validation.js';
 import {readDevicePreferences,writeDevicePreference} from '../src/utils/offline-store.js';
@@ -39,9 +39,9 @@ test('practice results merge and correct mistakes without altering verified XP',
  assert.equal(mergePractice(p.practiceResults,{...fixed.practiceResults,[u.id+':0']:{correct:true,at,mistakes:0}})[u.id+':0'].correct,false);
  assert.equal(nextRecommendation(initialProgress,general.levels).unit.id,'A1-U1');
  assert.equal(nextRecommendation({...initialProgress,completedUnits:[u.id],unitScores:{[u.id]:100}},general.levels).unit.id,'A1-U2');
- const all={...initialProgress,completedUnits:general.levels[0].units.map(u=>u.id),unitScores:{'A1-U1':100,'A1-U2':70,'A1-U3':90}};
+ const all={...initialProgress,completedUnits:general.levels[0].units.map(u=>u.id),unitScores:{'A1-U1':100,'A1-U2':70,'A1-U3':90,'A1-U4':95}};
  assert.equal(nextRecommendation(all,general.levels).unit.id,'A1-U2');
- assert.equal(capstoneQuestions(general.levels[0]).length,12);
+ assert.equal(capstoneQuestions(general.levels[0]).length,16);
 });
 test('all catalog units grade correctly and preserve five exercise contract',()=>{
  for(const level of [...general.levels,...it.levels])for(const u of level.units){
@@ -55,3 +55,9 @@ test('device preferences migrate once and write without legacy storage',async()=
  assert.deepEqual(await readDevicePreferences(old),{theme:'light',textScale:'normal',installRecorded:true});
  await assert.rejects(()=>writeDevicePreference('invalid','x'));
 });
+
+test('same-day review conflicts use exact FSRS timestamps and due queue prioritizes overdue items',()=>{const early=scheduleReview({},3,new Date('2026-12-11T08:00:00Z'));const late=scheduleReview({},4,new Date('2026-12-11T09:00:00Z'));assert.deepEqual(mergeReviewSchedules({word:late},{word:early}).word,late);assert.deepEqual(mergeReviewSchedules({word:early},{word:late}).word,late);const p={learnedWords:['a','b','c'],reviews:{a:{due:'2026-12-10'},b:{due:'2026-12-09'},c:{due:'2026-12-13'}}};assert.deepEqual(dueVocabulary([{word:'a'},{word:'b'},{word:'c'},{word:'unknown'}],p,'2026-12-11').map(w=>w.word),['b','a']);});
+
+import {questionBank} from '../src/data/placement-bank.js';
+import {gradePlacement} from '../server/activity-awards.js';
+test('adaptive full-bank selection respects balanced server contract for varied outcomes',()=>{const pool=questionBank.map((q,i)=>[q.prompt,q.options,q.answer,q.hint,q.level,i]);for(const strategy of [()=>true,()=>false,i=>i%2===0]){const selected=[],answers=[];for(let i=0;i<20;i++){const next=nextPlacementQuestion(pool,selected,i>0&&strategy(i-1));assert.ok(next);selected.push(next);answers.push({id:next[5],choice:strategy(i)?next[2]:(next[2]+1)%next[1].length});}assert.equal(new Set(selected.map(q=>q[5])).size,20);assert.ok(gradePlacement(answers));assert.equal(nextPlacementQuestion(pool,selected,true),null);}});
