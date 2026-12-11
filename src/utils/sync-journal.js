@@ -1,3 +1,4 @@
+import {mergeStudyTime} from './study-events.js';
 import {initialProgress,progressKey} from './progress.js';
 import {validProgress,validRevision} from './progress-validation.js';
 import {persistSnapshot,readSnapshot,acknowledgeSnapshot} from './offline-store.js';
@@ -41,6 +42,14 @@ export function writePending(account,revision,progress,storage=globalThis.localS
   return storage.getItem(key)===value;
  }catch{return false;}
 }
+export async function persistPendingDurably(account,revision,progress){
+ const local=writePending(account,revision,progress);
+ try{await mirror;const actual=await readSnapshot(account);return {ok:Boolean(actual&&JSON.stringify(actual.progress)===JSON.stringify(progress)&&actual.revision===revision)||local,durable:Boolean(actual&&JSON.stringify(actual.progress)===JSON.stringify(progress)&&actual.revision===revision)};}catch{return {ok:local,durable:false};}
+}
+export async function withAccountSyncLock(account,work){
+ const locks=globalThis.navigator?.locks;
+ return locks?locks.request('lingua-sync:'+account.email,work):work();
+}
 export function clearPending(account,expected,storage=globalThis.localStorage){
  try{
   const p=readPending(account,storage);
@@ -59,9 +68,8 @@ export function resolveSnapshot(remote,pending){
 }
 export function mergeProgressSnapshots(local,remote){
  const server=remote||{...initialProgress};
- const dailyMinutes={...server.dailyMinutes};
- for(const [day,minutes] of Object.entries(local.dailyMinutes||{}))dailyMinutes[day]=Math.max(minutes,dailyMinutes[day]||0);
+ const time=mergeStudyTime(local,server);
  const reviews={...server.reviews};
  for(const [word,review] of Object.entries(local.reviews||{}))if(!reviews[word]||review.lastReviewed>reviews[word].lastReviewed)reviews[word]=review;
- return {...server,dailyMinutes,reviews,studyMinutes:Math.max(server.studyMinutes,local.studyMinutes),studyDays:[...new Set([...server.studyDays,...local.studyDays])].sort(),learnedWords:[...new Set([...server.learnedWords,...local.learnedWords])],lastStudyDate:[server.lastStudyDate,local.lastStudyDate].filter(Boolean).sort().at(-1)||null};
+ return {...server,...time,reviews,studyDays:[...new Set([...server.studyDays,...local.studyDays])].sort(),learnedWords:[...new Set([...server.learnedWords,...local.learnedWords])],lastStudyDate:[server.lastStudyDate,local.lastStudyDate].filter(Boolean).sort().at(-1)||null};
 }

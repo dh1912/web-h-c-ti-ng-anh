@@ -1,3 +1,5 @@
+import general from '../data/course.json' with {type:'json'};
+import it from '../data/it-course.json' with {type:'json'};
 import {listQueuedLessons,acknowledgeLesson} from './offline-store.js';
 import {submitLessonGrade} from './progress.js';
 import {isRetryable} from './sync-journal.js';
@@ -25,5 +27,6 @@ export function applyVerifiedLesson(progress,item,grade){
  const xp=Math.max(progress.xp,grade.xp);
  const completed=score>=70;
  if(xp===progress.xp&&score===progress.unitScores[item.unitId]&&(!completed||progress.completedUnits.includes(item.unitId)))return progress;
- return {...progress,xp,unitScores:{...progress.unitScores,[item.unitId]:score},completedUnits:completed?[...new Set([...progress.completedUnits,item.unitId])]:progress.completedUnits};
+ const unit=[...general.levels,...it.levels].flatMap(l=>l.units).find(u=>u.id===item.unitId);
+ return {...progress,xp,learnedWords:completed?[...new Set([...progress.learnedWords,...(unit?.vocabulary||[]).map(w=>w[0])])]:progress.learnedWords,unitScores:{...progress.unitScores,[item.unitId]:score},completedUnits:completed?[...new Set([...progress.completedUnits,item.unitId])]:progress.completedUnits};
 }

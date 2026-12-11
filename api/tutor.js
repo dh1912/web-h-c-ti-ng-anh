@@ -12,21 +12,6 @@ return async function handler(request, response) {
   if (!configured()) return response.status(503).json({ error: 'Máy chủ chưa cấu hình xác thực.' });
   const token = /(?:^|;\s*)lingua_session=([^;]+)/.exec(request.headers?.cookie || '')?.[1];
   if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return response.status(401).json({ error: 'Vui lòng đăng nhập.' });
-  try {
-    const sql = getSql();
-    const hash = createHash('sha256').update(token).digest('hex');
-    const rows = await sql`SELECT user_id FROM sessions WHERE token_hash = ${hash} AND expires_at > NOW()`;
-    if (!rows.length) return response.status(401).json({ error: 'Vui lòng đăng nhập.' });
-    if (autoSchema()) { quotaSchema ??= (async()=>{ await sql`CREATE TABLE IF NOT EXISTS tutor_quota (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`; await sql`CREATE TABLE IF NOT EXISTS tutor_quota_daily (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, day DATE NOT NULL, calls INTEGER NOT NULL, PRIMARY KEY(user_id,day))`; await sql`CREATE TABLE IF NOT EXISTS tutor_service_daily (day DATE PRIMARY KEY, calls INTEGER NOT NULL)`; })().catch(error => { quotaSchema = undefined; throw error; }); await quotaSchema; }
-    const quota = await sql`INSERT INTO tutor_quota (user_id, window_start, calls) VALUES (${rows[0].user_id}, NOW(), 1) ON CONFLICT (user_id) DO UPDATE SET calls = CASE WHEN tutor_quota.window_start < NOW() - INTERVAL '1 minute' THEN 1 ELSE tutor_quota.calls + 1 END, window_start = CASE WHEN tutor_quota.window_start < NOW() - INTERVAL '1 minute' THEN NOW() ELSE tutor_quota.window_start END WHERE tutor_quota.window_start < NOW() - INTERVAL '1 minute' OR tutor_quota.calls < 10 RETURNING calls`;
-    if (!quota.length) return response.status(429).json({ error: 'Quá nhiều yêu cầu. Vui lòng thử lại sau.' });
-    const accountCap=Number(process.env.TUTOR_DAILY_USER_LIMIT||100), serviceCap=Number(process.env.TUTOR_DAILY_GLOBAL_LIMIT||1000);
-    if(!Number.isSafeInteger(accountCap)||accountCap<1||!Number.isSafeInteger(serviceCap)||serviceCap<1)return response.status(503).json({error:'Cấu hình giới hạn AI không hợp lệ.'});
-    const daily=await sql`INSERT INTO tutor_quota_daily(user_id,day,calls) VALUES (${rows[0].user_id},CURRENT_DATE,1) ON CONFLICT(user_id,day) DO UPDATE SET calls=tutor_quota_daily.calls+1 WHERE tutor_quota_daily.calls<${accountCap} RETURNING calls`;
-    if(!daily.length)return response.status(429).json({error:'Đã đạt giới hạn sử dụng AI trong ngày của tài khoản.'});
-    const global=await sql`INSERT INTO tutor_service_daily(day,calls) VALUES (CURRENT_DATE,1) ON CONFLICT(day) DO UPDATE SET calls=tutor_service_daily.calls+1 WHERE tutor_service_daily.calls<${serviceCap} RETURNING calls`;
-    if(!global.length)return response.status(429).json({error:'Dịch vụ AI đã đạt giới hạn sử dụng trong ngày.'});
-  } catch { return response.status(503).json({ error: 'Tạm thời không thể xác thực.' }); }
   let data = request.body;
   if (!data || typeof data !== 'object') {
     try {
@@ -43,6 +28,21 @@ return async function handler(request, response) {
   const safeMessages = messages.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, 4000) }));
   if (!safeMessages.length) return response.status(400).json({ error: 'Vui lòng nhập tin nhắn.' });
 
+  try {
+    const sql = getSql();
+    const hash = createHash('sha256').update(token).digest('hex');
+    const rows = await sql`SELECT user_id FROM sessions WHERE token_hash = ${hash} AND expires_at > NOW()`;
+    if (!rows.length) return response.status(401).json({ error: 'Vui lòng đăng nhập.' });
+    if (autoSchema()) { quotaSchema ??= (async()=>{ await sql`CREATE TABLE IF NOT EXISTS tutor_quota (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`; await sql`CREATE TABLE IF NOT EXISTS tutor_quota_daily (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, day DATE NOT NULL, calls INTEGER NOT NULL, PRIMARY KEY(user_id,day))`; await sql`CREATE TABLE IF NOT EXISTS tutor_service_daily (day DATE PRIMARY KEY, calls INTEGER NOT NULL)`; })().catch(error => { quotaSchema = undefined; throw error; }); await quotaSchema; }
+    const quota = await sql`INSERT INTO tutor_quota (user_id, window_start, calls) VALUES (${rows[0].user_id}, NOW(), 1) ON CONFLICT (user_id) DO UPDATE SET calls = CASE WHEN tutor_quota.window_start < NOW() - INTERVAL '1 minute' THEN 1 ELSE tutor_quota.calls + 1 END, window_start = CASE WHEN tutor_quota.window_start < NOW() - INTERVAL '1 minute' THEN NOW() ELSE tutor_quota.window_start END WHERE tutor_quota.window_start < NOW() - INTERVAL '1 minute' OR tutor_quota.calls < 10 RETURNING calls`;
+    if (!quota.length) return response.status(429).json({ error: 'Quá nhiều yêu cầu. Vui lòng thử lại sau.' });
+    const accountCap=Number(process.env.TUTOR_DAILY_USER_LIMIT||100), serviceCap=Number(process.env.TUTOR_DAILY_GLOBAL_LIMIT||1000);
+    if(!Number.isSafeInteger(accountCap)||accountCap<1||!Number.isSafeInteger(serviceCap)||serviceCap<1)return response.status(503).json({error:'Cấu hình giới hạn AI không hợp lệ.'});
+    const daily=await sql`INSERT INTO tutor_quota_daily(user_id,day,calls) VALUES (${rows[0].user_id},CURRENT_DATE,1) ON CONFLICT(user_id,day) DO UPDATE SET calls=tutor_quota_daily.calls+1 WHERE tutor_quota_daily.calls<${accountCap} RETURNING calls`;
+    if(!daily.length)return response.status(429).json({error:'Đã đạt giới hạn sử dụng AI trong ngày của tài khoản.'});
+    const global=await sql`INSERT INTO tutor_service_daily(day,calls) VALUES (CURRENT_DATE,1) ON CONFLICT(day) DO UPDATE SET calls=tutor_service_daily.calls+1 WHERE tutor_service_daily.calls<${serviceCap} RETURNING calls`;
+    if(!global.length)return response.status(429).json({error:'Dịch vụ AI đã đạt giới hạn sử dụng trong ngày.'});
+  } catch { return response.status(503).json({ error: 'Tạm thời không thể xác thực.' }); }
   const systemPrompt = `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`;
 
   // 1. Google Gemini API

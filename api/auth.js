@@ -7,7 +7,7 @@ import {gradePlacement,canRecallWord,recallCorrect} from '../server/activity-awa
 import { readVerifiedXp } from '../server/xp-ledger.js';
 import { initialProgress } from '../src/utils/progress.js';
 import { gradeLesson, mergeVerifiedScores, acceptsScoreClaims } from '../server/lesson-scoring.js';
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 
 const COOKIE = 'lingua_session';
 const SESSION_DAYS = 30;
@@ -41,6 +41,7 @@ async function takeRateLimit(sql,bucket,max=10){
   return rows.length>0;
 }
 
+const validEventId=id=>typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id);
 async function ensureSchema(sql) {
   await sql`CREATE TABLE IF NOT EXISTS users (id BIGSERIAL PRIMARY KEY, name VARCHAR(60) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
   await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_code_hash CHAR(64)`;
@@ -53,6 +54,10 @@ async function ensureSchema(sql) {
   await sql`CREATE INDEX IF NOT EXISTS lesson_attempts_user_unit_idx ON lesson_attempts(user_id,unit_id)`;
   await sql`CREATE TABLE IF NOT EXISTS learning_awards (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, event_key TEXT NOT NULL, points INTEGER NOT NULL CHECK(points BETWEEN 0 AND 20), details JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(user_id,event_key))`;
   await sql`CREATE TABLE IF NOT EXISTS xp_baselines (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, legacy_progress JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
+  await sql`CREATE TABLE IF NOT EXISTS study_sessions (  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,  event_key TEXT NOT NULL, study_day DATE NOT NULL,  seconds INTEGER NOT NULL CHECK(seconds BETWEEN 1 AND 86400),  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(user_id,event_key) )`;
+  await sql`CREATE TABLE IF NOT EXISTS exercise_attempts (  user_id BIGINT NOT NULL, attempt_id UUID NOT NULL,  question_index INTEGER NOT NULL CHECK(question_index>=0),  correct BOOLEAN NOT NULL,  PRIMARY KEY(user_id,attempt_id,question_index),  FOREIGN KEY(user_id,attempt_id) REFERENCES lesson_attempts(user_id,attempt_id) ON DELETE CASCADE )`;
+  await sql`CREATE TABLE IF NOT EXISTS placement_attempts (  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,  event_id UUID NOT NULL, level TEXT NOT NULL,  score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 20),  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(user_id,event_id) )`;
+  await sql`CREATE TABLE IF NOT EXISTS vocabulary_reviews (  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,  event_id UUID NOT NULL, word TEXT NOT NULL, correct BOOLEAN NOT NULL,  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(user_id,event_id) )`;
 
 }
 
@@ -143,16 +148,21 @@ return async function handler(req, res) {
       if(!await takeRateLimit(sql,hashToken('learning-award:'+user.email),120))return json(res,429,{error:'Quá nhiều yêu cầu. Vui lòng thử lại sau.'});
       await readVerifiedXp(sql,user.id);
       const baseline=(await sql`SELECT legacy_progress FROM xp_baselines WHERE user_id=${user.id}`)[0]?.legacy_progress||{};
+      const eventId=data.eventId??randomUUID();
+      if(!validEventId(eventId))return json(res,400,{error:'Mã hoạt động không hợp lệ.'});
       if(action==='placement-grade'){
         const grade=gradePlacement(data.answers);
         if(!grade)return json(res,400,{error:'Bộ câu trả lời xếp lớp không hợp lệ.'});
+        await sql`INSERT INTO placement_attempts(user_id,event_id,level,score) VALUES (${user.id},${eventId},${grade.level},${grade.score}) ON CONFLICT(user_id,event_id) DO NOTHING`;
         const points=baseline.placementCompleted?0:20;
         await sql`INSERT INTO learning_awards(user_id,event_key,points,details) VALUES (${user.id},'placement',${points},${JSON.stringify(grade)}::jsonb) ON CONFLICT(user_id,event_key) DO NOTHING`;
         return json(res,200,{...grade,xp:await readVerifiedXp(sql,user.id)});
       }
       const verified=await sql`SELECT unit_id,MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       if(!canRecallWord(data.word,verified,baseline))return json(res,403,{error:'Cần hoàn thành bài học chứa từ này để nhận XP ôn tập.'});
-      if(!recallCorrect(data.word,data.answer))return json(res,200,{correct:false,xp:await readVerifiedXp(sql,user.id)});
+      const correct=recallCorrect(data.word,data.answer);
+      await sql`INSERT INTO vocabulary_reviews(user_id,event_id,word,correct) VALUES (${user.id},${eventId},${data.word},${correct}) ON CONFLICT(user_id,event_id) DO NOTHING`;
+      if(!correct)return json(res,200,{correct:false,xp:await readVerifiedXp(sql,user.id)});
       const points=baseline.reviews?.[data.word]?.lastReviewed?0:5;
       await sql`INSERT INTO learning_awards(user_id,event_key,points,details) VALUES (${user.id},${'recall:'+data.word},${points},${JSON.stringify({word:data.word})}::jsonb) ON CONFLICT(user_id,event_key) DO NOTHING`;
       return json(res,200,{correct:true,xp:await readVerifiedXp(sql,user.id)});
@@ -174,7 +184,7 @@ return async function handler(req, res) {
       const best=mergeVerifiedScores(old[0]?.progress,verified);
       if (graded.prerequisite && (best.unitScores[graded.prerequisite]||0)<70) return json(res,403,{error:'Hãy hoàn thành bài trước.'});
       await readVerifiedXp(sql,user.id,verified);
-      const rows = await sql`INSERT INTO lesson_attempts (user_id,attempt_id,unit_id,score,correct_count) VALUES (${user.id},${attemptId},${unitId},${graded.score},${graded.correctCount}) ON CONFLICT (user_id,attempt_id) DO NOTHING RETURNING unit_id,score,correct_count`;
+      const rows = await sql`WITH submitted AS (INSERT INTO lesson_attempts (user_id,attempt_id,unit_id,score,correct_count) VALUES (${user.id},${attemptId},${unitId},${graded.score},${graded.correctCount}) ON CONFLICT (user_id,attempt_id) DO NOTHING RETURNING user_id,attempt_id,unit_id,score,correct_count), details AS (INSERT INTO exercise_attempts(user_id,attempt_id,question_index,correct) SELECT submitted.user_id,submitted.attempt_id,(e.ordinality-1)::int,e.value::boolean FROM submitted CROSS JOIN jsonb_array_elements_text(${JSON.stringify(graded.results)}::jsonb) WITH ORDINALITY AS e(value,ordinality) RETURNING question_index) SELECT unit_id,score,correct_count FROM submitted`;
       const saved=rows[0] || (await sql`SELECT unit_id,score,correct_count FROM lesson_attempts WHERE user_id=${user.id} AND attempt_id=${attemptId}`)[0];
       if (saved.unit_id!==unitId) return json(res,409,{error:'Mã lần làm bài đã được sử dụng.'});
       return json(res,200,{score:Number(saved.score),correctCount:Number(saved.correct_count),xp:await readVerifiedXp(sql,user.id)});
@@ -184,7 +194,8 @@ return async function handler(req, res) {
       const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       const old = rows[0]?.progress ?? null;
       const xp=await readVerifiedXp(sql,user.id,verified);
-      const progress = old || verified.length ? { ...initialProgress, ...old, ...mergeVerifiedScores(old, verified),xp } : null;
+      const placement=(await sql`SELECT level FROM placement_attempts WHERE user_id=${user.id} ORDER BY created_at DESC,event_id DESC LIMIT 1`)[0]??(await sql`SELECT details FROM learning_awards WHERE user_id=${user.id} AND event_key='placement'`)[0]?.details;
+      const progress = old || verified.length || xp>0 || placement ? { ...initialProgress, ...old, ...mergeVerifiedScores(old, verified), ...(placement?{placementCompleted:true,placementLevel:placement.level,level:old?.level??placement.level}:{}),xp } : null;
       return json(res, 200, { progress, revision: Number(rows[0]?.revision ?? 0), email: user.email });
     }
     if (action === 'progress' && req.method === 'PUT') {
@@ -198,9 +209,9 @@ return async function handler(req, res) {
       if (!acceptsScoreClaims(progress,authoritative)) return json(res,400,{error:'Điểm bài học phải được máy chủ xác nhận.'});
       const xp=await readVerifiedXp(sql,user.id,verified);
       progress={...progress,...authoritative,xp};
-      const rows = data.revision === 0 ? await sql`INSERT INTO learning_progress (user_id, progress, updated_at, revision) VALUES (${user.id}, ${JSON.stringify(progress)}::jsonb, NOW(), 1) ON CONFLICT (user_id) DO NOTHING RETURNING revision` : await sql`UPDATE learning_progress SET progress = ${JSON.stringify(progress)}::jsonb, updated_at = NOW(), revision = revision + 1 WHERE user_id = ${user.id} AND revision = ${data.revision} RETURNING revision`;
+      const rows = data.revision === 0 ? await sql`WITH saved AS (INSERT INTO learning_progress (user_id, progress, updated_at, revision) VALUES (${user.id}, ${JSON.stringify(progress)}::jsonb, NOW(), 1) ON CONFLICT (user_id) DO NOTHING RETURNING revision), history AS (INSERT INTO study_sessions(user_id,event_key,study_day,seconds) SELECT ${user.id},e.key,(e.value->>'day')::date,(e.value->>'seconds')::int FROM saved CROSS JOIN jsonb_each(${JSON.stringify(progress.studyEvents||{})}::jsonb) e ON CONFLICT(user_id,event_key) DO UPDATE SET seconds=GREATEST(study_sessions.seconds,EXCLUDED.seconds),updated_at=NOW() RETURNING event_key) SELECT revision FROM saved` : await sql`WITH saved AS (UPDATE learning_progress SET progress = ${JSON.stringify(progress)}::jsonb, updated_at = NOW(), revision = revision + 1 WHERE user_id = ${user.id} AND revision = ${data.revision} RETURNING revision), history AS (INSERT INTO study_sessions(user_id,event_key,study_day,seconds) SELECT ${user.id},e.key,(e.value->>'day')::date,(e.value->>'seconds')::int FROM saved CROSS JOIN jsonb_each(${JSON.stringify(progress.studyEvents||{})}::jsonb) e ON CONFLICT(user_id,event_key) DO UPDATE SET seconds=GREATEST(study_sessions.seconds,EXCLUDED.seconds),updated_at=NOW() RETURNING event_key) SELECT revision FROM saved`;
       if (!rows.length) return json(res, 409, { error: 'Tiến độ đã thay đổi trên thiết bị khác.' });
-      return json(res, 200, { ok: true, revision: Number(rows[0].revision), xp });
+      return json(res, 200, { ok: true, revision: Number(rows[0].revision), xp, progress });
     }
     return json(res, 404, { error: 'API không tồn tại.' });
   } catch (error) {

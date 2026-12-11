@@ -8,7 +8,7 @@ import { CEFR_COURSE } from './data/course-data.js';
 import { AITutor, LessonModal, PlacementResult, PlacementTest, ProfilePage, ProgressPage, Roadmap, VocabularyReview } from './components/Learning.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import { RecoveryModal } from './components/AccountSecurity.jsx';
-import {readDurablePending,writePending,clearPending,retryDelay,isRetryable,resolveSnapshot,mergeProgressSnapshots} from './utils/sync-journal.js';
+import {readDurablePending,writePending,persistPendingDurably,withAccountSyncLock,clearPending,retryDelay,isRetryable,resolveSnapshot,mergeProgressSnapshots} from './utils/sync-journal.js';
 import {useLessonOutbox} from './hooks/useLessonOutbox.js';
 import { useStudyTimer } from './hooks/useStudyTimer.js';
 import { clearAiSettings, clearPersistedAiKeys } from './utils/ai-tutor.js';
@@ -77,15 +77,17 @@ function App() {
     const context = sync.current;
     if (!API_ENABLED || !authReady || !account || !remoteReady.current || context?.email !== account.email || context.conflict || context.saved === JSON.stringify(progress)) return;
     context.latest=progress;
-    if(!writePending(account,context.revision,progress)){queueMicrotask(()=>setSyncStatus('storage-error'));return;}
     let retryTimer;
     const timer = window.setTimeout(() => {
-      context.queue = context.queue.then(async () => {
+      context.queue = context.queue.then(()=>withAccountSyncLock(account,async () => {
         if (sync.current !== context || !remoteReady.current || context.conflict || context.saved === JSON.stringify(progress)) return;
+        const persisted=await persistPendingDurably(account,context.revision,progress);
+        if(!persisted.ok){setSyncStatus('storage-error');return;}
+        if(sync.current!==context||context.conflict||!remoteReady.current)return;
         setSyncStatus('pending');
-        try { context.revision = await saveRemoteProgress(progress, context.email, context.revision); context.saved = JSON.stringify(progress); context.attempts=0; if(sync.current!==context)return; if(JSON.stringify(context.latest)===context.saved){setSyncStatus(clearPending(account,progress)?'saved':'storage-error');}else{if(!writePending(account,context.revision,context.latest))setSyncStatus('storage-error');else setSyncStatus('pending');} }
+        try { const result=await saveRemoteProgress(progress,context.email,context.revision);context.revision=result.revision;context.saved=JSON.stringify(result.progress);context.attempts=0;if(sync.current!==context)return;const unchanged=JSON.stringify(context.latest)===JSON.stringify(progress);if(unchanged){context.latest=result.progress;saveProgress(result.progress,account);setProgressState(result.progress);setSyncStatus(clearPending(account,progress)?'saved':'storage-error');}else{if(!writePending(account,context.revision,context.latest))setSyncStatus('storage-error');else setSyncStatus('pending');} }
         catch (error) { if (sync.current !== context) return; if (error.status === 409) { context.pendingRevision=context.revision;context.conflict=true;setSyncStatus('conflict'); } else if(error.status===401){remoteReady.current=false;setSyncStatus('expired');} else if(isRetryable(error)){setSyncStatus('pending');context.attempts++;retryTimer=window.setTimeout(()=>setSyncTick(n=>n+1),retryDelay(context.attempts));}else{setSyncStatus('rejected');} }
-      });
+      }));
     }, 700);
     return () => {window.clearTimeout(timer);window.clearTimeout(retryTimer);};
   }, [progress, account, authReady, syncTick]);
@@ -140,7 +142,7 @@ function App() {
     remoteReady.current = false;
     if (API_ENABLED && context?.email === account?.email && canSync && !context.conflict) {
       await context.queue;
-      try { if (context.saved !== JSON.stringify(progress)) { context.revision = await saveRemoteProgress(progress, context.email, context.revision); context.saved = JSON.stringify(progress); clearPending(account,progress); } }
+      try { if (context.saved !== JSON.stringify(progress)) { const result=await saveRemoteProgress(progress,context.email,context.revision);context.revision=result.revision;context.saved=JSON.stringify(result.progress);saveProgress(result.progress,account);clearPending(account,progress); } }
       catch { notify('Tiến độ chưa đồng bộ được; bản trên thiết bị vẫn được giữ.'); }
     }
     try { await logoutRemote(); } catch { remoteReady.current = canSync; notify('Đăng xuất thất bại. Vui lòng thử lại.'); return; }

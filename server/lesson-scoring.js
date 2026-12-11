@@ -10,8 +10,9 @@ export function gradeLesson(unitId, answers) {
   const entry = units.get(unitId);
   if (!entry || !Array.isArray(answers) || answers.length!==entry.unit.exercises.length ||
     !answers.every(a=>typeof a==='string' && a.trim().length>0 && a.length<=2000)) return null;
-  const correctCount=answers.filter((a,i)=>normalizeAnswer(a)===normalizeAnswer(entry.unit.exercises[i].answer)).length;
-  return { score:Math.round(correctCount/answers.length*100), correctCount, prerequisite:entry.prerequisite };
+  const results=answers.map((a,i)=>normalizeAnswer(a)===normalizeAnswer(entry.unit.exercises[i].answer));
+  const correctCount=results.filter(Boolean).length;
+  return { score:Math.round(correctCount/answers.length*100), correctCount,results, prerequisite:entry.prerequisite };
 }
 export function mergeVerifiedScores(progress, rows) {
   const unitScores={...(progress?.unitScores||{})};

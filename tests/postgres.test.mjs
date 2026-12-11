@@ -190,11 +190,33 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
         assert.equal(data.email,a);assert.equal(data.progress.xp,165);
       }finally{await new Promise(resolve=>server.close(resolve));}
     });
+    await t.test('placement-only account gets verified XP and history, new study events are retained',async()=>{
+      const email='placement-only@example.test';
+      const account=await request(auth,{method:'POST',action:'register',body:{email,password,name:'Placement QA'}});
+      assert.equal(account.status,200);
+      const {questionBank}=await import('../src/data/placement-bank.js');
+      const ids=['A1','A2','B1','B2','C1','C2'].flatMap(level=>questionBank.map((q,id)=>({q,id})).filter(x=>x.q.level===level).slice(0,3).map(x=>x.id));
+      for(let i=0;ids.length<20;i++)if(!ids.includes(i))ids.push(i);
+      const answers=ids.map(id=>({id,choice:questionBank[id].answer})),eventId=randomUUID();
+      const post=()=>request(auth,{method:'POST',action:'placement-grade',cookie:account.cookie,body:{email,eventId,answers}});
+      assert.equal((await post()).body.xp,20);assert.equal((await post()).body.xp,20);
+      const current=await request(auth,{action:'progress',cookie:account.cookie});
+      assert.equal(current.body.progress.xp,20);assert.equal(current.body.progress.placementLevel,'C2');assert.equal(current.body.revision,0);
+      const id=randomUUID()+':2026-12-11';
+      const progress={...current.body.progress,studyMinutes:30,dailyMinutes:{'2026-12-11':30},studyEvents:{[id]:{day:'2026-12-11',seconds:1800}},xp:99999};
+      const put=await request(auth,{method:'PUT',action:'progress',cookie:account.cookie,body:{email,progress,revision:0}});
+      assert.equal(put.status,200);assert.equal(put.body.progress.xp,20);
+      assert.equal((await sql`SELECT count(*)::int AS n FROM placement_attempts WHERE user_id=(SELECT id FROM users WHERE email=${email})`)[0].n,1);
+      assert.equal((await sql`SELECT seconds FROM study_sessions WHERE user_id=(SELECT id FROM users WHERE email=${email})`)[0].seconds,1800);
+      assert.ok((await sql`SELECT count(*)::int AS n FROM exercise_attempts WHERE user_id=(SELECT id FROM users WHERE email=${a})`)[0].n>=10);
+      assert.ok((await sql`SELECT count(*)::int AS n FROM vocabulary_reviews WHERE user_id=(SELECT id FROM users WHERE email=${a})`)[0].n>=2);
+    });
     await t.test('additive migrations preserve existing records and are idempotent',async()=>{
       const before=await sql`SELECT progress,revision FROM learning_progress`;
-      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql','006_learning_awards.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
+      const userCount=(await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n;
+      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql','006_learning_awards.sql','007_learning_history.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
       assert.deepEqual(await sql`SELECT progress,revision FROM learning_progress`,before);
-      assert.equal((await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n,2);
+      assert.equal((await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n,userCount);
     });
   } finally {await db.close();}
 });

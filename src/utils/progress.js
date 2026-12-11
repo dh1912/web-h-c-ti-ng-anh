@@ -14,7 +14,7 @@ export async function loadRemoteProgress(email) {
   return { progress: merged, revision };
 }
 export async function submitLearningActivity(email,action,payload){
- const response=await fetch('/api/auth?action='+action,{method:'POST',credentials:'include',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,...payload})});
+ const response=await fetch('/api/auth?action='+action,{method:'POST',credentials:'include',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,eventId:globalThis.crypto.randomUUID(),...payload})});
  const data=await response.json();
  if(!response.ok||!Number.isSafeInteger(data.xp)||data.xp<0){const e=new Error(data.error||'Không thể xác minh hoạt động.');e.status=response.status;throw e;}
  return data;
@@ -28,7 +28,9 @@ export async function submitLessonGrade(email,unitId,answers,attemptId) {
 export async function saveRemoteProgress(progress, email, revision) {
   const response = await fetch('/api/progress?action=progress', { method: 'PUT', credentials: 'include', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ progress, email, revision }) });
   if (!response.ok) { const error = new Error('Không đồng bộ được tiến độ.'); error.status = response.status; throw error; }
-  return (await response.json()).revision;
+  const result=await response.json();
+  if(!Number.isSafeInteger(result.revision)||result.revision<1)throw new Error('Phiên bản đồng bộ không hợp lệ.');
+  return {revision:result.revision,progress:result.progress??{...progress,xp:result.xp??progress.xp}};
 }
 export function progressKey(account) { return account?.email ? STORAGE_KEY + ':' + encodeURIComponent(account.email.trim().toLowerCase()) : STORAGE_KEY + ':guest'; }
 export function preserveLocalProgress(account, incoming) {
@@ -92,13 +94,15 @@ export function addStudy(progress, minutes = 1, date = new Date()) {
   const streak = progress.lastStudyDate === dayKey(yesterday) ? progress.streak + 1 : 1;
   return { ...progress, studyMinutes: progress.studyMinutes + minutes, dailyMinutes, streak, lastStudyDate: today, studyDays: [...new Set([...progress.studyDays, today])] };
 }
-export function recordStudySeconds(progress,seconds,date=new Date()) {
+export function recordStudySeconds(progress,seconds,date=new Date(),sessionId) {
   if(!Number.isSafeInteger(seconds)||seconds<=0)return progress;
   const key=dayKey(date);
   const base=addStudy(progress,0,date);
   const total=(base.studyRemainderSeconds||0)+seconds;
   const daily=(base.dailyRemainderSeconds?.[key]||0)+seconds;
-  return {...base,studyMinutes:base.studyMinutes+Math.floor(total/60),studyRemainderSeconds:total%60,
+  const eventKey=sessionId?sessionId+':'+key:null;
+  const studyEvents=eventKey?{...base.studyEvents,[eventKey]:{day:key,seconds:(base.studyEvents?.[eventKey]?.seconds||0)+seconds}}:base.studyEvents;
+  return {...base,...(studyEvents?{studyEvents}:{}),studyMinutes:base.studyMinutes+Math.floor(total/60),studyRemainderSeconds:total%60,
     dailyMinutes:{...base.dailyMinutes,[key]:Math.min(1440,(base.dailyMinutes[key]||0)+Math.floor(daily/60))},
     dailyRemainderSeconds:{...base.dailyRemainderSeconds,[key]:daily%60}};
 }

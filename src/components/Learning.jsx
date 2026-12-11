@@ -79,7 +79,7 @@ export function LessonModal({ level, unit, progress, setProgress, onClose, serve
       setProgress((previous) => {
         const updated = Math.max(previous.unitScores[unit.id] || 0, score);
         const alreadyCompleted = previous.completedUnits.includes(unit.id);
-        return { ...addStudy(previous, 0), xp: serverEmail ? Math.max(previous.xp,serverXp??0) : previous.xp + (!alreadyCompleted && updated >= 70 ? 25 : 0), unitScores: { ...previous.unitScores, [unit.id]: updated }, completedUnits: updated >= 70 ? [...new Set([...previous.completedUnits, unit.id])] : previous.completedUnits, scores: [...previous.scores, { date: new Date().toLocaleDateString('vi-VN'), score, mistakes: wrongCountRef.current }] };
+        return { ...addStudy(previous, 0), xp: serverEmail ? Math.max(previous.xp,serverXp??0) : previous.xp + (!alreadyCompleted && updated >= 70 ? 25 : 0), unitScores: { ...previous.unitScores, [unit.id]: updated }, completedUnits: updated >= 70 ? [...new Set([...previous.completedUnits, unit.id])] : previous.completedUnits, learnedWords:updated>=70?[...new Set([...previous.learnedWords,...unit.vocabulary.map(w=>w[0])])]:previous.learnedWords, scores: [...previous.scores, { date: new Date().toLocaleDateString('vi-VN'), score, mistakes: wrongCountRef.current }] };
       });
       setStep(4);
       return;
@@ -94,7 +94,7 @@ export function LessonModal({ level, unit, progress, setProgress, onClose, serve
     if (firstAttempt) firstAnswers.current[exerciseIndex]=answer;
     if (correct && firstAttempt) setCorrectCount((count) => count + 1);
     setAttemptedQuestions((previous) => new Set(previous).add(exerciseIndex));
-    if (correct && firstAttempt) { setProgress((previous) => ({ ...(serverEmail ? addStudy(previous,0) : rewardExercise(addStudy(previous, 0), unit.id, exerciseIndex)), learnedWords: [...new Set([...previous.learnedWords, ...unit.vocabulary.map((word) => word[0])])] })); }
+    if (correct && firstAttempt) { setProgress((previous) => ({ ...(serverEmail ? addStudy(previous,0) : rewardExercise(addStudy(previous, 0), unit.id, exerciseIndex)), learnedWords: previous.learnedWords })); }
     else if (!correct) { wrongCountRef.current += 1; }
   };
   const grade = (event) => { event.preventDefault(); if (!answer.trim()) return; if (result === true) nextExercise(); else if (result === false && exercise.type === 'choice') { setAnswer(''); setResult(null); } else if (result === null) submit(); };
