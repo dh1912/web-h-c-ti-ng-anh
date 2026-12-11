@@ -19,4 +19,5 @@ jobs:
       - run: npm run test:e2e
       - run: npm run test:pwa
       - run: npm run test:product
+      - run: npm run test:sync-ui
       - run: npm audit --audit-level=low

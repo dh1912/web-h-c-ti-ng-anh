@@ -1,3 +1,4 @@
+import {listOfflineRecords} from './offline-store.js';
 import { validProgress } from './progress-validation.js';
 export const STORAGE_KEY = 'lingua-progress-v1';
 export const initialProgress = { xp: 0, streak: 0, lastStudyDate: null, studyDays: [], studyMinutes: 0, dailyMinutes: {}, dailyGoal: 20, level: 'A1', completedUnits: [], unitScores: {}, learnedWords: [], reviews: {}, placementLevel: null, placementCompleted: false, scores: [], rewardedExercises: {} };
@@ -12,10 +13,16 @@ export async function loadRemoteProgress(email) {
   if (!progress || typeof progress !== 'object' || Array.isArray(progress) || !validProgress(merged)) throw new Error('Tiến độ máy chủ không hợp lệ; bản gốc được giữ lại');
   return { progress: merged, revision };
 }
+export async function submitLearningActivity(email,action,payload){
+ const response=await fetch('/api/auth?action='+action,{method:'POST',credentials:'include',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,...payload})});
+ const data=await response.json();
+ if(!response.ok||!Number.isSafeInteger(data.xp)||data.xp<0){const e=new Error(data.error||'Không thể xác minh hoạt động.');e.status=response.status;throw e;}
+ return data;
+}
 export async function submitLessonGrade(email,unitId,answers,attemptId) {
   const response=await fetch('/api/auth?action=lesson-grade',{method:'POST',credentials:'include',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,unitId,answers,attemptId})});
   const result=await response.json();
-  if(!response.ok || !Number.isInteger(result.score)) throw new Error(result.error || 'Không thể chấm điểm trên máy chủ.');
+  if(!response.ok || !Number.isInteger(result.score)||!Number.isSafeInteger(result.xp)||result.xp<0) {const error=new Error(result.error || 'Không thể chấm điểm trên máy chủ.');error.status=response.status;throw error;}
   return result;
 }
 export async function saveRemoteProgress(progress, email, revision) {
@@ -37,7 +44,7 @@ export function preserveLocalProgress(account, incoming) {
   } catch { /* Do not remove original data. */ return false; }
   return true;
 }
-export function exportProgressBackup(account,current) {
+export async function exportProgressBackup(account,current) {
   const key = progressKey(account);
   const records = [];
   try { for (let i = 0; i < localStorage.length; i++) {
@@ -48,8 +55,10 @@ export function exportProgressBackup(account,current) {
     }
   }
   } catch { /* export in-memory state even when browser storage is unavailable */ }
+  const offline=account?await listOfflineRecords(account).catch(()=>[]):[];
+  for(const r of offline)if(r.progress&&validProgress(r.progress))records.push({key:key+':recovery:indexeddb:'+r.key,progress:r.progress});
   if(current&&validProgress(current))records.push({key:key+':recovery:current',progress:current});
-  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records, pendingLessons:offline.filter(r=>r.kind==='lesson').map(({attemptId,unitId,answers,createdAt})=>({attemptId,unitId,answers,createdAt})) }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a'); link.href = url; link.download = 'lingua-progress-backup.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

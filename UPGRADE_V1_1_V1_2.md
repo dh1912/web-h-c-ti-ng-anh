@@ -28,3 +28,10 @@ The journal is persistent localStorage, not yet IndexedDB; it cannot guarantee s
 - npm audit --audit-level=low: 0 reported vulnerabilities.
 - PostgreSQL PGlite integration: legacy XP migration, tampering rejection, repeated awards, rate limits, readiness, and retention of existing progress passed.
 - Pending journal, conservative merge, retry delay and cross-writer backup unit tests passed. Real authenticated two-browser/offline E2E was not executed; the fixture-creation tool call was blocked. No real Neon database or Vercel project was configured. No live migration or deployment performed.
+
+## Follow-up: durable offline storage and verified learning awards (2026-12-11)
+- IndexedDB mirrors the account-scoped pending snapshot, archives divergent copies, and stores queued lesson attempts; localStorage remains the compatibility layer. No legacy localStorage key is removed by this migration.
+- Offline lesson submissions are retained until server verification; replay uses the same attempt ID. The app retries queued work on reconnect and periodically while an authenticated session is active. An offline reload does not authenticate a user without a valid server session. Placement and recall submissions still require connectivity.
+- Migration 006_learning_awards.sql is additive. XP for placement and vocabulary recall is granted once per event key, preserving previously credited activity. This is self-study verification, not exam-grade anti-cheating; answer keys remain client-visible.
+- Production-mode compile: PASS. Full npm run verify: exit 0; 39/39 unit/integration, 5/5 E2E, 1/1 PWA, 6/6 product, 2/2 production-mode UI with mocked API = 53 passing reported tests. HTTP adapter and real PostgreSQL SQL semantics were exercised with PGlite, not Neon. npm audit: 0 reported vulnerabilities.
+- Real Neon staging, Vercel Preview, live AI, full authenticated browser-to-server E2E, email verification/delivery, load tests and native device tests remain release gates. User confirmed connecting Neon and Vercel, but their management actions were not accessible during this run. No live data or deployments were changed.

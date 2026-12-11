@@ -1,0 +1,26 @@
+import {useEffect,useState} from 'react';
+import {drainLessonQueue,applyVerifiedLesson} from '../utils/lesson-outbox.js';
+import {listQueuedLessons} from '../utils/offline-store.js';
+export function useLessonOutbox(account,enabled,setProgress){
+ const [status,setStatus]=useState({owner:null,pending:0,blocked:0});
+ useEffect(()=>{
+  if(!enabled||!account?.email)return;
+  let active=true,busy=false;
+  const run=async()=>{
+   if(!active||busy)return;
+   busy=true;
+   try{
+    if(navigator.onLine===false){
+     const pending=(await listQueuedLessons(account)).length;if(active)setStatus({owner:account.email,pending,blocked:0});return;
+    }
+    const result=await drainLessonQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedLesson(p,item,grade));}});
+    if(active)setStatus({owner:account.email,pending:result.pending,blocked:result.blocked});
+   }catch{/* Unsupported/blocked browser storage is handled by the submission UI. */}
+   finally{busy=false;}
+  };
+  const first=window.setTimeout(run,1000),timer=window.setInterval(run,15000);
+  window.addEventListener('online',run);window.addEventListener('lingua-lesson-queued',run);
+  return()=>{active=false;window.clearTimeout(first);window.clearInterval(timer);window.removeEventListener('online',run);window.removeEventListener('lingua-lesson-queued',run);};
+ },[account,enabled,setProgress]);
+ return enabled&&account?.email===status.owner?status:{pending:0,blocked:0};
+}

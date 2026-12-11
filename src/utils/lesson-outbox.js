@@ -1,0 +1,29 @@
+import {listQueuedLessons,acknowledgeLesson} from './offline-store.js';
+import {submitLessonGrade} from './progress.js';
+import {isRetryable} from './sync-journal.js';
+export async function drainLessonQueue(account,{submit=submitLessonGrade,onVerified=()=>{},active=()=>true}={}){
+ const records=await listQueuedLessons(account);
+ let completed=0,blocked=0;
+ for(const item of records){
+  if(!active())break;
+  try{
+   const grade=await submit(account.email,item.unitId,item.answers,item.attemptId);
+   if(!active())break;
+   await onVerified(item,grade);
+   await acknowledgeLesson(account,item.attemptId);
+   completed++;
+  }catch(error){
+   if(!active()||isRetryable(error)||error.status===401)break;
+   blocked++;
+  }
+ }
+ const pending=(await listQueuedLessons(account)).length;
+ return {completed,pending,blocked};
+}
+export function applyVerifiedLesson(progress,item,grade){
+ const score=Math.max(progress.unitScores[item.unitId]||0,grade.score);
+ const xp=Math.max(progress.xp,grade.xp);
+ const completed=score>=70;
+ if(xp===progress.xp&&score===progress.unitScores[item.unitId]&&(!completed||progress.completedUnits.includes(item.unitId)))return progress;
+ return {...progress,xp,unitScores:{...progress.unitScores,[item.unitId]:score},completedUnits:completed?[...new Set([...progress.completedUnits,item.unitId])]:progress.completedUnits};
+}

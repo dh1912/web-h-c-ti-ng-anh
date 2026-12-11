@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { validProgress, validRevision } from '../src/utils/progress-validation.js';
 import { trustedClientIp } from '../server/client-ip.js';
 import { requestOriginAllowed } from '../server/request-security.js';
+import {gradePlacement,canRecallWord,recallCorrect} from '../server/activity-awards.js';
 import { readVerifiedXp } from '../server/xp-ledger.js';
 import { initialProgress } from '../src/utils/progress.js';
 import { gradeLesson, mergeVerifiedScores, acceptsScoreClaims } from '../server/lesson-scoring.js';
@@ -50,6 +51,7 @@ async function ensureSchema(sql) {
   await sql`CREATE TABLE IF NOT EXISTS auth_rate_limits (bucket TEXT PRIMARY KEY, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`;
   await sql`CREATE TABLE IF NOT EXISTS lesson_attempts (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, attempt_id UUID NOT NULL, unit_id TEXT NOT NULL, score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100), correct_count INTEGER NOT NULL CHECK (correct_count >= 0), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (user_id,attempt_id))`;
   await sql`CREATE INDEX IF NOT EXISTS lesson_attempts_user_unit_idx ON lesson_attempts(user_id,unit_id)`;
+  await sql`CREATE TABLE IF NOT EXISTS learning_awards (user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, event_key TEXT NOT NULL, points INTEGER NOT NULL CHECK(points BETWEEN 0 AND 20), details JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(user_id,event_key))`;
   await sql`CREATE TABLE IF NOT EXISTS xp_baselines (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, legacy_progress JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
 
 }
@@ -136,6 +138,25 @@ return async function handler(req, res) {
     }
 
     if (req.method === 'GET' && action === 'session') return json(res, 200, { user: { name: user.name, email: user.email } });
+    if(req.method==='POST'&&['placement-grade','review-recall'].includes(action)){
+      if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      if(!await takeRateLimit(sql,hashToken('learning-award:'+user.email),120))return json(res,429,{error:'Quá nhiều yêu cầu. Vui lòng thử lại sau.'});
+      await readVerifiedXp(sql,user.id);
+      const baseline=(await sql`SELECT legacy_progress FROM xp_baselines WHERE user_id=${user.id}`)[0]?.legacy_progress||{};
+      if(action==='placement-grade'){
+        const grade=gradePlacement(data.answers);
+        if(!grade)return json(res,400,{error:'Bộ câu trả lời xếp lớp không hợp lệ.'});
+        const points=baseline.placementCompleted?0:20;
+        await sql`INSERT INTO learning_awards(user_id,event_key,points,details) VALUES (${user.id},'placement',${points},${JSON.stringify(grade)}::jsonb) ON CONFLICT(user_id,event_key) DO NOTHING`;
+        return json(res,200,{...grade,xp:await readVerifiedXp(sql,user.id)});
+      }
+      const verified=await sql`SELECT unit_id,MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
+      if(!canRecallWord(data.word,verified,baseline))return json(res,403,{error:'Cần hoàn thành bài học chứa từ này để nhận XP ôn tập.'});
+      if(!recallCorrect(data.word,data.answer))return json(res,200,{correct:false,xp:await readVerifiedXp(sql,user.id)});
+      const points=baseline.reviews?.[data.word]?.lastReviewed?0:5;
+      await sql`INSERT INTO learning_awards(user_id,event_key,points,details) VALUES (${user.id},${'recall:'+data.word},${points},${JSON.stringify({word:data.word})}::jsonb) ON CONFLICT(user_id,event_key) DO NOTHING`;
+      return json(res,200,{correct:true,xp:await readVerifiedXp(sql,user.id)});
+    }
     if (action === 'lesson-grade' && req.method === 'POST') {
       if (data.email !== user.email) return json(res, 409, { error: 'Tài khoản đã thay đổi.' });
       const { unitId, answers, attemptId } = data;

@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import 'fake-indexeddb/auto';
+import {randomUUID} from 'node:crypto';
+import {initialProgress} from '../src/utils/progress.js';
+import {persistSnapshot,readSnapshot,acknowledgeSnapshot,listOfflineRecords,queueLesson,listQueuedLessons} from '../src/utils/offline-store.js';
+import {drainLessonQueue,applyVerifiedLesson} from '../src/utils/lesson-outbox.js';
+const account={email:'offline@example.test'},other={email:'other@example.test'};
+const snapshot=(progress,writer,updatedAt)=>({email:account.email,revision:2,progress,writer,updatedAt});
+test('durable transaction retains divergent snapshots and isolates users',async()=>{
+ const old={...initialProgress,xp:20},next={...initialProgress,xp:40};
+ await persistSnapshot(account,snapshot(old,'first',1));
+ await persistSnapshot(account,snapshot(next,'second',2));
+ assert.equal((await readSnapshot(account)).progress.xp,40);
+ assert.equal(await readSnapshot(other),null);
+ assert.ok((await listOfflineRecords(account)).some(r=>r.kind==='archive'&&r.progress.xp===20));
+ assert.equal(await persistSnapshot(account,snapshot(old,'first',1)),false);
+ assert.equal(await acknowledgeSnapshot(account,old),false);
+ assert.equal(await acknowledgeSnapshot(account,next),true);
+ assert.equal(await readSnapshot(account),null);
+});
+test('queued attempt is idempotent and retained on failure, replayed on success',async()=>{
+ const attempt={attemptId:randomUUID(),unitId:'A1-U1',answers:['a','b','c','d','e']};
+ await queueLesson(account,attempt);await queueLesson(account,attempt);
+ assert.equal((await listQueuedLessons(account)).length,1);
+ assert.equal((await listQueuedLessons(other)).length,0);
+ let calls=0;
+ const bad=await drainLessonQueue(account,{submit:async()=>{calls++;throw new Error('network');}});
+ assert.equal(bad.pending,1);assert.equal(calls,1);
+ let progress=initialProgress;
+ const good=await drainLessonQueue(account,{submit:async(email,unit,answers,id)=>{assert.equal(email,account.email);assert.equal(id,attempt.attemptId);return {score:100,xp:75};},onVerified:(item,grade)=>{progress=applyVerifiedLesson(progress,item,grade);}});
+ assert.equal(good.pending,0);assert.equal(good.completed,1);assert.equal(progress.xp,75);assert.equal(progress.unitScores['A1-U1'],100);
+ assert.deepEqual(applyVerifiedLesson(progress,attempt,{score:100,xp:75}),progress);
+});
+test('rejected grade is preserved and does not add XP',async()=>{
+ const attempt={attemptId:randomUUID(),unitId:'A1-U2',answers:['a','b','c','d','e']};
+ await queueLesson(other,attempt);
+ const result=await drainLessonQueue(other,{submit:async()=>{throw Object.assign(new Error('locked'),{status:403});},onVerified:()=>assert.fail('must not apply')});
+ assert.equal(result.pending,1);assert.equal(result.blocked,1);
+});

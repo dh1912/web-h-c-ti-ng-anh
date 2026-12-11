@@ -8,7 +8,7 @@ export function createHealthHandler({configured=()=>Boolean(process.env.DATABASE
   if(!configured())return respond(503,{status:'not-ready',database:'not-configured'});
   try{
    const sql=getSql();
-   const rows=await sql`SELECT to_regclass('public.users') IS NOT NULL AND to_regclass('public.learning_progress') IS NOT NULL AND to_regclass('public.xp_baselines') IS NOT NULL AND to_regclass('public.lesson_attempts') IS NOT NULL AS ready`;
+   const rows=await sql`SELECT to_regclass('public.users') IS NOT NULL AND to_regclass('public.learning_progress') IS NOT NULL AND to_regclass('public.learning_awards') IS NOT NULL AND to_regclass('public.xp_baselines') IS NOT NULL AND to_regclass('public.lesson_attempts') IS NOT NULL AS ready`;
    if(!rows[0]?.ready)return respond(503,{status:'not-ready',database:'migration-required'});
    return respond(200,{status:'ok',database:'ready'});
   }catch{return respond(503,{status:'not-ready',database:'unavailable'});}
