@@ -44,6 +44,8 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]){
  });
 }
 test('all General and IT units complete with verified local results',async({page})=>{
+ // Instrumented traversal covers every unit and can take longer on slower runners.
+ if(process.env.LINGUA_REACT_COVERAGE==='1')test.setTimeout(360000);
  await page.goto('/');
  for(const level of [...general.levels,...it.levels]){
   for(const unit of level.units){
