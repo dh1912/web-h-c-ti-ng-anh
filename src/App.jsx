@@ -170,7 +170,7 @@ function App() {
     activeAccount.current=null;setAccount(null); setProgressState(await loadStoredProgress(null).catch(()=>({...initialProgress}))); setActive('Trang chủ'); setModal(''); setLesson(null);
   }, [notify, account, progress,setProgressState]);
   const filteredSearch = useMemo(() => { const query = search.toLowerCase().trim(); if (!query) return []; return [...CEFR_COURSE, ...IT_COURSE.levels].flatMap((level) => level.units.filter((unit) => `${unit.title} ${unit.theme} ${unit.grammar.title} ${level.id}`.toLowerCase().includes(query)).map((unit) => ({ level, unit }))); }, [search]);
-  const nextLesson = useMemo(()=>nextRecommendation(progress,CEFR_COURSE),[progress]); const startFeatured = () => { if (!eligibleUnit(nextLesson.level, nextLesson.unit, progress)) { notify('Bạn cần hoàn thành bài trước.'); return; } setLesson(nextLesson); setModal('lesson'); };
+  const nextLesson = useMemo(()=>nextRecommendation(progress,progress.learningTrack==='it'?IT_COURSE.levels:CEFR_COURSE),[progress]); const startFeatured = () => { if (!eligibleUnit(nextLesson.level, nextLesson.unit, progress)) { notify('Bạn cần hoàn thành bài trước.'); return; } setLesson(nextLesson); setModal('lesson'); };
 
 
   const openInstallHelp = () => setInstallHelpOpen(true);

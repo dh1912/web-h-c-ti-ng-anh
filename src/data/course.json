@@ -424,6 +424,118 @@
               "answer": "I study in the evening"
             }
           ]
+        },
+        {
+          "id": "A1-U5",
+          "title": "At the market",
+          "theme": "Mua thực phẩm",
+          "vocabulary": [
+            [
+              "rice",
+              "/raɪs/",
+              "gạo",
+              "I need some rice."
+            ],
+            [
+              "apple",
+              "/ˈæpl/",
+              "táo",
+              "She buys an apple."
+            ],
+            [
+              "banana",
+              "/bəˈnɑːnə/",
+              "chuối",
+              "I would like a banana."
+            ],
+            [
+              "bread",
+              "/bred/",
+              "bánh mì",
+              "We buy some bread."
+            ],
+            [
+              "milk",
+              "/mɪlk/",
+              "sữa",
+              "There is some milk."
+            ],
+            [
+              "egg",
+              "/eɡ/",
+              "trứng",
+              "I want an egg."
+            ],
+            [
+              "tomato",
+              "/təˈmɑːtəʊ/",
+              "cà chua",
+              "Choose a red tomato."
+            ],
+            [
+              "basket",
+              "/ˈbɑːskɪt/",
+              "giỏ",
+              "Put it in the basket."
+            ],
+            [
+              "fresh",
+              "/freʃ/",
+              "tươi",
+              "The fruit is fresh."
+            ],
+            [
+              "kilo",
+              "/ˈkiːləʊ/",
+              "kilôgam",
+              "A kilo of rice, please."
+            ]
+          ],
+          "grammar": {
+            "title": "Danh từ đếm được và không đếm được",
+            "explanation": "Dùng a/an với danh từ đếm được số ít, some với danh từ không đếm được và số nhiều.",
+            "examples": [
+              "I need some rice.",
+              "She buys an apple."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I need ___ rice.",
+              "options": [
+                "a",
+                "some",
+                "an"
+              ],
+              "answer": "some"
+            },
+            {
+              "type": "fill",
+              "prompt": "She buys ___ apple.",
+              "answer": "an"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “rice” là gì?",
+              "options": [
+                "táo",
+                "gạo",
+                "chuối"
+              ],
+              "answer": "gạo"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: need / some / rice / I",
+              "answer": "I need some rice"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The fruit is fresh"
+            }
+          ]
         }
       ]
     },
@@ -852,6 +964,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Keep your receipt"
+            }
+          ]
+        },
+        {
+          "id": "A2-U5",
+          "title": "At the doctor's",
+          "theme": "Đi khám bệnh",
+          "vocabulary": [
+            [
+              "appointment",
+              "/əˈpɔɪntmənt/",
+              "cuộc hẹn",
+              "I have an appointment."
+            ],
+            [
+              "headache",
+              "/ˈhedeɪk/",
+              "đau đầu",
+              "I have a headache."
+            ],
+            [
+              "cough",
+              "/kɒf/",
+              "ho",
+              "I have a cough."
+            ],
+            [
+              "fever",
+              "/ˈfiːvə/",
+              "sốt",
+              "She has a fever."
+            ],
+            [
+              "symptom",
+              "/ˈsɪmptəm/",
+              "triệu chứng",
+              "Describe your symptoms."
+            ],
+            [
+              "rest",
+              "/rest/",
+              "nghỉ ngơi",
+              "Get some rest."
+            ],
+            [
+              "clinic",
+              "/ˈklɪnɪk/",
+              "phòng khám",
+              "The clinic is open."
+            ],
+            [
+              "nurse",
+              "/nɜːs/",
+              "điều dưỡng",
+              "The nurse is helpful."
+            ],
+            [
+              "temperature",
+              "/ˈtemprətʃə/",
+              "nhiệt độ",
+              "Check your temperature."
+            ],
+            [
+              "recover",
+              "/rɪˈkʌvə/",
+              "hồi phục",
+              "I hope you recover soon."
+            ]
+          ],
+          "grammar": {
+            "title": "Should / shouldn't",
+            "explanation": "Dùng should + động từ nguyên mẫu để diễn đạt lời khuyên; shouldn't cho lời khuyên tránh làm gì.",
+            "examples": [
+              "You should get some rest.",
+              "You should not skip breakfast."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "You should ___ some rest.",
+              "options": [
+                "gets",
+                "getting",
+                "get"
+              ],
+              "answer": "get"
+            },
+            {
+              "type": "fill",
+              "prompt": "You should not ___ (skip) breakfast.",
+              "answer": "skip"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “appointment” là gì?",
+              "options": [
+                "đau đầu",
+                "cuộc hẹn",
+                "ho"
+              ],
+              "answer": "cuộc hẹn"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: should / get / some / rest / You",
+              "answer": "You should get some rest"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "I have a headache"
             }
           ]
         }
@@ -1284,6 +1508,118 @@
               "answer": "We missed our connection"
             }
           ]
+        },
+        {
+          "id": "B1-U5",
+          "title": "Work experience",
+          "theme": "Kinh nghiệm làm việc",
+          "vocabulary": [
+            [
+              "experience",
+              "/ɪkˈspɪəriəns/",
+              "kinh nghiệm",
+              "I have relevant experience."
+            ],
+            [
+              "responsibility",
+              "/rɪˌspɒnsəˈbɪləti/",
+              "trách nhiệm",
+              "Describe your responsibilities."
+            ],
+            [
+              "achievement",
+              "/əˈtʃiːvmənt/",
+              "thành tựu",
+              "Mention an achievement."
+            ],
+            [
+              "deadline",
+              "/ˈdedlaɪn/",
+              "hạn chót",
+              "We met the deadline."
+            ],
+            [
+              "colleague",
+              "/ˈkɒliːɡ/",
+              "đồng nghiệp",
+              "My colleague helped me."
+            ],
+            [
+              "training",
+              "/ˈtreɪnɪŋ/",
+              "đào tạo",
+              "I completed the training."
+            ],
+            [
+              "apply",
+              "/əˈplaɪ/",
+              "ứng tuyển",
+              "I want to apply."
+            ],
+            [
+              "position",
+              "/pəˈzɪʃn/",
+              "vị trí công việc",
+              "The position is available."
+            ],
+            [
+              "reference",
+              "/ˈrefrəns/",
+              "người giới thiệu",
+              "Provide a reference."
+            ],
+            [
+              "qualification",
+              "/ˌkwɒlɪfɪˈkeɪʃn/",
+              "bằng cấp, năng lực",
+              "List your qualifications."
+            ]
+          ],
+          "grammar": {
+            "title": "Present perfect và past simple",
+            "explanation": "Dùng hiện tại hoàn thành khi thời điểm quá khứ không xác định; quá khứ đơn với thời điểm đã kết thúc.",
+            "examples": [
+              "I have worked in customer service.",
+              "I joined the company in 2022."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I have ___ in customer service.",
+              "options": [
+                "work",
+                "worked",
+                "working"
+              ],
+              "answer": "worked"
+            },
+            {
+              "type": "fill",
+              "prompt": "I ___ (join) the company in 2022.",
+              "answer": "joined"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “experience” là gì?",
+              "options": [
+                "trách nhiệm",
+                "kinh nghiệm",
+                "thành tựu"
+              ],
+              "answer": "kinh nghiệm"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: have / worked / in / customer / service / I",
+              "answer": "I have worked in customer service"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "We met the deadline"
+            }
+          ]
         }
       ]
     },
@@ -1709,6 +2045,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "We reached a compromise"
+            }
+          ]
+        },
+        {
+          "id": "B2-U5",
+          "title": "Environmental choices",
+          "theme": "Lựa chọn vì môi trường",
+          "vocabulary": [
+            [
+              "emission",
+              "/ɪˈmɪʃn/",
+              "khí thải",
+              "Reduce carbon emissions."
+            ],
+            [
+              "congestion",
+              "/kənˈdʒestʃən/",
+              "ùn tắc",
+              "Congestion affects commuters."
+            ],
+            [
+              "renewable",
+              "/rɪˈnjuːəbl/",
+              "tái tạo",
+              "Use renewable energy."
+            ],
+            [
+              "waste",
+              "/weɪst/",
+              "chất thải",
+              "Reduce household waste."
+            ],
+            [
+              "recycle",
+              "/ˌriːˈsaɪkl/",
+              "tái chế",
+              "Recycle glass and paper."
+            ],
+            [
+              "conservation",
+              "/ˌkɒnsəˈveɪʃn/",
+              "bảo tồn",
+              "Support conservation projects."
+            ],
+            [
+              "incentive",
+              "/ɪnˈsentɪv/",
+              "động lực khuyến khích",
+              "Offer an incentive."
+            ],
+            [
+              "consumption",
+              "/kənˈsʌmpʃn/",
+              "tiêu thụ",
+              "Reduce energy consumption."
+            ],
+            [
+              "sustainable",
+              "/səˈsteɪnəbl/",
+              "bền vững",
+              "Choose sustainable transport."
+            ],
+            [
+              "impact",
+              "/ˈɪmpækt/",
+              "tác động",
+              "Consider the environmental impact."
+            ]
+          ],
+          "grammar": {
+            "title": "Relative clauses không xác định",
+            "explanation": "Mệnh đề quan hệ không xác định bổ sung thông tin, có dấu phẩy và không dùng that.",
+            "examples": [
+              "Public transport, which reduces congestion, needs investment.",
+              "The city, which has expanded rapidly, is improving its bus network."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Public transport, ___ reduces congestion, needs investment.",
+              "options": [
+                "that",
+                "which",
+                "who"
+              ],
+              "answer": "which"
+            },
+            {
+              "type": "fill",
+              "prompt": "The city, ___ has expanded rapidly, is improving its bus network.",
+              "answer": "which"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “emission” là gì?",
+              "options": [
+                "ùn tắc",
+                "khí thải",
+                "tái tạo"
+              ],
+              "answer": "khí thải"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: transport, / which / reduces / congestion, / needs / investment / Public",
+              "answer": "Public transport, which reduces congestion, needs investment"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Reduce household waste"
             }
           ]
         }
@@ -2138,6 +2586,118 @@
               "answer": "Evaluate the methodology"
             }
           ]
+        },
+        {
+          "id": "C1-U5",
+          "title": "Policy evaluation",
+          "theme": "Đánh giá chính sách",
+          "vocabulary": [
+            [
+              "implementation",
+              "/ˌɪmplɪmenˈteɪʃn/",
+              "triển khai",
+              "Evaluate policy implementation."
+            ],
+            [
+              "outcome",
+              "/ˈaʊtkʌm/",
+              "kết quả",
+              "Measure the outcome."
+            ],
+            [
+              "benchmark",
+              "/ˈbentʃmɑːk/",
+              "chuẩn đối chiếu",
+              "Establish a benchmark."
+            ],
+            [
+              "unintended",
+              "/ˌʌnɪnˈtendɪd/",
+              "ngoài dự kiến",
+              "Consider unintended effects."
+            ],
+            [
+              "intervention",
+              "/ˌɪntəˈvenʃn/",
+              "can thiệp",
+              "Assess the intervention."
+            ],
+            [
+              "feasibility",
+              "/ˌfiːzəˈbɪləti/",
+              "tính khả thi",
+              "Examine feasibility."
+            ],
+            [
+              "stakeholder",
+              "/ˈsteɪkhəʊldə/",
+              "bên liên quan",
+              "Consult each stakeholder."
+            ],
+            [
+              "accountability",
+              "/əˌkaʊntəˈbɪləti/",
+              "trách nhiệm giải trình",
+              "Promote accountability."
+            ],
+            [
+              "equity",
+              "/ˈekwəti/",
+              "công bằng",
+              "Consider equity in access."
+            ],
+            [
+              "indicator",
+              "/ˈɪndɪkeɪtə/",
+              "chỉ số",
+              "Select a meaningful indicator."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu nhấn mạnh với It is... that",
+            "explanation": "Dùng cấu trúc câu chẻ để nhấn mạnh thành phần cần làm nổi bật trong lập luận.",
+            "examples": [
+              "It is the outcome that matters most.",
+              "It was the lack of evidence that delayed the decision."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "It is the outcome ___ matters most.",
+              "options": [
+                "that",
+                "what",
+                "where"
+              ],
+              "answer": "that"
+            },
+            {
+              "type": "fill",
+              "prompt": "It was the lack of evidence ___ delayed the decision.",
+              "answer": "that"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “implementation” là gì?",
+              "options": [
+                "kết quả",
+                "triển khai",
+                "chuẩn đối chiếu"
+              ],
+              "answer": "triển khai"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: is / the / outcome / that / matters / most / It",
+              "answer": "It is the outcome that matters most"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Measure the outcome"
+            }
+          ]
         }
       ]
     },
@@ -2563,6 +3123,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Analyse the rhetoric"
+            }
+          ]
+        },
+        {
+          "id": "C2-U5",
+          "title": "Conceptual distinctions",
+          "theme": "Phân biệt khái niệm",
+          "vocabulary": [
+            [
+              "contingent",
+              "/kənˈtɪndʒənt/",
+              "phụ thuộc điều kiện",
+              "The conclusion is contingent on the evidence."
+            ],
+            [
+              "coherence",
+              "/kəʊˈhɪərəns/",
+              "tính mạch lạc",
+              "Assess conceptual coherence."
+            ],
+            [
+              "disambiguate",
+              "/ˌdɪsæmˈbɪɡjueɪt/",
+              "làm rõ nghĩa",
+              "Disambiguate the term."
+            ],
+            [
+              "taxonomy",
+              "/tækˈsɒnəmi/",
+              "hệ phân loại",
+              "Construct a taxonomy."
+            ],
+            [
+              "criterion",
+              "/kraɪˈtɪəriən/",
+              "tiêu chí",
+              "Specify the criterion."
+            ],
+            [
+              "incommensurable",
+              "/ˌɪnkəˈmenʃərəbl/",
+              "không thể so sánh cùng thước đo",
+              "The values may be incommensurable."
+            ],
+            [
+              "entailment",
+              "/ɪnˈteɪlmənt/",
+              "hệ quả logic",
+              "Distinguish entailment from implication."
+            ],
+            [
+              "premise",
+              "/ˈpremɪs/",
+              "tiền đề",
+              "Question the premise."
+            ],
+            [
+              "paradox",
+              "/ˈpærədɒks/",
+              "nghịch lý",
+              "Resolve the apparent paradox."
+            ],
+            [
+              "qualified",
+              "/ˈkwɒlɪfaɪd/",
+              "có điều kiện",
+              "Make a qualified claim."
+            ]
+          ],
+          "grammar": {
+            "title": "Cấu trúc nhượng bộ với insofar as",
+            "explanation": "Dùng insofar as để giới hạn phạm vi đúng của nhận định; không biến một điều kiện thành kết luận phổ quát.",
+            "examples": [
+              "The claim is valid insofar as the assumptions hold.",
+              "The distinction matters insofar as it changes the interpretation."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The claim is valid ___ as the assumptions hold.",
+              "options": [
+                "insofar",
+                "although",
+                "unless"
+              ],
+              "answer": "insofar"
+            },
+            {
+              "type": "fill",
+              "prompt": "The distinction matters insofar ___ it changes the interpretation.",
+              "answer": "as"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “contingent” là gì?",
+              "options": [
+                "tính mạch lạc",
+                "phụ thuộc điều kiện",
+                "làm rõ nghĩa"
+              ],
+              "answer": "phụ thuộc điều kiện"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: claim / is / valid / insofar / as / the / assumptions / hold / The",
+              "answer": "The claim is valid insofar as the assumptions hold"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Question the premise"
             }
           ]
         }

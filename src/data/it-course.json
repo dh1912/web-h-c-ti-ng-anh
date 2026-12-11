@@ -424,6 +424,118 @@
               "answer": "Scroll down"
             }
           ]
+        },
+        {
+          "id": "IT-A1-U5",
+          "title": "Computer peripherals",
+          "theme": "Thiết bị ngoại vi",
+          "vocabulary": [
+            [
+              "mouse",
+              "/maʊs/",
+              "chuột máy tính",
+              "There is a mouse on the desk."
+            ],
+            [
+              "keyboard",
+              "/ˈkiːbɔːd/",
+              "bàn phím",
+              "Use the keyboard."
+            ],
+            [
+              "monitor",
+              "/ˈmɒnɪtə/",
+              "màn hình",
+              "Turn on the monitor."
+            ],
+            [
+              "speaker",
+              "/ˈspiːkə/",
+              "loa",
+              "Connect the speaker."
+            ],
+            [
+              "cable",
+              "/ˈkeɪbl/",
+              "dây cáp",
+              "Plug in the cable."
+            ],
+            [
+              "port",
+              "/pɔːt/",
+              "cổng kết nối",
+              "Use the USB port."
+            ],
+            [
+              "printer",
+              "/ˈprɪntə/",
+              "máy in",
+              "The printer is ready."
+            ],
+            [
+              "headset",
+              "/ˈhedset/",
+              "tai nghe có mic",
+              "Put on the headset."
+            ],
+            [
+              "charger",
+              "/ˈtʃɑːdʒə/",
+              "bộ sạc",
+              "Find the charger."
+            ],
+            [
+              "screen",
+              "/skriːn/",
+              "màn hình",
+              "Clean the screen."
+            ]
+          ],
+          "grammar": {
+            "title": "There is / There are",
+            "explanation": "Dùng there is với danh từ số ít, there are với danh từ số nhiều.",
+            "examples": [
+              "There is a mouse on the desk.",
+              "There are two speakers."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "There ___ two speakers.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": "are"
+            },
+            {
+              "type": "fill",
+              "prompt": "There ___ a mouse on the desk.",
+              "answer": "is"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “mouse” là gì?",
+              "options": [
+                "bàn phím",
+                "chuột máy tính",
+                "màn hình"
+              ],
+              "answer": "chuột máy tính"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: is / a / mouse / on / the / desk / There",
+              "answer": "There is a mouse on the desk"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Plug in the cable"
+            }
+          ]
         }
       ]
     },
@@ -849,6 +961,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Contact support"
+            }
+          ]
+        },
+        {
+          "id": "IT-A2-U5",
+          "title": "Describing a ticket",
+          "theme": "Mô tả phiếu công việc",
+          "vocabulary": [
+            [
+              "ticket",
+              "/ˈtɪkɪt/",
+              "phiếu công việc",
+              "Check the ticket."
+            ],
+            [
+              "status",
+              "/ˈsteɪtəs/",
+              "trạng thái",
+              "Update the status."
+            ],
+            [
+              "assign",
+              "/əˈsaɪn/",
+              "giao việc",
+              "Assign the task."
+            ],
+            [
+              "urgent",
+              "/ˈɜːdʒənt/",
+              "khẩn cấp",
+              "This ticket is urgent."
+            ],
+            [
+              "pending",
+              "/ˈpendɪŋ/",
+              "đang chờ",
+              "The task is pending."
+            ],
+            [
+              "complete",
+              "/kəmˈpliːt/",
+              "hoàn thành",
+              "Complete the task."
+            ],
+            [
+              "description",
+              "/dɪˈskrɪpʃn/",
+              "mô tả",
+              "Write a description."
+            ],
+            [
+              "attach",
+              "/əˈtætʃ/",
+              "đính kèm",
+              "Attach a screenshot."
+            ],
+            [
+              "deadline",
+              "/ˈdedlaɪn/",
+              "hạn chót",
+              "Check the deadline."
+            ],
+            [
+              "owner",
+              "/ˈəʊnə/",
+              "người phụ trách",
+              "Who is the owner?"
+            ]
+          ],
+          "grammar": {
+            "title": "Need to / have to",
+            "explanation": "Dùng need to và have to + động từ nguyên mẫu để nêu việc cần thực hiện.",
+            "examples": [
+              "We need to check the ticket.",
+              "I have to update the status."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We need ___ check the ticket.",
+              "options": [
+                "to",
+                "for",
+                "at"
+              ],
+              "answer": "to"
+            },
+            {
+              "type": "fill",
+              "prompt": "I have to ___ (update) the status.",
+              "answer": "update"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “ticket” là gì?",
+              "options": [
+                "trạng thái",
+                "phiếu công việc",
+                "giao việc"
+              ],
+              "answer": "phiếu công việc"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: need / to / check / the / ticket / We",
+              "answer": "We need to check the ticket"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Attach a screenshot"
             }
           ]
         }
@@ -1292,6 +1516,118 @@
               "answer": "Validate the payload"
             }
           ]
+        },
+        {
+          "id": "IT-B1-U5",
+          "title": "Testing software",
+          "theme": "Kiểm thử phần mềm",
+          "vocabulary": [
+            [
+              "test case",
+              "/test keɪs/",
+              "ca kiểm thử",
+              "Write a test case."
+            ],
+            [
+              "fixture",
+              "/ˈfɪkstʃə/",
+              "dữ liệu thiết lập kiểm thử",
+              "Prepare the fixture."
+            ],
+            [
+              "assert",
+              "/əˈsɜːt/",
+              "khẳng định điều kiện",
+              "Assert the expected value."
+            ],
+            [
+              "coverage",
+              "/ˈkʌvərɪdʒ/",
+              "độ bao phủ",
+              "Measure test coverage."
+            ],
+            [
+              "failure",
+              "/ˈfeɪljə/",
+              "thất bại",
+              "Investigate the failure."
+            ],
+            [
+              "pass",
+              "/pɑːs/",
+              "đạt",
+              "The test should pass."
+            ],
+            [
+              "suite",
+              "/swiːt/",
+              "bộ kiểm thử",
+              "Run the test suite."
+            ],
+            [
+              "scenario",
+              "/səˈnɑːriəʊ/",
+              "kịch bản",
+              "Test the main scenario."
+            ],
+            [
+              "isolate",
+              "/ˈaɪsəleɪt/",
+              "cô lập",
+              "Isolate the test data."
+            ],
+            [
+              "regression",
+              "/rɪˈɡreʃn/",
+              "hồi quy",
+              "Check for a regression."
+            ]
+          ],
+          "grammar": {
+            "title": "Bị động hiện tại đơn",
+            "explanation": "Dùng am/is/are + past participle khi nhấn mạnh đối tượng hoặc quy trình được thực hiện.",
+            "examples": [
+              "The tests are run before release.",
+              "Each result is recorded."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The tests ___ run before release.",
+              "options": [
+                "is",
+                "are",
+                "be"
+              ],
+              "answer": "are"
+            },
+            {
+              "type": "fill",
+              "prompt": "Each result is ___ (record).",
+              "answer": "recorded"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “test case” là gì?",
+              "options": [
+                "dữ liệu thiết lập kiểm thử",
+                "ca kiểm thử",
+                "khẳng định điều kiện"
+              ],
+              "answer": "ca kiểm thử"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: tests / are / run / before / release / The",
+              "answer": "The tests are run before release"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Run the test suite"
+            }
+          ]
         }
       ]
     },
@@ -1727,6 +2063,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Test the edge case"
+            }
+          ]
+        },
+        {
+          "id": "IT-B2-U5",
+          "title": "Accessibility review",
+          "theme": "Rà soát khả năng tiếp cận",
+          "vocabulary": [
+            [
+              "accessibility",
+              "/əkˌsesəˈbɪləti/",
+              "khả năng tiếp cận",
+              "Review accessibility."
+            ],
+            [
+              "contrast",
+              "/ˈkɒntrɑːst/",
+              "độ tương phản",
+              "Check colour contrast."
+            ],
+            [
+              "focus",
+              "/ˈfəʊkəs/",
+              "tiêu điểm",
+              "Restore keyboard focus."
+            ],
+            [
+              "label",
+              "/ˈleɪbl/",
+              "nhãn",
+              "Provide a clear label."
+            ],
+            [
+              "screen reader",
+              "/skriːn ˈriːdə/",
+              "trình đọc màn hình",
+              "Test with a screen reader."
+            ],
+            [
+              "navigation",
+              "/ˌnævɪˈɡeɪʃn/",
+              "điều hướng",
+              "Support keyboard navigation."
+            ],
+            [
+              "semantic",
+              "/sɪˈmæntɪk/",
+              "có ngữ nghĩa",
+              "Use semantic elements."
+            ],
+            [
+              "caption",
+              "/ˈkæpʃn/",
+              "chú thích",
+              "Include captions."
+            ],
+            [
+              "responsive",
+              "/rɪˈspɒnsɪv/",
+              "thích ứng kích thước",
+              "Create a responsive layout."
+            ],
+            [
+              "usability",
+              "/ˌjuːzəˈbɪləti/",
+              "khả năng sử dụng",
+              "Evaluate usability."
+            ]
+          ],
+          "grammar": {
+            "title": "Modal verbs chỉ yêu cầu",
+            "explanation": "Dùng must/should + động từ nguyên mẫu để mô tả yêu cầu và khuyến nghị.",
+            "examples": [
+              "Controls must have accessible names.",
+              "The interface should support keyboard navigation."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Controls must ___ accessible names.",
+              "options": [
+                "have",
+                "has",
+                "having"
+              ],
+              "answer": "have"
+            },
+            {
+              "type": "fill",
+              "prompt": "The interface should ___ (support) keyboard navigation.",
+              "answer": "support"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “accessibility” là gì?",
+              "options": [
+                "độ tương phản",
+                "khả năng tiếp cận",
+                "tiêu điểm"
+              ],
+              "answer": "khả năng tiếp cận"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: must / have / accessible / names / Controls",
+              "answer": "Controls must have accessible names"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Restore keyboard focus"
             }
           ]
         }
@@ -2166,6 +2614,118 @@
               "answer": "Inspect the trace"
             }
           ]
+        },
+        {
+          "id": "IT-C1-U5",
+          "title": "Reliable delivery",
+          "theme": "Phát hành phần mềm tin cậy",
+          "vocabulary": [
+            [
+              "rollout",
+              "/ˈrəʊlaʊt/",
+              "triển khai dần",
+              "Plan the rollout."
+            ],
+            [
+              "canary",
+              "/kəˈneəri/",
+              "bản triển khai thử giới hạn",
+              "Observe the canary release."
+            ],
+            [
+              "rollback",
+              "/ˈrəʊlbæk/",
+              "hoàn tác",
+              "Prepare a rollback."
+            ],
+            [
+              "compatibility",
+              "/kəmˌpætəˈbɪləti/",
+              "tính tương thích",
+              "Verify compatibility."
+            ],
+            [
+              "migration",
+              "/maɪˈɡreɪʃn/",
+              "di chuyển dữ liệu",
+              "Validate the migration."
+            ],
+            [
+              "artifact",
+              "/ˈɑːtɪfækt/",
+              "sản phẩm build",
+              "Archive the build artifact."
+            ],
+            [
+              "provenance",
+              "/ˈprɒvənəns/",
+              "nguồn gốc",
+              "Verify artifact provenance."
+            ],
+            [
+              "dependency",
+              "/dɪˈpendənsi/",
+              "phụ thuộc",
+              "Pin the dependency."
+            ],
+            [
+              "gate",
+              "/ɡeɪt/",
+              "điều kiện chặn phát hành",
+              "Enforce the release gate."
+            ],
+            [
+              "degradation",
+              "/ˌdeɡrəˈdeɪʃn/",
+              "suy giảm",
+              "Monitor service degradation."
+            ]
+          ],
+          "grammar": {
+            "title": "Perfect modals",
+            "explanation": "Dùng should have + past participle để nhìn lại điều đáng lẽ nên làm; could have cho khả năng trong quá khứ.",
+            "examples": [
+              "We should have validated the migration.",
+              "The team could have detected the regression earlier."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We should have ___ the migration.",
+              "options": [
+                "validate",
+                "validated",
+                "validating"
+              ],
+              "answer": "validated"
+            },
+            {
+              "type": "fill",
+              "prompt": "The team could have ___ (detect) the regression earlier.",
+              "answer": "detected"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “rollout” là gì?",
+              "options": [
+                "bản triển khai thử giới hạn",
+                "triển khai dần",
+                "hoàn tác"
+              ],
+              "answer": "triển khai dần"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: should / have / validated / the / migration / We",
+              "answer": "We should have validated the migration"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Prepare a rollback"
+            }
+          ]
         }
       ]
     },
@@ -2601,6 +3161,118 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Document the rationale"
+            }
+          ]
+        },
+        {
+          "id": "IT-C2-U5",
+          "title": "Formal specifications",
+          "theme": "Đặc tả hình thức",
+          "vocabulary": [
+            [
+              "invariant",
+              "/ɪnˈveəriənt/",
+              "bất biến",
+              "Preserve the invariant."
+            ],
+            [
+              "precondition",
+              "/ˌpriːkənˈdɪʃn/",
+              "tiền điều kiện",
+              "State the precondition."
+            ],
+            [
+              "postcondition",
+              "/ˌpəʊstkənˈdɪʃn/",
+              "hậu điều kiện",
+              "Check the postcondition."
+            ],
+            [
+              "deterministic",
+              "/dɪˌtɜːmɪˈnɪstɪk/",
+              "tất định",
+              "The function is deterministic."
+            ],
+            [
+              "specification",
+              "/ˌspesɪfɪˈkeɪʃn/",
+              "đặc tả",
+              "Review the specification."
+            ],
+            [
+              "conformance",
+              "/kənˈfɔːməns/",
+              "sự tuân thủ",
+              "Test conformance."
+            ],
+            [
+              "liveness",
+              "/ˈlaɪvnəs/",
+              "tính tiến triển",
+              "Establish a liveness property."
+            ],
+            [
+              "safety property",
+              "/ˈseɪfti ˈprɒpəti/",
+              "thuộc tính an toàn",
+              "Prove a safety property."
+            ],
+            [
+              "counterexample",
+              "/ˈkaʊntərɪɡzɑːmpl/",
+              "phản ví dụ",
+              "Find a counterexample."
+            ],
+            [
+              "verification",
+              "/ˌverɪfɪˈkeɪʃn/",
+              "xác minh",
+              "Perform formal verification."
+            ]
+          ],
+          "grammar": {
+            "title": "Subjunctive sau yêu cầu",
+            "explanation": "Trong văn phong đặc tả trang trọng, require that + chủ ngữ + động từ nguyên mẫu diễn đạt điều bắt buộc.",
+            "examples": [
+              "We require that every operation be idempotent.",
+              "The specification mandates that each transition preserve the invariant."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We require that every operation ___ idempotent.",
+              "options": [
+                "be",
+                "is",
+                "being"
+              ],
+              "answer": "be"
+            },
+            {
+              "type": "fill",
+              "prompt": "The specification mandates that each transition ___ (preserve) the invariant.",
+              "answer": "preserve"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “invariant” là gì?",
+              "options": [
+                "tiền điều kiện",
+                "bất biến",
+                "hậu điều kiện"
+              ],
+              "answer": "bất biến"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: require / that / every / operation / be / idempotent / We",
+              "answer": "We require that every operation be idempotent"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Preserve the invariant"
             }
           ]
         }

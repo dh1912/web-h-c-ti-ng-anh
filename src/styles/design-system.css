@@ -61,3 +61,7 @@
 .app-shell .roadmap-unit .locked-label,.app-shell .quiz-progress-row>strong{color:var(--ui-action)}
 
 .learning-lab{display:grid;gap:12px}.learning-lab label{display:grid;gap:6px}.learning-lab select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);color:var(--text)}.skill-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.skill-stat-grid article{border:1px solid var(--line);padding:12px;border-radius:8px}.learning-lab button[aria-pressed=true]{outline:2px solid var(--ui-focus)}
+
+.track-setting{display:grid;gap:4px;margin-top:8px;font-size:.875rem;color:var(--ui-muted)}.track-setting select{min-height:44px;max-width:100%;background:var(--ui-soft);color:var(--ui-soft-text);border:1px solid var(--ui-muted);border-radius:8px;padding:6px}
+
+.vocabulary-practice{border:1px solid var(--ui-muted);border-radius:12px;padding:12px;display:grid;gap:8px}.vocabulary-practice form{display:grid;gap:8px}.vocabulary-practice button{min-height:44px}

@@ -14,11 +14,12 @@ export function validProgress(p) {
   return integer(p.xp) && integer(p.streak) && integer(p.studyMinutes) &&
     (p.lastStudyDate===null || date(p.lastStudyDate)) && list(p.studyDays,date) &&
     dict(p.dailyMinutes,(v,k)=>date(k)&&integer(v,1440)) &&
-    integer(p.dailyGoal,1440) && p.dailyGoal>0 && levels.has(p.level) &&
+    integer(p.dailyGoal,1440) && p.dailyGoal>0 && levels.has(p.level) && (p.learningTrack===undefined||['general','it'].includes(p.learningTrack)) &&
     list(p.completedUnits,unit) && dict(p.unitScores,(v,k)=>unit(k)&&integer(v,100)) &&
     list(p.learnedWords,v=>str(v)) && dict(p.reviews,v=>object(v)&&integer(v.interval,36500)&&integer(v.repetitions,10000)&&date(v.due)&&date(v.lastReviewed)&&(v.fsrsCard===undefined||fsrsCard(v.fsrsCard))) &&
     (p.placementLevel===null || levels.has(p.placementLevel)) && typeof p.placementCompleted==='boolean' &&
     list(p.scores,v=>object(v)&&str(v.date,40)&&integer(v.score,100)&&(v.mistakes===undefined||integer(v.mistakes))) &&
+    (p.vocabularyPractice===undefined||dict(p.vocabularyPractice,(v,k)=>/^(IT-)?(A1|A2|B1|B2|C1|C2)-U\d+:\d+:(recall|cloze)$/.test(k)&&object(v)&&typeof v.correct==='boolean'&&timestamp(v.at)&&integer(v.mistakes,10000))) &&
     (p.practiceResults===undefined||dict(p.practiceResults,(v,k)=>/^(IT-)?(A1|A2|B1|B2|C1|C2)-U\d+:\d+$/.test(k)&&object(v)&&typeof v.correct==='boolean'&&typeof v.at==='string'&&v.at.length===24&&Number.isFinite(Date.parse(v.at))&&integer(v.mistakes,10000))) &&
     (p.studyEvents===undefined||dict(p.studyEvents,(v,k)=>/^[a-f0-9-]{36}:\d{4}-\d{2}-\d{2}$/i.test(k)&&object(v)&&date(v.day)&&k.endsWith(':'+v.day)&&integer(v.seconds,86400)&&v.seconds>0)) &&
     (p.studyRemainderSeconds===undefined||integer(p.studyRemainderSeconds,59)) && (p.dailyRemainderSeconds===undefined||dict(p.dailyRemainderSeconds,(v,k)=>date(k)&&integer(v,59))) &&

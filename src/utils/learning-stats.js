@@ -12,3 +12,10 @@ export function learningStatistics(progress,date=new Date()){
  const today=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
  return {streak:currentStreak(progress,date),completed:new Set(progress.completedUnits||[]).size,averageScore:scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null,reviewDue:[...reviewWords].filter(word=>!progress.reviews?.[word]||progress.reviews[word].due<=today).length,todayMinutes:progress.dailyMinutes?.[today]||0};
 }
+
+export function trackStatistics(progress,levels){
+ const units=levels.flatMap(l=>l.units),completed=new Set(progress.completedUnits||[]);
+ const scores=units.filter(u=>Object.hasOwn(progress.unitScores||{},u.id)).map(u=>progress.unitScores[u.id]);
+ const finished=units.filter(u=>completed.has(u.id)).length;
+ return {finished,total:units.length,average:scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null};
+}
