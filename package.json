@@ -27,7 +27,8 @@
     "test:exam-dist": "node scripts/check-exam-dist.mjs",
     "test:frontend": "playwright test --config playwright.frontend.config.mjs",
     "test:visual": "playwright test --config playwright.visual.config.mjs",
-    "test:react-coverage": "node scripts/measure-react-coverage.mjs"
+    "test:react-coverage": "node scripts/measure-react-coverage.mjs",
+    "acceptance:targets": "node scripts/check-release-targets.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",

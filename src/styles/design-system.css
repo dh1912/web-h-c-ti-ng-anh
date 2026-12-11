@@ -65,3 +65,5 @@
 .track-setting{display:grid;gap:4px;margin-top:8px;font-size:.875rem;color:var(--ui-muted)}.track-setting select{min-height:44px;max-width:100%;background:var(--ui-soft);color:var(--ui-soft-text);border:1px solid var(--ui-muted);border-radius:8px;padding:6px}
 
 .vocabulary-practice{border:1px solid var(--ui-muted);border-radius:12px;padding:12px;display:grid;gap:8px}.vocabulary-practice form{display:grid;gap:8px}.vocabulary-practice button{min-height:44px}
+
+.capstone-practice{border:1px solid var(--ui-muted);border-radius:12px;padding:12px;display:grid;gap:8px}.capstone-practice form{display:grid;gap:8px}.capstone-practice button{min-height:44px}

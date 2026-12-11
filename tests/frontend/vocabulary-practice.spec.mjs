@@ -5,6 +5,7 @@ test('vocabulary practice learns from errors and persists without awarding XP',a
  await page.getByRole('button',{name:'Bắt đầu luyện từ vựng'}).click();
  await page.getByLabel('Đáp án luyện từ vựng').fill('not-an-answer');
  await page.getByRole('button',{name:'Kiểm tra từ vựng'}).click();
+ await expect(page.locator('.vocabulary-practice')).toHaveCount(1);
  await expect(page.locator('.vocabulary-practice').getByRole('status')).toContainText('Chưa đúng.');
  await expect.poll(()=>storedProgress(page).then(p=>Object.values(p?.vocabularyPractice||{}).length)).toBe(1);
  const saved=await storedProgress(page);expect(saved.xp).toBe(0);

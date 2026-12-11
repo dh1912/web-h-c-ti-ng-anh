@@ -1,3 +1,4 @@
+import {vocabularyBank} from './vocabulary-practice.js';
 export const bands=['A1','A2','B1','B2','C1','C2'];
 // Keep server's existing balanced placement contract: 20 unique questions, >=3 per band.
 // Adapt next question difficulty using previous response, without changing the scoring contract.
@@ -25,6 +26,7 @@ export function practiceSummary(progress,levels){
   skills[skill].total++;skills[skill].correct+=Number(result.correct);
   if(!result.correct)mistakes.push({key,unit,index,exercise,mistakes:result.mistakes});
  });
+ for(const level of levels)for(const item of vocabularyBank(level)){const result=progress.vocabularyPractice?.[item.id];if(result){skills.vocabulary.total++;skills.vocabulary.correct+=Number(result.correct);}}
  return {skills,mistakes:mistakes.sort((a,b)=>b.mistakes-a.mistakes)};
 }
 export function capstoneQuestions(level){

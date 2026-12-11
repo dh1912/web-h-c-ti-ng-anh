@@ -1,0 +1,20 @@
+import {test,expect} from '../helpers/coverage-fixture.mjs';
+test('offline tutor labels rule-based replies and remains usable after unavailable service',async({page})=>{
+ await page.route('**/api/tutor',route=>route.abort());
+ await page.goto('/');
+ await page.locator('.main-nav').getByRole('button',{name:'Gia sư AI'}).click();
+ await page.getByRole('button',{name:'Bắt đầu trò chuyện'}).click();
+ const input=page.getByRole('textbox',{name:'Tin nhắn cho gia sư'});
+ const send=page.getByRole('button',{name:'Gửi tin nhắn'});
+ await expect(send).toBeDisabled();
+ await input.fill('   ');await expect(send).toBeDisabled();
+ await input.fill('Giải thích thì hiện tại đơn');await send.click();
+ const log=page.getByRole('log',{name:'Hội thoại gia sư'});
+ await expect(log.getByText('Nguồn: Trợ lý theo quy tắc (ngoại tuyến)')).toHaveCount(1);
+ await expect(input).toHaveValue('');
+ await input.fill('5 từ vựng IT thông dụng');await send.click();
+ await expect(log.getByText('Nguồn: Trợ lý theo quy tắc (ngoại tuyến)')).toHaveCount(2);
+ await expect(log.getByText(/Payload/)).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+});

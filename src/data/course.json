@@ -536,6 +536,148 @@
               "answer": "The fruit is fresh"
             }
           ]
+        },
+        {
+          "id": "A1-U6",
+          "title": "My neighbourhood",
+          "theme": "Khu phố của tôi",
+          "vocabulary": [
+            [
+              "neighbour",
+              "/ˈneɪbə/",
+              "hàng xóm",
+              "My neighbour is friendly."
+            ],
+            [
+              "street",
+              "/striːt/",
+              "đường phố",
+              "I live on this street."
+            ],
+            [
+              "park",
+              "/pɑːk/",
+              "công viên",
+              "We walk in the park."
+            ],
+            [
+              "shop",
+              "/ʃɒp/",
+              "cửa hàng",
+              "The shop is open."
+            ],
+            [
+              "library",
+              "/ˈlaɪbrəri/",
+              "thư viện",
+              "I go to the library."
+            ],
+            [
+              "school",
+              "/skuːl/",
+              "trường học",
+              "The school is near here."
+            ],
+            [
+              "hospital",
+              "/ˈhɒspɪtl/",
+              "bệnh viện",
+              "The hospital is on this street."
+            ],
+            [
+              "bus stop",
+              "/bʌs stɒp/",
+              "trạm xe buýt",
+              "Wait at the bus stop."
+            ],
+            [
+              "behind",
+              "/bɪˈhaɪnd/",
+              "phía sau",
+              "The garden is behind the house."
+            ],
+            [
+              "near",
+              "/nɪə/",
+              "gần",
+              "The school is near here."
+            ],
+            [
+              "front",
+              "/frʌnt/",
+              "phía trước",
+              "Stand in front of the door."
+            ],
+            [
+              "quiet",
+              "/ˈkwaɪət/",
+              "yên tĩnh",
+              "This street is quiet."
+            ],
+            [
+              "busy",
+              "/ˈbɪzi/",
+              "đông đúc",
+              "The road is busy."
+            ],
+            [
+              "road",
+              "/rəʊd/",
+              "đường",
+              "Cross the road carefully."
+            ],
+            [
+              "garden",
+              "/ˈɡɑːdn/",
+              "vườn",
+              "There is a small garden."
+            ]
+          ],
+          "grammar": {
+            "title": "Giới từ chỉ vị trí",
+            "explanation": "Dùng near, next to, behind và in front of để xác định vị trí.",
+            "examples": [
+              "The shop is next to the park.",
+              "The bus stop is near my house."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The shop is next ___ the park.",
+              "options": [
+                "at",
+                "to",
+                "on"
+              ],
+              "answer": "to"
+            },
+            {
+              "type": "fill",
+              "prompt": "The bus stop is ___ my house. (gần)",
+              "answer": "near"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “neighbour” là gì?",
+              "options": [
+                "đường phố",
+                "hàng xóm",
+                "công viên"
+              ],
+              "answer": "hàng xóm"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: shop / is / next / to / the / park / The",
+              "answer": "The shop is next to the park"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "The school is near here"
+            }
+          ]
         }
       ]
     },
@@ -1076,6 +1218,148 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "I have a headache"
+            }
+          ]
+        },
+        {
+          "id": "A2-U6",
+          "title": "Making a phone call",
+          "theme": "Gọi điện thoại",
+          "vocabulary": [
+            [
+              "call",
+              "/kɔːl/",
+              "cuộc gọi",
+              "I need to make a call."
+            ],
+            [
+              "number",
+              "/ˈnʌmbə/",
+              "số",
+              "What is your number?"
+            ],
+            [
+              "message",
+              "/ˈmesɪdʒ/",
+              "lời nhắn",
+              "Could I leave a message?"
+            ],
+            [
+              "answer",
+              "/ˈɑːnsə/",
+              "trả lời",
+              "Please answer the phone."
+            ],
+            [
+              "ring",
+              "/rɪŋ/",
+              "reo",
+              "The phone may ring."
+            ],
+            [
+              "line",
+              "/laɪn/",
+              "đường dây",
+              "The line is busy."
+            ],
+            [
+              "hold",
+              "/həʊld/",
+              "chờ máy",
+              "Please hold for a moment."
+            ],
+            [
+              "moment",
+              "/ˈməʊmənt/",
+              "chốc lát",
+              "Wait a moment."
+            ],
+            [
+              "repeat",
+              "/rɪˈpiːt/",
+              "nhắc lại",
+              "Could you repeat that?"
+            ],
+            [
+              "speak",
+              "/spiːk/",
+              "nói",
+              "May I speak to Anna?"
+            ],
+            [
+              "later",
+              "/ˈleɪtə/",
+              "sau",
+              "I will call later."
+            ],
+            [
+              "voicemail",
+              "/ˈvɔɪsmeɪl/",
+              "hộp thư thoại",
+              "Leave a voicemail."
+            ],
+            [
+              "contact",
+              "/ˈkɒntækt/",
+              "liên hệ",
+              "Please contact me."
+            ],
+            [
+              "available",
+              "/əˈveɪləbl/",
+              "có mặt, rảnh",
+              "Is Anna available?"
+            ],
+            [
+              "wrong",
+              "/rɒŋ/",
+              "sai",
+              "You have the wrong number."
+            ]
+          ],
+          "grammar": {
+            "title": "May I / Could I",
+            "explanation": "Dùng May I hoặc Could I + động từ nguyên mẫu để xin phép và đưa ra yêu cầu lịch sự.",
+            "examples": [
+              "May I speak to Anna?",
+              "Could I leave a message?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "May I ___ to Anna?",
+              "options": [
+                "speaks",
+                "speaking",
+                "speak"
+              ],
+              "answer": "speak"
+            },
+            {
+              "type": "fill",
+              "prompt": "Could I ___ (leave) a message?",
+              "answer": "leave"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “call” là gì?",
+              "options": [
+                "số",
+                "cuộc gọi",
+                "lời nhắn"
+              ],
+              "answer": "cuộc gọi"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: I / speak / to / Anna / May",
+              "answer": "May I speak to Anna"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Please hold for a moment"
             }
           ]
         }
@@ -1620,6 +1904,148 @@
               "answer": "We met the deadline"
             }
           ]
+        },
+        {
+          "id": "B1-U6",
+          "title": "Solving a disagreement",
+          "theme": "Giải quyết bất đồng",
+          "vocabulary": [
+            [
+              "disagreement",
+              "/ˌdɪsəˈɡriːmənt/",
+              "bất đồng",
+              "We had a disagreement."
+            ],
+            [
+              "misunderstanding",
+              "/ˌmɪsʌndəˈstændɪŋ/",
+              "hiểu lầm",
+              "It was a misunderstanding."
+            ],
+            [
+              "apologise",
+              "/əˈpɒlədʒaɪz/",
+              "xin lỗi",
+              "I should apologise."
+            ],
+            [
+              "listen",
+              "/ˈlɪsn/",
+              "lắng nghe",
+              "Please listen carefully."
+            ],
+            [
+              "explain",
+              "/ɪkˈspleɪn/",
+              "giải thích",
+              "Let me explain."
+            ],
+            [
+              "respect",
+              "/rɪˈspekt/",
+              "tôn trọng",
+              "We respect your opinion."
+            ],
+            [
+              "opinion",
+              "/əˈpɪnjən/",
+              "ý kiến",
+              "What is your opinion?"
+            ],
+            [
+              "calm",
+              "/kɑːm/",
+              "bình tĩnh",
+              "Try to stay calm."
+            ],
+            [
+              "argument",
+              "/ˈɑːɡjumənt/",
+              "cuộc tranh cãi",
+              "We had an argument."
+            ],
+            [
+              "solution",
+              "/səˈluːʃn/",
+              "giải pháp",
+              "Find a solution."
+            ],
+            [
+              "fair",
+              "/feə/",
+              "công bằng",
+              "That seems fair."
+            ],
+            [
+              "responsible",
+              "/rɪˈspɒnsəbl/",
+              "có trách nhiệm",
+              "Be responsible for your actions."
+            ],
+            [
+              "accept",
+              "/əkˈsept/",
+              "chấp nhận",
+              "I accept your apology."
+            ],
+            [
+              "improve",
+              "/ɪmˈpruːv/",
+              "cải thiện",
+              "We can improve communication."
+            ],
+            [
+              "relationship",
+              "/rɪˈleɪʃnʃɪp/",
+              "mối quan hệ",
+              "Build a better relationship."
+            ]
+          ],
+          "grammar": {
+            "title": "Reported requests",
+            "explanation": "Dùng ask + tân ngữ + to-infinitive để thuật lại một yêu cầu.",
+            "examples": [
+              "She asked me to explain the problem.",
+              "He asked us to listen carefully."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "She asked me ___ explain the problem.",
+              "options": [
+                "for",
+                "to",
+                "that"
+              ],
+              "answer": "to"
+            },
+            {
+              "type": "fill",
+              "prompt": "He asked us to ___ (listen) carefully.",
+              "answer": "listen"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “disagreement” là gì?",
+              "options": [
+                "hiểu lầm",
+                "bất đồng",
+                "xin lỗi"
+              ],
+              "answer": "bất đồng"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: asked / me / to / explain / the / problem / She",
+              "answer": "She asked me to explain the problem"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "We respect your opinion"
+            }
+          ]
         }
       ]
     },
@@ -2157,6 +2583,148 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Reduce household waste"
+            }
+          ]
+        },
+        {
+          "id": "B2-U6",
+          "title": "Interpreting the news",
+          "theme": "Đọc hiểu tin tức",
+          "vocabulary": [
+            [
+              "headline",
+              "/ˈhedlaɪn/",
+              "tiêu đề tin",
+              "Read the headline."
+            ],
+            [
+              "source",
+              "/sɔːs/",
+              "nguồn tin",
+              "Check the source."
+            ],
+            [
+              "coverage",
+              "/ˈkʌvərɪdʒ/",
+              "đưa tin",
+              "Compare the coverage."
+            ],
+            [
+              "reporter",
+              "/rɪˈpɔːtə/",
+              "phóng viên",
+              "The reporter interviewed witnesses."
+            ],
+            [
+              "editor",
+              "/ˈedɪtə/",
+              "biên tập viên",
+              "The editor checked the facts."
+            ],
+            [
+              "claim",
+              "/kleɪm/",
+              "tuyên bố",
+              "Verify the claim."
+            ],
+            [
+              "verify",
+              "/ˈverɪfaɪ/",
+              "xác minh",
+              "Verify the claim."
+            ],
+            [
+              "context",
+              "/ˈkɒntekst/",
+              "bối cảnh",
+              "Consider the context."
+            ],
+            [
+              "preliminary",
+              "/prɪˈlɪmɪnəri/",
+              "sơ bộ",
+              "These figures are preliminary."
+            ],
+            [
+              "reliable",
+              "/rɪˈlaɪəbl/",
+              "đáng tin cậy",
+              "Use a reliable source."
+            ],
+            [
+              "witness",
+              "/ˈwɪtnəs/",
+              "nhân chứng",
+              "A witness described the event."
+            ],
+            [
+              "correction",
+              "/kəˈrekʃn/",
+              "đính chính",
+              "Read the correction."
+            ],
+            [
+              "misleading",
+              "/ˌmɪsˈliːdɪŋ/",
+              "gây hiểu lầm",
+              "The headline is misleading."
+            ],
+            [
+              "coverage gap",
+              "/ˈkʌvərɪdʒ ɡæp/",
+              "khoảng trống đưa tin",
+              "Identify a coverage gap."
+            ],
+            [
+              "interpretation",
+              "/ɪnˌtɜːprɪˈteɪʃn/",
+              "cách diễn giải",
+              "Question the interpretation."
+            ]
+          ],
+          "grammar": {
+            "title": "Reported statements",
+            "explanation": "Khi thuật lại lời nói trong quá khứ, có thể lùi thì nếu mốc thời gian đã thay đổi. Giữ thì nếu thông tin vẫn đúng và ngữ cảnh phù hợp.",
+            "examples": [
+              "The reporter said that the road had reopened.",
+              "The editor explained that the figures were preliminary."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The reporter said that the road had ___.",
+              "options": [
+                "reopen",
+                "reopened",
+                "reopening"
+              ],
+              "answer": "reopened"
+            },
+            {
+              "type": "fill",
+              "prompt": "The editor explained that the figures ___ preliminary. (be, quá khứ)",
+              "answer": "were"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “headline” là gì?",
+              "options": [
+                "nguồn tin",
+                "tiêu đề tin",
+                "đưa tin"
+              ],
+              "answer": "tiêu đề tin"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: reporter / said / that / the / road / had / reopened / The",
+              "answer": "The reporter said that the road had reopened"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Check the source"
             }
           ]
         }
@@ -2698,6 +3266,148 @@
               "answer": "Measure the outcome"
             }
           ]
+        },
+        {
+          "id": "C1-U6",
+          "title": "Presenting a complex argument",
+          "theme": "Trình bày lập luận phức tạp",
+          "vocabulary": [
+            [
+              "coherent",
+              "/kəʊˈhɪərənt/",
+              "mạch lạc",
+              "The argument is coherent."
+            ],
+            [
+              "persuasive",
+              "/pəˈsweɪsɪv/",
+              "thuyết phục",
+              "Use persuasive evidence."
+            ],
+            [
+              "counterargument",
+              "/ˈkaʊntərɑːɡjumənt/",
+              "phản biện",
+              "Address the counterargument."
+            ],
+            [
+              "substantiation",
+              "/səbˌstænʃiˈeɪʃn/",
+              "sự chứng minh",
+              "The claim needs substantiation."
+            ],
+            [
+              "transition",
+              "/trænˈzɪʃn/",
+              "chuyển ý",
+              "Use a clear transition."
+            ],
+            [
+              "proposition",
+              "/ˌprɒpəˈzɪʃn/",
+              "mệnh đề",
+              "State the proposition."
+            ],
+            [
+              "logical",
+              "/ˈlɒdʒɪkl/",
+              "hợp logic",
+              "Provide a logical explanation."
+            ],
+            [
+              "consistency",
+              "/kənˈsɪstənsi/",
+              "nhất quán",
+              "Maintain consistency."
+            ],
+            [
+              "signpost",
+              "/ˈsaɪnpəʊst/",
+              "dấu hiệu dẫn dắt",
+              "Use a signpost for the next point."
+            ],
+            [
+              "relevance",
+              "/ˈreləvəns/",
+              "tính liên quan",
+              "Explain its relevance."
+            ],
+            [
+              "conclude",
+              "/kənˈkluːd/",
+              "kết luận",
+              "Conclude with the key finding."
+            ],
+            [
+              "synthesise",
+              "/ˈsɪnθəsaɪz/",
+              "tổng hợp",
+              "Synthesise the evidence."
+            ],
+            [
+              "illustrate",
+              "/ˈɪləstreɪt/",
+              "minh họa",
+              "Illustrate the principle."
+            ],
+            [
+              "precision",
+              "/prɪˈsɪʒn/",
+              "độ chính xác",
+              "Use language with precision."
+            ],
+            [
+              "assumption",
+              "/əˈsʌmpʃn/",
+              "giả định",
+              "Identify the assumption."
+            ]
+          ],
+          "grammar": {
+            "title": "Cấu trúc parallelism",
+            "explanation": "Dùng cấu trúc ngữ pháp song song để liên kết các ý tương đương, tránh trộn dạng động từ hoặc danh từ thiếu nhất quán.",
+            "examples": [
+              "The proposal aims to reduce costs, improve access and increase reliability.",
+              "The analysis is concise, coherent and well supported."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The proposal aims to reduce costs, improve access and ___ reliability.",
+              "options": [
+                "increase",
+                "increasing",
+                "increased"
+              ],
+              "answer": "increase"
+            },
+            {
+              "type": "fill",
+              "prompt": "The analysis is concise, coherent and well ___. (support)",
+              "answer": "supported"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “coherent” là gì?",
+              "options": [
+                "thuyết phục",
+                "mạch lạc",
+                "phản biện"
+              ],
+              "answer": "mạch lạc"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: proposal / aims / to / reduce / costs, / improve / access / and / increase / reliability / The",
+              "answer": "The proposal aims to reduce costs, improve access and increase reliability"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Address the counterargument"
+            }
+          ]
         }
       ]
     },
@@ -3235,6 +3945,148 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Question the premise"
+            }
+          ]
+        },
+        {
+          "id": "C2-U6",
+          "title": "Interpreting figurative language",
+          "theme": "Diễn giải ngôn ngữ hình tượng",
+          "vocabulary": [
+            [
+              "metaphor",
+              "/ˈmetəfə/",
+              "ẩn dụ",
+              "Analyse the metaphor."
+            ],
+            [
+              "metonymy",
+              "/məˈtɒnəmi/",
+              "hoán dụ",
+              "Identify the metonymy."
+            ],
+            [
+              "allusion",
+              "/əˈluːʒn/",
+              "điển tích, ám chỉ",
+              "The passage contains an allusion."
+            ],
+            [
+              "hyperbole",
+              "/haɪˈpɜːbəli/",
+              "nói quá",
+              "Recognise the hyperbole."
+            ],
+            [
+              "understatement",
+              "/ˈʌndəsteɪtmənt/",
+              "nói giảm",
+              "The understatement is deliberate."
+            ],
+            [
+              "literal",
+              "/ˈlɪtərəl/",
+              "theo nghĩa đen",
+              "The literal meaning is different."
+            ],
+            [
+              "figurative",
+              "/ˈfɪɡərətɪv/",
+              "hình tượng",
+              "Consider figurative language."
+            ],
+            [
+              "imagery",
+              "/ˈɪmɪdʒəri/",
+              "hình ảnh gợi tả",
+              "The imagery creates tension."
+            ],
+            [
+              "resonance",
+              "/ˈrezənəns/",
+              "sự cộng hưởng",
+              "The phrase has cultural resonance."
+            ],
+            [
+              "evoke",
+              "/ɪˈvəʊk/",
+              "gợi lên",
+              "The words evoke nostalgia."
+            ],
+            [
+              "obscure",
+              "/əbˈskjʊə/",
+              "che khuất",
+              "The analogy may obscure the issue."
+            ],
+            [
+              "illuminate",
+              "/ɪˈluːmɪneɪt/",
+              "làm sáng tỏ",
+              "The example can illuminate the concept."
+            ],
+            [
+              "juxtaposition",
+              "/ˌdʒʌkstəpəˈzɪʃn/",
+              "đặt cạnh để đối chiếu",
+              "The juxtaposition sharpens the contrast."
+            ],
+            [
+              "interpretive",
+              "/ɪnˈtɜːprətɪv/",
+              "thuộc diễn giải",
+              "Consider the interpretive framework."
+            ],
+            [
+              "polysemy",
+              "/pəˈlɪsəmi/",
+              "hiện tượng đa nghĩa",
+              "Polysemy depends on context."
+            ]
+          ],
+          "grammar": {
+            "title": "Metaphor và phép đối chiếu",
+            "explanation": "Phân biệt nghĩa đen với nghĩa hàm ẩn; chú ý ngữ cảnh và cách hình ảnh được mở rộng trong lập luận.",
+            "examples": [
+              "The phrase frames uncertainty as a journey rather than a barrier.",
+              "The metaphor illuminates one aspect while obscuring another."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The phrase frames uncertainty as a journey ___ than a barrier.",
+              "options": [
+                "rather",
+                "instead",
+                "other"
+              ],
+              "answer": "rather"
+            },
+            {
+              "type": "fill",
+              "prompt": "The metaphor illuminates one aspect while ___ another. (obscure)",
+              "answer": "obscuring"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “metaphor” là gì?",
+              "options": [
+                "hoán dụ",
+                "ẩn dụ",
+                "điển tích, ám chỉ"
+              ],
+              "answer": "ẩn dụ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: phrase / frames / uncertainty / as / a / journey / rather / than / a / barrier / The",
+              "answer": "The phrase frames uncertainty as a journey rather than a barrier"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Analyse the metaphor"
             }
           ]
         }

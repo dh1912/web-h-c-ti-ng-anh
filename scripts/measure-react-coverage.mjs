@@ -1,3 +1,4 @@
+import {sourceDigest} from './release-source-digest.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -17,4 +18,4 @@ walk('src');
 const inputs=fs.readdirSync(folder+'/raw');let nonempty=0;
 for(const f of inputs){const data=JSON.parse(fs.readFileSync(folder+'/raw/'+f,'utf8'));if(Object.keys(data).length)nonempty++;map.merge(data);}
 if(!nonempty)throw Error('No browser coverage counters collected');
-const summary=map.getCoverageSummary().toJSON();fs.writeFileSync(folder+'/summary.json',JSON.stringify({scope:'All src JSX source files; demo and mocked production sync flows',summary,files:map.files().map(f=>({file:path.relative(process.cwd(),f),...map.fileCoverageFor(f).toSummary().toJSON()}))},null,2));console.log('React JSX source coverage',JSON.stringify(summary));
+const summary=map.getCoverageSummary().toJSON();fs.writeFileSync(folder+'/summary.json',JSON.stringify({sourceDigest:sourceDigest(),scope:'All src JSX source files; demo and mocked production sync flows',summary,files:map.files().map(f=>({file:path.relative(process.cwd(),f),...map.fileCoverageFor(f).toSummary().toJSON()}))},null,2));console.log('React JSX source coverage',JSON.stringify(summary));

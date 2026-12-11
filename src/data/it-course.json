@@ -536,6 +536,148 @@
               "answer": "Plug in the cable"
             }
           ]
+        },
+        {
+          "id": "IT-A1-U6",
+          "title": "Using email",
+          "theme": "Sử dụng thư điện tử",
+          "vocabulary": [
+            [
+              "email",
+              "/ˈiːmeɪl/",
+              "thư điện tử",
+              "Send an email."
+            ],
+            [
+              "address",
+              "/əˈdres/",
+              "địa chỉ",
+              "Check the address."
+            ],
+            [
+              "subject",
+              "/ˈsʌbdʒɪkt/",
+              "chủ đề thư",
+              "Write a subject."
+            ],
+            [
+              "attachment",
+              "/əˈtætʃmənt/",
+              "tệp đính kèm",
+              "Open the attachment."
+            ],
+            [
+              "inbox",
+              "/ˈɪnbɒks/",
+              "hộp thư đến",
+              "Check your inbox."
+            ],
+            [
+              "draft",
+              "/drɑːft/",
+              "bản nháp",
+              "Save the draft."
+            ],
+            [
+              "send",
+              "/send/",
+              "gửi",
+              "Send the message."
+            ],
+            [
+              "reply",
+              "/rɪˈplaɪ/",
+              "trả lời",
+              "Please reply today."
+            ],
+            [
+              "forward",
+              "/ˈfɔːwəd/",
+              "chuyển tiếp",
+              "Forward the email."
+            ],
+            [
+              "recipient",
+              "/rɪˈsɪpiənt/",
+              "người nhận",
+              "Check the recipient."
+            ],
+            [
+              "sender",
+              "/ˈsendə/",
+              "người gửi",
+              "Who is the sender?"
+            ],
+            [
+              "link",
+              "/lɪŋk/",
+              "liên kết",
+              "Copy the link."
+            ],
+            [
+              "text",
+              "/tekst/",
+              "văn bản",
+              "Read the text."
+            ],
+            [
+              "signature",
+              "/ˈsɪɡnətʃə/",
+              "chữ ký",
+              "Add your signature."
+            ],
+            [
+              "mailbox",
+              "/ˈmeɪlbɒks/",
+              "hộp thư",
+              "Open your mailbox."
+            ]
+          ],
+          "grammar": {
+            "title": "Đại từ sở hữu",
+            "explanation": "Dùng my, your, his, her trước danh từ; mine, yours, his, hers thay cho cụm danh từ sở hữu.",
+            "examples": [
+              "This is my email address.",
+              "That attachment is yours."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "This is ___ email address.",
+              "options": [
+                "mine",
+                "my",
+                "me"
+              ],
+              "answer": "my"
+            },
+            {
+              "type": "fill",
+              "prompt": "That attachment is ___. (của bạn)",
+              "answer": "yours"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “email” là gì?",
+              "options": [
+                "địa chỉ",
+                "thư điện tử",
+                "chủ đề thư"
+              ],
+              "answer": "thư điện tử"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: is / my / email / address / This",
+              "answer": "This is my email address"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Check your inbox"
+            }
+          ]
         }
       ]
     },
@@ -1073,6 +1215,148 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Attach a screenshot"
+            }
+          ]
+        },
+        {
+          "id": "IT-A2-U6",
+          "title": "Managing a spreadsheet",
+          "theme": "Quản lý bảng tính",
+          "vocabulary": [
+            [
+              "spreadsheet",
+              "/ˈspredʃiːt/",
+              "bảng tính",
+              "Open the spreadsheet."
+            ],
+            [
+              "cell",
+              "/sel/",
+              "ô",
+              "Select a cell."
+            ],
+            [
+              "row",
+              "/rəʊ/",
+              "hàng",
+              "Insert a row."
+            ],
+            [
+              "column",
+              "/ˈkɒləm/",
+              "cột",
+              "Select the column."
+            ],
+            [
+              "formula",
+              "/ˈfɔːmjələ/",
+              "công thức",
+              "Enter the formula."
+            ],
+            [
+              "sum",
+              "/sʌm/",
+              "tổng",
+              "Calculate the sum."
+            ],
+            [
+              "average",
+              "/ˈævərɪdʒ/",
+              "trung bình",
+              "Find the average."
+            ],
+            [
+              "sort",
+              "/sɔːt/",
+              "sắp xếp",
+              "Sort the data."
+            ],
+            [
+              "filter",
+              "/ˈfɪltə/",
+              "lọc",
+              "Apply a filter."
+            ],
+            [
+              "table",
+              "/ˈteɪbl/",
+              "bảng",
+              "Create a table."
+            ],
+            [
+              "chart",
+              "/tʃɑːt/",
+              "biểu đồ",
+              "Insert a chart."
+            ],
+            [
+              "value",
+              "/ˈvæljuː/",
+              "giá trị",
+              "Check the value."
+            ],
+            [
+              "format",
+              "/ˈfɔːmæt/",
+              "định dạng",
+              "Choose a format."
+            ],
+            [
+              "sheet",
+              "/ʃiːt/",
+              "trang tính",
+              "Rename the sheet."
+            ],
+            [
+              "range",
+              "/reɪndʒ/",
+              "vùng ô",
+              "Select a range."
+            ]
+          ],
+          "grammar": {
+            "title": "Câu mệnh lệnh và trạng từ trình tự",
+            "explanation": "Dùng First, Next, Then, Finally để sắp xếp hướng dẫn theo thứ tự.",
+            "examples": [
+              "First, select the cells.",
+              "Then, enter the formula."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "First, ___ the cells.",
+              "options": [
+                "select",
+                "selects",
+                "selecting"
+              ],
+              "answer": "select"
+            },
+            {
+              "type": "fill",
+              "prompt": "Then, ___ (enter) the formula.",
+              "answer": "enter"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “spreadsheet” là gì?",
+              "options": [
+                "ô",
+                "bảng tính",
+                "hàng"
+              ],
+              "answer": "bảng tính"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: select / the / cells / First,",
+              "answer": "First, select the cells"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Sort the data"
             }
           ]
         }
@@ -1628,6 +1912,148 @@
               "answer": "Run the test suite"
             }
           ]
+        },
+        {
+          "id": "IT-B1-U6",
+          "title": "Database queries",
+          "theme": "Truy vấn cơ sở dữ liệu",
+          "vocabulary": [
+            [
+              "query",
+              "/ˈkwɪəri/",
+              "truy vấn",
+              "Run the query."
+            ],
+            [
+              "record",
+              "/ˈrekɔːd/",
+              "bản ghi",
+              "Read the record."
+            ],
+            [
+              "index",
+              "/ˈɪndeks/",
+              "chỉ mục",
+              "Create an index."
+            ],
+            [
+              "join",
+              "/dʒɔɪn/",
+              "phép nối",
+              "Use a join."
+            ],
+            [
+              "aggregate",
+              "/ˈæɡrɪɡət/",
+              "phép tổng hợp",
+              "Compute an aggregate."
+            ],
+            [
+              "schema",
+              "/ˈskiːmə/",
+              "lược đồ",
+              "Inspect the schema."
+            ],
+            [
+              "primary key",
+              "/ˈpraɪməri kiː/",
+              "khóa chính",
+              "Choose a primary key."
+            ],
+            [
+              "foreign key",
+              "/ˈfɒrən kiː/",
+              "khóa ngoại",
+              "Define a foreign key."
+            ],
+            [
+              "predicate",
+              "/ˈpredɪkət/",
+              "điều kiện lọc",
+              "Check the predicate."
+            ],
+            [
+              "result set",
+              "/rɪˈzʌlt set/",
+              "tập kết quả",
+              "Read the result set."
+            ],
+            [
+              "scan",
+              "/skæn/",
+              "quét",
+              "A full scan can be expensive."
+            ],
+            [
+              "efficient",
+              "/ɪˈfɪʃnt/",
+              "hiệu quả",
+              "Use an efficient query."
+            ],
+            [
+              "duplicate",
+              "/ˈdjuːplɪkət/",
+              "bản trùng",
+              "Remove the duplicate."
+            ],
+            [
+              "null",
+              "/nʌl/",
+              "giá trị không xác định",
+              "The field may be null."
+            ],
+            [
+              "transaction",
+              "/trænˈzækʃn/",
+              "giao dịch",
+              "Start a transaction."
+            ]
+          ],
+          "grammar": {
+            "title": "Comparatives",
+            "explanation": "Dùng tính từ so sánh hơn hoặc more + tính từ dài để so sánh hai cách xử lý.",
+            "examples": [
+              "This query is faster than the original query.",
+              "The indexed lookup is more efficient than a full scan."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "This query is ___ than the original query.",
+              "options": [
+                "fast",
+                "faster",
+                "fastest"
+              ],
+              "answer": "faster"
+            },
+            {
+              "type": "fill",
+              "prompt": "The indexed lookup is ___ efficient than a full scan.",
+              "answer": "more"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “query” là gì?",
+              "options": [
+                "bản ghi",
+                "truy vấn",
+                "chỉ mục"
+              ],
+              "answer": "truy vấn"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: query / is / faster / than / the / original / query / This",
+              "answer": "This query is faster than the original query"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Inspect the schema"
+            }
+          ]
         }
       ]
     },
@@ -2175,6 +2601,148 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Restore keyboard focus"
+            }
+          ]
+        },
+        {
+          "id": "IT-B2-U6",
+          "title": "Designing user journeys",
+          "theme": "Thiết kế hành trình người dùng",
+          "vocabulary": [
+            [
+              "journey",
+              "/ˈdʒɜːni/",
+              "hành trình",
+              "Map the user journey."
+            ],
+            [
+              "onboarding",
+              "/ˈɒnbɔːdɪŋ/",
+              "hướng dẫn bắt đầu",
+              "Improve onboarding."
+            ],
+            [
+              "friction",
+              "/ˈfrɪkʃn/",
+              "trở ngại thao tác",
+              "Reduce unnecessary friction."
+            ],
+            [
+              "feedback",
+              "/ˈfiːdbæk/",
+              "phản hồi",
+              "Provide clear feedback."
+            ],
+            [
+              "affordance",
+              "/əˈfɔːdəns/",
+              "dấu hiệu gợi cách sử dụng",
+              "An affordance suggests an action."
+            ],
+            [
+              "prototype",
+              "/ˈprəʊtətaɪp/",
+              "bản mẫu",
+              "Test the prototype."
+            ],
+            [
+              "persona",
+              "/pəˈsəʊnə/",
+              "chân dung người dùng",
+              "Define a persona."
+            ],
+            [
+              "heuristic",
+              "/hjʊˈrɪstɪk/",
+              "nguyên tắc kinh nghiệm",
+              "Apply a usability heuristic."
+            ],
+            [
+              "navigation",
+              "/ˌnævɪˈɡeɪʃn/",
+              "điều hướng",
+              "Simplify navigation."
+            ],
+            [
+              "discoverability",
+              "/dɪˌskʌvərəˈbɪləti/",
+              "khả năng tìm thấy tính năng",
+              "Improve discoverability."
+            ],
+            [
+              "completion",
+              "/kəmˈpliːʃn/",
+              "sự hoàn thành",
+              "Measure task completion."
+            ],
+            [
+              "workflow",
+              "/ˈwɜːkfləʊ/",
+              "luồng công việc",
+              "Review the workflow."
+            ],
+            [
+              "consent",
+              "/kənˈsent/",
+              "sự đồng ý",
+              "Request explicit consent."
+            ],
+            [
+              "error state",
+              "/ˈerə steɪt/",
+              "trạng thái lỗi",
+              "Design a helpful error state."
+            ],
+            [
+              "iteration",
+              "/ˌɪtəˈreɪʃn/",
+              "lần lặp cải tiến",
+              "Test each iteration."
+            ]
+          ],
+          "grammar": {
+            "title": "Purpose clauses",
+            "explanation": "Dùng so that + mệnh đề hoặc to + động từ nguyên mẫu để diễn đạt mục đích.",
+            "examples": [
+              "We simplified navigation so that users could find their tasks.",
+              "We added clear feedback to reduce confusion."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We simplified navigation so ___ users could find their tasks.",
+              "options": [
+                "that",
+                "what",
+                "which"
+              ],
+              "answer": "that"
+            },
+            {
+              "type": "fill",
+              "prompt": "We added clear feedback to ___ (reduce) confusion.",
+              "answer": "reduce"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “journey” là gì?",
+              "options": [
+                "hướng dẫn bắt đầu",
+                "hành trình",
+                "trở ngại thao tác"
+              ],
+              "answer": "hành trình"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: simplified / navigation / so / that / users / could / find / their / tasks / We",
+              "answer": "We simplified navigation so that users could find their tasks"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Test the prototype"
             }
           ]
         }
@@ -2726,6 +3294,148 @@
               "answer": "Prepare a rollback"
             }
           ]
+        },
+        {
+          "id": "IT-C1-U6",
+          "title": "Performance engineering",
+          "theme": "Kỹ thuật tối ưu hiệu năng",
+          "vocabulary": [
+            [
+              "saturation",
+              "/ˌsætʃəˈreɪʃn/",
+              "sự bão hòa",
+              "Monitor resource saturation."
+            ],
+            [
+              "profiling",
+              "/ˈprəʊfaɪlɪŋ/",
+              "đo phân tích hiệu năng",
+              "Use profiling to locate bottlenecks."
+            ],
+            [
+              "percentile",
+              "/pəˈsentaɪl/",
+              "phân vị",
+              "Report the 95th percentile."
+            ],
+            [
+              "benchmark",
+              "/ˈbentʃmɑːk/",
+              "phép đo đối chiếu",
+              "Run a benchmark."
+            ],
+            [
+              "warmup",
+              "/ˈwɔːmʌp/",
+              "giai đoạn làm nóng",
+              "Allow a warmup period."
+            ],
+            [
+              "concurrency",
+              "/kənˈkʌrənsi/",
+              "tính đồng thời",
+              "Limit concurrency."
+            ],
+            [
+              "queue",
+              "/kjuː/",
+              "hàng đợi",
+              "Monitor the queue."
+            ],
+            [
+              "cache hit",
+              "/kæʃ hɪt/",
+              "lượt tìm thấy trong bộ nhớ đệm",
+              "Measure the cache hit rate."
+            ],
+            [
+              "allocation",
+              "/ˌæləˈkeɪʃn/",
+              "cấp phát",
+              "Reduce memory allocation."
+            ],
+            [
+              "overhead",
+              "/ˈəʊvəhed/",
+              "chi phí xử lý phụ",
+              "Minimise overhead."
+            ],
+            [
+              "contention",
+              "/kənˈtenʃn/",
+              "tranh chấp tài nguyên",
+              "Reduce contention."
+            ],
+            [
+              "variance",
+              "/ˈveəriəns/",
+              "phương sai",
+              "Analyse latency variance."
+            ],
+            [
+              "baseline",
+              "/ˈbeɪslaɪn/",
+              "mốc cơ sở",
+              "Establish a baseline."
+            ],
+            [
+              "throughput",
+              "/ˈθruːpʊt/",
+              "thông lượng",
+              "Compare throughput."
+            ],
+            [
+              "backpressure",
+              "/ˈbækpreʃə/",
+              "điều tiết áp lực ngược",
+              "Apply backpressure to the producer."
+            ]
+          ],
+          "grammar": {
+            "title": "Cause and effect clauses",
+            "explanation": "Dùng because, whereas, therefore để phân biệt nguyên nhân, đối chiếu và hệ quả trong báo cáo hiệu năng.",
+            "examples": [
+              "Latency increased because the queue was saturated.",
+              "The cache reduced reads, whereas writes remained unchanged."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Latency increased ___ the queue was saturated.",
+              "options": [
+                "because",
+                "despite",
+                "unless"
+              ],
+              "answer": "because"
+            },
+            {
+              "type": "fill",
+              "prompt": "The cache reduced reads, ___ writes remained unchanged. (đối chiếu)",
+              "answer": "whereas"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “saturation” là gì?",
+              "options": [
+                "đo phân tích hiệu năng",
+                "sự bão hòa",
+                "phân vị"
+              ],
+              "answer": "sự bão hòa"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: increased / because / the / queue / was / saturated / Latency",
+              "answer": "Latency increased because the queue was saturated"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Establish a baseline"
+            }
+          ]
         }
       ]
     },
@@ -3273,6 +3983,148 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Preserve the invariant"
+            }
+          ]
+        },
+        {
+          "id": "IT-C2-U6",
+          "title": "Reviewing research claims",
+          "theme": "Phản biện công trình kỹ thuật",
+          "vocabulary": [
+            [
+              "causation",
+              "/kɔːˈzeɪʃn/",
+              "quan hệ nhân quả",
+              "Distinguish causation from correlation."
+            ],
+            [
+              "confounder",
+              "/kənˈfaʊndə/",
+              "yếu tố gây nhiễu",
+              "Identify a confounder."
+            ],
+            [
+              "hypothesis",
+              "/haɪˈpɒθəsɪs/",
+              "giả thuyết",
+              "Test the hypothesis."
+            ],
+            [
+              "ablation",
+              "/əˈbleɪʃn/",
+              "thử loại bỏ thành phần",
+              "Conduct an ablation study."
+            ],
+            [
+              "reproducibility",
+              "/rɪˌprəʊdjuːsəˈbɪləti/",
+              "khả năng tái lập",
+              "Assess reproducibility."
+            ],
+            [
+              "external validity",
+              "/ɪkˈstɜːnl vəˈlɪdəti/",
+              "giá trị ngoại suy",
+              "Discuss external validity."
+            ],
+            [
+              "falsifiable",
+              "/ˈfɔːlsɪfaɪəbl/",
+              "có thể kiểm chứng sai",
+              "The claim must be falsifiable."
+            ],
+            [
+              "extrapolation",
+              "/ɪkˌstræpəˈleɪʃn/",
+              "ngoại suy",
+              "Avoid unsupported extrapolation."
+            ],
+            [
+              "empirical",
+              "/ɪmˈpɪrɪkl/",
+              "thực nghiệm",
+              "Present empirical evidence."
+            ],
+            [
+              "uncertainty",
+              "/ʌnˈsɜːtnti/",
+              "độ bất định",
+              "Quantify uncertainty."
+            ],
+            [
+              "counterfactual",
+              "/ˌkaʊntəˈfæktʃuəl/",
+              "giả định trái thực tế",
+              "Consider a counterfactual."
+            ],
+            [
+              "sensitivity",
+              "/ˌsensəˈtɪvəti/",
+              "độ nhạy",
+              "Perform a sensitivity analysis."
+            ],
+            [
+              "generalisation",
+              "/ˌdʒenrəlaɪˈzeɪʃn/",
+              "sự khái quát",
+              "Justify the generalisation."
+            ],
+            [
+              "artifact",
+              "/ˈɑːtɪfækt/",
+              "sản phẩm nghiên cứu",
+              "Inspect the artifact."
+            ],
+            [
+              "conflict of interest",
+              "/ˈkɒnflɪkt əv ˈɪntrəst/",
+              "xung đột lợi ích",
+              "Disclose a conflict of interest."
+            ]
+          ],
+          "grammar": {
+            "title": "Distinguishing correlation and causation",
+            "explanation": "Dùng does not necessarily imply, conditional on và consistent with để diễn đạt giới hạn suy luận khoa học.",
+            "examples": [
+              "Correlation does not necessarily imply causation.",
+              "The findings are consistent with the proposed model."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Correlation does not necessarily ___ causation.",
+              "options": [
+                "imply",
+                "implies",
+                "implied"
+              ],
+              "answer": "imply"
+            },
+            {
+              "type": "fill",
+              "prompt": "The findings are consistent ___ the proposed model.",
+              "answer": "with"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “causation” là gì?",
+              "options": [
+                "yếu tố gây nhiễu",
+                "quan hệ nhân quả",
+                "giả thuyết"
+              ],
+              "answer": "quan hệ nhân quả"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: does / not / necessarily / imply / causation / Correlation",
+              "answer": "Correlation does not necessarily imply causation"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Quantify uncertainty"
             }
           ]
         }

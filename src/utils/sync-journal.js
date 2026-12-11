@@ -1,3 +1,4 @@
+import {mergeCapstoneHistory} from './capstone-history.js';
 import {mergePractice,mergeReviewSchedules} from './learning-engine.js';
 import {mergeStudyTime} from './study-events.js';
 import {initialProgress,progressKey} from './progress.js';
@@ -55,5 +56,5 @@ export function mergeProgressSnapshots(local,remote){
  const server=remote||{...initialProgress};
  const time=mergeStudyTime(local,server);
  const reviews=mergeReviewSchedules(local.reviews,server.reviews);
- return {...server,...time,reviews,practiceResults:mergePractice(local.practiceResults,server.practiceResults),vocabularyPractice:mergePractice(local.vocabularyPractice,server.vocabularyPractice),studyDays:[...new Set([...server.studyDays,...local.studyDays])].sort(),learnedWords:[...new Set([...server.learnedWords,...local.learnedWords])],lastStudyDate:[server.lastStudyDate,local.lastStudyDate].filter(Boolean).sort().at(-1)||null};
+ return {...server,...time,reviews,capstoneHistory:mergeCapstoneHistory(local.capstoneHistory,server.capstoneHistory),practiceResults:mergePractice(local.practiceResults,server.practiceResults),vocabularyPractice:mergePractice(local.vocabularyPractice,server.vocabularyPractice),studyDays:[...new Set([...server.studyDays,...local.studyDays])].sort(),learnedWords:[...new Set([...server.learnedWords,...local.learnedWords])],lastStudyDate:[server.lastStudyDate,local.lastStudyDate].filter(Boolean).sort().at(-1)||null};
 }
