@@ -27,7 +27,7 @@ test('demo account registration, login and logout work with localStorage blocked
 test('legacy demo user and session are imported without deleting original records',async({page})=>{
  await page.addInitScript(()=>{if(!localStorage.getItem('lingua-users-v1')){localStorage.setItem('lingua-users-v1',JSON.stringify([{name:'Legacy Fixture',email:'legacy@example.test',salt:'local-demo',hash:'fixture-verifier'}]));localStorage.setItem('lingua-session-v1',JSON.stringify({name:'Legacy Fixture',email:'legacy@example.test'}));}});
  await page.goto('/');await expect(page.getByRole('button',{name:'Hồ sơ tài khoản'})).toBeVisible();
- await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();await page.locator('#home').getByRole('button',{name:'Đăng xuất',exact:true}).click();await page.reload();
+ await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();await page.locator('#home').getByRole('button',{name:'Đăng xuất',exact:true}).click();await expect(page.getByRole('button',{name:'Mở đăng nhập'})).toBeVisible();await page.reload();
  await expect(page.getByRole('button',{name:'Mở đăng nhập'})).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-users-v1'))[0].email)).toBe('legacy@example.test');
 });
