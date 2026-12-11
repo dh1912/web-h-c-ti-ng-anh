@@ -698,7 +698,7 @@
       {
        "type": "order",
        "prompt": "Sắp xếp: The / pipeline / blocks / deployment / if / tests / fail",
-       "answer": "The pipeline blocks deployment if tests fail"
+       "answer": "The pipeline blocks deployment if tests fail", "acceptedAnswers": ["If tests fail the pipeline blocks deployment", "If tests fail, the pipeline blocks deployment"]
       },
       {
        "type": "listening",

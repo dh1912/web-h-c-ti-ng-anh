@@ -1,3 +1,4 @@
+import {matchesAnswer,normalizeAnswer} from '../src/utils/answer-matching.js';
 import general from '../src/data/course.json' with { type: 'json' };
 import it from '../src/data/it-course.json' with { type: 'json' };
 
@@ -5,12 +6,12 @@ const units = new Map();
 for (const level of [...general.levels, ...it.levels]) {
   for (let i=0;i<level.units.length;i++) units.set(level.units[i].id,{unit:level.units[i], prerequisite:level.units[i-1]?.id});
 }
-export const normalizeAnswer = value => value.toLowerCase().trim().replace(/[.!?]/g,'').replace(/\s+/g,' ');
+export {normalizeAnswer};
 export function gradeLesson(unitId, answers) {
   const entry = units.get(unitId);
   if (!entry || !Array.isArray(answers) || answers.length!==entry.unit.exercises.length ||
     !answers.every(a=>typeof a==='string' && a.trim().length>0 && a.length<=2000)) return null;
-  const results=answers.map((a,i)=>normalizeAnswer(a)===normalizeAnswer(entry.unit.exercises[i].answer));
+  const results=answers.map((a,i)=>matchesAnswer(a,entry.unit.exercises[i]));
   const correctCount=results.filter(Boolean).length;
   return { score:Math.round(correctCount/answers.length*100), correctCount,results, prerequisite:entry.prerequisite };
 }

@@ -342,7 +342,7 @@
       {
        "type": "order",
        "prompt": "Sắp xếp: usually / coffee / drinks / She",
-       "answer": "She usually drinks coffee"
+       "answer": "She usually drinks coffee", "acceptedAnswers": ["Usually she drinks coffee"]
       },
       {
        "type": "listening",
@@ -575,7 +575,7 @@
       {
        "type": "order",
        "prompt": "Sắp xếp: raining / was / when / walking / It / I / started",
-       "answer": "I was walking when it started raining"
+       "answer": "I was walking when it started raining", "acceptedAnswers": ["It started raining when I was walking"]
       },
       {
        "type": "listening",

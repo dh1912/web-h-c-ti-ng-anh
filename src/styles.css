@@ -70,3 +70,7 @@ button,input,select,textarea{font-size:max(0.875rem,14px)}
 @media(max-width:760px){.profile-settings,.profile-settings>*{min-width:0;max-width:100%;box-sizing:border-box}.profile-settings .goal-setting{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.profile-settings .goal-setting select,.backup-restore input[type=file],.backup-restore select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.backup-restore label{display:grid;min-width:0;gap:6px}.backup-restore input[type=file]{font-size:.75rem}.profile-settings .secondary-button{white-space:normal;overflow-wrap:anywhere}}
 
 .sync-panel{padding:12px;margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sync-panel p{flex-basis:100%;margin:0}
+
+.device-list{display:grid;gap:8px}.device-list article{padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.device-list p{font-size:.875rem;margin:4px 0}
+
+.exam-questions{display:grid;gap:12px}.exam-questions fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:12px}.exam-questions label{display:flex;gap:8px;align-items:center;margin:8px 0;overflow-wrap:anywhere}.exam-questions input{flex-shrink:0}

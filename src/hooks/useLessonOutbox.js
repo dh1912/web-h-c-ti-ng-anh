@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {drainLessonQueue,applyVerifiedLesson} from '../utils/lesson-outbox.js';
-import {listQueuedLessons} from '../utils/offline-store.js';
+import {drainActivityQueue,applyVerifiedActivity} from '../utils/activity-outbox.js';
+import {listQueuedActivities,listQueuedLessons} from '../utils/offline-store.js';
 export function useLessonOutbox(account,enabled,setProgress){
  const [status,setStatus]=useState({owner:null,pending:0,blocked:0});
  useEffect(()=>{
@@ -11,10 +12,11 @@ export function useLessonOutbox(account,enabled,setProgress){
    busy=true;
    try{
     if(navigator.onLine===false){
-     const pending=(await listQueuedLessons(account)).length;if(active)setStatus({owner:account.email,pending,blocked:0});return;
+     const pending=(await listQueuedLessons(account)).length+(await listQueuedActivities(account)).length;if(active)setStatus({owner:account.email,pending,blocked:0});return;
     }
     const result=await drainLessonQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedLesson(p,item,grade));}});
-    if(active)setStatus({owner:account.email,pending:result.pending,blocked:result.blocked});
+    const activities=await drainActivityQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedActivity(p,item,grade));}});
+    if(active)setStatus({owner:account.email,pending:result.pending+activities.pending,blocked:result.blocked+activities.blocked});
    }catch{/* Unsupported/blocked browser storage is handled by the submission UI. */}
    finally{busy=false;}
   };

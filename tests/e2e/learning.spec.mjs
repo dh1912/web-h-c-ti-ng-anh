@@ -1,3 +1,4 @@
+import {storedProgress} from '../helpers/browser-storage.mjs';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const general = JSON.parse(readFileSync(new URL('../../src/data/course.json',import.meta.url),'utf8'));
@@ -15,7 +16,7 @@ test('dashboard, placement and lesson lock',async({page})=>{
     await page.locator('.answer-option').first().click();
     await page.getByRole('button',{name:i===19?'Xem kết quả':'Câu tiếp theo'}).click();
   }
-  await expect.poll(()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).placementCompleted,guest)).toBe(true);
+  await expect.poll(()=>storedProgress(page).then(p=>p?.placementCompleted)).toBe(true);
 });
 test('separate demo accounts, guest and legacy progress',async({page})=>{
   await page.goto('/');
@@ -36,13 +37,13 @@ test('separate demo accounts, guest and legacy progress',async({page})=>{
     await page.locator('.answer-option').first().click();
     await page.getByRole('button',{name:i===19?'Xem kết quả':'Câu tiếp theo'}).click();
   }
-  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1:a%40example.test')).xp)).toBe(20);
+  await expect.poll(()=>storedProgress(page,'a@example.test').then(p=>p?.xp)).toBe(20);
   await page.locator('.modal-header button').click();
   await page.getByRole('button',{name:'Hồ sơ tài khoản'}).click();
   await page.getByRole('button',{name:/Đăng xuất/i}).first().click();
   await register('b@example.test');
   await expect(page.getByRole('button',{name:'Bắt đầu kiểm tra xếp lớp'})).toBeVisible();
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1:a%40example.test')).xp)).toBe(20);
+  expect(await storedProgress(page,'a@example.test').then(p=>p?.xp)).toBe(20);
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1')).xp)).toBe(999);
 });
 test('flashcards cover General and IT vocabulary without skipping',async({page})=>{

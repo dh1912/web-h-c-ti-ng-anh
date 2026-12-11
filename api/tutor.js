@@ -1,3 +1,4 @@
+import {observeHandler} from '../server/observe.js';
 import { neon } from '@neondatabase/serverless';
 import { createHash } from 'node:crypto';
 import { requestOriginAllowed } from '../server/request-security.js';
@@ -97,5 +98,5 @@ return async function handler(request, response) {
 }
 
 }
-export default createTutorHandler();
+export default observeHandler('tutor',createTutorHandler());
 export const config = { api: { bodyParser: { sizeLimit: '100kb' } } };

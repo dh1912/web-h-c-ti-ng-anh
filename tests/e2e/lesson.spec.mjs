@@ -1,3 +1,4 @@
+import {storedProgress} from '../helpers/browser-storage.mjs';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const course=JSON.parse(readFileSync(new URL('../../src/data/course.json',import.meta.url),'utf8'));
@@ -18,7 +19,7 @@ test('finish lesson, unlock next unit, prevent duplicate XP',async({page})=>{
     await page.getByRole('button',{name:'Hoàn tất',exact:true}).click();
   }
   await playUnit();
-  const progress=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1:guest')));
+  const progress=()=>storedProgress(page);
   expect((await progress()).unitScores[unit.id]).toBe(100);
   expect((await progress()).xp).toBe(75);
   await playUnit();

@@ -108,6 +108,7 @@ export async function createRecoveryCode(email,currentPassword) {
 export async function recoverAccount(email,code,newPassword) {
   return request('/api/auth?action=recover',{method:'POST',body:JSON.stringify({email,code,newPassword})});
 }
+export function accountSecurityRequest(action,payload){return request('/api/auth?action='+action,payload===undefined?{}:{method:'POST',body:JSON.stringify(payload)});}
 export async function logoutRemote() {
   if (!API_ENABLED) { logoutUser(); return; }
   await request('/api/auth?action=logout', { method: 'POST', body: '{}' });

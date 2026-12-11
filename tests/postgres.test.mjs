@@ -211,10 +211,25 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
       assert.ok((await sql`SELECT count(*)::int AS n FROM exercise_attempts WHERE user_id=(SELECT id FROM users WHERE email=${a})`)[0].n>=10);
       assert.ok((await sql`SELECT count(*)::int AS n FROM vocabulary_reviews WHERE user_id=(SELECT id FROM users WHERE email=${a})`)[0].n>=2);
     });
+    await t.test('authenticated session list and assessment privacy',async()=>{
+      const devices=await request(auth,{action:'devices',cookie:alice.cookie});
+      assert.equal(devices.status,200);assert.ok(devices.body.devices.some(d=>d.current));
+      assert.ok(devices.body.devices.every(d=>!Object.hasOwn(d,'token_hash')));
+      const emailState=await request(auth,{action:'email-status',cookie:alice.cookie});
+      assert.equal(emailState.status,200);assert.equal(emailState.body.verified,false);
+      const post=(action,body)=>request(auth,{method:'POST',action,cookie:alice.cookie,body:{email:a,...body}});
+      const start=await post('exam-start',{});assert.equal(start.status,200);assert.equal(start.body.questions.length,12);
+      assert.ok(start.body.questions.every(q=>!Object.hasOwn(q,'answer')&&!Object.hasOwn(q,'level')));
+      const id=start.body.examId;
+      assert.equal((await post('exam-submit',{examId:id,answers:[]})).status,400);
+      const result=await post('exam-submit',{examId:id,answers:Array(12).fill(0)});
+      assert.equal(result.status,200);assert.ok(result.body.score>=0&&result.body.score<=100);
+      assert.equal((await post('exam-submit',{examId:id,answers:Array(12).fill(1)})).body.score,result.body.score);
+    });
     await t.test('additive migrations preserve existing records and are idempotent',async()=>{
       const before=await sql`SELECT progress,revision FROM learning_progress`;
       const userCount=(await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n;
-      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql','006_learning_awards.sql','007_learning_history.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
+      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql','006_learning_awards.sql','007_learning_history.sql','008_account_security.sql','009_exam_sessions.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
       assert.deepEqual(await sql`SELECT progress,revision FROM learning_progress`,before);
       assert.equal((await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n,userCount);
     });

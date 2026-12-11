@@ -1,3 +1,6 @@
+import {observeHandler} from '../server/observe.js';
+import {createExamQuestions,publicExam,scoreExam} from '../server/exam-bank.js';
+import {mailConfigured,sendAccountMail,deviceLabel} from '../server/email-security.js';
 import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
 import { validProgress, validRevision } from '../src/utils/progress-validation.js';
@@ -42,11 +45,32 @@ async function takeRateLimit(sql,bucket,max=10){
 }
 
 const validEventId=id=>typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id);
+async function issueEmailCode(sql,user,purpose,sendMail){
+ const code=randomBytes(24).toString('hex');
+ await sql`INSERT INTO email_tokens(user_id,purpose,token_hash,expires_at) VALUES (${user.id},${purpose},${hashToken(code)},NOW()+INTERVAL '15 minutes') ON CONFLICT(user_id,purpose) DO UPDATE SET token_hash=EXCLUDED.token_hash,expires_at=EXCLUDED.expires_at`;
+ await sendMail({to:user.email,subject:purpose==='verify'?'Lingua - Xác minh email':'Lingua - Khôi phục tài khoản',text:'Mã một lần: '+code+'\nHết hạn sau 15 phút. Không chia sẻ mã. Nếu bạn không yêu cầu, hãy bỏ qua email này.'});
+}
 async function ensureSchema(sql) {
   await sql`CREATE TABLE IF NOT EXISTS users (id BIGSERIAL PRIMARY KEY, name VARCHAR(60) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
   await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_code_hash CHAR(64)`;
   await sql`CREATE TABLE IF NOT EXISTS sessions (token_hash CHAR(64) PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at TIMESTAMPTZ NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
   await sql`CREATE INDEX IF NOT EXISTS sessions_expires_at_idx ON sessions (expires_at)`;
+  await sql`CREATE TABLE IF NOT EXISTS exam_sessions (
+ id UUID PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ questions JSONB NOT NULL, expires_at TIMESTAMPTZ NOT NULL,
+ score INTEGER CHECK(score BETWEEN 0 AND 100), submitted_at TIMESTAMPTZ,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+)`;
+  await sql`CREATE INDEX IF NOT EXISTS exam_sessions_user_idx ON exam_sessions(user_id,created_at)`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS device_label TEXT NOT NULL DEFAULT 'Phiên cũ'`;
+  await sql`CREATE TABLE IF NOT EXISTS email_tokens (
+ user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ purpose TEXT NOT NULL CHECK(purpose IN ('verify','reset')),
+ token_hash CHAR(64) NOT NULL,
+ expires_at TIMESTAMPTZ NOT NULL,
+ PRIMARY KEY(user_id,purpose)
+)`;
   await sql`CREATE TABLE IF NOT EXISTS learning_progress (user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, progress JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), revision BIGINT NOT NULL DEFAULT 1)`;
   await sql`ALTER TABLE learning_progress ADD COLUMN IF NOT EXISTS revision BIGINT NOT NULL DEFAULT 1`;
   await sql`CREATE TABLE IF NOT EXISTS auth_rate_limits (bucket TEXT PRIMARY KEY, window_start TIMESTAMPTZ NOT NULL, calls INTEGER NOT NULL)`;
@@ -61,7 +85,7 @@ async function ensureSchema(sql) {
 
 }
 
-export function createAuthHandler({ getSql = () => neon(process.env.DATABASE_URL), configured = () => Boolean(process.env.DATABASE_URL), autoSchema = () => process.env.LINGUA_AUTO_SCHEMA !== 'false', getClientIp = trustedClientIp } = {}) {
+export function createAuthHandler({ getSql = () => neon(process.env.DATABASE_URL), configured = () => Boolean(process.env.DATABASE_URL), autoSchema = () => process.env.LINGUA_AUTO_SCHEMA !== 'false', getClientIp = trustedClientIp, sendMail=sendAccountMail, mailReady=mailConfigured } = {}) {
 let schemaPromise;
 return async function handler(req, res) {
   if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return json(res, 405, { error: 'Phương thức không được hỗ trợ.' }, { Allow: 'GET, POST, PUT, DELETE' });
@@ -79,13 +103,33 @@ return async function handler(req, res) {
       const ip=getClientIp(req);
       if(ip&&!await takeRateLimit(sql,hashToken('network:'+ip),60))return json(res,429,{error:'Quá nhiều yêu cầu từ kết nối này. Vui lòng thử lại sau.'},{'Retry-After':'900'});
     }
+    if(req.method==='POST'&&action==='email-reset-request'){
+      if(!mailReady())return json(res,503,{error:'Dịch vụ email chưa được cấu hình.'});
+      const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
+      const ip=getClientIp(req);if(ip&&!await takeRateLimit(sql,hashToken('mail-network:'+ip),30))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return json(res,400,{error:'Email không hợp lệ.'});
+      if(!await takeRateLimit(sql,hashToken('mail-reset:'+email),3))return json(res,200,{ok:true});
+      const [recipient]=await sql`SELECT id,email FROM users WHERE email=${email} AND email_verified_at IS NOT NULL`;
+      if(recipient){try{await issueEmailCode(sql,recipient,'reset',sendMail);}catch{/* Do not disclose account existence or provider details. */}}
+      return json(res,200,{ok:true});
+    }
+    if(req.method==='POST'&&action==='email-reset-confirm'){
+      const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
+      const code=typeof data.code==='string'?data.code.trim():'';
+      const ip=getClientIp(req);if(ip&&!await takeRateLimit(sql,hashToken('mail-confirm-network:'+ip),60))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      if(!validNewPassword(data.newPassword)||!/^[a-f0-9]{48}$/.test(code)||email.length>254)return json(res,400,{error:'Mã hoặc mật khẩu không hợp lệ.'});
+      if(!await takeRateLimit(sql,hashToken('mail-confirm:'+email),10))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      const passwordHash=await bcrypt.hash(data.newPassword,12);
+      const changed=await sql`WITH consumed AS (DELETE FROM email_tokens WHERE purpose='reset' AND token_hash=${hashToken(code)} AND expires_at>NOW() AND user_id IN (SELECT id FROM users WHERE email=${email} AND email_verified_at IS NOT NULL) RETURNING user_id), changed AS (UPDATE users SET password_hash=${passwordHash},recovery_code_hash=NULL WHERE id IN (SELECT user_id FROM consumed) RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed)) SELECT id FROM changed`;
+      return changed.length?json(res,200,{ok:true}):json(res,400,{error:'Mã không hợp lệ hoặc đã hết hạn.'});
+    }
     if (req.method==='POST' && action==='recover') {
       const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
       const code=typeof data.code==='string'?data.code.trim():'';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||!/^[A-Za-z0-9_-]{43}$/.test(code)||!validNewPassword(data.newPassword)) return json(res,400,{error:'Thông tin khôi phục không hợp lệ.'});
       if (!await takeRateLimit(sql,hashToken('recover:'+email))) return json(res,429,{error:'Quá nhiều lần thử.'},{'Retry-After':'900'});
       const hash=await bcrypt.hash(data.newPassword,12);
-      const rows=await sql`WITH changed AS (UPDATE users SET password_hash=${hash},recovery_code_hash=NULL WHERE email=${email} AND recovery_code_hash=${hashToken(code)} RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed)) SELECT id FROM changed`;
+      const rows=await sql`WITH changed AS (UPDATE users SET password_hash=${hash},recovery_code_hash=NULL WHERE email=${email} AND recovery_code_hash=${hashToken(code)} RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed)), invalidated AS (DELETE FROM email_tokens WHERE purpose='reset' AND user_id IN (SELECT id FROM changed)) SELECT id FROM changed`;
       if (!rows.length) return json(res,400,{error:'Mã khôi phục không hợp lệ hoặc đã được sử dụng.'});
       return json(res,200,{ok:true},{'Set-Cookie':cookieOptions(0)});
     }
@@ -109,7 +153,7 @@ return async function handler(req, res) {
         user = rows[0];
       }
       const token = randomBytes(32).toString('base64url');
-      await sql`INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (${hashToken(token)}, ${user.id}, ${new Date(Date.now() + SESSION_DAYS * 86400000).toISOString()})`;
+      await sql`INSERT INTO sessions (token_hash, user_id, expires_at, device_label) VALUES (${hashToken(token)}, ${user.id}, ${new Date(Date.now() + SESSION_DAYS * 86400000).toISOString()},${deviceLabel(req.headers['user-agent'])})`;
       return json(res, 200, { user: { name: user.name, email: user.email } }, { 'Set-Cookie': `${COOKIE}=${token}; Path=/; HttpOnly; ${process.env.NODE_ENV === 'production' ? 'Secure; ' : ''}SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}` });
     }
 
@@ -137,12 +181,61 @@ return async function handler(req, res) {
       }
       if(!validNewPassword(data.newPassword))return json(res,400,{error:'Mật khẩu mới cần từ 8 ký tự và tối đa 72 byte UTF-8.'});
       const newHash=await bcrypt.hash(data.newPassword,12);
-      const changed=await sql`WITH changed AS (UPDATE users SET password_hash=${newHash},recovery_code_hash=NULL WHERE id=${user.id} AND password_hash=${oldHash} RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed) AND token_hash<>${hashToken(token)}) SELECT id FROM changed`;
+      const changed=await sql`WITH changed AS (UPDATE users SET password_hash=${newHash},recovery_code_hash=NULL WHERE id=${user.id} AND password_hash=${oldHash} RETURNING id), revoked AS (DELETE FROM sessions WHERE user_id IN (SELECT id FROM changed) AND token_hash<>${hashToken(token)}), invalidated AS (DELETE FROM email_tokens WHERE purpose='reset' AND user_id IN (SELECT id FROM changed)) SELECT id FROM changed`;
       if(!changed.length)return json(res,409,{error:'Mật khẩu đã thay đổi.'});
       return json(res,200,{ok:true});
     }
 
+    if(req.method==='GET'&&action==='devices'){
+      const rows=await sql`SELECT token_hash,device_label,created_at,expires_at FROM sessions WHERE user_id=${user.id} AND expires_at>NOW() ORDER BY created_at DESC`;
+      return json(res,200,{devices:rows.map(r=>({id:hashToken('device:'+r.token_hash),label:r.device_label,createdAt:r.created_at,expiresAt:r.expires_at,current:r.token_hash===hashToken(token)}))});
+    }
+    if(req.method==='POST'&&action==='device-revoke'){
+      if(data.email!==user.email||typeof data.id!=='string'||!/^[a-f0-9]{64}$/.test(data.id))return json(res,400,{error:'Yêu cầu không hợp lệ.'});
+      const rows=await sql`SELECT token_hash FROM sessions WHERE user_id=${user.id} AND expires_at>NOW()`;
+      const target=rows.find(r=>hashToken('device:'+r.token_hash)===data.id);
+      if(!target||target.token_hash===hashToken(token))return json(res,400,{error:'Phiên không hợp lệ. Dùng Đăng xuất cho phiên hiện tại.'});
+      await sql`DELETE FROM sessions WHERE user_id=${user.id} AND token_hash=${target.token_hash}`;
+      return json(res,200,{ok:true});
+    }
+    if(req.method==='GET'&&action==='email-status'){
+      const [row]=await sql`SELECT email_verified_at FROM users WHERE id=${user.id}`;
+      return json(res,200,{verified:Boolean(row?.email_verified_at),configured:mailReady()});
+    }
+    if(req.method==='POST'&&action==='email-verify-request'){
+      if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      if(!mailReady())return json(res,503,{error:'Dịch vụ email chưa được cấu hình.'});
+      if(!await takeRateLimit(sql,hashToken('mail-verify:'+user.email),3))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      const [row]=await sql`SELECT email_verified_at FROM users WHERE id=${user.id}`;
+      if(row?.email_verified_at)return json(res,200,{ok:true,verified:true});
+      try{await issueEmailCode(sql,user,'verify',sendMail);}catch{return json(res,503,{error:'Không gửi được email. Vui lòng thử lại sau.'});}
+      return json(res,200,{ok:true});
+    }
+    if(req.method==='POST'&&action==='email-verify-confirm'){
+      if(data.email!==user.email||typeof data.code!=='string'||!/^[a-f0-9]{48}$/.test(data.code.trim()))return json(res,400,{error:'Mã không hợp lệ.'});
+      if(!await takeRateLimit(sql,hashToken('mail-verify-confirm:'+user.email),10))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      const changed=await sql`WITH consumed AS (DELETE FROM email_tokens WHERE user_id=${user.id} AND purpose='verify' AND token_hash=${hashToken(data.code.trim())} AND expires_at>NOW() RETURNING user_id) UPDATE users SET email_verified_at=NOW() WHERE id IN (SELECT user_id FROM consumed) RETURNING id`;
+      return changed.length?json(res,200,{ok:true,verified:true}):json(res,400,{error:'Mã không hợp lệ hoặc đã hết hạn.'});
+    }
     if (req.method === 'GET' && action === 'session') return json(res, 200, { user: { name: user.name, email: user.email } });
+    if(req.method==='POST'&&action==='exam-start'){
+      if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      if(!await takeRateLimit(sql,hashToken('exam-start:'+user.email),5))return json(res,429,{error:'Quá nhiều lần bắt đầu kiểm tra.'});
+      const questions=createExamQuestions(),examId=randomUUID(),expiresAt=new Date(Date.now()+20*60000).toISOString();
+      await sql`INSERT INTO exam_sessions(id,user_id,questions,expires_at) VALUES (${examId},${user.id},${JSON.stringify(questions)}::jsonb,${expiresAt})`;
+      return json(res,200,{examId,expiresAt,questions:publicExam(questions)});
+    }
+    if(req.method==='POST'&&action==='exam-submit'){
+      if(data.email!==user.email||!validEventId(data.examId))return json(res,400,{error:'Bài kiểm tra không hợp lệ.'});
+      const [exam]=await sql`SELECT questions,score,expires_at,submitted_at FROM exam_sessions WHERE id=${data.examId} AND user_id=${user.id}`;
+      if(!exam)return json(res,404,{error:'Không tìm thấy bài kiểm tra.'});
+      if(exam.submitted_at)return json(res,200,{score:Number(exam.score),total:exam.questions.length});
+      if(new Date(exam.expires_at).getTime()<=Date.now())return json(res,410,{error:'Bài kiểm tra đã hết hạn.'});
+      const score=scoreExam(exam.questions,data.answers);if(score===null)return json(res,400,{error:'Cần trả lời đầy đủ các câu hỏi.'});
+      const rows=await sql`UPDATE exam_sessions SET score=${score},submitted_at=NOW() WHERE id=${data.examId} AND user_id=${user.id} AND submitted_at IS NULL AND expires_at>NOW() RETURNING score`;
+      if(!rows.length){const [latest]=await sql`SELECT score,submitted_at FROM exam_sessions WHERE id=${data.examId} AND user_id=${user.id}`;if(!latest?.submitted_at)return json(res,410,{error:'Bài kiểm tra đã hết hạn.'});return json(res,200,{score:Number(latest.score),total:exam.questions.length});}
+      return json(res,200,{score,total:exam.questions.length});
+    }
     if(req.method==='POST'&&['placement-grade','review-recall'].includes(action)){
       if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
       if(!await takeRateLimit(sql,hashToken('learning-award:'+user.email),120))return json(res,429,{error:'Quá nhiều yêu cầu. Vui lòng thử lại sau.'});
@@ -153,7 +246,8 @@ return async function handler(req, res) {
       if(action==='placement-grade'){
         const grade=gradePlacement(data.answers);
         if(!grade)return json(res,400,{error:'Bộ câu trả lời xếp lớp không hợp lệ.'});
-        await sql`INSERT INTO placement_attempts(user_id,event_id,level,score) VALUES (${user.id},${eventId},${grade.level},${grade.score}) ON CONFLICT(user_id,event_id) DO NOTHING`;
+        const inserted=await sql`INSERT INTO placement_attempts(user_id,event_id,level,score) VALUES (${user.id},${eventId},${grade.level},${grade.score}) ON CONFLICT(user_id,event_id) DO NOTHING RETURNING level,score`;
+        if(!inserted.length){const [old]=await sql`SELECT level,score FROM placement_attempts WHERE user_id=${user.id} AND event_id=${eventId}`;if(old?.level!==grade.level||Number(old?.score)!==grade.score)return json(res,409,{error:'Mã hoạt động đã được sử dụng.'});}
         const points=baseline.placementCompleted?0:20;
         await sql`INSERT INTO learning_awards(user_id,event_key,points,details) VALUES (${user.id},'placement',${points},${JSON.stringify(grade)}::jsonb) ON CONFLICT(user_id,event_key) DO NOTHING`;
         return json(res,200,{...grade,xp:await readVerifiedXp(sql,user.id)});
@@ -161,7 +255,8 @@ return async function handler(req, res) {
       const verified=await sql`SELECT unit_id,MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       if(!canRecallWord(data.word,verified,baseline))return json(res,403,{error:'Cần hoàn thành bài học chứa từ này để nhận XP ôn tập.'});
       const correct=recallCorrect(data.word,data.answer);
-      await sql`INSERT INTO vocabulary_reviews(user_id,event_id,word,correct) VALUES (${user.id},${eventId},${data.word},${correct}) ON CONFLICT(user_id,event_id) DO NOTHING`;
+      const inserted=await sql`INSERT INTO vocabulary_reviews(user_id,event_id,word,correct) VALUES (${user.id},${eventId},${data.word},${correct}) ON CONFLICT(user_id,event_id) DO NOTHING RETURNING word,correct`;
+      if(!inserted.length){const [old]=await sql`SELECT word,correct FROM vocabulary_reviews WHERE user_id=${user.id} AND event_id=${eventId}`;if(old?.word!==data.word||old?.correct!==correct)return json(res,409,{error:'Mã hoạt động đã được sử dụng.'});}
       if(!correct)return json(res,200,{correct:false,xp:await readVerifiedXp(sql,user.id)});
       const points=baseline.reviews?.[data.word]?.lastReviewed?0:5;
       await sql`INSERT INTO learning_awards(user_id,event_key,points,details) VALUES (${user.id},${'recall:'+data.word},${points},${JSON.stringify({word:data.word})}::jsonb) ON CONFLICT(user_id,event_key) DO NOTHING`;
@@ -223,6 +318,6 @@ return async function handler(req, res) {
 }
 
 }
-export default createAuthHandler();
+export default observeHandler('auth',createAuthHandler());
 
 export const config = { api: { bodyParser: { sizeLimit: '1mb' } } };

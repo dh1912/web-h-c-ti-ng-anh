@@ -1,3 +1,4 @@
+import {storedProgress} from '../helpers/browser-storage.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const general=JSON.parse(readFileSync(new URL('../../src/data/course.json',import.meta.url),'utf8'));
@@ -59,6 +60,7 @@ test('all 24 General and IT units complete with verified local results',async({p
    await page.getByRole('button',{name:'Hoàn tất',exact:true}).click();
   }
  }
- const p=await page.evaluate(()=>JSON.parse(localStorage.getItem('lingua-progress-v1:guest')));
+ await expect.poll(()=>storedProgress(page).then(p=>p?.completedUnits.length)).toBe(24);
+ const p=await storedProgress(page);
  expect(p.completedUnits.length).toBe(24);expect(p.xp).toBe(1800);
 });

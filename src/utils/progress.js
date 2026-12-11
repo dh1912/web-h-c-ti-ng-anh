@@ -1,3 +1,4 @@
+import {currentStreak} from './learning-stats.js';
 import {listOfflineRecords} from './offline-store.js';
 import { validProgress } from './progress-validation.js';
 export const STORAGE_KEY = 'lingua-progress-v1';
@@ -30,7 +31,9 @@ export async function saveRemoteProgress(progress, email, revision) {
   if (!response.ok) { const error = new Error('Không đồng bộ được tiến độ.'); error.status = response.status; throw error; }
   const result=await response.json();
   if(!Number.isSafeInteger(result.revision)||result.revision<1)throw new Error('Phiên bản đồng bộ không hợp lệ.');
-  return {revision:result.revision,progress:result.progress??{...progress,xp:result.xp??progress.xp}};
+  const canonical={...initialProgress,...(result.progress??{...progress,xp:result.xp??progress.xp})};
+  if(!validProgress(canonical))throw new Error('Tiến độ phản hồi không hợp lệ.');
+  return {revision:result.revision,progress:canonical};
 }
 export function progressKey(account) { return account?.email ? STORAGE_KEY + ':' + encodeURIComponent(account.email.trim().toLowerCase()) : STORAGE_KEY + ':guest'; }
 export function preserveLocalProgress(account, incoming) {
@@ -57,10 +60,10 @@ export async function exportProgressBackup(account,current) {
     }
   }
   } catch { /* export in-memory state even when browser storage is unavailable */ }
-  const offline=account?await listOfflineRecords(account).catch(()=>[]):[];
-  for(const r of offline)if(r.progress&&validProgress(r.progress))records.push({key:key+':recovery:indexeddb:'+r.key,progress:r.progress});
+  const offline=await listOfflineRecords(account).catch(()=>[]);
+  for(const r of offline){if(r.progress&&validProgress({...initialProgress,...r.progress}))records.push({key:key+':recovery:indexeddb:'+r.key,progress:{...initialProgress,...r.progress}});else if(r.raw)records.push({key:key+':recovery:indexeddb:'+r.key,raw:r.raw});}
   if(current&&validProgress(current))records.push({key:key+':recovery:current',progress:current});
-  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records, pendingLessons:offline.filter(r=>r.kind==='lesson').map(({attemptId,unitId,answers,createdAt})=>({attemptId,unitId,answers,createdAt})) }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records, pendingActivities:offline.filter(r=>r.kind==='activity').map(({eventId,action,payload,createdAt})=>({eventId,action,payload,createdAt})), pendingLessons:offline.filter(r=>r.kind==='lesson').map(({attemptId,unitId,answers,createdAt})=>({attemptId,unitId,answers,createdAt})) }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a'); link.href = url; link.download = 'lingua-progress-backup.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -89,9 +92,8 @@ export function dayKey(date = new Date()) { return `${date.getFullYear()}-${Stri
 export function addStudy(progress, minutes = 1, date = new Date()) {
   const today = dayKey(date);
   const dailyMinutes = { ...(progress.dailyMinutes || {}), [today]: (progress.dailyMinutes?.[today] || 0) + minutes };
-  if (progress.lastStudyDate === today) return { ...progress, studyMinutes: progress.studyMinutes + minutes, dailyMinutes };
-  const yesterday = new Date(date); yesterday.setDate(yesterday.getDate() - 1);
-  const streak = progress.lastStudyDate === dayKey(yesterday) ? progress.streak + 1 : 1;
+  if (progress.lastStudyDate === today) return { ...progress, streak:currentStreak(progress,date), studyMinutes: progress.studyMinutes + minutes, dailyMinutes };
+  const streak = currentStreak({...progress,studyDays:[...progress.studyDays,today],lastStudyDate:today},date);
   return { ...progress, studyMinutes: progress.studyMinutes + minutes, dailyMinutes, streak, lastStudyDate: today, studyDays: [...new Set([...progress.studyDays, today])] };
 }
 export function recordStudySeconds(progress,seconds,date=new Date(),sessionId) {
