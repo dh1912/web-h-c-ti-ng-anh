@@ -135,7 +135,7 @@ function App() {
   }, [notify]);
   const closeModal = useCallback(() => setModal(''), []);
   const openPlacement = () => { setResult(null); setModal('placement'); };
-  const finishPlacement = async (level, score, total, verifiedXp,eventId) => { setResult({ level, score, total });const persisted=await setProgress((p) => eventId&&p.scores.some(s=>s.eventId===eventId)?p:({ ...addStudy(p, 0), xp: API_ENABLED&&account?Math.max(p.xp,verifiedXp??0):p.xp+(p.placementCompleted?0:20), level, placementLevel: level, placementCompleted: true, scores: [...p.scores, { ...(eventId?{eventId}:{}),date: new Date().toLocaleDateString('vi-VN'), score: Math.round((score / total) * 100) }] }),{requireDurable:Boolean(eventId)}); setModal('placement-result');return persisted; };
+  const finishPlacement = async (level, score, total, verifiedXp,eventId,profile) => { setResult({ level, score, total, profile });const persisted=await setProgress((p) => eventId&&p.scores.some(s=>s.eventId===eventId)?p:({ ...addStudy(p, 0), xp: API_ENABLED&&account?Math.max(p.xp,verifiedXp??0):p.xp+(p.placementCompleted?0:20), level, placementLevel: level, placementCompleted: true, scores: [...p.scores, { ...(eventId?{eventId}:{}),date: new Date().toLocaleDateString('vi-VN'), score: Math.round((score / total) * 100) }] }),{requireDurable:Boolean(eventId)}); setModal('placement-result');return persisted; };
   const selectNav = (label) => { setActive(label); setMenuOpen(false); setSearch(''); };
   useEffect(() => { document.documentElement.dataset.textScale = textScale; if(preferencesReady)writeDevicePreference('textScale',textScale).catch(()=>{}); }, [textScale,preferencesReady]);
   const submitAuth = async (credentials) => {

@@ -17,6 +17,15 @@ test('dashboard, placement and lesson lock',async({page})=>{
     await page.getByRole('button',{name:i===19?'Xem kết quả':'Câu tiếp theo'}).click();
   }
   await expect.poll(()=>storedProgress(page).then(p=>p?.placementCompleted)).toBe(true);
+  const diagnostic=page.getByRole('region',{name:'Phân tích kết quả xếp lớp'});
+  await expect(diagnostic).toBeVisible();
+  const rows=diagnostic.locator('tbody tr');
+  await expect(rows).toHaveCount(6);
+  const counts=await rows.locator('td').allTextContents();
+  expect(counts.reduce((sum,count)=>sum+Number(count.split('/')[1]),0)).toBe(20);
+  expect(counts.every(count=>Number(count.split('/')[1])>=3)).toBe(true);
+  await expect(diagnostic.getByText(/sai số chuẩn/)).toBeVisible();
+  await expect(diagnostic.getByText(/không thay thế chứng chỉ/)).toBeVisible();
 });
 test('separate demo accounts, guest and legacy progress',async({page})=>{
   await page.goto('/');

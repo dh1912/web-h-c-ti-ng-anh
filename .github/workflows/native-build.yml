@@ -5,6 +5,7 @@ on:
       - improve/lingua-v1.6.1-hardening
       - improve/lingua-v1.7-writing
       - improve/lingua-v1.8-skills
+      - improve/lingua-v1.9-placement
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,8 +32,21 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - run: npm run build
       - run: npx cap sync android
-      - run: bash gradlew --no-daemon assembleDebug testDebugUnitTest
+      - name: Build Android and run unit tests
         working-directory: android
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if bash gradlew --no-daemon assembleDebug testDebugUnitTest > gradle-ci.log 2>&1; then
+              cat gradle-ci.log
+              exit 0
+            fi
+            cat gradle-ci.log
+            if ! grep -Eq '429|Too Many Requests' gradle-ci.log || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: lingua-android-debug

@@ -23,3 +23,26 @@ export function mostInformative(candidates,questions,answers){
  const info=q=>{const p=logistic(theta-difficulty(q[4]));return p*(1-p);};
  return candidates.reduce((best,q)=>!best||info(q)>info(best)?q:best,null);
 }
+
+// Diagnostic only: assigned CEFR-band difficulties have not been empirically calibrated.
+export function placementProfile(questions, choices) {
+  if (!Array.isArray(questions) || !Array.isArray(choices) || questions.length !== 20 || choices.length !== questions.length) return null;
+  const seen = new Set();
+  const results = bands.map(band => ({ band, correct: 0, total: 0 }));
+  const history = [];
+  for (let i = 0; i < questions.length; i++) {
+    const q = questions[i], choice = choices[i];
+    if (!q || !Number.isInteger(q[5]) || seen.has(q[5]) || !bands.includes(q[4]) ||
+        !Array.isArray(q[1]) || !Number.isInteger(q[2]) || q[2] < 0 || q[2] >= q[1].length ||
+        !Number.isInteger(choice) || choice < 0 || choice >= q[1].length) return null;
+    seen.add(q[5]);
+    const correct = choice === q[2];
+    history.push(correct);
+    const row = results[bands.indexOf(q[4])];
+    row.total++;
+    row.correct += Number(correct);
+  }
+  if (results.some(row => row.total < 3)) return null;
+  const { theta, standardError } = provisionalAbility(questions, history);
+  return { bands: results, theta, standardError };
+}
