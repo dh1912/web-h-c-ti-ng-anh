@@ -47,16 +47,17 @@ return async function handler(request, response) {
   const systemPrompt = writing?writing.system:`Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`+context.text;
 
   // 1. Google Gemini API
+  let providerConfigured = false;
   if (process.env.GEMINI_API_KEY) {
+    providerConfigured = true;
     try {
-      const model = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
-      const promptText = safeMessages.map((m) => `${m.role === 'user' ? 'Học viên' : 'Gia sư'}: ${m.content}`).join('\n\n');
+      const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
       const geminiRes = await providerFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         signal: AbortSignal.timeout(15000),
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key':process.env.GEMINI_API_KEY },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }],
+          contents: safeMessages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
           ...(writing?{generationConfig:{maxOutputTokens:1800,responseMimeType:'application/json',temperature:0.2}}:{}),
           systemInstruction: { parts: [{ text: systemPrompt }] },
         }),
@@ -71,6 +72,7 @@ return async function handler(request, response) {
 
   // 2. OpenAI API
   if (process.env.OPENAI_API_KEY) {
+    providerConfigured = true;
     try {
       const baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
       const result = await providerFetch(`${baseUrl}/chat/completions`, {
@@ -98,6 +100,7 @@ return async function handler(request, response) {
     }
   }
 
+  if (providerConfigured) return response.status(502).json({ error: 'Dịch vụ AI tạm thời không khả dụng hoặc phản hồi không hợp lệ.' });
   return response.status(503).json({ error: 'Thiếu OPENAI_API_KEY hoặc GEMINI_API_KEY phía máy chủ.', fallback: true });
 }
 

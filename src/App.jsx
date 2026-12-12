@@ -46,7 +46,9 @@ function App() {
   const [installRecorded,setInstallRecorded]=useState(false);
   const [preferencesReady,setPreferencesReady]=useState(false);
   useEffect(()=>{let active=true;readDevicePreferences().then(p=>{if(!active)return;if(p.theme){setDark(p.theme==='dark');setThemeExplicit(true);}if(p.textScale)setTextScale(p.textScale);setInstallRecorded(Boolean(p.installRecorded));}).catch(()=>{}).finally(()=>{if(active)setPreferencesReady(true);});return()=>{active=false;};},[]);
-  const notify = useCallback((text) => { setNotice(text); window.setTimeout(() => setNotice(''), 3500); }, []);
+  const noticeTimer = useRef(null);
+  const notify = useCallback((text) => { window.clearTimeout(noticeTimer.current); setNotice(text); noticeTimer.current = window.setTimeout(() => setNotice(''), 3500); }, []);
+  useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
   const [account, setAccount] = useState(null);
   const activeAccount = useRef(account);
   useEffect(()=>{activeAccount.current=account;},[account]);

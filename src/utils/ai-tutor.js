@@ -284,14 +284,13 @@ export async function callAITutor({ messages, level = 'A1', production = false }
   // Mode 1: Direct Google Gemini API (Free tier from Google AI Studio)
   if (provider === 'gemini' && customKey) {
     try {
-      const model = getStored('lingua-ai-model', 'gemini-1.5-flash');
-      const promptText = messages.map((m) => `${m.role === 'user' ? 'Học viên' : 'Gia sư'}: ${m.content}`).join('\n\n');
+      const model = getStored('lingua-ai-model', 'gemini-2.5-flash');
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         signal: AbortSignal.timeout(15000),
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key':customKey },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }],
+          contents: messages.slice(-12).map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
           systemInstruction: {
             parts: [{
               text: `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`,
@@ -301,7 +300,7 @@ export async function callAITutor({ messages, level = 'A1', production = false }
       });
       const data = await response.json();
       const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) return { reply, source: 'gemini' };
+      if (response.ok && typeof reply === 'string' && reply.trim()) return { reply, source: 'gemini' };
     } catch {
       // Fall through
     }

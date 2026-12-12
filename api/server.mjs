@@ -13,6 +13,11 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 
 export function createLocalServer({ auth = authHandler, tutor = handler, distDir = path.join(root,'dist'), health = healthHandler } = {}) {
 return createServer(async (request, response) => {
+  response.setHeader('X-Content-Type-Options', 'nosniff');
+  response.setHeader('X-Frame-Options', 'DENY');
+  response.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+  response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.deepseek.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; worker-src 'self'; media-src 'self' blob:");
+  response.setHeader('Permissions-Policy','camera=(), geolocation=(), microphone=(self)');
   const url = new URL(request.url, 'http://localhost');
   if (url.pathname === '/api/health') { await health(request,response); return; }
   if (url.pathname === '/api/auth' || url.pathname.startsWith('/api/auth/') || url.pathname === '/api/progress') {
@@ -26,13 +31,9 @@ return createServer(async (request, response) => {
   if (url.pathname === '/api/tutor') {
     let body = ''; for await (const chunk of request) { body += chunk; if (body.length > 100_000) { response.writeHead(413).end(); return; } }
     let parsed; try { parsed = body ? JSON.parse(body) : {}; } catch { response.writeHead(400, { 'Content-Type': 'application/json' }).end('{"error":"JSON không hợp lệ."}'); return; }
-    const result = await new Promise((resolve) => { const res = { status(code) { this.code = code; return this; }, json(data) { resolve({ code: this.code || 200, data }); } }; Promise.resolve(tutor({ method: request.method, headers: request.headers, body: parsed }, res)).catch(() => resolve({ code: 500, data: { error: 'Lỗi máy chủ.' } })); });
-    response.writeHead(result.code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control':'no-store' }).end(JSON.stringify(result.data)); return;
+    const result = await new Promise((resolve) => { const headers = {}; const res = { setHeader(k, v) { headers[k] = v; }, status(code) { this.code = code; return this; }, json(data) { resolve({ code: this.code || 200, headers, data }); } }; Promise.resolve(tutor({ method: request.method, headers: request.headers, body: parsed }, res)).catch(() => resolve({ code: 500, headers: {}, data: { error: 'Lỗi máy chủ.' } })); });
+    response.writeHead(result.code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control':'no-store', ...result.headers }).end(JSON.stringify(result.data)); return;
   }
-  response.setHeader('X-Content-Type-Options', 'nosniff');
-  response.setHeader('X-Frame-Options', 'DENY');
-  response.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
-  response.setHeader('Permissions-Policy','camera=(), geolocation=(), microphone=(self)');
   if(!['GET','HEAD'].includes(request.method)){response.writeHead(405,{'Allow':'GET, HEAD'}).end();return;}
   if (url.pathname.startsWith('/api/')) { response.writeHead(404, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'API không tồn tại.'})); return; }
   let pathname; try { pathname = decodeURIComponent(url.pathname); } catch { response.writeHead(400).end(); return; } if (pathname === '/') pathname = '/index.html';

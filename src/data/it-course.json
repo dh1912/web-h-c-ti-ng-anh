@@ -5924,7 +5924,7 @@
               "rollback",
               "/ˈrəʊlbæk/",
               "hoàn tác phát hành",
-              "The deployment was rolled back after the health check failed."
+              "Trigger a rollback after the health check fails."
             ],
             [
               "release candidate",
@@ -8846,7 +8846,7 @@
               "OAuth scope",
               "/ˈəʊɔːθ skəʊp/",
               "phạm vi quyền OAuth",
-              "The token should request only the scopes it needs."
+              "The token should request only each OAuth scope it needs."
             ],
             [
               "rate limiting",
@@ -9700,6 +9700,12 @@
               "/ˈfʌŋkʃənəl/",
               "hàm số",
               "Document each functional dependency."
+            ],
+            [
+              "anomaly",
+              "/əˈnɑməli/",
+              "bất thường",
+              "Avoid an update anomaly."
             ],
             [
               "enumeration",
@@ -11513,7 +11519,7 @@
               "split brain",
               "/splɪt breɪn/",
               "trạng thái phân vùng có nhiều leader",
-              "Fencing prevents a split-brain condition."
+              "Fencing prevents a split brain condition."
             ],
             [
               "replication lag",
@@ -11680,7 +11686,7 @@
               "amortized complexity",
               "/ˈæmətaɪzd kəmˈpleksəti/",
               "độ phức tạp khấu hao (amortized complexity)",
-              "Dynamic arrays provide constant amortized append time."
+              "Dynamic arrays achieve constant amortized complexity for appends."
             ],
             [
               "race condition",
@@ -12075,12 +12081,6 @@
               "/ˈleɪbəlɪŋ/",
               "gắn nhãn",
               "Consistent labeling improves queries."
-            ],
-            [
-              "anomaly",
-              "/əˈnɑməli/",
-              "bất thường",
-              "Investigate the anomaly."
             ],
             [
               "outage",
