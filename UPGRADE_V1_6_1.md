@@ -31,4 +31,11 @@ Proposed wording is for editorial review; original vocabulary rows and existing 
 A separate push-triggered GitHub Actions workflow uses standard public-repository runners (Ubuntu 24.04 + Java 21 + SDK 36; macOS 26 + Xcode). It builds a demo-mode debug APK and an unsigned iOS Simulator app. Neither artifact is a production signed release, and the workflow does not validate physical devices or native online synchronization. No app-store credentials, secrets, production environment changes or paid runner selection.
 
 ## Remaining gates
-React JSX line coverage must be measured against the current source and compared with 90%. Full HTTPS authenticated multi-device/load test, live AI/email, full editorial validation, acoustic pronunciation assessment, calibrated CAT/IRT, private assessment bank, writing rubric grading, curriculum edit permissions and signed native distribution are not claimed complete.
+Full HTTPS authenticated multi-device/load test, live AI/email, full editorial validation, acoustic pronunciation assessment, calibrated CAT/IRT, private assessment bank, writing rubric grading, curriculum edit permissions and signed native distribution are not claimed complete.
+
+## Verified acceptance results
+
+- Local full verification: 145/145 PASS; two additional browser regression cases passed separately on the built preview and instrumented development server (147 distinct regression cases). Node coverage: lines 93.88%, functions 89.11%, branches 82.17%.
+- React JSX: 412/454 lines, 90.74%; statements 74.56%, functions 70.79%, branches 73.29%. Full 59-case browser run plus two additional cases on identical JSX; 63 nonempty raw maps including repeated executions, with statement/function/branch instrumentation maps checked against current sources. All five acceptance:targets gates passed. Coverage does not imply complete production acceptance.
+- Native build: both Android debug APK (including Gradle unit tests) and unsigned iOS Simulator app passed: https://github.com/dh1912/web-h-c-ti-ng-anh/actions/runs/48942073882 . Fixed missing Android SDK setup and tracked Swift Package Manager manifest. Not physical-device or signed-release acceptance.
+- Staging runtime commit: 88db513e186472d1f78879f908804505ba5ecb47. Preview: https://lingua-staging-h2begpgjq-dh-709f.vercel.app . Six HTTPS smoke checks passed (home, health, unauthorized session/admin, manifest, service worker). Health verified database ready. Production untouched. No live authenticated multi-device/load, email or AI provider acceptance in this iteration.
