@@ -28,7 +28,7 @@ It adds a nullable JSONB content column to curriculum_draft_revisions. API start
 - Curriculum gates: 120 units, 3,254 vocabulary entries, 2,467 distinct headwords, 1,800 graded exercises.
 - Exam distribution check: pass; private exam bank absent from five client JS assets.
 - Edge admin UI: 3/3 tests pass, including editing indexed content and restoring an earlier revision.
-- Full React coverage workflow and GitHub CI: pending final verification.
+- React JSX line coverage: 92.03% (target 90%).`n- React/browser coverage workflow: 67/67 tests pass (54 product flows + 13 sync UI flows, including all 3 editorial tests).`n- Release-target acceptance: pass.`n- GitHub Lingua CI and Native build smoke: running at the time of this report.
 
 ## Safety boundary
 
