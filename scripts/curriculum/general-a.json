@@ -1,0 +1,260 @@
+[
+  [
+    "A1-U8",
+    "Clothes and colours",
+    "Quần áo và màu sắc",
+    "Tính từ đứng trước danh từ",
+    "Tính từ mô tả màu sắc hoặc kích cỡ thường đứng trước danh từ. Với be, tính từ đứng sau động từ.",
+    [
+      "She wears a blue coat.",
+      "The shoes are clean."
+    ],
+    [
+      "She wears a ___ coat. (màu xanh dương)",
+      "blue",
+      [
+        "blue",
+        "blues",
+        "bluely"
+      ]
+    ],
+    [
+      "The shoes ___ (be) clean.",
+      "are"
+    ],
+    [
+      "This is a ___ shirt. (màu trắng)",
+      "white"
+    ],
+    "Eva wears a green jacket and black trousers. She takes a hat because it is sunny.",
+    [
+      "What colour is Eva's jacket?",
+      "green"
+    ],
+    [
+      "Why does she take a hat?",
+      "It is sunny",
+      [
+        "It is cold",
+        "It is sunny",
+        "It is raining"
+      ]
+    ],
+    "coat|áo khoác dài|a warm coat\nshirt|áo sơ mi|a clean shirt\ntrousers|quần dài|black trousers\nskirt|váy|a short skirt\ndress|đầm|a blue dress\njacket|áo khoác|a green jacket\nsweater|áo len|a wool sweater\nshoe|giày|a brown shoe\nsock|tất|a cotton sock\nhat|mũ|a summer hat\ncap|mũ lưỡi trai|a red cap\nscarf|khăn quàng|a soft scarf\nglove|găng tay|a winter glove\nbelt|thắt lưng|a leather belt\njeans|quần bò|blue jeans\nshorts|quần đùi|sports shorts\nuniform|đồng phục|a school uniform\nboot|ủng|a muddy boot\nsandal|dép quai|a summer sandal\npocket|túi áo quần|a deep pocket\nbutton|cúc áo|a loose button\nzipper|khóa kéo|a broken zipper\nsleeve|tay áo|a long sleeve\ncollar|cổ áo|a white collar\ncotton|bông|cotton fabric\nwool|len|a wool coat\nleather|da thuộc|a leather bag\nred|đỏ|a red skirt\nblue|xanh dương|a blue shirt\ngreen|xanh lá|a green hat\nyellow|vàng|a yellow dress\npink|hồng|a pink scarf\npurple|tím|a purple sweater\norange|cam|an orange cap\nwhite|trắng|a white shirt\nblack|đen|a black belt\nbrown|nâu|a brown jacket\ngray|xám|gray trousers\nsmall|nhỏ|a small pocket\nlarge|lớn|a large coat\nclean|sạch|a clean sock\ndirty|bẩn|a dirty shoe"
+  ],
+  [
+    "A1-U9",
+    "At school",
+    "Lớp học",
+    "This / that / these / those",
+    "Dùng this/that cho danh từ số ít, these/those cho danh từ số nhiều. Chọn theo khoảng cách gần hoặc xa.",
+    [
+      "This is my notebook.",
+      "These are our pencils."
+    ],
+    [
+      "___ are our pencils. (gần, số nhiều)",
+      "These",
+      [
+        "This",
+        "These",
+        "That"
+      ]
+    ],
+    [
+      "This ___ (be) my notebook.",
+      "is"
+    ],
+    [
+      "___ is my desk. (xa, số ít)",
+      "That"
+    ],
+    "Ben has two pens and a notebook. His teacher writes a question on the board. Ben opens his notebook.",
+    [
+      "How many pens does Ben have?",
+      "two",
+      [
+        "one",
+        "two",
+        "three"
+      ]
+    ],
+    [
+      "Where does the teacher write?",
+      "on the board"
+    ],
+    "school|trường học|a primary school\nclassroom|phòng học|a bright classroom\nteacher|giáo viên|an English teacher\nstudent|học sinh|a new student\npupil|học trò|a young pupil\ndesk|bàn học|a wooden desk\nboard|bảng|write on the board\nchalk|phấn|a piece of chalk\nnotebook|vở|a lined notebook\ntextbook|sách giáo khoa|an English textbook\npen|bút mực|a blue pen\npencil|bút chì|a sharp pencil\neraser|tẩy|a small eraser\nruler|thước|a plastic ruler\npaper|giấy|a sheet of paper\npage|trang|turn the page\nbag|cặp|a school bag\nfolder|bìa đựng tài liệu|a green folder\nlibrary|thư viện|visit the library\nlesson|bài học|a short lesson\nhomework|bài về nhà|finish your homework\nquestion|câu hỏi|ask a question\nanswer|câu trả lời|write the answer\nword|từ|spell a word\nsentence|câu|read a sentence\nletter|chữ cái|write a letter\nnumber|con số|say a number\npicture|bức tranh|draw a picture\nmap|bản đồ|look at the map\nclock|đồng hồ|a wall clock\nbell|chuông|ring the bell\nbreak|giờ nghỉ|take a break\nlunchbox|hộp cơm|a packed lunchbox\ntest|bài kiểm tra|take a test\nmark|điểm số|get a good mark\nread|đọc|read a book\nwrite|viết|write your name\nlisten|nghe|listen to the teacher\nrepeat|nhắc lại|repeat the word\nopen|mở|open the book\nclose|đóng|close the door\nlearn|học|learn English"
+  ],
+  [
+    "A1-U10",
+    "Getting around town",
+    "Di chuyển trong thành phố",
+    "Câu hỏi Where is ...?",
+    "Where is + danh từ số ít, Where are + danh từ số nhiều. Trả lời bằng vị trí và giới từ.",
+    [
+      "Where is the bus stop?",
+      "The bank is near the station."
+    ],
+    [
+      "Where ___ the bus stop?",
+      "is",
+      [
+        "are",
+        "is",
+        "am"
+      ]
+    ],
+    [
+      "Where ___ (be) the shops?",
+      "are"
+    ],
+    [
+      "The bank is ___ the station. (gần)",
+      "near"
+    ],
+    "The bus stop is near the park. Lina walks to the stop and takes a bus to the station.",
+    [
+      "What is near the park?",
+      "the bus stop"
+    ],
+    [
+      "How does Lina go to the station?",
+      "By bus",
+      [
+        "By taxi",
+        "By bus",
+        "By train"
+      ]
+    ],
+    "street|đường phố|a busy street\nroad|con đường|a long road\ncorner|góc đường|turn at the corner\ncrossing|chỗ sang đường|use the crossing\nbridge|cầu|cross the bridge\nstation|nhà ga|a train station\nbus|xe buýt|take a bus\ntrain|tàu hỏa|catch a train\ntaxi|xe taxi|call a taxi\nbicycle|xe đạp|ride a bicycle\ncar|ô tô|drive a car\ntruck|xe tải|a large truck\ndriver|tài xế|a bus driver\npassenger|hành khách|a passenger on the bus\nticket|vé|buy a ticket\nstop|điểm dừng|a bus stop\nplatform|sân ga|wait on the platform\nentrance|lối vào|the station entrance\nexit|lối ra|use the exit\npark|công viên|walk in the park\nbank|ngân hàng|go to the bank\nshop|cửa hàng|a small shop\nsupermarket|siêu thị|visit the supermarket\nhospital|bệnh viện|near the hospital\npharmacy|nhà thuốc|find a pharmacy\nmarket|chợ|an open market\nsquare|quảng trường|the town square\nchurch|nhà thờ|an old church\nmuseum|bảo tàng|a city museum\ncinema|rạp chiếu phim|go to the cinema\nrestaurant|nhà hàng|a local restaurant\nhotel|khách sạn|a small hotel\nleft|bên trái|turn left\nright|bên phải|turn right\nstraight|thẳng|go straight\nnear|gần|near the park\nfar|xa|far from home\nbehind|phía sau|behind the bank\nopposite|đối diện|opposite the station\nwalk|đi bộ|walk to school\nride|đi xe|ride to work"
+  ],
+  [
+    "A2-U8",
+    "Hosting visitors",
+    "Đón tiếp khách",
+    "Would you like ...?",
+    "Would you like + danh từ hoặc to + động từ dùng để mời lịch sự. Có thể đáp Yes, please hoặc No, thank you.",
+    [
+      "Would you like some tea?",
+      "Would you like to sit here?"
+    ],
+    [
+      "Would you like ___ sit here?",
+      "to",
+      [
+        "to",
+        "for",
+        "at"
+      ]
+    ],
+    [
+      "Would you like ___ tea? (một ít)",
+      "some"
+    ],
+    [
+      "No, thank ___ .",
+      "you"
+    ],
+    "An invited guest arrives at six. Mei offers tea and shows the guest where to put a coat.",
+    [
+      "When does the guest arrive?",
+      "at six"
+    ],
+    [
+      "What does Mei offer?",
+      "tea",
+      [
+        "coffee",
+        "tea",
+        "juice"
+      ]
+    ],
+    "guest|khách|welcome a guest\nhost|chủ nhà|a friendly host\nvisitor|người đến thăm|a visitor from abroad\ninvite|mời|invite a friend\ninvitation|lời mời|send an invitation\nwelcome|chào đón|welcome your guests\noffer|đề nghị|offer some tea\nserve|phục vụ|serve a meal\nprepare|chuẩn bị|prepare dinner\narrive|đến|arrive at six\nleave|rời đi|leave after dinner\nstay|ở lại|stay for lunch\nvisit|thăm|visit a neighbour\nneighbour|hàng xóm|a kind neighbour\nconversation|cuộc trò chuyện|start a conversation\nintroduce|giới thiệu|introduce your friend\npolite|lịch sự|a polite request\ncomfortable|thoải mái|a comfortable chair\nseat|chỗ ngồi|offer a seat\nsofa|ghế dài|sit on the sofa\ntray|khay|a tea tray\ncup|tách|a cup of tea\nsaucer|đĩa lót tách|a small saucer\nplate|đĩa|a clean plate\nnapkin|khăn ăn|a paper napkin\nsnack|đồ ăn nhẹ|offer a snack\nbiscuit|bánh quy|a chocolate biscuit\ncake|bánh ngọt|a slice of cake\njuice|nước ép|orange juice\nwater|nước|a glass of water\nrefreshment|đồ uống giải khát|a light refreshment\nmeal|bữa ăn|share a meal\ndessert|món tráng miệng|serve dessert\ngift|quà|bring a gift\nflower|hoa|a fresh flower\nthankful|biết ơn|feel thankful\napologize|xin lỗi|apologize for being late\naccept|chấp nhận|accept an invitation\ndecline|từ chối|politely decline\nenjoy|thưởng thức|enjoy the meal\nfarewell|lời tạm biệt|say farewell\nhospitality|lòng hiếu khách|warm hospitality"
+  ],
+  [
+    "A2-U9",
+    "Work and schedules",
+    "Công việc và lịch biểu",
+    "Present continuous cho lịch hẹn",
+    "Hiện tại tiếp diễn có thể diễn tả kế hoạch đã sắp xếp trong tương lai. Thêm thời gian để làm rõ.",
+    [
+      "I am meeting my manager tomorrow.",
+      "We are starting work at eight."
+    ],
+    [
+      "We ___ starting work at eight.",
+      "are",
+      [
+        "are",
+        "is",
+        "am"
+      ]
+    ],
+    [
+      "I am ___ (meet) my manager tomorrow.",
+      "meeting"
+    ],
+    [
+      "She ___ (be) working on Friday.",
+      "is"
+    ],
+    "Nina starts work at eight on Monday. She has a meeting at ten and finishes her shift at four.",
+    [
+      "When is Nina's meeting?",
+      "at ten"
+    ],
+    [
+      "When does her shift finish?",
+      "at four",
+      [
+        "at eight",
+        "at ten",
+        "at four"
+      ]
+    ],
+    "office|văn phòng|a quiet office\nworker|người lao động|an office worker\nmanager|quản lý|meet the manager\nassistant|trợ lý|a new assistant\ncustomer|khách hàng|help a customer\nclient|khách hàng dịch vụ|call a client\nteam|đội nhóm|join a team\nmeeting|cuộc họp|attend a meeting\nagenda|chương trình họp|read the agenda\ncalendar|lịch|check the calendar\nappointment|cuộc hẹn|make an appointment\nshift|ca làm|a morning shift\ntask|nhiệm vụ|finish a task\nproject|dự án|start a project\nreport|báo cáo|write a report\nmessage|tin nhắn|send a message\nnote|ghi chú|take a note\ndeadline|hạn chót|meet a deadline\npriority|ưu tiên|a high priority\nschedule|lịch trình|follow a schedule\nhour|giờ|work for an hour\nminute|phút|wait a minute\nmorning|buổi sáng|a busy morning\nafternoon|buổi chiều|a free afternoon\nevening|buổi tối|a quiet evening\nweekday|ngày trong tuần|a normal weekday\nweekend|cuối tuần|a relaxing weekend\nholiday|ngày nghỉ|take a holiday\novertime|làm thêm giờ|work overtime\nbusy|bận|a busy day\navailable|rảnh|available on Friday\nearly|sớm|arrive early\nlate|muộn|finish late\ncancel|hủy|cancel a meeting\nreschedule|đổi lịch|reschedule an appointment\nconfirm|xác nhận|confirm the time\nremind|nhắc|remind the team\norganize|sắp xếp|organize the files\nfinish|hoàn thành|finish the report\nstart|bắt đầu|start the meeting\nplan|lập kế hoạch|plan the week\ndelay|chậm trễ|avoid a delay"
+  ],
+  [
+    "A2-U10",
+    "Weather and outdoor plans",
+    "Thời tiết và hoạt động ngoài trời",
+    "Will cho dự đoán",
+    "Dùng will + động từ nguyên mẫu để dự đoán; won't là phủ định. Dùng if + hiện tại đơn với kết quả tương lai đơn giản.",
+    [
+      "It will rain this afternoon.",
+      "If it rains, we will stay inside."
+    ],
+    [
+      "It ___ rain this afternoon.",
+      "will",
+      [
+        "will",
+        "is",
+        "did"
+      ]
+    ],
+    [
+      "If it rains, we will ___ (stay) inside.",
+      "stay"
+    ],
+    [
+      "It won't ___ (snow) today.",
+      "snow"
+    ],
+    "The forecast says it will rain after lunch. Sam will walk in the morning and stay inside in the afternoon.",
+    [
+      "When will it rain?",
+      "after lunch"
+    ],
+    [
+      "What will Sam do in the afternoon?",
+      "Stay inside",
+      [
+        "Walk outside",
+        "Stay inside",
+        "Go swimming"
+      ]
+    ],
+    "weather|thời tiết|check the weather\nforecast|dự báo|read the forecast\nsunshine|ánh nắng|enjoy the sunshine\nsunny|có nắng|a sunny day\ncloud|mây|a dark cloud\ncloudy|nhiều mây|a cloudy sky\nrain|mưa|heavy rain\nrainy|có mưa|a rainy morning\nshower|mưa rào|a brief shower\nstorm|bão|a summer storm\nthunder|sấm|hear thunder\nlightning|chớp|a flash of lightning\nwind|gió|a strong wind\nwindy|có gió|a windy evening\nsnow|tuyết|fresh snow\nsnowy|có tuyết|a snowy village\nfog|sương mù|thick fog\nfoggy|có sương mù|a foggy road\ntemperature|nhiệt độ|a high temperature\ndegree|độ|one degree below zero\nhot|nóng|a hot day\nwarm|ấm|warm weather\ncool|mát|a cool breeze\ncold|lạnh|a cold morning\ndry|khô|dry ground\nwet|ướt|wet clothes\nhumid|ẩm|humid air\numbrella|ô|carry an umbrella\nraincoat|áo mưa|wear a raincoat\nboots|ủng|waterproof boots\nsuncream|kem chống nắng|apply suncream\npicnic|dã ngoại|plan a picnic\nhike|đi bộ đường dài|go for a hike\ncamp|cắm trại|camp by the lake\ntent|lều|pitch a tent\nbeach|bãi biển|visit the beach\nlake|hồ|a quiet lake\ntrail|đường mòn|follow the trail\nshelter|nơi trú|find shelter\nindoors|trong nhà|stay indoors\noutdoors|ngoài trời|eat outdoors"
+  ]
+]

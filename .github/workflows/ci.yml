@@ -12,6 +12,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run curriculum:build
+      - run: git diff --exit-code -- src/data/course.json src/data/it-course.json
+      - run: npm run acceptance:curriculum
       - run: npm run lint
       - run: npm run build
       - run: npm run test:exam-dist

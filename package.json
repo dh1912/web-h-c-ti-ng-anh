@@ -28,7 +28,9 @@
     "test:frontend": "playwright test --config playwright.frontend.config.mjs",
     "test:visual": "playwright test --config playwright.visual.config.mjs",
     "test:react-coverage": "node scripts/measure-react-coverage.mjs",
-    "acceptance:targets": "node scripts/check-release-targets.mjs"
+    "acceptance:targets": "node scripts/check-release-targets.mjs",
+    "curriculum:build": "node scripts/expand-curriculum.mjs",
+    "acceptance:curriculum": "node scripts/check-release-targets.mjs --curriculum-only"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
@@ -51,6 +53,7 @@
     "@electric-sql/pglite": "^0.6.3",
     "@eslint/js": "9.39.1",
     "@playwright/test": "^1.65.2",
+    "cmu-pronouncing-dictionary": "3.0.0",
     "eslint": "9.39.1",
     "eslint-plugin-react-hooks": "7.0.1",
     "eslint-plugin-react-refresh": "0.4.24",

@@ -20,14 +20,15 @@ test('incorrect lesson answer becomes reviewable and can be corrected without XP
  await expect.poll(()=>storedProgress(page).then(p=>p?.xp)).toBe(0);
 });
 test('end-band practice scores selected track and level without claiming XP',async({page})=>{
+ test.setTimeout(120000);
  await page.goto('/');await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();
  await page.getByRole('button',{name:'Bắt đầu ôn cuối cấp'}).click();
  const exercises=course.levels[0].units.flatMap(u=>u.exercises.filter(e=>e.type!=='listening'));
  for(const exercise of exercises){await page.getByLabel('Đáp án cuối cấp').fill(exercise.answer);await page.getByRole('button',{name:'Câu tiếp theo',exact:true}).click();}
- await expect(page.getByText('Kết quả luyện tập: 37/37 câu đúng.')).toBeVisible();
+ await expect(page.getByText('Kết quả luyện tập: 136/136 câu đúng.')).toBeVisible();
  await expect.poll(()=>storedProgress(page).then(p=>Object.values(p?.capstoneHistory||{}).length)).toBe(1);
  const saved=await storedProgress(page);expect(saved.xp).toBe(0);
- expect(Object.values(saved.capstoneHistory)[0]).toMatchObject({track:'general',band:'A1',correct:37,total:37});
+ expect(Object.values(saved.capstoneHistory)[0]).toMatchObject({track:'general',band:'A1',correct:136,total:136});
  await page.reload();await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();
  await expect(page.getByText('1 lượt đã hoàn thành · Điểm tốt nhất: 100%')).toBeVisible();
 

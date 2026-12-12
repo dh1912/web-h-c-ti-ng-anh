@@ -1,0 +1,260 @@
+[
+  [
+    "IT-A1-U8",
+    "Printing and scanning",
+    "In và quét tài liệu",
+    "Imperatives and negative imperatives",
+    "Dùng động từ nguyên mẫu để hướng dẫn; dùng Don't + động từ nguyên mẫu để nói điều cần tránh.",
+    [
+      "Load the paper into the tray.",
+      "Don't open the cover while printing."
+    ],
+    [
+      "___ the paper into the tray.",
+      "Load",
+      [
+        "Load",
+        "Loads",
+        "Loading"
+      ]
+    ],
+    [
+      "Don't ___ (open) the cover while printing.",
+      "open"
+    ],
+    [
+      "___ the document before printing. (kiểm tra)",
+      "Check"
+    ],
+    "The printer is ready, but the paper tray is empty. Dan loads paper and prints one copy of the document.",
+    [
+      "What is empty?",
+      "the paper tray"
+    ],
+    [
+      "How many copies does Dan print?",
+      "one",
+      [
+        "one",
+        "two",
+        "three"
+      ]
+    ],
+    "printer|máy in|a desktop printer\nscanner|máy quét|a flatbed scanner\npaper|giấy|load paper\ntray|khay|open the tray\ncover|nắp|close the cover\nink|mực in|replace the ink\ntoner|mực bột|check the toner\ncartridge|hộp mực|a new cartridge\ncopy|bản sao|print a copy\ndocument|tài liệu|scan a document\npage|trang|print a page\nimage|hình ảnh|scan an image\nphoto|ảnh|print a photo\nresolution|độ phân giải|check the resolution\ncolour|màu sắc|print in colour\nblack|màu đen|black ink\nwhite|màu trắng|white paper\nmargin|lề|adjust the margin\nsize|kích thước|select paper size\nlayout|bố cục|check the layout\nportrait|khổ dọc|use portrait orientation\nlandscape|khổ ngang|use landscape orientation\npreview|xem trước|open the preview\nprint|in|print the document\nscan|quét|scan the page\ncancel|hủy|cancel the job\npause|tạm dừng|pause printing\nresume|tiếp tục|resume printing\nload|nạp|load the tray\nremove|lấy ra|remove the paper\nreplace|thay thế|replace the cartridge\nconnect|kết nối|connect the printer\ncheck|kiểm tra|check the status\nselect|chọn|select the printer\nempty|trống|an empty tray\nfull|đầy|a full tray\nready|sẵn sàng|the printer is ready\njam|kẹt giấy|a paper jam\nerror|lỗi|an error message\nstatus|trạng thái|printer status\nqueue|hàng đợi|a print queue\noutput|đầu ra|the printed output"
+  ],
+  [
+    "IT-A1-U9",
+    "Power and connections",
+    "Nguồn điện và kết nối",
+    "Can / can't and imperatives",
+    "Dùng can + động từ nguyên mẫu để nói khả năng; dùng động từ nguyên mẫu cho hướng dẫn đơn giản.",
+    [
+      "You can charge the device here.",
+      "Connect the cable to the port."
+    ],
+    [
+      "You can ___ the device here.",
+      "charge",
+      [
+        "charges",
+        "charge",
+        "charging"
+      ]
+    ],
+    [
+      "Connect the cable ___ the port.",
+      "to"
+    ],
+    [
+      "The battery ___ (be) empty.",
+      "is"
+    ],
+    "The laptop battery is low. Kim connects the charger to the laptop and plugs it into a socket.",
+    [
+      "What is low?",
+      "the laptop battery"
+    ],
+    [
+      "What does Kim connect?",
+      "the charger",
+      [
+        "the keyboard",
+        "the charger",
+        "the printer"
+      ]
+    ],
+    "power|nguồn điện|turn on the power\nbattery|pin|charge the battery\ncharger|bộ sạc|connect the charger\nadapter|bộ chuyển đổi|a power adapter\ncable|dây cáp|connect the cable\nplug|phích cắm|insert the plug\nsocket|ổ cắm|a wall socket\noutlet|ổ điện|a power outlet\nswitch|công tắc|press the switch\nport|cổng|use the port\nconnector|đầu nối|check the connector\ndevice|thiết bị|charge the device\nlaptop|máy tính xách tay|open the laptop\ndesktop|máy bàn|a desktop computer\nmonitor|màn hình|connect the monitor\nkeyboard|bàn phím|use the keyboard\nmouse|chuột|move the mouse\nhub|bộ chia cổng|connect a hub\nextension|phần mở rộng|an extension cable\nwire|dây điện|a damaged wire\ncharge|sạc|charge the laptop\nconnect|kết nối|connect the cable\ndisconnect|ngắt kết nối|disconnect the device\ninsert|cắm vào|insert the plug\nremove|tháo ra|remove the cable\nturn|xoay|turn the knob\npress|nhấn|press the button\nhold|giữ|hold the button\nrelease|thả|release the button\nrestart|khởi động lại|restart the laptop\nshutdown|tắt máy|a normal shutdown\nstandby|chế độ chờ|standby mode\nsleep|chế độ ngủ|sleep mode\nlow|thấp|a low battery\nhigh|cao|a high charge level\ncharged|đã sạc|a fully charged battery\nportable|di động|a portable device\nwireless|không dây|a wireless mouse\nwired|có dây|a wired keyboard\nconnection|kết nối|a stable connection\nindicator|đèn báo|a power indicator\nlight|đèn|a green light"
+  ],
+  [
+    "IT-A1-U10",
+    "Online meetings",
+    "Họp trực tuyến",
+    "Present continuous",
+    "Dùng am/is/are + V-ing cho hoạt động đang xảy ra. Dùng can để nói khả năng nghe và nhìn.",
+    [
+      "I am sharing my screen.",
+      "Can you hear me?"
+    ],
+    [
+      "I am ___ my screen.",
+      "sharing",
+      [
+        "share",
+        "sharing",
+        "shared"
+      ]
+    ],
+    [
+      "Can you ___ (hear) me?",
+      "hear"
+    ],
+    [
+      "She ___ (be) joining the meeting.",
+      "is"
+    ],
+    "Mia joins a video meeting. Her microphone is muted, so she unmutes it before speaking.",
+    [
+      "What is muted?",
+      "her microphone"
+    ],
+    [
+      "What does Mia do before speaking?",
+      "Unmutes the microphone",
+      [
+        "Leaves the meeting",
+        "Unmutes the microphone",
+        "Turns off the screen"
+      ]
+    ],
+    "meeting|cuộc họp|join a meeting\ncall|cuộc gọi|start a call\nvideo|video|a video call\naudio|âm thanh|check the audio\ncamera|máy ảnh|turn on the camera\nwebcam|camera máy tính|use a webcam\nmicrophone|micrô|test the microphone\nspeaker|loa|adjust the speaker\nheadphones|tai nghe|wear headphones\nheadset|tai nghe có mic|connect the headset\nscreen|màn hình|share the screen\nwindow|cửa sổ|share a window\nchat|trò chuyện|open the chat\nmessage|tin nhắn|send a message\nlink|liên kết|open the link\ninvite|mời|invite a colleague\nhost|người chủ trì|ask the host\nparticipant|người tham gia|a meeting participant\nguest|khách mời|a meeting guest\nname|tên|enter your name\nmute|tắt mic|mute the microphone\nunmute|bật lại mic|unmute the microphone\njoin|tham gia|join the call\nleave|rời khỏi|leave the meeting\nshare|chia sẻ|share a document\nrecord|ghi lại|record the meeting\nstop|dừng|stop sharing\nstart|bắt đầu|start the meeting\nlisten|lắng nghe|listen to the host\nspeak|nói|speak clearly\nhear|nghe thấy|hear the speaker\nsee|nhìn thấy|see the screen\nvolume|âm lượng|adjust the volume\nquiet|yên tĩnh|a quiet room\nloud|to|a loud speaker\nclear|rõ|clear audio\nfrozen|đứng hình|a frozen image\ndelay|độ trễ|a short delay\ninternet|mạng internet|an internet connection\nonline|trực tuyến|an online meeting\noffline|ngoại tuyến|work offline"
+  ],
+  [
+    "IT-A2-U8",
+    "Managing documents",
+    "Quản lý tài liệu",
+    "Past simple in status updates",
+    "Dùng quá khứ đơn để báo cáo thao tác đã hoàn tất. Động từ bất quy tắc cần đúng dạng.",
+    [
+      "I saved the document yesterday.",
+      "She sent the final copy this morning."
+    ],
+    [
+      "I ___ the document yesterday.",
+      "saved",
+      [
+        "save",
+        "saved",
+        "saving"
+      ]
+    ],
+    [
+      "She ___ (send) the final copy this morning.",
+      "sent"
+    ],
+    [
+      "We ___ (make) a backup last night.",
+      "made"
+    ],
+    "Leo edited a draft, saved a new version and sent the final document to his team. The original draft remains in a separate folder.",
+    [
+      "What did Leo send to the team?",
+      "the final document"
+    ],
+    [
+      "Where is the original draft?",
+      "In a separate folder",
+      [
+        "In the trash",
+        "In a separate folder",
+        "In the email subject"
+      ]
+    ],
+    "document|tài liệu|open a document\ndraft|bản nháp|edit a draft\nversion|phiên bản|save a new version\nrevision|bản sửa|review a revision\ntemplate|mẫu|use a template\nformat|định dạng|check the format\nheading|tiêu đề|add a heading\nparagraph|đoạn văn|edit a paragraph\nsection|mục|insert a section\ntable|bảng|create a table\nrow|hàng|add a row\ncolumn|cột|remove a column\nheader|đầu trang|edit the header\nfooter|chân trang|update the footer\npage|trang|insert a page\nmargin|lề|set the margin\nspacing|khoảng cách|adjust spacing\nalignment|căn chỉnh|change alignment\nindent|thụt lề|increase the indent\nbullet|dấu đầu dòng|insert a bullet\nlist|danh sách|create a list\ncomment|nhận xét|add a comment\nsuggestion|đề xuất sửa|accept a suggestion\npermission|quyền|check permission\naccess|truy cập|request access\nowner|chủ sở hữu|contact the owner\neditor|người chỉnh sửa|an authorized editor\nviewer|người xem|a document viewer\nbackup|bản sao lưu|create a backup\narchive|lưu trữ|archive old files\nrename|đổi tên|rename the document\nduplicate|nhân bản|duplicate the draft\nexport|xuất|export the file\nimport|nhập|import the document\nconvert|chuyển đổi|convert the file\nattach|đính kèm|attach the document\nupload|tải lên|upload the file\ndownload|tải xuống|download the copy\nrestore|khôi phục|restore a version\ncompare|so sánh|compare versions\nfinal|cuối cùng|a final document\noriginal|gốc|the original draft"
+  ],
+  [
+    "IT-A2-U9",
+    "Network basics",
+    "Mạng máy tính cơ bản",
+    "If / when in instructions",
+    "If nêu điều kiện, when nêu thời điểm. Dùng hiện tại đơn trong mệnh đề điều kiện và câu mệnh lệnh cho bước xử lý.",
+    [
+      "If the connection fails, check the router.",
+      "When the light turns green, try again."
+    ],
+    [
+      "If the connection ___, check the router.",
+      "fails",
+      [
+        "fail",
+        "fails",
+        "failing"
+      ]
+    ],
+    [
+      "When the light turns green, ___ (try) again.",
+      "try"
+    ],
+    [
+      "If the cable is loose, ___ (connect) it properly.",
+      "connect"
+    ],
+    "The computer cannot connect to the network. The router is on, but the network cable is loose. The technician reconnects the cable.",
+    [
+      "What is loose?",
+      "the network cable"
+    ],
+    [
+      "What does the technician reconnect?",
+      "the cable",
+      [
+        "the screen",
+        "the cable",
+        "the mouse"
+      ]
+    ],
+    "network|mạng|a local network\nrouter|bộ định tuyến|check the router\nmodem|modem|restart the modem\nswitch|bộ chuyển mạch|a network switch\ncable|dây cáp|a network cable\nethernet|mạng ethernet|an ethernet connection\nwireless|không dây|a wireless network\nsignal|tín hiệu|check the signal\nstrength|cường độ|signal strength\nconnection|kết nối|a stable connection\ninternet|internet|access the internet\naddress|địa chỉ|a network address\ndevice|thiết bị|a connected device\nadapter|bộ điều hợp|a network adapter\nport|cổng|an ethernet port\nserver|máy chủ|a remote server\nclient|máy khách|a network client\nrequest|yêu cầu|send a request\nresponse|phản hồi|receive a response\nspeed|tốc độ|test the speed\nbandwidth|băng thông|available bandwidth\nlatency|độ trễ|network latency\npacket|gói tin|a data packet\ntraffic|lưu lượng|network traffic\ngateway|cổng mạng|a default gateway\ndomain|tên miền|a domain name\nbrowser|trình duyệt|open the browser\nwebsite|trang web|visit the website\nconnect|kết nối|connect to the network\ndisconnect|ngắt kết nối|disconnect the cable\nreconnect|kết nối lại|reconnect the device\nrestart|khởi động lại|restart the router\ntest|kiểm tra|test the connection\ncheck|kiểm tra nhanh|check the indicator\nreset|đặt lại|reset the adapter\navailable|khả dụng|an available network\nunavailable|không khả dụng|an unavailable service\nstable|ổn định|a stable signal\nunstable|không ổn định|an unstable connection\nweak|yếu|a weak signal\nstrong|mạnh|a strong signal\nloose|lỏng|a loose cable"
+  ],
+  [
+    "IT-A2-U10",
+    "Installing software",
+    "Cài đặt phần mềm",
+    "Sequence and permission",
+    "Dùng before/after để nói thứ tự thao tác; dùng may/can để mô tả quyền hoặc khả năng.",
+    [
+      "Close the application before you install the update.",
+      "After installation, you can open the application."
+    ],
+    [
+      "Close the application ___ you install the update.",
+      "before",
+      [
+        "before",
+        "during of",
+        "between"
+      ]
+    ],
+    [
+      "After installation, you can ___ (open) the application.",
+      "open"
+    ],
+    [
+      "The update may ___ (require) a restart.",
+      "require"
+    ],
+    "An update requires the application to close first. After the installation finishes, the user restarts the computer and checks the version.",
+    [
+      "What must close first?",
+      "the application"
+    ],
+    [
+      "What does the user check after restarting?",
+      "the version",
+      [
+        "the mouse",
+        "the version",
+        "the cable"
+      ]
+    ],
+    "software|phần mềm|install software\napplication|ứng dụng|open the application\ninstaller|trình cài đặt|run the installer\ninstallation|quá trình cài|complete installation\npackage|gói|download the package\nversion|phiên bản|check the version\nupdate|bản cập nhật|install an update\nupgrade|nâng cấp|perform an upgrade\nrelease|bản phát hành|read the release notes\nlicense|giấy phép|review the license\npermission|quyền|request permission\nadministrator|quản trị viên|contact the administrator\nuser|người dùng|a regular user\nsystem|hệ thống|the operating system\nrequirement|yêu cầu|check a requirement\ncompatibility|tương thích|check compatibility\nstorage|bộ nhớ lưu trữ|available storage\nmemory|bộ nhớ|available memory\nspace|dung lượng trống|free space\nfolder|thư mục|select a folder\nlocation|vị trí|choose a location\nshortcut|lối tắt|create a shortcut\noption|tùy chọn|select an option\ncomponent|thành phần|install a component\ndependency|phụ thuộc|install a dependency\nprogress|tiến độ|installation progress\ncomplete|hoàn tất|complete the installation\nfinish|kết thúc|finish the setup\ncancel|hủy|cancel the setup\nretry|thử lại|retry the installation\nuninstall|gỡ cài đặt|uninstall the application\nrepair|sửa chữa|repair the installation\nrestart|khởi động lại|restart the computer\nbackup|sao lưu|make a backup\nrestore|khôi phục|restore the previous version\ndefault|mặc định|default settings\ncustom|tùy chỉnh|custom installation\ncompatible|tương thích|a compatible version\noptional|không bắt buộc|an optional component\nrequired|bắt buộc|a required component\nsuccessful|thành công|a successful installation"
+  ]
+]

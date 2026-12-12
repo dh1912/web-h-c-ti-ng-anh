@@ -3,7 +3,8 @@ import {createExamQuestions,publicExam,scoreExam} from '../server/exam-bank.js';
 import {mailConfigured,sendAccountMail,deviceLabel} from '../server/email-security.js';
 import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
-import { validProgress, validRevision } from '../src/utils/progress-validation.js';
+import {readJsonBody} from '../server/request-body.js';
+import { validProgress, validRevision, MAX_PROGRESS_BYTES } from '../src/utils/progress-validation.js';
 import { trustedClientIp } from '../server/client-ip.js';
 import { requestOriginAllowed } from '../server/request-security.js';
 import {gradePlacement,canRecallWord,recallCorrect} from '../server/activity-awards.js';
@@ -22,13 +23,6 @@ function json(res, status, body, headers = {}) {
   for (const [key, value] of Object.entries(headers)) res.setHeader(key, value);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(body));
-}
-
-async function bodyOf(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  let raw = '';
-  for await (const chunk of req) { raw += chunk; if (raw.length > 1_000_000) throw new Error('TOO_LARGE'); }
-  return raw ? JSON.parse(raw) : {};
 }
 
 function cookies(req) {
@@ -96,7 +90,7 @@ return async function handler(req, res) {
     if (autoSchema()) { schemaPromise ??= ensureSchema(sql).catch(error => { schemaPromise = undefined; throw error; }); await schemaPromise; }
     const url = new URL(req.url, 'http://localhost');
     const action = url.searchParams.get('action') || (url.pathname==='/api/progress'?'progress':url.pathname.startsWith('/api/auth/')?url.pathname.split('/').pop():null);
-    const data = req.method === 'GET' ? {} : await bodyOf(req);
+    const data = req.method === 'GET' ? {} : await readJsonBody(req,req.method==='PUT'&&action==='progress'?MAX_PROGRESS_BYTES+100_000:1_000_000);
     if (!data || typeof data !== 'object' || Array.isArray(data)) return json(res, 400, { error: 'Dữ liệu JSON không hợp lệ.' });
 
     if(req.method==='POST'&&['register','login','recover'].includes(action)){
@@ -320,4 +314,4 @@ return async function handler(req, res) {
 }
 export default observeHandler('auth',createAuthHandler());
 
-export const config = { api: { bodyParser: { sizeLimit: '1mb' } } };
+export const config = { api: { bodyParser: { sizeLimit: '3mb' } } };

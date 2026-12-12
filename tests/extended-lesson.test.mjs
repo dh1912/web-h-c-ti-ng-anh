@@ -9,7 +9,7 @@ import {practiceSummary,recordPractice} from '../src/utils/learning-engine.js';
 import general from '../src/data/course.json' with {type:'json'};
 test('extended assessment uses exact catalog length for grading and offline queue',async()=>{
  const owner={email:'extended-lesson-fixture@example.test'},unit=general.levels[0].units.at(-1);
- assert.equal(unit.exercises.length,15);
+ assert.equal(unit.exercises.length,35);
  const attempt={attemptId:randomUUID(),unitId:unit.id,answers:unit.exercises.map(e=>e.answer)};
  assert.equal(gradeLesson(unit.id,attempt.answers).score,100);
  assert.equal(gradeLesson(unit.id,attempt.answers.slice(0,5)),null);

@@ -39,9 +39,9 @@ test('practice results merge and correct mistakes without altering verified XP',
  assert.equal(mergePractice(p.practiceResults,{...fixed.practiceResults,[u.id+':0']:{correct:true,at,mistakes:0}})[u.id+':0'].correct,false);
  assert.equal(nextRecommendation(initialProgress,general.levels).unit.id,'A1-U1');
  assert.equal(nextRecommendation({...initialProgress,completedUnits:[u.id],unitScores:{[u.id]:100}},general.levels).unit.id,'A1-U2');
- const all={...initialProgress,completedUnits:general.levels[0].units.map(u=>u.id),unitScores:{'A1-U1':100,'A1-U2':70,'A1-U3':90,'A1-U4':95,'A1-U5':95,'A1-U6':90,'A1-U7':95}};
+ const all={...initialProgress,completedUnits:general.levels[0].units.map(u=>u.id),unitScores:{'A1-U1':100,'A1-U2':70,'A1-U3':90,'A1-U4':95,'A1-U5':95,'A1-U6':90,'A1-U7':95,'A1-U8':95,'A1-U9':95,'A1-U10':95}};
  assert.equal(nextRecommendation(all,general.levels).unit.id,'A1-U2');
- assert.equal(capstoneQuestions(general.levels[0]).length,37);
+ assert.equal(capstoneQuestions(general.levels[0]).length,136);
 });
 test('all catalog units grade correctly and respect each unit exercise count',()=>{
  for(const level of [...general.levels,...it.levels])for(const u of level.units){
@@ -63,4 +63,4 @@ import {gradePlacement} from '../server/activity-awards.js';
 test('adaptive full-bank selection respects balanced server contract for varied outcomes',()=>{const pool=questionBank.map((q,i)=>[q.prompt,q.options,q.answer,q.hint,q.level,i]);for(const strategy of [()=>true,()=>false,i=>i%2===0]){const selected=[],answers=[];for(let i=0;i<20;i++){const next=nextPlacementQuestion(pool,selected,i>0&&strategy(i-1));assert.ok(next);selected.push(next);answers.push({id:next[5],choice:strategy(i)?next[2]:(next[2]+1)%next[1].length});}assert.equal(new Set(selected.map(q=>q[5])).size,20);assert.ok(gradePlacement(answers));assert.equal(nextPlacementQuestion(pool,selected,true),null);}});
 
 import {trackStatistics} from '../src/utils/learning-stats.js';
-test('study track statistics and recommendations are independent',()=>{const p={...initialProgress,learningTrack:'it',completedUnits:['A1-U1','IT-A1-U1'],unitScores:{'A1-U1':100,'IT-A1-U1':80}};assert.ok(validProgress(p));assert.equal(validProgress({...p,learningTrack:'other'}),false);assert.deepEqual(trackStatistics(p,it.levels),{finished:1,total:42,average:80});assert.deepEqual(trackStatistics(p,general.levels),{finished:1,total:42,average:100});assert.equal(nextRecommendation(p,it.levels).unit.id,'IT-A1-U2');assert.equal(trackStatistics(initialProgress,it.levels).average,null);});
+test('study track statistics and recommendations are independent',()=>{const p={...initialProgress,learningTrack:'it',completedUnits:['A1-U1','IT-A1-U1'],unitScores:{'A1-U1':100,'IT-A1-U1':80}};assert.ok(validProgress(p));assert.equal(validProgress({...p,learningTrack:'other'}),false);assert.deepEqual(trackStatistics(p,it.levels),{finished:1,total:60,average:80});assert.deepEqual(trackStatistics(p,general.levels),{finished:1,total:60,average:100});assert.equal(nextRecommendation(p,it.levels).unit.id,'IT-A1-U2');assert.equal(trackStatistics(initialProgress,it.levels).average,null);});

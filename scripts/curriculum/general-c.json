@@ -1,0 +1,260 @@
+[
+  [
+    "C1-U8",
+    "Academic writing",
+    "Viết học thuật",
+    "Hedging in academic claims",
+    "Dùng may, might, appears to và suggests để diễn đạt mức độ chắc chắn phù hợp với bằng chứng; tránh khẳng định tuyệt đối khi dữ liệu hạn chế.",
+    [
+      "The findings suggest a possible association.",
+      "The effect appears to be limited."
+    ],
+    [
+      "The findings ___ a possible association.",
+      "suggest",
+      [
+        "suggest",
+        "suggests",
+        "suggesting"
+      ]
+    ],
+    [
+      "The effect appears ___ be limited.",
+      "to"
+    ],
+    [
+      "The result may ___ (reflect) sampling variation.",
+      "reflect"
+    ],
+    "The study reports an association in a small sample. The authors acknowledge that the design cannot establish causality and recommend independent replication.",
+    [
+      "What cannot the design establish?",
+      "causality"
+    ],
+    [
+      "What do the authors recommend?",
+      "Independent replication",
+      [
+        "Immediate implementation",
+        "Independent replication",
+        "Removing the limitations"
+      ]
+    ],
+    "abstract|tóm tắt bài nghiên cứu|write an abstract\nintroduction|phần mở đầu|revise the introduction\nliterature|tài liệu nghiên cứu|review the literature\nmethodology|phương pháp luận|explain the methodology\nhypothesis|giả thuyết|formulate a hypothesis\nvariable|biến|define a variable\nsample|mẫu|a representative sample\npopulation|tổng thể nghiên cứu|define the population\nobservation|quan sát|record an observation\nmeasurement|phép đo|validate a measurement\nanalysis|phân tích|conduct an analysis\nfinding|phát hiện|report a finding\ndiscussion|phần thảo luận|develop the discussion\nconclusion|kết luận|qualify the conclusion\ncitation|trích dẫn nguồn|verify a citation\nbibliography|thư mục tài liệu|compile a bibliography\nparaphrase|diễn giải|paraphrase a passage\nsynthesis|tổng hợp|a critical synthesis\nargument|lập luận|develop an argument\ncounterpoint|điểm đối lập|address a counterpoint\ncoherence|tính mạch lạc|improve coherence\ncohesion|tính liên kết|strengthen cohesion\ntransition|chuyển ý|add a transition\nprecision|độ chính xác|write with precision\nqualification|sự giới hạn nhận định|include a qualification\nlimitation|hạn chế|acknowledge a limitation\nassociation|mối liên hệ|a possible association\ncausality|quan hệ nhân quả|establish causality\nreplication|nghiên cứu lặp lại|independent replication\ngeneralization|khái quát hóa|avoid overbroad generalization\nvalidity|tính giá trị|assess validity\nreliability|độ tin cậy|evaluate reliability\ninference|suy luận|draw an inference\ninterpretation|diễn giải|justify an interpretation\nevidence|bằng chứng|consider the evidence\nempirical|thực nghiệm|empirical findings\ntentative|tạm thời chưa chắc chắn|a tentative conclusion\nplausible|có lý|a plausible explanation\nsubstantial|đáng kể|a substantial difference\nconcurrent|đồng thời|concurrent changes\nacknowledge|thừa nhận|acknowledge uncertainty\nsubstantiate|chứng minh bằng căn cứ|substantiate a claim"
+  ],
+  [
+    "C1-U9",
+    "Cross-cultural communication",
+    "Giao tiếp liên văn hóa",
+    "Concession with even though and while",
+    "Even though nêu nhượng bộ mạnh; while có thể biểu thị tương phản. Không suy diễn khuôn mẫu văn hóa thành đặc điểm của mọi cá nhân.",
+    [
+      "Even though the phrase is polite, it can sound distant.",
+      "While norms vary, individuals also differ."
+    ],
+    [
+      "___ the phrase is polite, it can sound distant.",
+      "Even though",
+      [
+        "Even though",
+        "Because of",
+        "Despite of"
+      ]
+    ],
+    [
+      "While norms vary, individuals also ___ (differ).",
+      "differ"
+    ],
+    [
+      "Even though the intention was positive, the message ___ (be) unclear.",
+      "was"
+    ],
+    "In one meeting, a direct request is interpreted as helpful by some participants and abrupt by others. The facilitator asks participants to explain their preferences rather than assuming a national norm.",
+    [
+      "What does the facilitator ask participants to explain?",
+      "their preferences"
+    ],
+    [
+      "What does the facilitator avoid?",
+      "Assuming a national norm",
+      [
+        "Inviting clarification",
+        "Assuming a national norm",
+        "Listening to participants"
+      ]
+    ],
+    "culture|văn hóa|study a culture\nnorm|chuẩn mực|a social norm\nconvention|quy ước|a conversational convention\netiquette|phép lịch sự|business etiquette\ncustom|phong tục|respect a custom\ntradition|truyền thống|a local tradition\nidentity|bản sắc|express identity\nbelonging|cảm giác thuộc về|a sense of belonging\ndiversity|đa dạng|value diversity\ninclusion|hòa nhập|promote inclusion\nassumption|giả định|challenge an assumption\nstereotype|định kiến khuôn mẫu|avoid a stereotype\nprejudice|thành kiến|recognize prejudice\nsensitivity|sự tinh tế nhạy bén|show cultural sensitivity\nempathy|thấu cảm|demonstrate empathy\nperspective|góc nhìn|consider another perspective\ninterpretation|cách hiểu|a different interpretation\nintention|ý định|clarify the intention\ntone|giọng điệu|adjust the tone\nregister|ngữ vực|choose the register\nformality|mức độ trang trọng|vary formality\ndirectness|sự trực tiếp|balance directness\nindirectness|sự gián tiếp|interpret indirectness\nambiguity|tính mơ hồ|reduce ambiguity\nmisunderstanding|hiểu lầm|resolve a misunderstanding\nclarification|làm rõ|ask for clarification\nrapport|quan hệ hòa hợp|build rapport\ngesture|cử chỉ|interpret a gesture\nsilence|im lặng|respect silence\ninterruption|sự ngắt lời|avoid an interruption\nturn|lượt nói|take a turn\nfeedback|phản hồi|offer feedback\naccommodation|sự điều chỉnh thích nghi|linguistic accommodation\nadaptation|sự thích ứng|support adaptation\nnegotiation|thương lượng|a negotiation of meaning\nmediation|hòa giải|facilitate mediation\ntolerance|sự khoan dung|encourage tolerance\nrespect|tôn trọng|show respect\nsubtle|tinh tế|a subtle difference\nexplicit|rõ ràng trực tiếp|an explicit request\nimplicit|hàm ẩn|an implicit expectation\ncontextual|phụ thuộc ngữ cảnh|a contextual interpretation"
+  ],
+  [
+    "C1-U10",
+    "Sustainable urban planning",
+    "Quy hoạch đô thị bền vững",
+    "Reduced relative clauses",
+    "Mệnh đề quan hệ rút gọn bằng V-ing khi chủ động và phân từ quá khứ khi bị động. Giữ đúng danh từ được bổ nghĩa.",
+    [
+      "Residents living near the station benefit from better access.",
+      "Infrastructure designed for pedestrians can improve mobility."
+    ],
+    [
+      "Residents ___ near the station benefit from better access.",
+      "living",
+      [
+        "living",
+        "lived",
+        "live"
+      ]
+    ],
+    [
+      "Infrastructure ___ (design) for pedestrians can improve mobility.",
+      "designed"
+    ],
+    [
+      "Projects ___ (fund) by the city undergo review.",
+      "funded"
+    ],
+    "The city proposes converting a traffic lane into a bus lane. The evaluation considers travel times, access for disabled residents and effects on local businesses.",
+    [
+      "What is the proposed new use of the traffic lane?",
+      "a bus lane"
+    ],
+    [
+      "Which impacts are considered?",
+      "Travel times and access among other impacts",
+      [
+        "Only vehicle speed",
+        "Travel times and access among other impacts",
+        "Only construction colour"
+      ]
+    ],
+    "urban|đô thị|urban development\nplanning|quy hoạch|strategic planning\ninfrastructure|hạ tầng|transport infrastructure\nmobility|khả năng di chuyển|improve mobility\naccessibility|khả năng tiếp cận|assess accessibility\npedestrian|người đi bộ|a pedestrian crossing\ncyclist|người đi xe đạp|protect a cyclist\ncommuter|người đi làm thường xuyên|a daily commuter\ntransit|giao thông công cộng|public transit\ncongestion|ùn tắc|reduce congestion\nemission|phát thải|reduce carbon emission\npollution|ô nhiễm|monitor pollution\ndensity|mật độ|population density\nzoning|phân khu|review zoning\nhousing|nhà ở|affordable housing\naffordability|khả năng chi trả|housing affordability\ndisplacement|sự di dời|prevent displacement\nredevelopment|tái phát triển|urban redevelopment\nrenovation|cải tạo|a building renovation\nlandscape|cảnh quan|protect the landscape\ngreenery|cây xanh|increase greenery\ncanopy|tán cây|a tree canopy\nbiodiversity|đa dạng sinh học|support biodiversity\nresilience|khả năng chống chịu|climate resilience\nadaptation|thích ứng|climate adaptation\ndrainage|thoát nước|improve drainage\nflooding|ngập lụt|reduce flooding\nsanitation|vệ sinh môi trường|public sanitation\nutility|tiện ích|a public utility\nallocation|phân bổ|resource allocation\ninvestment|đầu tư|public investment\nmaintenance|bảo trì|infrastructure maintenance\nconsultation|tham vấn|community consultation\nparticipation|sự tham gia|public participation\nequity|công bằng|transport equity\ntradeoff|sự đánh đổi|evaluate a tradeoff\nfeasibility|tính khả thi|assess feasibility\nassessment|đánh giá|an impact assessment\nindicator|chỉ số|a performance indicator\nsustainable|bền vững|sustainable transport\ninclusive|bao trùm|inclusive design"
+  ],
+  [
+    "C2-U8",
+    "Evaluating ethical arguments",
+    "Đánh giá lập luận đạo đức",
+    "Concessive inversion",
+    "Trong văn phong trang trọng, dùng tính từ + as/though + chủ ngữ + be để nêu nhượng bộ: persuasive as it is.",
+    [
+      "Persuasive as the argument is, it leaves one premise unexamined.",
+      "Important though the outcome is, the means also deserve scrutiny."
+    ],
+    [
+      "Persuasive ___ the argument is, it leaves one premise unexamined.",
+      "as",
+      [
+        "as",
+        "since",
+        "because of"
+      ]
+    ],
+    [
+      "Important though the outcome ___ (be), the means also deserve scrutiny.",
+      "is"
+    ],
+    [
+      "Compelling as the evidence is, it does not ___ (settle) every question.",
+      "settle"
+    ],
+    "A proposal maximizes aggregate benefits but imposes disproportionate costs on a small group. An ethical evaluation asks both whether the benefits are defensible and whether the distribution of burdens is fair.",
+    [
+      "On whom are disproportionate costs imposed?",
+      "a small group"
+    ],
+    [
+      "Which additional consideration matters?",
+      "Fair distribution of burdens",
+      [
+        "Only aggregate benefit",
+        "Fair distribution of burdens",
+        "The proposal's length"
+      ]
+    ],
+    "ethics|đạo đức học|applied ethics\nmorality|đạo đức|public morality\nprinciple|nguyên tắc|a moral principle\nduty|nghĩa vụ|a professional duty\nobligation|trách nhiệm bắt buộc|fulfil an obligation\nautonomy|quyền tự chủ|respect autonomy\nconsent|sự đồng thuận tự nguyện|informed consent\ndignity|phẩm giá|protect dignity\njustice|công lý|distributive justice\nfairness|tính công bằng|procedural fairness\nequity|công bằng thực chất|promote equity\nimpartiality|tính vô tư|maintain impartiality\nreciprocity|tính có đi có lại|reciprocity in relationships\nbeneficence|nguyên tắc làm điều có lợi|medical beneficence\nharm|tổn hại|prevent harm\nburden|gánh nặng|distribute the burden\nwelfare|phúc lợi|social welfare\nutility|lợi ích hữu dụng|aggregate utility\nconsequence|hệ quả|consider the consequence\nintention|chủ ý|evaluate intention\nagency|khả năng tự quyết|recognize agency\nvirtue|đức hạnh|cultivate virtue\nintegrity|chính trực|maintain integrity\naccountability|trách nhiệm giải trình|require accountability\nresponsibility|trách nhiệm|assign responsibility\njustification|sự biện minh|a moral justification\npremise|tiền đề|examine a premise\ninference|suy luận|test an inference\ncounterexample|phản ví dụ|offer a counterexample\ndilemma|tình thế tiến thoái lưỡng nan|an ethical dilemma\ntradeoff|sự đánh đổi|a difficult tradeoff\nproportionality|tính tương xứng|consider proportionality\ndisparity|chênh lệch|a substantial disparity\nvulnerability|tính dễ tổn thương|recognize vulnerability\nexploitation|bóc lột|prevent exploitation\ncoercion|cưỡng ép|reject coercion\nlegitimacy|tính chính đáng|question legitimacy\ndefensible|có thể biện minh|a defensible position\ncontested|còn tranh cãi|a contested principle\nnormative|mang tính chuẩn tắc|a normative claim\ninstrumental|mang tính phương tiện|instrumental value\nintrinsic|nội tại|intrinsic worth"
+  ],
+  [
+    "C2-U9",
+    "Interpreting complex texts",
+    "Diễn giải văn bản phức tạp",
+    "Nominalization and agency",
+    "Danh từ hóa giúp cô đọng lập luận nhưng có thể che mờ tác nhân. So sánh danh từ hóa với câu chủ động để đánh giá cách diễn đạt.",
+    [
+      "The rejection of the proposal obscured who made the decision.",
+      "The committee rejected the proposal after deliberation."
+    ],
+    [
+      "The ___ of the proposal obscured who made the decision.",
+      "rejection",
+      [
+        "rejection",
+        "reject",
+        "rejected"
+      ]
+    ],
+    [
+      "The committee ___ (reject) the proposal yesterday.",
+      "rejected"
+    ],
+    [
+      "The nominalization may conceal ___ acted. (ai)",
+      "who"
+    ],
+    "A report states that 'the removal of safeguards was necessary' without identifying the decision-maker. A critical reader notices how the nominalization obscures agency and asks who authorized the change.",
+    [
+      "Which feature obscures agency?",
+      "the nominalization"
+    ],
+    [
+      "What does the reader ask?",
+      "Who authorized the change",
+      [
+        "How many pages exist",
+        "Who authorized the change",
+        "Which font was used"
+      ]
+    ],
+    "textual|thuộc văn bản|textual evidence\nnarrative|tự sự|a complex narrative\nnarrator|người kể|an unreliable narrator\nfocalization|điểm nhìn trần thuật|internal focalization\ngenre|thể loại|a literary genre\nregister|ngữ vực|a formal register\nmetaphor|ẩn dụ|interpret a metaphor\nmetonymy|hoán dụ|a political metonymy\nallusion|điển cố|recognize an allusion\nallegory|phúng dụ|read an allegory\nirony|mỉa mai|detect irony\nsatire|châm biếm|political satire\nparody|nhại|a literary parody\nambiguity|tính đa nghĩa|explore ambiguity\npolysemy|hiện tượng đa nghĩa|lexical polysemy\nconnotation|nghĩa liên tưởng|a negative connotation\ndenotation|nghĩa biểu vật|literal denotation\nimplication|hàm ý|draw an implication\nimplicature|hàm ngôn|a conversational implicature\npresupposition|tiền giả định|identify a presupposition\nellipsis|tỉnh lược|syntactic ellipsis\nparallelism|phép song hành|rhetorical parallelism\nrepetition|phép lặp|deliberate repetition\njuxtaposition|phép đặt cạnh|a striking juxtaposition\ncontrast|tương phản|a thematic contrast\nsymbolism|tính biểu tượng|explore symbolism\nmotif|mô típ|a recurring motif\ntheme|chủ đề tư tưởng|a central theme\nstructure|cấu trúc|analyse the structure\ncoherence|tính mạch lạc|narrative coherence\nnominalization|danh từ hóa|examine nominalization\nagency|tác nhân tính|conceal agency\ndiscourse|diễn ngôn|public discourse\nideology|hệ tư tưởng|examine ideology\nintertextuality|tính liên văn bản|explore intertextuality\nforegrounding|làm nổi bật|stylistic foregrounding\nsubtext|hàm ý ngầm|interpret subtext\nhermeneutics|thông diễn học|literary hermeneutics\ninterpretive|thuộc diễn giải|an interpretive framework\ncontingent|phụ thuộc điều kiện|a contingent reading\nnuanced|tinh tế đa chiều|a nuanced interpretation\nequivocal|không rõ ràng|an equivocal statement"
+  ],
+  [
+    "C2-U10",
+    "Advanced negotiation and diplomacy",
+    "Thương lượng và ngoại giao nâng cao",
+    "Conditionals with were to and should",
+    "Were + subject + to và Should + subject + verb là dạng đảo ngữ điều kiện trang trọng. Không cần if trong cấu trúc đảo ngữ.",
+    [
+      "Were the parties to agree, negotiations could resume.",
+      "Should circumstances change, the terms may be revisited."
+    ],
+    [
+      "___ the parties to agree, negotiations could resume.",
+      "Were",
+      [
+        "Were",
+        "Was",
+        "Are"
+      ]
+    ],
+    [
+      "Should circumstances ___ (change), the terms may be revisited.",
+      "change"
+    ],
+    [
+      "Were the proposal to fail, the delegates ___ reconsider it. (would)",
+      "would"
+    ],
+    "Negotiators agree on procedural rules but postpone a substantive disagreement. A joint statement records the limited agreement without implying that the unresolved issue has been settled.",
+    [
+      "What agreement has been reached?",
+      "procedural rules"
+    ],
+    [
+      "What does the joint statement avoid implying?",
+      "That the unresolved issue is settled",
+      [
+        "That rules exist",
+        "That the unresolved issue is settled",
+        "That negotiations occurred"
+      ]
+    ],
+    "diplomacy|ngoại giao|multilateral diplomacy\ndelegate|đại biểu|a national delegate\ndelegation|phái đoàn|meet the delegation\nenvoy|đặc phái viên|appoint an envoy\nrepresentative|đại diện|an authorized representative\nmandate|ủy nhiệm|a negotiating mandate\njurisdiction|thẩm quyền|legal jurisdiction\nsovereignty|chủ quyền|respect sovereignty\nprotocol|nghi thức|diplomatic protocol\nprocedure|thủ tục|agree on procedure\nsubstance|nội dung thực chất|discuss the substance\nagenda|chương trình nghị sự|set the agenda\nframework|khuôn khổ|a negotiation framework\naccord|hiệp định|reach an accord\ntreaty|điều ước|ratify a treaty\nratification|phê chuẩn|await ratification\nreservation|bảo lưu|enter a reservation\nconcession|nhượng bộ|offer a concession\ncompromise|thỏa hiệp|seek a compromise\nimpasse|bế tắc|overcome an impasse\nstalemate|thế bế tắc|break a stalemate\nmediation|trung gian hòa giải|request mediation\narbitration|trọng tài|agree to arbitration\nfacilitation|hỗ trợ điều phối|neutral facilitation\nleverage|đòn bẩy|use leverage\nincentive|động lực khuyến khích|provide an incentive\nreciprocity|tính có đi có lại|principle of reciprocity\nconfidence|lòng tin|build confidence\nassurance|sự bảo đảm|give an assurance\nguarantee|cam kết bảo đảm|request a guarantee\nsafeguard|biện pháp bảo vệ|include a safeguard\ncontingency|tình huống dự phòng|plan for a contingency\nprovisional|tạm thời|a provisional agreement\nbinding|có tính ràng buộc|a binding commitment\nunilateral|đơn phương|a unilateral decision\nbilateral|song phương|bilateral talks\nmultilateral|đa phương|a multilateral forum\nconstructive|mang tính xây dựng|constructive dialogue\nconciliatory|hòa giải thiện chí|a conciliatory tone\nreconcile|dung hòa|reconcile differences\nratify|phê chuẩn|ratify the agreement"
+  ]
+]

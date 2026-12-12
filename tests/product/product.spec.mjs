@@ -43,12 +43,11 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]){
   await inspect(page);
  });
 }
-test('all General and IT units complete with verified local results',async({page})=>{
- // Instrumented traversal covers every unit and can take longer on slower runners.
- test.setTimeout(process.env.LINGUA_REACT_COVERAGE==='1'?480000:240000);
+// Each track/level has an isolated browser context so the entire 1,800-item catalog can be tested in parallel.
+for(const [track,course] of [['General',general],['IT',it]])for(const level of course.levels)test(track+' '+level.id+': all 10 units complete with verified local results',async({page})=>{
+ test.setTimeout(240000);
  await page.goto('/');
- for(const level of [...general.levels,...it.levels]){
-  for(const unit of level.units){
+ for(const unit of level.units){
    await page.getByRole('textbox',{name:'Tìm kiếm bài học'}).fill(unit.title);
    await page.locator('.search-results button').first().click();
    await page.getByRole('button',{name:'Luyện tập',exact:true}).click();
@@ -60,9 +59,9 @@ test('all General and IT units complete with verified local results',async({page
    }
    await expect(page.getByText('100%',{exact:true})).toBeVisible();
    await page.getByRole('button',{name:'Hoàn tất',exact:true}).click();
-  }
  }
- await expect.poll(()=>storedProgress(page).then(p=>p?.completedUnits.length)).toBe([...general.levels,...it.levels].reduce((n,l)=>n+l.units.length,0));
+ await expect.poll(()=>storedProgress(page).then(p=>p?.completedUnits.length)).toBe(level.units.length);
  const p=await storedProgress(page);
- expect(p.completedUnits.length).toBe([...general.levels,...it.levels].reduce((n,l)=>n+l.units.length,0));expect(p.xp).toBe([...general.levels,...it.levels].reduce((n,l)=>n+l.units.length*75,0));
+ expect(p.completedUnits.sort()).toEqual(level.units.map(u=>u.id).sort());expect(p.xp).toBe(level.units.length*75);
+ for(const u of level.units)expect(p.unitScores[u.id]).toBe(100);
 });

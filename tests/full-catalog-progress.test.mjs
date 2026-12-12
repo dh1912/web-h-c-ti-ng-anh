@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Readable} from 'node:stream';
+import 'fake-indexeddb/auto';
+import {initialProgress} from '../src/utils/progress.js';
+import {MAX_PROGRESS_BYTES,validProgress} from '../src/utils/progress-validation.js';
+import {scheduleReview} from '../src/utils/fsrs-review.js';
+import {vocabularyBank} from '../src/utils/vocabulary-practice.js';
+import {persistCurrentProgress,readCurrentProgress,readSnapshot} from '../src/utils/offline-store.js';
+import {readJsonBody} from '../server/request-body.js';
+import general from '../src/data/course.json' with {type:'json'};
+import it from '../src/data/it-course.json' with {type:'json'};
+test('full-catalog progress fits the bounded API and persists atomically in IndexedDB',async()=>{
+ const levels=[...general.levels,...it.levels],units=levels.flatMap(l=>l.units),words=[...new Set(units.flatMap(u=>u.vocabulary.map(w=>w[0])))];
+ const at='2026-12-12T00:00:00.000Z',review=scheduleReview({},3,new Date(at)),result={correct:true,at,mistakes:0};
+ const progress={...initialProgress,completedUnits:units.map(u=>u.id),unitScores:Object.fromEntries(units.map(u=>[u.id,100])),learnedWords:words,reviews:Object.fromEntries(words.map(w=>[w,review])),practiceResults:Object.fromEntries(units.flatMap(u=>u.exercises.map((_,i)=>[u.id+':'+i,result]))),vocabularyPractice:Object.fromEntries(levels.flatMap(l=>vocabularyBank(l).map(q=>[q.id,result])))};
+ const bytes=Buffer.byteLength(JSON.stringify(progress),'utf8');
+ assert.ok(bytes>1_000_000&&bytes<=MAX_PROGRESS_BYTES,bytes);
+ assert.equal(Object.keys(progress.practiceResults).length,1800);
+ assert.ok(validProgress(progress));
+ const account={email:'full-catalog-fixture@example.test'};
+ await persistCurrentProgress(account,progress,{pending:true,revision:4,writer:'catalog-test'});
+ assert.deepEqual(await readCurrentProgress(account),progress);
+ assert.deepEqual((await readSnapshot(account)).progress,progress);
+ const body={progress,email:account.email,revision:4};
+ assert.deepEqual(await readJsonBody({body},MAX_PROGRESS_BYTES+100_000),body);
+ await assert.rejects(()=>readJsonBody({body},1_000_000),/TOO_LARGE/);
+ assert.equal(validProgress({...progress,padding:'x'.repeat(MAX_PROGRESS_BYTES)}),false);
+ console.log('Full catalog progress bytes:',bytes,'unique terms:',words.length,'formative practice:',Object.keys(progress.vocabularyPractice).length);
+});
+test('body reader measures bytes, preserves split UTF-8, rejects oversized input',async()=>{
+ const body={text:'Tiếng Việt'},buffer=Buffer.from(JSON.stringify(body));
+ assert.deepEqual(await readJsonBody(Readable.from([buffer.subarray(0,11),buffer.subarray(11)]),buffer.length),body);
+ await assert.rejects(()=>readJsonBody(Readable.from([buffer]),buffer.length-1),/TOO_LARGE/);
+ assert.deepEqual(await readJsonBody(Readable.from([])),{});
+ await assert.rejects(()=>readJsonBody(Readable.from(['{'])),SyntaxError);
+});

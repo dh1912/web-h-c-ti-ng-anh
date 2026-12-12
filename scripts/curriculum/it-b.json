@@ -1,0 +1,260 @@
+[
+  [
+    "IT-B1-U8",
+    "Data formats and validation",
+    "Định dạng và kiểm tra dữ liệu",
+    "Countable and uncountable data terms",
+    "Dùng a/an với field, record, value; dùng some/much với information. Data có thể được dùng như danh từ khối trong văn phong công nghệ.",
+    [
+      "Each record contains a unique identifier.",
+      "We need more information about the input."
+    ],
+    [
+      "Each record ___ a unique identifier.",
+      "contains",
+      [
+        "contain",
+        "contains",
+        "containing"
+      ]
+    ],
+    [
+      "We need ___ information about the input. (thêm)",
+      "more"
+    ],
+    [
+      "A field must contain ___ value. (một)",
+      "a"
+    ],
+    "A file contains three records. One record is missing a required field, so the importer reports an error and does not accept that record.",
+    [
+      "How many records does the file contain?",
+      "three"
+    ],
+    [
+      "Why is one record rejected?",
+      "A required field is missing",
+      [
+        "The file is too small",
+        "A required field is missing",
+        "All fields are valid"
+      ]
+    ],
+    "data|dữ liệu|validate data\nformat|định dạng|choose a format\nrecord|bản ghi|a valid record\nfield|trường dữ liệu|a required field\nvalue|giá trị|a numeric value\nkey|khóa|a unique key\nobject|đối tượng|a data object\narray|mảng|an empty array\nstring|chuỗi|a text string\ninteger|số nguyên|a positive integer\ndecimal|số thập phân|a decimal number\nboolean|giá trị logic|a boolean value\nnull|giá trị rỗng null|a null value\nproperty|thuộc tính|an optional property\nelement|phần tử|an array element\nstructure|cấu trúc|a nested structure\nschema|lược đồ|a data schema\ndelimiter|ký tự phân cách|a field delimiter\ncomma|dấu phẩy|a comma separator\nquote|dấu ngoặc kép|escape a quote\nencoding|mã hóa ký tự|character encoding\ncharacter|ký tự|a Unicode character\nwhitespace|khoảng trắng|trim whitespace\nheader|dòng tiêu đề|a file header\ncolumn|cột|a required column\nrow|hàng|a missing row\nparser|bộ phân tích|use a parser\nvalidation|kiểm tra hợp lệ|input validation\nconstraint|ràng buộc|a length constraint\nduplicate|bản trùng|remove a duplicate\nmissing|bị thiếu|a missing field\ninvalid|không hợp lệ|an invalid value\nmalformed|sai cấu trúc|a malformed record\nrequired|bắt buộc|a required property\noptional|tùy chọn|an optional field\nnested|lồng nhau|a nested object\nparse|phân tích cú pháp|parse the document\nserialize|tuần tự hóa|serialize the object\nconvert|chuyển đổi|convert the format\nreject|từ chối|reject invalid input\naccept|chấp nhận|accept valid data\nsanitize|làm sạch dữ liệu|sanitize display input"
+  ],
+  [
+    "IT-B1-U9",
+    "Command-line workflows",
+    "Quy trình dòng lệnh",
+    "Reported instructions with to-infinitive",
+    "Dùng asked/told + tân ngữ + to-infinitive khi thuật lại hướng dẫn. Với phủ định, dùng not to.",
+    [
+      "The guide tells users to check the current directory.",
+      "The instructor asked us not to overwrite the file."
+    ],
+    [
+      "The guide tells users ___ check the current directory.",
+      "to",
+      [
+        "to",
+        "at",
+        "for"
+      ]
+    ],
+    [
+      "The instructor asked us not ___ overwrite the file.",
+      "to"
+    ],
+    [
+      "She asked me to ___ (read) the output.",
+      "read"
+    ],
+    "A developer runs a command in the project directory. The command finishes with exit code zero and prints a summary to the terminal.",
+    [
+      "What exit code is returned?",
+      "zero"
+    ],
+    [
+      "Where is the summary printed?",
+      "The terminal",
+      [
+        "The printer",
+        "The terminal",
+        "The keyboard"
+      ]
+    ],
+    "terminal|thiết bị đầu cuối|open the terminal\nshell|trình thông dịch lệnh|use a shell\ncommand|lệnh|run a command\nargument|đối số|pass an argument\noption|tùy chọn|a command option\nflag|cờ tùy chọn|a verbose flag\ndirectory|thư mục|the current directory\npath|đường dẫn|an absolute path\nfilename|tên tệp|check the filename\nextension|phần mở rộng|a file extension\nprompt|dấu nhắc|a shell prompt\noutput|đầu ra|read the output\ninput|đầu vào|standard input\nerror|lỗi|an error message\nprocess|tiến trình|a running process\nenvironment|môi trường|a local environment\nvariable|biến|an environment variable\nscript|tập lệnh|run a script\ninterpreter|trình thông dịch|a command interpreter\npermission|quyền|file permission\nexecutable|tệp thực thi|an executable file\nworking|đang làm việc|working directory\nrelative|tương đối|a relative path\nabsolute|tuyệt đối|an absolute path\nexit|thoát|an exit code\nstatus|trạng thái|check the status\nsuccess|thành công|report success\nfailure|thất bại|investigate failure\nverbose|chi tiết|verbose output\nquiet|ít thông báo|quiet mode\npipeline|chuỗi lệnh|a command pipeline\nredirect|chuyển hướng|redirect output\nexecute|thực thi|execute a command\nnavigate|di chuyển|navigate to the directory\nlist|liệt kê|list the files\ncreate|tạo|create a folder\ncopy|sao chép|copy the document\nmove|di chuyển|move the file\nrename|đổi tên|rename the file\ninspect|kiểm tra|inspect the output\ninterrupt|ngắt|interrupt the process\nverify|xác minh|verify the result"
+  ],
+  [
+    "IT-B1-U10",
+    "Versioning and releases",
+    "Quản lý phiên bản và phát hành",
+    "Present perfect for changes",
+    "Dùng have/has + past participle cho thay đổi đã thực hiện có liên quan hiện tại.",
+    [
+      "We have fixed the issue.",
+      "The team has published a new release."
+    ],
+    [
+      "We have ___ the issue.",
+      "fixed",
+      [
+        "fix",
+        "fixed",
+        "fixing"
+      ]
+    ],
+    [
+      "The team has ___ (publish) a new release.",
+      "published"
+    ],
+    [
+      "The tests have ___ (pass).",
+      "passed"
+    ],
+    "The team has prepared version 2.1. It includes a bug fix and documentation improvements, but it does not change the public interface.",
+    [
+      "What version has the team prepared?",
+      "2.1"
+    ],
+    [
+      "What remains unchanged?",
+      "The public interface",
+      [
+        "The documentation",
+        "The public interface",
+        "The bug"
+      ]
+    ],
+    "version|phiên bản|a new version\nrelease|bản phát hành|publish a release\nrevision|bản sửa đổi|a documentation revision\ncommit|lần ghi thay đổi|create a commit\nbranch|nhánh|a feature branch\ntag|thẻ phiên bản|create a tag\nrepository|kho mã|a shared repository\nhistory|lịch sử|inspect the history\nchange|thay đổi|review a change\nchangelog|nhật ký thay đổi|update the changelog\npatch|bản vá|apply a patch\nfeature|tính năng|a new feature\nfix|bản sửa lỗi|a bug fix\nregression|lỗi hồi quy|prevent a regression\ncompatibility|tính tương thích|maintain compatibility\ninterface|giao diện|a public interface\ndependency|phụ thuộc|update a dependency\nbuild|bản build|a successful build\nartifact|sản phẩm build|a release artifact\npackage|gói|publish a package\ndistribution|bản phân phối|a software distribution\npreview|bản xem trước|a preview release\nstable|ổn định|a stable version\nexperimental|thử nghiệm|an experimental feature\ndeprecated|không còn khuyến nghị|a deprecated interface\nbreaking|phá vỡ tương thích|a breaking change\nmajor|chính|a major version\nminor|phụ|a minor release\nsemantic|theo ngữ nghĩa|semantic versioning\nmigration|di chuyển dữ liệu|plan a migration\nrollback|hoàn tác phát hành|prepare a rollback\nupgrade|nâng cấp|an upgrade guide\ndowngrade|hạ phiên bản|a version downgrade\npublish|công bố|publish the package\ndeploy|triển khai|deploy a release\ntest|kiểm thử|test the release\nreview|rà soát|review the change\napprove|phê duyệt|approve the release\nmerge|hợp nhất|merge the branch\ndocument|ghi tài liệu|document the change\nmaintain|bảo trì|maintain the interface"
+  ],
+  [
+    "IT-B2-U8",
+    "Cloud service operations",
+    "Vận hành dịch vụ đám mây",
+    "Passive reporting and conditionals",
+    "Dùng bị động để mô tả trạng thái vận hành; dùng if + hiện tại đơn, will + nguyên mẫu cho tác động dự kiến.",
+    [
+      "The service is deployed across two regions.",
+      "If demand increases, capacity will be adjusted."
+    ],
+    [
+      "The service is ___ across two regions.",
+      "deployed",
+      [
+        "deploy",
+        "deployed",
+        "deploying"
+      ]
+    ],
+    [
+      "If demand increases, capacity will be ___ (adjust).",
+      "adjusted"
+    ],
+    [
+      "The instances are ___ (monitor) continuously.",
+      "monitored"
+    ],
+    "A service runs in two regions. During peak traffic, an additional instance is added. The team watches error rates and latency before removing capacity.",
+    [
+      "How many regions host the service?",
+      "two"
+    ],
+    [
+      "What does the team monitor?",
+      "Error rates and latency",
+      [
+        "Only disk labels",
+        "Error rates and latency",
+        "Only source file names"
+      ]
+    ],
+    "cloud|đám mây|cloud infrastructure\nregion|khu vực|a cloud region\nzone|vùng khả dụng|an availability zone\ninstance|phiên bản máy ảo|a compute instance\ncontainer|container|a running container\nimage|ảnh container|a container image\nregistry|kho ảnh|a container registry\ncluster|cụm|a compute cluster\nnode|nút|a worker node\nworkload|khối lượng công việc|a steady workload\nservice|dịch vụ|a managed service\nendpoint|điểm cuối|a service endpoint\ngateway|cổng giao tiếp|an application gateway\nbalancer|bộ cân bằng|a load balancer\nrouting|định tuyến|configure routing\nscaling|mở rộng|automatic scaling\ncapacity|công suất|adjust capacity\nutilization|mức sử dụng|resource utilization\nquota|hạn mức|a service quota\nlimit|giới hạn|a resource limit\nallocation|phân bổ|memory allocation\nprovisioning|cấp phát|automated provisioning\ndeployment|triển khai|a staging deployment\nconfiguration|cấu hình|service configuration\navailability|tính sẵn sàng|service availability\nredundancy|dự phòng|build redundancy\nfailover|chuyển dự phòng|automatic failover\nbackup|sao lưu|a database backup\nrestore|khôi phục|restore a backup\nsnapshot|ảnh chụp trạng thái|a disk snapshot\nstorage|lưu trữ|object storage\nvolume|ổ lưu trữ|a storage volume\nnetwork|mạng|a private network\nisolation|cách ly|workload isolation\npermission|quyền|a limited permission\nmonitoring|giám sát|service monitoring\nmetric|chỉ số|a latency metric\nalert|cảnh báo|a capacity alert\nincident|sự cố|investigate an incident\ncost|chi phí|estimate the cost\nmanaged|được quản lý|a managed database\nelastic|co giãn|elastic capacity"
+  ],
+  [
+    "IT-B2-U9",
+    "Secure application design",
+    "Thiết kế ứng dụng an toàn",
+    "Modal verbs for requirements",
+    "Must diễn tả yêu cầu bắt buộc, should diễn tả khuyến nghị. Dùng must not cho điều cấm và need not khi không cần thiết.",
+    [
+      "The server must validate every request.",
+      "Users should enable additional verification."
+    ],
+    [
+      "The server must ___ every request.",
+      "validate",
+      [
+        "validate",
+        "validates",
+        "validating"
+      ]
+    ],
+    [
+      "Users should ___ (enable) additional verification.",
+      "enable"
+    ],
+    [
+      "Secrets must not ___ (be) included in public files.",
+      "be"
+    ],
+    "A service checks identity and permissions before returning account data. It records failed attempts without logging passwords and rotates a compromised credential.",
+    [
+      "What does the service check before returning data?",
+      "identity and permissions"
+    ],
+    [
+      "What must not be written into logs?",
+      "Passwords",
+      [
+        "Status codes",
+        "Passwords",
+        "Request durations"
+      ]
+    ],
+    "security|bảo mật|application security\nauthentication|xác thực|user authentication\nauthorization|phân quyền|server authorization\nidentity|danh tính|verify identity\ncredential|thông tin xác thực|protect a credential\npassword|mật khẩu|a strong password\nsession|phiên|a secure session\ntoken|mã thông báo|an access token\ncookie|cookie|a session cookie\npermission|quyền|check permission\nrole|vai trò|a limited role\nprivilege|đặc quyền|minimum privilege\npolicy|chính sách|an access policy\nsecret|bí mật|store a secret securely\nencryption|mã hóa|data encryption\nhash|giá trị băm|a password hash\nsalt|giá trị muối|a unique salt\nverification|xác minh|additional verification\nvalidation|kiểm tra hợp lệ|input validation\nboundary|ranh giới tin cậy|a trust boundary\nisolation|cách ly|account isolation\nexposure|sự lộ thông tin|reduce data exposure\nvulnerability|lỗ hổng|patch a vulnerability\nthreat|mối đe dọa|assess a threat\nmitigation|giảm thiểu|a risk mitigation\nprotection|bảo vệ|account protection\naudit|kiểm toán|an audit record\nlogging|ghi nhật ký|safe logging\nrevocation|thu hồi|session revocation\nexpiration|hết hạn|token expiration\nrotation|luân chuyển|credential rotation\nrecovery|khôi phục|account recovery\nconsent|sự đồng ý|explicit consent\nprivacy|quyền riêng tư|protect privacy\nretention|lưu giữ|data retention\nminimization|tối thiểu hóa|data minimization\nconfidentiality|tính bí mật|maintain confidentiality\nintegrity|toàn vẹn|verify integrity\navailability|sẵn sàng|ensure availability\nvalidate|kiểm tra hợp lệ|validate the input\nrestrict|hạn chế|restrict access\nrevoke|thu hồi|revoke a session"
+  ],
+  [
+    "IT-B2-U10",
+    "Data processing pipelines",
+    "Quy trình xử lý dữ liệu",
+    "Participial clauses for sequence",
+    "Dùng after + V-ing hoặc Having + past participle để mô tả bước hoàn tất trước bước khác.",
+    [
+      "After validating the records, the job transforms them.",
+      "Having loaded the data, the service verifies the totals."
+    ],
+    [
+      "After ___ the records, the job transforms them.",
+      "validating",
+      [
+        "validate",
+        "validated",
+        "validating"
+      ]
+    ],
+    [
+      "Having ___ (load) the data, the service verifies the totals.",
+      "loaded"
+    ],
+    [
+      "After processing the file, the job ___ (write) a summary.",
+      "writes"
+    ],
+    "A pipeline reads daily files, validates the records and stores cleaned results. Invalid records are sent to a separate review queue rather than silently discarded.",
+    [
+      "What is stored?",
+      "cleaned results"
+    ],
+    [
+      "Where do invalid records go?",
+      "A separate review queue",
+      [
+        "The final output without checks",
+        "A separate review queue",
+        "The user's password store"
+      ]
+    ],
+    "pipeline|quy trình xử lý|a data pipeline\nsource|nguồn|a data source\ndestination|đích|a storage destination\ningestion|tiếp nhận dữ liệu|batch ingestion\nextraction|trích xuất|data extraction\ntransformation|biến đổi|a transformation step\nloading|nạp|data loading\nbatch|lô|process a batch\nstream|luồng|a data stream\nevent|sự kiện|an incoming event\nrecord|bản ghi|a validated record\npayload|dữ liệu tải|inspect the payload\nschema|lược đồ|a schema definition\nvalidation|kiểm tra hợp lệ|record validation\nfilter|bộ lọc|a validation filter\nmapping|ánh xạ|field mapping\nnormalization|chuẩn hóa|data normalization\naggregation|tổng hợp|daily aggregation\ndeduplication|khử trùng lặp|record deduplication\nenrichment|làm giàu|data enrichment\npartition|phân vùng|a data partition\ncheckpoint|điểm kiểm tra|save a checkpoint\noffset|độ lệch|a stream offset\ncursor|con trỏ|advance the cursor\nqueue|hàng đợi|a review queue\nworker|tiến trình xử lý|a pipeline worker\njob|tác vụ|a scheduled job\nscheduler|bộ lập lịch|a job scheduler\nretry|thử lại|retry a failed task\ntimeout|hết thời gian|a processing timeout\nfailure|thất bại|handle a failure\nexception|ngoại lệ|catch an exception\nthroughput|thông lượng|measure throughput\nlatency|độ trễ|pipeline latency\nbackpressure|điều tiết áp lực ngược|handle backpressure\nlineage|dòng nguồn dữ liệu|track data lineage\nquality|chất lượng|data quality\nreconcile|đối soát|reconcile the totals\ntransform|biến đổi|transform the records\nvalidate|kiểm tra hợp lệ|validate the data\npersist|lưu bền vững|persist the result"
+  ]
+]

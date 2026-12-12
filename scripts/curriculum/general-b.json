@@ -1,0 +1,260 @@
+[
+  [
+    "B1-U8",
+    "Personal finance basics",
+    "Chi tiêu cá nhân",
+    "Comparatives with more/less",
+    "Dùng more/less + danh từ không đếm được và fewer + danh từ số nhiều; so sánh bằng than.",
+    [
+      "I spend less money than before.",
+      "This month I have fewer bills."
+    ],
+    [
+      "I spend ___ money than before.",
+      "less",
+      [
+        "fewer",
+        "less",
+        "few"
+      ]
+    ],
+    [
+      "This month I have ___ bills than last month. (ít hơn)",
+      "fewer"
+    ],
+    [
+      "The new plan costs more ___ the old one.",
+      "than"
+    ],
+    "Maya earns a regular salary. She sets aside part of it for unexpected expenses and records her spending each week.",
+    [
+      "What does Maya save money for?",
+      "unexpected expenses"
+    ],
+    [
+      "How often does she record spending?",
+      "Each week",
+      [
+        "Each week",
+        "Every year",
+        "Never"
+      ]
+    ],
+    "income|thu nhập|monthly income\nsalary|lương|a regular salary\nwage|tiền công|an hourly wage\nexpense|khoản chi|a necessary expense\nspending|chi tiêu|track spending\nsaving|tiết kiệm|regular saving\nbudget|ngân sách|set a budget\nbalance|số dư|check your balance\naccount|tài khoản|a savings account\ncash|tiền mặt|pay in cash\ncoin|tiền xu|a silver coin\nnote|tiền giấy|a bank note\ndeposit|khoản gửi|make a deposit\nwithdrawal|khoản rút|a cash withdrawal\ntransfer|chuyển khoản|a bank transfer\npayment|khoản thanh toán|make a payment\nbill|hóa đơn|pay a bill\nfee|phí|a service fee\nrent|tiền thuê|monthly rent\nutility|dịch vụ tiện ích|a utility bill\ntax|thuế|pay tax\nreceipt|biên lai|keep the receipt\ndebt|khoản nợ|reduce debt\nloan|khoản vay|repay a loan\ninterest|tiền lãi|pay interest\nborrow|vay|borrow money\nlend|cho vay|lend a small amount\nrepay|trả nợ|repay the amount\nafford|có khả năng chi trả|afford the purchase\ncost|chi phí|calculate the cost\nprice|giá|compare the price\ndiscount|giảm giá|a seasonal discount\npurchase|món hàng mua|a planned purchase\nrefund|hoàn tiền|request a refund\nemergency|tình huống khẩn cấp|an emergency fund\nunexpected|bất ngờ|an unexpected expense\nessential|thiết yếu|an essential item\noptional|tùy chọn|an optional purchase\nmonthly|hằng tháng|a monthly payment\nannual|hằng năm|an annual fee\nlimit|giới hạn|set a limit\nrecord|ghi lại|record each expense"
+  ],
+  [
+    "B1-U9",
+    "Learning and study strategies",
+    "Chiến lược học tập",
+    "First conditional",
+    "If + hiện tại đơn, will + động từ nguyên mẫu để nêu kết quả có thể xảy ra.",
+    [
+      "If I practise daily, I will improve.",
+      "If you review the notes, you will remember more."
+    ],
+    [
+      "If I practise daily, I ___ improve.",
+      "will",
+      [
+        "will",
+        "would",
+        "am"
+      ]
+    ],
+    [
+      "If you ___ (review) the notes, you will remember more.",
+      "review"
+    ],
+    [
+      "If she studies regularly, she will ___ (make) progress.",
+      "make"
+    ],
+    "Jules divides a chapter into small sections. After each section, he closes the book and tries to recall its main ideas. He reviews difficult material the next day.",
+    [
+      "What does Jules try to recall?",
+      "main ideas"
+    ],
+    [
+      "When does he review difficult material?",
+      "The next day",
+      [
+        "A year later",
+        "The next day",
+        "Before reading"
+      ]
+    ],
+    "chapter|chương|read a chapter\nsection|phần|a short section\ntopic|chủ đề|choose a topic\nconcept|khái niệm|explain a concept\ndefinition|định nghĩa|learn the definition\nexample|ví dụ|give an example\noutline|dàn ý|make an outline\nsummary|tóm tắt|write a summary\nhighlight|đánh dấu|highlight key points\nnote|ghi chú|make a note\nrecall|gợi nhớ|recall the main idea\nmemory|trí nhớ|improve memory\nrevision|ôn tập|plan revision\nreview|xem lại|review the material\npractice|luyện tập|daily practice\nexercise|bài tập|complete an exercise\nquiz|bài kiểm tra ngắn|take a quiz\nfeedback|phản hồi|ask for feedback\nmistake|lỗi|correct a mistake\ncorrection|sự sửa lỗi|read the correction\naccuracy|độ chính xác|improve accuracy\nfluency|độ trôi chảy|develop fluency\nconcentration|sự tập trung|maintain concentration\ndistraction|điều gây xao nhãng|remove a distraction\nfocus|tập trung|focus on one task\nattention|sự chú ý|pay attention\nsession|buổi học|a study session\ninterval|khoảng cách|a review interval\nmethod|phương pháp|try a new method\nstrategy|chiến lược|choose a strategy\nresource|tài liệu|a useful resource\nreference|tài liệu tham khảo|check a reference\ndictionary|từ điển|use a dictionary\npronunciation|phát âm|practise pronunciation\nmeaning|nghĩa|check the meaning\ncontext|ngữ cảnh|read the context\npattern|mẫu|recognize a pattern\nprogress|tiến bộ|measure progress\ntarget|chỉ tiêu|set a target\neffort|nỗ lực|make an effort\nindependent|tự chủ|an independent learner\nregularly|đều đặn|study regularly"
+  ],
+  [
+    "B1-U10",
+    "Community volunteering",
+    "Tình nguyện cộng đồng",
+    "Purpose with to / in order to",
+    "Dùng to + động từ nguyên mẫu để chỉ mục đích; in order to nhấn mạnh mục đích.",
+    [
+      "We volunteer to help our neighbours.",
+      "They raise funds to support the shelter."
+    ],
+    [
+      "We volunteer ___ help our neighbours.",
+      "to",
+      [
+        "to",
+        "for",
+        "at"
+      ]
+    ],
+    [
+      "They raise funds to ___ (support) the shelter.",
+      "support"
+    ],
+    [
+      "We meet early in order ___ prepare the hall.",
+      "to"
+    ],
+    "On Saturday a group collects food for a local shelter. Some volunteers sort donations, while others deliver boxes to families.",
+    [
+      "What does the group collect?",
+      "food"
+    ],
+    [
+      "Who receives the boxes?",
+      "families",
+      [
+        "families",
+        "shops",
+        "teachers"
+      ]
+    ],
+    "community|cộng đồng|serve the community\nvolunteer|tình nguyện viên|a new volunteer\ncharity|tổ chức từ thiện|support a charity\ndonation|khoản quyên góp|make a donation\nfund|quỹ|raise a fund\nshelter|nơi trú|a local shelter\nsupport|hỗ trợ|support families\norganizer|người tổ chức|contact the organizer\nparticipant|người tham gia|a willing participant\nevent|sự kiện|a community event\ncampaign|chiến dịch|join a campaign\ncollection|đợt thu gom|a food collection\ndistribution|phân phát|plan distribution\ndelivery|giao hàng|arrange delivery\nsupplies|đồ tiếp tế|collect supplies\nequipment|thiết bị|share equipment\nmeal|bữa ăn|provide a meal\nclothing|quần áo|donate clothing\nblanket|chăn|a warm blanket\nrecipient|người nhận|a grateful recipient\nresident|cư dân|help a resident\nelderly|cao tuổi|an elderly neighbour\nyouth|thanh thiếu niên|a youth group\ngroup|nhóm|join a group\nmember|thành viên|a team member\nresponsibility|trách nhiệm|accept responsibility\ncommitment|cam kết|keep a commitment\ncooperation|hợp tác|encourage cooperation\ncontribution|đóng góp|a valuable contribution\ninitiative|sáng kiến|a local initiative\nassist|trợ giúp|assist a visitor\ncollect|thu gom|collect food\nsort|phân loại|sort donations\ndeliver|chuyển đến|deliver boxes\norganize|tổ chức|organize an event\nprotect|bảo vệ|protect the environment\nrepair|sửa chữa|repair a bench\nparticipate|tham gia|participate in a project\nbenefit|lợi ích|a community benefit\ngrateful|biết ơn|feel grateful\ngenerous|hào phóng|a generous donor"
+  ],
+  [
+    "B2-U8",
+    "Media literacy",
+    "Hiểu và đánh giá truyền thông",
+    "Reported speech",
+    "Dùng said that để thuật lại phát biểu; khi tường thuật từ thời điểm quá khứ, có thể lùi thì phù hợp ngữ cảnh.",
+    [
+      "The reporter said that the figures were preliminary.",
+      "She explained that the article needed more sources."
+    ],
+    [
+      "The reporter said that the figures ___ preliminary at the time.",
+      "were",
+      [
+        "were",
+        "be",
+        "being"
+      ]
+    ],
+    [
+      "She explained that the article ___ (need) more sources at that time.",
+      "needed"
+    ],
+    [
+      "He said ___ he had checked the source.",
+      "that"
+    ],
+    "A headline claims that a new policy has succeeded. The article cites one interview but provides no data on outcomes. A reader checks the original report before sharing it.",
+    [
+      "What evidence does the article cite?",
+      "one interview"
+    ],
+    [
+      "What does the reader check before sharing?",
+      "The original report",
+      [
+        "The comment count",
+        "The original report",
+        "The headline font"
+      ]
+    ],
+    "headline|tiêu đề|a misleading headline\narticle|bài báo|read the article\nreporter|phóng viên|interview a reporter\neditor|biên tập viên|consult the editor\npublication|ấn phẩm|a reputable publication\npublisher|nhà xuất bản|identify the publisher\nsource|nguồn|verify the source\nquotation|trích dẫn|check the quotation\ninterview|phỏng vấn|conduct an interview\nstatement|tuyên bố|a public statement\nclaim|khẳng định|evaluate a claim\nevidence|bằng chứng|provide evidence\nverification|xác minh|require verification\naccuracy|độ chính xác|check factual accuracy\ncredibility|độ đáng tin|assess credibility\nbias|thiên lệch|identify possible bias\ncoverage|đưa tin|media coverage\ncontext|bối cảnh|explain the context\nbackground|thông tin nền|provide background\nperspective|quan điểm|a different perspective\nopinion|ý kiến|an editorial opinion\nfact|sự kiện có thật|check a fact\nrumour|tin đồn|spread a rumour\nmisinformation|thông tin sai|recognize misinformation\ncorrection|đính chính|publish a correction\nretraction|rút bài|issue a retraction\ndisclosure|công bố thông tin|a financial disclosure\nsponsor|nhà tài trợ|identify the sponsor\nadvertisement|quảng cáo|label an advertisement\naudience|độc giả|reach an audience\ncirculation|lượng phát hành|measure circulation\ncaption|chú thích ảnh|read the caption\nthumbnail|ảnh thu nhỏ|a misleading thumbnail\nexcerpt|đoạn trích|an excerpt from the report\ntranscript|bản chép lời|read the transcript\npreliminary|sơ bộ|preliminary figures\nindependent|độc lập|independent verification\nreliable|đáng tin cậy|a reliable source\nmisleading|gây hiểu lầm|a misleading statement\nsensational|giật gân|a sensational headline\ncorroborate|xác nhận bằng nguồn khác|corroborate the account\nattribute|quy nguồn|attribute the quotation"
+  ],
+  [
+    "B2-U9",
+    "Project collaboration",
+    "Cộng tác dự án",
+    "Passive voice in project updates",
+    "Dùng be + past participle để nhấn mạnh việc đã hoặc đang được thực hiện, thay vì người làm.",
+    [
+      "The draft was reviewed yesterday.",
+      "The requirements are being discussed."
+    ],
+    [
+      "The draft was ___ yesterday.",
+      "reviewed",
+      [
+        "review",
+        "reviewed",
+        "reviewing"
+      ]
+    ],
+    [
+      "The requirements are being ___ (discuss).",
+      "discussed"
+    ],
+    [
+      "The final document will be ___ (send) tomorrow.",
+      "sent"
+    ],
+    "A team reviews a draft before delivery. Two issues are unresolved, so the project lead moves the deadline by one day and informs the client.",
+    [
+      "How many issues are unresolved?",
+      "two"
+    ],
+    [
+      "Why is the deadline moved?",
+      "Some issues remain unresolved",
+      [
+        "The work is already finished",
+        "Some issues remain unresolved",
+        "The client canceled the project"
+      ]
+    ],
+    "collaboration|cộng tác|encourage collaboration\ncoordination|điều phối|improve coordination\nownership|trách nhiệm sở hữu|clarify ownership\nstakeholder|bên liên quan|consult a stakeholder\nmilestone|mốc tiến độ|reach a milestone\ndeliverable|sản phẩm bàn giao|review the deliverable\nscope|phạm vi|define the scope\nrequirement|yêu cầu|document a requirement\nobjective|mục tiêu|set an objective\npriority|thứ tự ưu tiên|agree on a priority\nresource|nguồn lực|allocate a resource\ncapacity|năng lực thực hiện|assess capacity\ndependency|sự phụ thuộc|identify a dependency\nconstraint|ràng buộc|manage a constraint\nrisk|rủi ro|identify a risk\nissue|vướng mắc|resolve an issue\nblocker|trở ngại|remove a blocker\ndeadline|hạn hoàn thành|meet the deadline\ntimeline|tiến độ thời gian|update the timeline\nestimate|ước lượng|revise an estimate\nproposal|đề xuất|evaluate the proposal\ndraft|bản nháp|review the draft\nrevision|bản sửa|submit a revision\napproval|phê duyệt|request approval\nreview|rà soát|conduct a review\ndecision|quyết định|record a decision\naction|hành động|assign an action\nhandover|bàn giao|prepare the handover\nalignment|sự thống nhất|seek alignment\nconsensus|đồng thuận|reach consensus\nclarification|làm rõ|request clarification\ndisagreement|bất đồng|resolve a disagreement\naccountability|trách nhiệm giải trình|ensure accountability\ntransparency|minh bạch|promote transparency\ndelegate|ủy nhiệm|delegate a task\nprioritize|ưu tiên|prioritize the work\nescalate|chuyển lên cấp trên|escalate an issue\nnegotiate|thương lượng|negotiate a deadline\ncoordinate|phối hợp|coordinate the team\nfacilitate|tạo điều kiện|facilitate a discussion\ndeliver|bàn giao|deliver the result\ncommunicate|trao đổi|communicate a change"
+  ],
+  [
+    "B2-U10",
+    "Consumer decisions",
+    "Quyết định tiêu dùng",
+    "Relative clauses and comparison",
+    "Dùng who cho người, which/that cho vật trong mệnh đề xác định; dùng so sánh để đánh giá lựa chọn.",
+    [
+      "A warranty is a promise that covers certain faults.",
+      "The cheaper product may have a shorter warranty."
+    ],
+    [
+      "A warranty is a promise ___ covers certain faults.",
+      "that",
+      [
+        "who",
+        "where",
+        "that"
+      ]
+    ],
+    [
+      "The cheaper product may have a ___ (short) warranty.",
+      "shorter"
+    ],
+    [
+      "A retailer is a business ___ sells goods to consumers.",
+      "that"
+    ],
+    "Two products cost the same. One includes a two-year warranty; the other includes only six months. The buyer also checks repair costs and return conditions.",
+    [
+      "Which product has the longer warranty?",
+      "the first"
+    ],
+    [
+      "What else does the buyer check?",
+      "Repair costs and return conditions",
+      [
+        "Only the colour",
+        "Repair costs and return conditions",
+        "The store logo"
+      ]
+    ],
+    "consumer|người tiêu dùng|protect the consumer\nretailer|nhà bán lẻ|compare a retailer\nmanufacturer|nhà sản xuất|contact the manufacturer\nproduct|sản phẩm|evaluate a product\nfeature|tính năng|compare each feature\nquality|chất lượng|assess quality\ndurability|độ bền|consider durability\nreliability|độ tin cậy|test reliability\nwarranty|bảo hành|check the warranty\nguarantee|cam kết bảo đảm|read the guarantee\npolicy|chính sách|a return policy\ncondition|điều kiện|a return condition\nreplacement|sản phẩm thay thế|request a replacement\nrepair|sửa chữa|arrange a repair\nmaintenance|bảo trì|estimate maintenance\ndefect|khiếm khuyết|report a defect\nfault|lỗi|identify a fault\ncomplaint|khiếu nại|make a complaint\nresolution|cách giải quyết|seek a resolution\nrefund|hoàn tiền|request a refund\nexchange|đổi hàng|ask for an exchange\nreceipt|biên nhận|retain the receipt\ninvoice|hóa đơn|request an invoice\nsubscription|đăng ký định kỳ|cancel a subscription\nrenewal|gia hạn|check renewal terms\ncontract|hợp đồng|read the contract\nterms|điều khoản|review the terms\nprice|giá|compare the price\ndiscount|giảm giá|a genuine discount\nvalue|giá trị|assess value\naffordability|khả năng chi trả|consider affordability\ncomparison|so sánh|make a comparison\nalternative|phương án khác|find an alternative\npreference|sở thích|express a preference\nrecommendation|đề xuất|check a recommendation\nreview|đánh giá|read a review\nrating|xếp hạng|compare the rating\nspecification|thông số kỹ thuật|check the specification\nreasonable|hợp lý|a reasonable price\ntransparent|minh bạch|transparent pricing\ninformed|có đầy đủ thông tin|an informed decision"
+  ]
+]

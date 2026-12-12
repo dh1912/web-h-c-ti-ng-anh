@@ -1,0 +1,260 @@
+[
+  [
+    "IT-C1-U8",
+    "Event-driven architecture",
+    "Kiến trúc hướng sự kiện",
+    "Participle clauses describing processes",
+    "Dùng V-ing để mô tả hành động song song hoặc kết quả, phân từ quá khứ để rút gọn bị động; chủ ngữ phải rõ ràng.",
+    [
+      "The producer publishes an event, allowing consumers to react.",
+      "Events stored in the log can be replayed."
+    ],
+    [
+      "The producer publishes an event, ___ consumers to react.",
+      "allowing",
+      [
+        "allowing",
+        "allowed",
+        "allows"
+      ]
+    ],
+    [
+      "Events ___ (store) in the log can be replayed.",
+      "stored"
+    ],
+    [
+      "Messages ___ (receive) out of order require reconciliation.",
+      "received"
+    ],
+    "An order service publishes an event after saving an order. Consumers update independent projections and deduplicate deliveries using the event identifier. A replay can rebuild a projection.",
+    [
+      "What do consumers use to deduplicate deliveries?",
+      "the event identifier"
+    ],
+    [
+      "What can a replay rebuild?",
+      "A projection",
+      [
+        "A physical network cable",
+        "A projection",
+        "A user's password"
+      ]
+    ],
+    "event|sự kiện|publish an event\nproducer|bên sản xuất sự kiện|an event producer\nconsumer|bên tiêu thụ sự kiện|an event consumer\npublisher|bên phát|a message publisher\nsubscriber|bên đăng ký nhận|a durable subscriber\nbroker|bộ trung gian|a message broker\ntopic|chủ đề|subscribe to a topic\nqueue|hàng đợi|a message queue\nmessage|thông điệp|deliver a message\nenvelope|vỏ thông điệp|a message envelope\npayload|dữ liệu tải|validate the payload\nmetadata|siêu dữ liệu|event metadata\nidentifier|định danh|a unique identifier\ncorrelation|tương quan|a correlation identifier\ncausation|quan hệ nguyên nhân|track causation\npartition|phân vùng|a log partition\noffset|vị trí trong log|commit an offset\nordering|thứ tự|preserve ordering\ndelivery|giao thông điệp|at least once delivery\nacknowledgment|xác nhận nhận|send an acknowledgment\nretry|thử lại|retry a delivery\ndeduplication|loại bỏ trùng|message deduplication\nidempotency|tính lũy đẳng|ensure idempotency\nprojection|bản chiếu dữ liệu|rebuild a projection\nreplay|phát lại|replay the log\nretention|lưu giữ|event retention\ncheckpoint|điểm lưu trạng thái|record a checkpoint\nsnapshot|ảnh chụp trạng thái|load a snapshot\nconsistency|tính nhất quán|eventual consistency\nbackpressure|điều tiết tải ngược|apply backpressure\nfanout|phân phát nhiều nơi|message fanout\nsubscription|đăng ký nhận|a topic subscription\nrouting|định tuyến|event routing\nserialization|tuần tự hóa|message serialization\ndeserialization|giải tuần tự hóa|validate deserialization\nschema|lược đồ|an event schema\nevolution|tiến hóa|schema evolution\ncompatibility|tương thích|backward compatibility\ntransaction|giao dịch|a database transaction\noutbox|hộp thư đi|a transactional outbox\npublish|phát hành sự kiện|publish the event\nconsume|tiêu thụ|consume a message"
+  ],
+  [
+    "IT-C1-U9",
+    "Machine learning evaluation",
+    "Đánh giá mô hình máy học",
+    "Comparative clauses and qualified claims",
+    "Dùng compared with, whereas và may để nêu so sánh có điều kiện. Kết quả trên tập kiểm tra không bảo đảm hiệu năng trên dữ liệu khác.",
+    [
+      "Compared with the baseline, the model improves recall.",
+      "The accuracy is higher, whereas calibration is worse."
+    ],
+    [
+      "Compared ___ the baseline, the model improves recall.",
+      "with",
+      [
+        "with",
+        "to be",
+        "of"
+      ]
+    ],
+    [
+      "The accuracy is higher, whereas calibration is ___ (bad).",
+      "worse"
+    ],
+    [
+      "The results may not ___ (generalize) to another population.",
+      "generalize"
+    ],
+    "A model scores highly on its training set but performs poorly on a held-out test set. The team checks for overfitting and compares results with a simple baseline.",
+    [
+      "Which set has poor performance?",
+      "the held-out test set"
+    ],
+    [
+      "What does the team compare results with?",
+      "A simple baseline",
+      [
+        "A production password",
+        "A simple baseline",
+        "The screen resolution"
+      ]
+    ],
+    "dataset|tập dữ liệu|a labelled dataset\nfeature|đặc trưng|a relevant feature\nlabel|nhãn|a correct label\ntarget|biến đích|a target variable\nsample|mẫu|a training sample\ntraining|huấn luyện|training data\nvalidation|xác thực mô hình|a validation set\ntesting|kiểm thử|testing performance\nbaseline|mô hình cơ sở|a simple baseline\nclassifier|bộ phân loại|a binary classifier\nregression|hồi quy|linear regression\nprediction|dự đoán|a model prediction\nprobability|xác suất|predicted probability\nthreshold|ngưỡng|a decision threshold\naccuracy|độ chính xác tổng thể|classification accuracy\nprecision|độ chính xác dương tính|measure precision\nrecall|độ bao phủ dương tính|improve recall\nspecificity|độ đặc hiệu|evaluate specificity\nsensitivity|độ nhạy|estimate sensitivity\ncalibration|hiệu chuẩn|probability calibration\nconfusion|nhầm lẫn|a confusion matrix\noverfitting|quá khớp|detect overfitting\nunderfitting|chưa khớp đủ|avoid underfitting\nregularization|điều chuẩn|apply regularization\nhyperparameter|siêu tham số|tune a hyperparameter\noptimization|tối ưu hóa|model optimization\nobjective|hàm mục tiêu|an objective function\nloss|hàm mất mát|minimize loss\ngradient|gradient|compute a gradient\nepoch|vòng huấn luyện|a training epoch\nbatch|lô dữ liệu|a training batch\ninference|suy luận mô hình|inference latency\ngeneralization|khả năng khái quát|test generalization\nimbalance|mất cân bằng|class imbalance\nsampling|lấy mẫu|stratified sampling\nleakage|rò rỉ dữ liệu|prevent data leakage\ndistribution|phân bố|a data distribution\ndrift|trôi phân bố|monitor data drift\nrobustness|độ vững|assess robustness\ninterpretability|khả năng diễn giải|improve interpretability\nbenchmark|chuẩn so sánh|define a benchmark\nablation|thí nghiệm loại bỏ thành phần|an ablation study"
+  ],
+  [
+    "IT-C1-U10",
+    "Database query optimization",
+    "Tối ưu truy vấn cơ sở dữ liệu",
+    "Conditional comparisons",
+    "Dùng if/when và comparative để mô tả hiệu năng phụ thuộc dữ liệu; không khẳng định một chỉ mục luôn nhanh hơn mọi truy vấn.",
+    [
+      "An index may improve performance when the predicate is selective.",
+      "A sequential scan can be faster if most rows are needed."
+    ],
+    [
+      "An index may ___ performance when the predicate is selective.",
+      "improve",
+      [
+        "improve",
+        "improves",
+        "improving"
+      ]
+    ],
+    [
+      "A sequential scan can be ___ (fast) if most rows are needed.",
+      "faster"
+    ],
+    [
+      "If statistics are stale, the planner may ___ (choose) a poor plan.",
+      "choose"
+    ],
+    "A query returns a large fraction of a table. The optimizer selects a sequential scan even though an index exists. The team compares actual execution times before changing indexes.",
+    [
+      "What plan does the optimizer select?",
+      "a sequential scan"
+    ],
+    [
+      "What does the team compare before changing indexes?",
+      "Actual execution times",
+      [
+        "Column colours",
+        "Actual execution times",
+        "Usernames"
+      ]
+    ],
+    "query|truy vấn|execute a query\noptimizer|bộ tối ưu|a query optimizer\nplanner|bộ lập kế hoạch|the query planner\nplan|kế hoạch thực thi|inspect the plan\nindex|chỉ mục|create an index\npredicate|điều kiện lọc|a selective predicate\nselectivity|độ chọn lọc|estimate selectivity\ncardinality|số lượng phần tử|estimate cardinality\nstatistics|thống kê|refresh statistics\nhistogram|biểu đồ phân bố|a column histogram\nscan|quét|a sequential scan\nlookup|tra cứu|an index lookup\njoin|phép nối|a hash join\nnested|lồng|a nested loop\nmerge|hợp nhất|a merge join\nsort|sắp xếp|an external sort\naggregate|tổng hợp|an aggregate function\ngrouping|nhóm|a grouping operation\nfilter|lọc|apply a filter\nprojection|phép chiếu|column projection\nmaterialization|vật hóa|query materialization\ncache|bộ đệm|a shared cache\nbuffer|vùng đệm|a buffer pool\ndisk|đĩa|disk access\nmemory|bộ nhớ|available memory\nparallelism|xử lý song song|query parallelism\npartition|phân vùng|a table partition\npruning|loại bỏ phân vùng|partition pruning\nvacuum|dọn dẹp phiên bản hàng|run a vacuum operation\ncost|chi phí ước lượng|estimated cost\nestimate|ước lượng|a row estimate\nexecution|thực thi|query execution\nlatency|độ trễ|query latency\nthroughput|thông lượng|transaction throughput\ncontention|tranh chấp|lock contention\ntransaction|giao dịch|a read transaction\nsnapshot|ảnh chụp nhất quán|a consistent snapshot\nisolation|cô lập|transaction isolation\ndeadlock|khóa chết|detect a deadlock\nanalyze|phân tích|analyze the plan\noptimize|tối ưu|optimize the query"
+  ],
+  [
+    "IT-C2-U8",
+    "Technical risk assessment",
+    "Đánh giá rủi ro kỹ thuật",
+    "Counterfactuals and mixed conditionals",
+    "If + past perfect kết hợp would have + past participle diễn tả giả định trái quá khứ. Với hệ quả hiện tại có thể dùng would + động từ.",
+    [
+      "Had the team tested recovery, the outage might have been shorter.",
+      "If the dependency had been replaced, the system would be easier to maintain now."
+    ],
+    [
+      "___ the team tested recovery, the outage might have been shorter.",
+      "Had",
+      [
+        "Had",
+        "Have",
+        "Has"
+      ]
+    ],
+    [
+      "If the dependency had been replaced, the system would ___ (be) easier to maintain now.",
+      "be"
+    ],
+    [
+      "The team might have ___ (detect) the failure earlier.",
+      "detected"
+    ],
+    "A team identifies a low-probability failure with severe consequences. It invests in a recovery drill and documents residual risk rather than assuming that mitigation eliminates all risk.",
+    [
+      "What exercise does the team invest in?",
+      "a recovery drill"
+    ],
+    [
+      "What is documented after mitigation?",
+      "Residual risk",
+      [
+        "No remaining risk",
+        "Residual risk",
+        "Only the project title"
+      ]
+    ],
+    "risk|rủi ro|assess risk\nhazard|mối nguy|identify a hazard\nexposure|mức phơi nhiễm|measure exposure\nlikelihood|khả năng xảy ra|estimate likelihood\nimpact|tác động|evaluate impact\nseverity|mức nghiêm trọng|classify severity\nconsequence|hệ quả|analyse a consequence\nvulnerability|điểm yếu|identify a vulnerability\ndependency|phụ thuộc|a critical dependency\nuncertainty|sự bất định|quantify uncertainty\nassumption|giả định|test an assumption\nscenario|kịch bản|a failure scenario\nsensitivity|độ nhạy|sensitivity analysis\ncontingency|phương án dự phòng|a contingency plan\nmitigation|giảm thiểu|risk mitigation\ncontrol|biện pháp kiểm soát|a preventive control\nsafeguard|biện pháp bảo vệ|an additional safeguard\nresidual|còn lại|residual risk\ntolerance|mức chấp nhận|risk tolerance\nappetite|khẩu vị rủi ro|risk appetite\nthreshold|ngưỡng|a risk threshold\nescalation|chuyển cấp|an escalation policy\nownership|trách nhiệm sở hữu|assign risk ownership\naccountability|trách nhiệm giải trình|ensure accountability\ngovernance|quản trị|risk governance\ncompliance|tuân thủ|regulatory compliance\nassurance|đảm bảo|independent assurance\nauditability|khả năng kiểm toán|improve auditability\ntraceability|khả năng truy vết|maintain traceability\nrecoverability|khả năng phục hồi|test recoverability\nresilience|khả năng chống chịu|system resilience\nredundancy|dự phòng|provide redundancy\nfallback|phương án thay thế|a fallback mechanism\ndegradation|suy giảm|graceful degradation\ncontainment|khoanh vùng|incident containment\nremediation|khắc phục|plan remediation\nverification|xác minh|independent verification\nvalidation|xác thực phù hợp|mitigation validation\ntradeoff|sự đánh đổi|evaluate a tradeoff\nproportionality|tính tương xứng|ensure proportionality\ndefensible|có thể bảo vệ bằng lập luận|a defensible decision\nmaterial|đáng kể|a material risk"
+  ],
+  [
+    "IT-C2-U9",
+    "Concurrency and correctness",
+    "Đồng thời và tính đúng đắn",
+    "Necessary and sufficient conditions",
+    "Only if biểu thị điều kiện cần; if biểu thị điều kiện đủ trong mệnh đề kéo theo. Phân biệt điều kiện đủ và cần khi mô tả bảo đảm thuật toán.",
+    [
+      "The invariant holds only if updates preserve the constraint.",
+      "If the operation is atomic, intermediate states are not externally visible."
+    ],
+    [
+      "The invariant holds only ___ updates preserve the constraint.",
+      "if",
+      [
+        "if",
+        "when of",
+        "because of"
+      ]
+    ],
+    [
+      "If the operation is atomic, intermediate states are not externally ___ (see).",
+      "seen"
+    ],
+    [
+      "A sufficient condition need not ___ (be) necessary.",
+      "be"
+    ],
+    "Two workers read the same version of a record and calculate updates. A compare-and-swap operation accepts the first update and rejects the stale second update, which must retry with the new version.",
+    [
+      "Which update is rejected?",
+      "the stale second update"
+    ],
+    [
+      "What must the second worker use on retry?",
+      "The new version",
+      [
+        "The stale version",
+        "The new version",
+        "An unrelated record"
+      ]
+    ],
+    "concurrency|tính đồng thời|manage concurrency\nparallelism|tính song song|data parallelism\nthread|luồng thực thi|a worker thread\nprocess|tiến trình|an isolated process\nscheduler|bộ lập lịch|a thread scheduler\ninterleaving|xen kẽ thực thi|analyse an interleaving\nrace|tranh chấp thời điểm|a race condition\ncritical|tới hạn|a critical section\nmutex|khóa loại trừ|acquire a mutex\nsemaphore|đèn hiệu đồng bộ|use a semaphore\nlock|khóa|release a lock\natomicity|tính nguyên tử|guarantee atomicity\nvisibility|tính nhìn thấy|memory visibility\nordering|thứ tự|memory ordering\nbarrier|rào chắn|a memory barrier\nsynchronization|đồng bộ|thread synchronization\ndeadlock|khóa chết|avoid deadlock\nlivelock|kẹt do hoạt động lặp|detect livelock\nstarvation|bỏ đói tài nguyên|prevent starvation\nfairness|tính công bằng|scheduler fairness\ncontention|tranh chấp tài nguyên|reduce contention\nisolation|tính cô lập|transaction isolation\nserializability|tính tuần tự hóa được|ensure serializability\nlinearizability|tính tuyến tính hóa được|test linearizability\ninvariant|bất biến|preserve an invariant\nprecondition|tiền điều kiện|check the precondition\npostcondition|hậu điều kiện|verify the postcondition\nassertion|khẳng định|a correctness assertion\nspecification|đặc tả|a formal specification\nproof|chứng minh|a correctness proof\ncounterexample|phản ví dụ|construct a counterexample\ninterference|can nhiễu|avoid interference\ndeterminism|tính tất định|reason about determinism\nnondeterminism|tính không tất định|model nondeterminism\noptimistic|lạc quan|optimistic concurrency\npessimistic|bi quan|pessimistic locking\nrevision|phiên bản sửa đổi|check the revision\nconflict|xung đột|detect a conflict\nretry|thử lại|retry the operation\nidempotence|tính lũy đẳng|operation idempotence\nstale|lỗi thời|a stale read\nreconcile|hợp nhất sai khác|reconcile concurrent updates"
+  ],
+  [
+    "IT-C2-U10",
+    "Research and reproducible engineering",
+    "Nghiên cứu và kỹ thuật tái lập",
+    "Distinguishing evidence from inference",
+    "Dùng whereas, although, may và các cấu trúc điều kiện để tách dữ kiện thực nghiệm khỏi suy luận. Reproducible không đồng nghĩa với universally valid.",
+    [
+      "Although the experiment is reproducible, the conclusion may not generalize.",
+      "The reported gain is conditional on the specified workload."
+    ],
+    [
+      "___ the experiment is reproducible, the conclusion may not generalize.",
+      "Although",
+      [
+        "Although",
+        "Because of",
+        "Despite of"
+      ]
+    ],
+    [
+      "The reported gain is conditional ___ the specified workload.",
+      "on"
+    ],
+    [
+      "Independent replication may ___ (reveal) limitations.",
+      "reveal"
+    ],
+    "A paper reports improved performance on one benchmark and publishes code and configuration. A second group reproduces the result but finds smaller gains under a different workload.",
+    [
+      "What materials does the first group publish?",
+      "code and configuration"
+    ],
+    [
+      "What does the second group find?",
+      "Smaller gains under a different workload",
+      [
+        "No possibility of replication",
+        "Smaller gains under a different workload",
+        "Identical gains in every environment"
+      ]
+    ],
+    "reproducibility|khả năng tái lập|ensure reproducibility\nreplicability|khả năng lặp lại độc lập|assess replicability\nrepeatability|khả năng lặp lại|measure repeatability\nmethodology|phương pháp luận|document the methodology\nprotocol|quy trình nghiên cứu|follow the protocol\nhypothesis|giả thuyết|test a hypothesis\nbenchmark|chuẩn đối chiếu|a representative benchmark\nbaseline|mốc cơ sở|compare the baseline\nworkload|khối lượng công việc|a realistic workload\nconfiguration|cấu hình|publish the configuration\nenvironment|môi trường|recreate the environment\ndependency|phụ thuộc|pin a dependency\nversion|phiên bản|record the version\nartifact|sản phẩm nghiên cứu|archive an artifact\nprovenance|nguồn gốc|verify provenance\ntraceability|khả năng truy vết|ensure traceability\ndataset|tập dữ liệu|release a dataset\nsampling|lấy mẫu|document sampling\nrandomization|ngẫu nhiên hóa|apply randomization\nseed|hạt giống ngẫu nhiên|record the seed\nvariance|phương sai|estimate variance\nuncertainty|sự bất định|report uncertainty\ninterval|khoảng|a confidence interval\nsignificance|ý nghĩa thống kê|statistical significance\neffect|hiệu ứng|estimate the effect\nconfounder|yếu tố gây nhiễu|control a confounder\nbias|thiên lệch|assess bias\nvalidity|tính giá trị|internal validity\ngeneralizability|khả năng khái quát|test generalizability\nablation|loại bỏ thành phần|an ablation experiment\nsensitivity|độ nhạy|sensitivity analysis\nlimitation|hạn chế|state a limitation\nassumption|giả định|challenge an assumption\ninterpretation|diễn giải|qualify the interpretation\ninference|suy luận|justify an inference\nfalsifiability|khả năng bác bỏ|consider falsifiability\ntransparency|minh bạch|promote transparency\ndisclosure|công bố thông tin|a funding disclosure\npeer|người đồng cấp|peer review\nreplicate|lặp lại độc lập|replicate the experiment\nsubstantiate|chứng minh bằng căn cứ|substantiate the claim"
+  ]
+]
