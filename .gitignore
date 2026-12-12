@@ -3,7 +3,6 @@ dist/
 android/.gradle/
 android/local.properties
 ios/Pods/
-ios/App/CapApp-SPM/
 .env
 .env.*
 !.env.example
