@@ -1,0 +1,938 @@
+[
+  {
+    "id": "general-A1-skills-v2",
+    "track": "general",
+    "band": "A1",
+    "title": "A library visit",
+    "reading": {
+      "text": "On Tuesday, Anna goes to the library after school. She wants a book about animals. The library opens at nine and closes at five. Anna finds a book on the second shelf. She shows her library card to the librarian and borrows it for one week. She must bring it back next Tuesday.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "When does Anna visit the library?",
+          "options": [
+            "After school",
+            "Before breakfast",
+            "On Sunday"
+          ],
+          "answer": 0,
+          "explanation": "She goes after school."
+        },
+        {
+          "id": "r2",
+          "prompt": "When must she return the book?",
+          "options": [
+            "Tomorrow",
+            "Next Tuesday",
+            "Next month"
+          ],
+          "answer": 1,
+          "explanation": "She borrows it for one week."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Anna",
+          "text": "Can I borrow this book?"
+        },
+        {
+          "speaker": "Librarian",
+          "text": "Yes. May I see your library card?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "Here it is. When do I bring the book back?"
+        },
+        {
+          "speaker": "Librarian",
+          "text": "Next Tuesday, please."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What does the librarian ask for?",
+          "options": [
+            "A library card",
+            "A phone",
+            "A pencil"
+          ],
+          "answer": 0,
+          "explanation": "The librarian asks to see her library card."
+        },
+        {
+          "id": "l2",
+          "prompt": "When is the book due?",
+          "options": [
+            "Next Friday",
+            "Today",
+            "Next Tuesday"
+          ],
+          "answer": 2,
+          "explanation": "The librarian says next Tuesday."
+        }
+      ],
+      "dictation": "Yes. May I see your library card?"
+    }
+  },
+  {
+    "id": "general-A2-skills-v2",
+    "track": "general",
+    "band": "A2",
+    "title": "A delayed journey",
+    "reading": {
+      "text": "Tom plans to take the 10:15 train to visit his cousin. At the station, a notice says that the train is delayed by forty minutes because of maintenance. An employee explains that a bus leaves at 10:30 but arrives later than the delayed train. Tom chooses to wait because his cousin can collect him from the railway station. He sends a message with the new arrival time.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Why does Tom wait for the train?",
+          "options": [
+            "It arrives sooner than the bus",
+            "The bus has no seats",
+            "He forgot his ticket"
+          ],
+          "answer": 0,
+          "explanation": "The bus arrives later than the delayed train."
+        },
+        {
+          "id": "r2",
+          "prompt": "What does he do after deciding?",
+          "options": [
+            "Buys another ticket",
+            "Messages his cousin",
+            "Cancels the visit"
+          ],
+          "answer": 1,
+          "explanation": "He sends a message with the new arrival time."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Tom",
+          "text": "Is the ten fifteen train still running?"
+        },
+        {
+          "speaker": "Employee",
+          "text": "Yes, but it is forty minutes late."
+        },
+        {
+          "speaker": "Tom",
+          "text": "Would the bus get me there earlier?"
+        },
+        {
+          "speaker": "Employee",
+          "text": "No. It leaves earlier but arrives later."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "How late is the train?",
+          "options": [
+            "Forty minutes",
+            "Fifteen minutes",
+            "Ten minutes"
+          ],
+          "answer": 0,
+          "explanation": "The employee says forty minutes."
+        },
+        {
+          "id": "l2",
+          "prompt": "Which transport arrives earlier?",
+          "options": [
+            "The bus",
+            "Neither; they arrive together",
+            "The delayed train"
+          ],
+          "answer": 2,
+          "explanation": "The bus arrives later."
+        }
+      ],
+      "dictation": "No. It leaves earlier but arrives later."
+    }
+  },
+  {
+    "id": "general-B1-skills-v2",
+    "track": "general",
+    "band": "B1",
+    "title": "A shared garden",
+    "reading": {
+      "text": "Residents of a block of flats want to turn an unused courtyard into a garden. The first proposal gives each household its own small plot, but some neighbours work irregular hours and cannot care for a plot alone. A second proposal creates shared beds and a rotating watering schedule. The committee chooses a three-month trial of the second plan. Volunteers will record water use and attendance, then discuss whether the arrangement is fair. The trial does not commit the building to a permanent garden.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Why is the second proposal preferred for the trial?",
+          "options": [
+            "It shares maintenance responsibilities",
+            "It gives every resident a private plot",
+            "It removes the need for water"
+          ],
+          "answer": 0,
+          "explanation": "Shared beds and a rotating schedule address irregular availability."
+        },
+        {
+          "id": "r2",
+          "prompt": "What remains undecided?",
+          "options": [
+            "Whether the courtyard exists",
+            "Whether to make the garden permanent",
+            "Whether volunteers can record attendance"
+          ],
+          "answer": 1,
+          "explanation": "The trial does not commit the building permanently."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Resident",
+          "text": "I cannot water a private plot every day."
+        },
+        {
+          "speaker": "Coordinator",
+          "text": "We could share the beds and rotate the tasks."
+        },
+        {
+          "speaker": "Resident",
+          "text": "How will we know if that works?"
+        },
+        {
+          "speaker": "Coordinator",
+          "text": "We'll track attendance and water use for three months."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What problem does the resident raise?",
+          "options": [
+            "Limited availability",
+            "A lack of soil",
+            "High rent"
+          ],
+          "answer": 0,
+          "explanation": "The resident cannot water daily."
+        },
+        {
+          "id": "l2",
+          "prompt": "What will the trial track?",
+          "options": [
+            "Rent and electricity",
+            "Only the number of plants",
+            "Attendance and water use"
+          ],
+          "answer": 2,
+          "explanation": "The coordinator names both measures."
+        }
+      ],
+      "dictation": "We could share the beds and rotate the tasks."
+    }
+  },
+  {
+    "id": "general-B2-skills-v2",
+    "track": "general",
+    "band": "B2",
+    "title": "A reusable packaging trial",
+    "reading": {
+      "text": "A supermarket introduces reusable containers for prepared meals. Customers pay a small deposit and receive it back when they return a container. Early figures show fewer disposable packages, but the trial also creates extra transport and washing costs. The manager cautions that the number of containers returned is not enough to establish an environmental benefit: the comparison must include how often each container is reused, energy consumption and the distance travelled. The company will extend the trial to two shops with different customer patterns before deciding whether to adopt the system nationally.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Why are return rates insufficient on their own?",
+          "options": [
+            "They omit other environmental costs",
+            "They are impossible to measure",
+            "They prove washing is unnecessary"
+          ],
+          "answer": 0,
+          "explanation": "Reuse frequency, energy and transport affect the comparison."
+        },
+        {
+          "id": "r2",
+          "prompt": "Why extend the trial to different shops?",
+          "options": [
+            "To guarantee identical results",
+            "To test how results vary by setting",
+            "To stop collecting evidence"
+          ],
+          "answer": 1,
+          "explanation": "Different customer patterns may affect the outcome."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Manager",
+          "text": "Returns are encouraging, but washing uses energy."
+        },
+        {
+          "speaker": "Analyst",
+          "text": "We should compare the full life cycle."
+        },
+        {
+          "speaker": "Manager",
+          "text": "Can we include another shop with different customers?"
+        },
+        {
+          "speaker": "Analyst",
+          "text": "Yes, that may reveal whether the results transfer."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What comparison is proposed?",
+          "options": [
+            "The full life cycle",
+            "Only sales revenue",
+            "Only customer satisfaction"
+          ],
+          "answer": 0,
+          "explanation": "The analyst proposes a life-cycle comparison."
+        },
+        {
+          "id": "l2",
+          "prompt": "Why add another shop?",
+          "options": [
+            "To remove washing",
+            "To avoid customer returns",
+            "To test transferability"
+          ],
+          "answer": 2,
+          "explanation": "Different customers may produce different results."
+        }
+      ],
+      "dictation": "We should compare the full life cycle."
+    }
+  },
+  {
+    "id": "general-C1-skills-v2",
+    "track": "general",
+    "band": "C1",
+    "title": "Interpreting a scholarship evaluation",
+    "reading": {
+      "text": "A university introduces a scholarship for students who have experienced financial hardship. The recipients' average grades rise in the following year. Administrators attribute the improvement to the scholarship, arguing that students can reduce paid work and devote more time to studying. The evaluation team accepts this mechanism as plausible but points out that recipients were selected partly on recent academic progress. Their grades might therefore have improved even without the award. A comparison with similarly eligible students, careful examination of pre-award trends and interviews about changes in working hours could improve the analysis. The team distinguishes the policy's ethical justification from the narrower empirical claim that the observed improvement was caused by the scholarship. A socially valuable programme may still require better evidence about its effects.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Which concern challenges causal attribution?",
+          "options": [
+            "Selection based partly on recent progress",
+            "The scholarship has an ethical justification",
+            "The recipients' grades are available"
+          ],
+          "answer": 0,
+          "explanation": "Selection may favour students already improving."
+        },
+        {
+          "id": "r2",
+          "prompt": "What distinction does the team make?",
+          "options": [
+            "Financial hardship versus tuition fees",
+            "Ethical justification versus causal evidence",
+            "Interviews versus grades as incompatible evidence"
+          ],
+          "answer": 1,
+          "explanation": "The final sentences separate value from causal claims."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Administrator",
+          "text": "Grades increased after the scholarship was introduced."
+        },
+        {
+          "speaker": "Evaluator",
+          "text": "Recipients were already showing some academic improvement."
+        },
+        {
+          "speaker": "Administrator",
+          "text": "Does that mean the programme has no value?"
+        },
+        {
+          "speaker": "Evaluator",
+          "text": "No. It means the causal claim needs a stronger comparison."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What complicates the evaluation?",
+          "options": [
+            "Pre-existing improvement",
+            "An absence of any grades",
+            "Random assignment"
+          ],
+          "answer": 0,
+          "explanation": "Recipients were already improving."
+        },
+        {
+          "id": "l2",
+          "prompt": "Does the evaluator reject the programme's value?",
+          "options": [
+            "Yes, because every recipient failed",
+            "Yes, because funding is irrelevant",
+            "No, the objection concerns causal evidence"
+          ],
+          "answer": 2,
+          "explanation": "The evaluator explicitly distinguishes the two."
+        }
+      ],
+      "dictation": "No. It means the causal claim needs a stronger comparison."
+    }
+  },
+  {
+    "id": "general-C2-skills-v2",
+    "track": "general",
+    "band": "C2",
+    "title": "Consultation and representation",
+    "reading": {
+      "text": "A planning authority invites public comments on a proposal to redesign a waterfront. Most submissions favour the plan, and the authority describes the consultation as evidence of broad public support. A critic accepts that the comments reveal genuine support among respondents but disputes the inference that they represent the wider population. Participation required time, digital access and familiarity with planning terminology, which may have excluded some people most affected by the redevelopment. The authority subsequently commissions a stratified survey and holds facilitated meetings in several neighbourhoods. These measures do not retrospectively invalidate the original submissions; rather, they broaden the evidential basis for assessing the proposal. The critic also warns against treating consultation as a referendum: the final decision must reconcile competing interests, legal duties and practical constraints, not merely count preferences. A defensible account should therefore explain both whose views were heard and how those views informed the decision, including reasons for departing from expressed preferences.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Why does the critic challenge the original inference?",
+          "options": [
+            "Participation may not represent the affected population",
+            "All supportive submissions are fabricated",
+            "Consultation can never be useful"
+          ],
+          "answer": 0,
+          "explanation": "Barriers to participation may create selection bias."
+        },
+        {
+          "id": "r2",
+          "prompt": "What does a defensible account require?",
+          "options": [
+            "Automatic adoption of the most popular option",
+            "Explanation of representation and how views informed the decision",
+            "Discarding all earlier responses"
+          ],
+          "answer": 1,
+          "explanation": "The text explicitly calls for both explanation and reasons."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Planner",
+          "text": "Most comments supported the redesign."
+        },
+        {
+          "speaker": "Critic",
+          "text": "That establishes support among respondents, not necessarily the whole population."
+        },
+        {
+          "speaker": "Planner",
+          "text": "Would a representative survey make the earlier comments irrelevant?"
+        },
+        {
+          "speaker": "Critic",
+          "text": "No. It broadens the evidence, and the decision must still explain competing obligations."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What is the critic's central distinction?",
+          "options": [
+            "Respondents versus the wider population",
+            "Online versus paper documents only",
+            "Support versus absence of any response"
+          ],
+          "answer": 0,
+          "explanation": "The critic questions representativeness."
+        },
+        {
+          "id": "l2",
+          "prompt": "What role does the survey play?",
+          "options": [
+            "Automatically settles the decision",
+            "Erases existing submissions",
+            "Broadens the evidential basis"
+          ],
+          "answer": 2,
+          "explanation": "The critic says it broadens evidence."
+        }
+      ],
+      "dictation": "No. It broadens the evidence, and the decision must still explain competing obligations."
+    }
+  },
+  {
+    "id": "it-A1-skills-v2",
+    "track": "it",
+    "band": "A1",
+    "title": "A missing file",
+    "reading": {
+      "text": "Kim opens a folder on her computer. She cannot find her homework file. Her teacher asks her to check the Downloads folder. Kim finds the file there. She copies it to the Documents folder and opens it again. The file is correct. She sends it to her teacher.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Where is the file at first?",
+          "options": [
+            "Downloads",
+            "Documents",
+            "The printer"
+          ],
+          "answer": 0,
+          "explanation": "Kim finds it in Downloads."
+        },
+        {
+          "id": "r2",
+          "prompt": "What does Kim do before sending it?",
+          "options": [
+            "Deletes the file",
+            "Copies and opens the file",
+            "Turns off the computer"
+          ],
+          "answer": 1,
+          "explanation": "She copies it and opens it again."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Kim",
+          "text": "I cannot find my file."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Check the Downloads folder."
+        },
+        {
+          "speaker": "Kim",
+          "text": "It is here. I will copy it to Documents."
+        },
+        {
+          "speaker": "Teacher",
+          "text": "Open it before you send it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "Which folder should Kim check?",
+          "options": [
+            "Downloads",
+            "Pictures",
+            "Music"
+          ],
+          "answer": 0,
+          "explanation": "The teacher says Downloads."
+        },
+        {
+          "id": "l2",
+          "prompt": "What should Kim do before sending?",
+          "options": [
+            "Print the file",
+            "Delete the folder",
+            "Open the file"
+          ],
+          "answer": 2,
+          "explanation": "The teacher asks her to open it."
+        }
+      ],
+      "dictation": "Open it before you send it."
+    }
+  },
+  {
+    "id": "it-A2-skills-v2",
+    "track": "it",
+    "band": "A2",
+    "title": "A printer problem",
+    "reading": {
+      "text": "A small office has a network printer. On Monday, two employees cannot print, but a third employee can. The support technician checks whether the affected computers are connected to the correct network. One computer is on a guest network and the other has an old printer address. After correcting both settings, the technician prints a test page from each computer. There is no need to replace the printer.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Why is replacing the printer unnecessary?",
+          "options": [
+            "The problems are in computer settings",
+            "The printer has no ink",
+            "The printer is already new"
+          ],
+          "answer": 0,
+          "explanation": "Correcting network settings resolves both problems."
+        },
+        {
+          "id": "r2",
+          "prompt": "How does the technician verify the fix?",
+          "options": [
+            "Only checks the printer light",
+            "Prints a test page from each computer",
+            "Restarts the building network"
+          ],
+          "answer": 1,
+          "explanation": "The technician prints test pages."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "User",
+          "text": "My colleague can print, but I cannot."
+        },
+        {
+          "speaker": "Technician",
+          "text": "Are you connected to the office network?"
+        },
+        {
+          "speaker": "User",
+          "text": "No, I am on the guest network."
+        },
+        {
+          "speaker": "Technician",
+          "text": "Switch networks, then print a test page."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What network is the user on?",
+          "options": [
+            "Guest network",
+            "Office network",
+            "No network"
+          ],
+          "answer": 0,
+          "explanation": "The user says guest network."
+        },
+        {
+          "id": "l2",
+          "prompt": "What is the final step?",
+          "options": [
+            "Buy a printer",
+            "Delete the document",
+            "Print a test page"
+          ],
+          "answer": 2,
+          "explanation": "The technician requests a test page."
+        }
+      ],
+      "dictation": "Switch networks, then print a test page."
+    }
+  },
+  {
+    "id": "it-B1-skills-v2",
+    "track": "it",
+    "band": "B1",
+    "title": "A failed automated test",
+    "reading": {
+      "text": "A developer adds a search feature and runs the test suite. All tests pass on her laptop, but a test fails on the CI runner because the expected date depends on the machine's time zone. She changes the test to use a fixed date and an explicit time zone instead of the local clock. She also adds a case around midnight. The team reviews the change to make sure it tests the feature's intended behaviour rather than simply removing the failing assertion.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "What causes the inconsistent test result?",
+          "options": [
+            "Dependence on the local time zone",
+            "A missing search feature",
+            "A broken keyboard"
+          ],
+          "answer": 0,
+          "explanation": "The expected date depends on the machine's time zone."
+        },
+        {
+          "id": "r2",
+          "prompt": "Why add a case around midnight?",
+          "options": [
+            "To disable the test runner",
+            "To cover a date boundary",
+            "To make the suite shorter"
+          ],
+          "answer": 1,
+          "explanation": "Midnight is a relevant date boundary."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Developer",
+          "text": "The date test passes locally but fails in CI."
+        },
+        {
+          "speaker": "Reviewer",
+          "text": "Does it depend on the runner's time zone?"
+        },
+        {
+          "speaker": "Developer",
+          "text": "Yes. I'll use a fixed date and explicit zone."
+        },
+        {
+          "speaker": "Reviewer",
+          "text": "Add a boundary case as well."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What assumption caused the failure?",
+          "options": [
+            "The time zone",
+            "The screen resolution",
+            "The number of files"
+          ],
+          "answer": 0,
+          "explanation": "The reviewer asks about time zone."
+        },
+        {
+          "id": "l2",
+          "prompt": "What additional test is requested?",
+          "options": [
+            "A login password",
+            "A screenshot only",
+            "A boundary case"
+          ],
+          "answer": 2,
+          "explanation": "The reviewer explicitly requests a boundary case."
+        }
+      ],
+      "dictation": "Yes. I'll use a fixed date and explicit zone."
+    }
+  },
+  {
+    "id": "it-B2-skills-v2",
+    "track": "it",
+    "band": "B2",
+    "title": "A backward-compatible migration",
+    "reading": {
+      "text": "A service stores customer preferences in a database column. A new version needs a second column to support a more detailed preference. The team first adds the nullable column while the old application still runs. The next release can read both formats and writes the new value when available. A background job fills missing values in small batches. Only after monitoring confirms that old application instances are gone does the team consider enforcing the new constraint. This sequence reduces the risk that a mixed-version deployment will reject legitimate writes.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "Why is the column initially nullable?",
+          "options": [
+            "To allow old application instances to continue writing",
+            "To prevent all database reads",
+            "To remove the need for monitoring"
+          ],
+          "answer": 0,
+          "explanation": "Old versions do not supply the new field."
+        },
+        {
+          "id": "r2",
+          "prompt": "When should the constraint be considered?",
+          "options": [
+            "Before adding the column",
+            "After old instances are gone and the migration is verified",
+            "Immediately on every failed write"
+          ],
+          "answer": 1,
+          "explanation": "The migration sequence delays enforcement."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Engineer",
+          "text": "The old version doesn't write the new column."
+        },
+        {
+          "speaker": "Lead",
+          "text": "Add it as nullable first and support both formats."
+        },
+        {
+          "speaker": "Engineer",
+          "text": "When can we enforce the constraint?"
+        },
+        {
+          "speaker": "Lead",
+          "text": "After we've verified the backfill and retired the old instances."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "Why support both formats?",
+          "options": [
+            "For mixed-version compatibility",
+            "To remove old data immediately",
+            "To avoid all testing"
+          ],
+          "answer": 0,
+          "explanation": "The old version lacks the new field."
+        },
+        {
+          "id": "l2",
+          "prompt": "What precedes enforcement?",
+          "options": [
+            "Deleting all preferences",
+            "Starting the first release",
+            "Verified backfill and retirement of old instances"
+          ],
+          "answer": 2,
+          "explanation": "The lead gives both conditions."
+        }
+      ],
+      "dictation": "Add it as nullable first and support both formats."
+    }
+  },
+  {
+    "id": "it-C1-skills-v2",
+    "track": "it",
+    "band": "C1",
+    "title": "A misleading latency metric",
+    "reading": {
+      "text": "A payment service reports that average response time improved after a cache was introduced. Meanwhile, customer complaints about occasional long waits increase. The operations team examines the latency distribution rather than relying on the mean. It discovers that cache hits are fast, whereas cache misses sometimes trigger several expensive database queries. The overall mean falls because most requests are hits, even though the slowest requests become slower. The team separates measurements by cache outcome and introduces a tail-latency objective. It then tests a query optimisation under a representative workload. The improvement will be judged alongside error rates and resource consumption, since shifting work to a different component may otherwise create a new bottleneck.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "How can the mean improve while complaints increase?",
+          "options": [
+            "Fast hits hide worsening slow misses",
+            "Every request became faster",
+            "The mean directly measures all tail delays"
+          ],
+          "answer": 0,
+          "explanation": "The large number of hits reduces the mean."
+        },
+        {
+          "id": "r2",
+          "prompt": "Why measure resource consumption too?",
+          "options": [
+            "Resource use cannot be related to latency",
+            "Optimisation may shift the bottleneck",
+            "Error rates are always zero"
+          ],
+          "answer": 1,
+          "explanation": "The final sentence identifies this risk."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Engineer",
+          "text": "The average is down, but the slowest requests take longer."
+        },
+        {
+          "speaker": "Analyst",
+          "text": "Separate hits from misses and examine the tail."
+        },
+        {
+          "speaker": "Engineer",
+          "text": "We'll optimise the queries triggered by misses."
+        },
+        {
+          "speaker": "Analyst",
+          "text": "Check errors and resource usage as well as latency."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What does the analyst recommend examining?",
+          "options": [
+            "Tail latency by cache outcome",
+            "Only the overall mean",
+            "Only total revenue"
+          ],
+          "answer": 0,
+          "explanation": "The analyst says to separate hits and misses."
+        },
+        {
+          "id": "l2",
+          "prompt": "What additional metrics matter?",
+          "options": [
+            "Logo size and colour",
+            "Only cache hit count",
+            "Errors and resource usage"
+          ],
+          "answer": 2,
+          "explanation": "The analyst explicitly names errors and resources."
+        }
+      ],
+      "dictation": "Separate hits from misses and examine the tail."
+    }
+  },
+  {
+    "id": "it-C2-skills-v2",
+    "track": "it",
+    "band": "C2",
+    "title": "A benchmark and its scope",
+    "reading": {
+      "text": "A research team presents a benchmark showing that a concurrent data structure achieves higher throughput than a conventional locked implementation on a machine with many CPU cores. The accompanying report describes the new design as universally superior. A reviewer points out that the workload consists primarily of independent reads, with relatively few writes and negligible contention over a small subset of keys. Under a workload dominated by updates to shared keys, coordination costs may outweigh the advantages observed in the benchmark. The reviewer does not dispute the reproducibility of the measured results; instead, she challenges the generalisation beyond the tested conditions. She requests a workload matrix varying read-to-write ratios, contention patterns and processor counts, as well as measurements of memory consumption and latency distributions. The authors revise their claim to identify the conditions under which the observed advantage holds. They also distinguish experimental support for performance from the separate proof obligations associated with correctness under concurrency.",
+      "questions": [
+        {
+          "id": "r1",
+          "prompt": "What does the reviewer dispute?",
+          "options": [
+            "The generalisation beyond tested conditions",
+            "The existence of the benchmark",
+            "All concurrent data structures"
+          ],
+          "answer": 0,
+          "explanation": "She accepts reproducibility but questions generalisation."
+        },
+        {
+          "id": "r2",
+          "prompt": "Why are correctness obligations separate?",
+          "options": [
+            "High throughput proves every invariant",
+            "Performance measurements do not establish concurrency correctness",
+            "Memory usage determines correctness alone"
+          ],
+          "answer": 1,
+          "explanation": "The final sentence distinguishes performance evidence from proof."
+        }
+      ]
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Author",
+          "text": "The benchmark is reproducible and throughput is higher."
+        },
+        {
+          "speaker": "Reviewer",
+          "text": "That supports the claim for this workload, not every workload."
+        },
+        {
+          "speaker": "Author",
+          "text": "Should we vary contention and the proportion of writes?"
+        },
+        {
+          "speaker": "Reviewer",
+          "text": "Yes, and keep performance evidence separate from correctness guarantees."
+        }
+      ],
+      "questions": [
+        {
+          "id": "l1",
+          "prompt": "What is the reviewer's main objection?",
+          "options": [
+            "Unsupported generalisation",
+            "No measurable throughput",
+            "Use of any benchmark"
+          ],
+          "answer": 0,
+          "explanation": "She limits the conclusion to the tested workload."
+        },
+        {
+          "id": "l2",
+          "prompt": "What should remain distinct?",
+          "options": [
+            "Reads and all written documentation",
+            "CPU count and its numerical value",
+            "Performance evidence and correctness guarantees"
+          ],
+          "answer": 2,
+          "explanation": "The reviewer explicitly distinguishes performance and correctness."
+        }
+      ],
+      "dictation": "Yes, and keep performance evidence separate from correctness guarantees."
+    }
+  }
+]

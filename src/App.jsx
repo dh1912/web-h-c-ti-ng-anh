@@ -119,9 +119,8 @@ function App() {
   useEffect(() => { const media = window.matchMedia('(prefers-color-scheme: dark)'); const update = () => { if (!themeExplicit) setDark(media.matches); }; media.addEventListener?.('change', update); return () => media.removeEventListener?.('change', update); }, [themeExplicit]);
   useEffect(() => {
     const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-    const markInstalled = () => {
-      setInstallRecorded(true);
-      writeDevicePreference('installRecorded',true).catch(()=>{});
+    const markInstalled = async () => {
+      try{await writeDevicePreference('installRecorded',true);setInstallRecorded(true);}catch{notify('Chưa lưu được trạng thái cài đặt.');}
     };
     if (isStandalone) markInstalled();
     const promptInstall = (event) => { event.preventDefault(); setInstallPrompt(event); };
@@ -133,7 +132,7 @@ function App() {
       window.removeEventListener('beforeinstallprompt', promptInstall);
       window.removeEventListener('appinstalled', appInstalled);
     };
-  }, []);
+  }, [notify]);
   const closeModal = useCallback(() => setModal(''), []);
   const openPlacement = () => { setResult(null); setModal('placement'); };
   const finishPlacement = async (level, score, total, verifiedXp,eventId) => { setResult({ level, score, total });const persisted=await setProgress((p) => eventId&&p.scores.some(s=>s.eventId===eventId)?p:({ ...addStudy(p, 0), xp: API_ENABLED&&account?Math.max(p.xp,verifiedXp??0):p.xp+(p.placementCompleted?0:20), level, placementLevel: level, placementCompleted: true, scores: [...p.scores, { ...(eventId?{eventId}:{}),date: new Date().toLocaleDateString('vi-VN'), score: Math.round((score / total) * 100) }] }),{requireDurable:Boolean(eventId)}); setModal('placement-result');return persisted; };
@@ -174,11 +173,8 @@ function App() {
 
 
   const openInstallHelp = () => setInstallHelpOpen(true);
-  const markIosInstalled = () => {
-    setInstallRecorded(true);
-    setInstallHelpOpen(false);
-    writeDevicePreference('installRecorded',true).catch(()=>{});
-    notify('Đã ghi nhận bạn đã thêm Lingua vào Màn hình chính.');
+  const markIosInstalled = async () => {
+    try{await writeDevicePreference('installRecorded',true);setInstallRecorded(true);setInstallHelpOpen(false);notify('Đã ghi nhận bạn đã thêm Lingua vào Màn hình chính.');}catch{notify('Chưa lưu được trạng thái cài đặt. Vui lòng thử lại.');}
   };
   if(!storageReady||!preferencesReady)return <main aria-busy="true"><p>Đang mở dữ liệu học tập…</p></main>;
   return <div className={`app-shell ${dark ? 'theme-dark' : ''}`}><aside id="main-sidebar" inert={mobile&&!menuOpen} className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}><a className="brand" href="#home" onClick={() => selectNav('Trang chủ')} aria-label="Lingua trang chủ"><span className="brand-icon"><AudioLines size={21} /></span><span>lingua<span className="brand-dot">.</span></span></a><div className="sidebar-label">KHÔNG GIAN HỌC TẬP</div><nav className="main-nav" aria-label="Điều hướng chính">{NAV.map(({ label, icon }) => <button key={label} className={`nav-link ${active === label ? 'selected' : ''}`} aria-current={active===label?'page':undefined} onClick={() => {setMenuOpen(false);label === 'Ôn từ vựng' ? setModal('review') : selectNav(label);}}>{createElement(icon, { size: 18, strokeWidth: 1.8 })}<span>{label}</span>{label === 'Gia sư AI' && <span className="new-tag">AI</span>}{label === 'Ôn từ vựng' && progress.learnedWords.length > 0 && <span className="new-tag">{progress.learnedWords.length}</span>}</button>)}</nav><div className="sidebar-label level-label">CẤP ĐỘ CỦA BẠN <ChevronDown size={14} /></div><div className="level-list">{CEFR_COURSE.map((level) => <button key={level.id} className={`level-link ${progress.level === level.id ? 'current-level' : ''}`} onClick={() => { setActive('Lộ trình học'); setSearch('');setMenuOpen(false); }}><span className="level-dot" style={{ '--level': level.color }} /><span>{level.id}</span><span className="level-name">{level.name}</span>{progress.level === level.id && <span className="level-check"><Check size={12} /></span>}</button>)}</div><div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={19} /></div><strong>Cần một chút trợ giúp?</strong><p>Khám phá hướng dẫn học tập dành cho bạn.</p><button onClick={() => notify('Chọn cấp độ, học unit theo thứ tự và ôn lại từ vựng thường xuyên.')}>Xem hướng dẫn <ArrowRight size={14} /></button></div><div className="account-controls">{account && <button className="account-logout" onClick={handleLogout}>Đăng xuất</button>}<button className="profile-button" onClick={() => account ? selectNav('Hồ sơ') : setAuthMode('login')} aria-label={account ? `Hồ sơ ${account.name}` : 'Đăng nhập hoặc đăng ký'}><span className="avatar">{account ? account.name.trim().split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() : '👤'}</span><span className="profile-copy"><strong>{account?.name || 'Đăng nhập'}</strong><small>{account ? `${progress.level} · Tài khoản của tôi` : 'Đăng ký miễn phí'}</small></span><ChevronDown size={16} /></button></div></div></aside>

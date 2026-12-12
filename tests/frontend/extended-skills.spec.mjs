@@ -1,0 +1,37 @@
+import {test,expect} from '../helpers/coverage-fixture.mjs';
+import {storedProgress} from '../helpers/browser-storage.mjs';
+test('extended reading and listening save separate scores, explain answers and support dictation',async({page})=>{
+ await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(u){window.testSpoken={text:u.text,rate:u.rate,lang:u.lang};},cancel(){}}});Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});});
+ await page.goto('/');await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();
+ const panel=page.getByRole('region',{name:'Luyện nghe đọc mở rộng'});
+ await expect(panel.getByText('A library visit · A1')).toBeVisible();
+ await expect(panel.getByRole('button',{name:'Nộp bài mở rộng'})).toBeDisabled();
+ await panel.getByRole('radio',{name:'After school',exact:true}).check();await panel.getByRole('radio',{name:'Tomorrow',exact:true}).check();await panel.getByRole('button',{name:'Nộp bài mở rộng'}).click();
+ await expect(panel.getByRole('status')).toHaveText('Kết quả: 1/2 câu đúng (50%).');
+ await expect(panel.getByText('Chưa đúng. She borrows it for one week.')).toBeVisible();
+ await expect.poll(()=>storedProgress(page).then(p=>p?.skillPractice?.['general-A1-skills-v2:reading']?.score)).toBe(50);
+ await panel.getByRole('button',{name:'Làm lại bài mở rộng'}).click();await expect(panel.getByRole('button',{name:'Nộp bài mở rộng'})).toBeDisabled();
+ await panel.getByRole('button',{name:'Nghe chuyên sâu'}).click();
+ await panel.getByLabel('Giọng nghe mở rộng').selectOption('en-GB');await panel.getByLabel('Tốc độ mở rộng').selectOption('0.65');
+ await panel.getByRole('button',{name:'Nghe toàn bộ'}).click();expect(await page.evaluate(()=>window.testSpoken.lang)).toBe('en-GB');
+ await panel.getByRole('button',{name:'Nghe lượt 2'}).click();expect(await page.evaluate(()=>window.testSpoken.text)).toBe('Yes. May I see your library card?');
+ await panel.getByRole('button',{name:'Dừng âm thanh'}).click();
+ await panel.getByRole('button',{name:'Hiện lời thoại mở rộng'}).click();await expect(panel.getByText('Here it is. When do I bring the book back?',{exact:false})).toBeVisible();
+ await panel.getByRole('button',{name:'Ẩn lời thoại mở rộng'}).click();
+ await panel.getByRole('button',{name:'Nghe câu chép chính tả'}).click();
+ await panel.getByLabel('Chép lại câu nghe được').fill('wrong');await panel.getByRole('button',{name:'Kiểm tra chính tả'}).click();await expect(panel.getByRole('status')).toContainText('Chưa khớp.');
+ await panel.getByLabel('Chép lại câu nghe được').fill('Yes, may I see your library card.');await panel.getByRole('button',{name:'Kiểm tra chính tả'}).click();await expect(panel.getByRole('status')).toHaveText('Khớp câu mẫu.');
+ await panel.getByRole('radio',{name:'A library card',exact:true}).check();await panel.getByRole('radio',{name:'Next Tuesday',exact:true}).check();await panel.getByRole('button',{name:'Nộp bài mở rộng'}).click();
+ await expect(panel.getByText('Kết quả: 2/2 câu đúng (100%).')).toBeVisible();
+ await expect.poll(()=>storedProgress(page).then(p=>p?.skillPractice?.['general-A1-skills-v2:listening']?.score)).toBe(100);
+ expect((await storedProgress(page)).xp).toBe(0);
+ await page.reload();await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();await expect(panel.getByText(/Kết quả gần nhất: 50%/)).toBeVisible();
+ await page.getByLabel('Chương trình',{exact:true}).selectOption('it');await expect(panel.getByText('A missing file · A1')).toBeVisible();
+});
+test('recognition word alignment shows a missing word without scoring phonemes',async({page})=>{
+ await page.addInitScript(()=>{Object.defineProperty(window,'SpeechRecognition',{configurable:true,value:class{start(){setTimeout(()=>{this.onresult?.({results:[[{transcript:'I take the bus school every morning'}]]});this.onend?.();},30);}abort(){} stop(){this.onend?.();}}});});
+ await page.goto('/');await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();
+ const studio=page.getByRole('region',{name:'Phòng luyện bốn kỹ năng'});await studio.getByRole('button',{name:'Luyện nói',exact:true}).click();await studio.getByRole('button',{name:'Nhận dạng câu nói'}).click();
+ await expect(studio.getByText('Thiếu: to',{exact:true})).toBeVisible();await expect(studio.getByText(/không phải lỗi phát âm đã xác minh/)).toBeVisible();
+ await studio.getByRole('button',{name:'Đọc hiểu',exact:true}).click();await expect(studio.getByText('Thiếu: to',{exact:true})).toHaveCount(0);
+});

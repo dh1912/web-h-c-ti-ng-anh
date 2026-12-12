@@ -1,0 +1,24 @@
+import {useState,useEffect} from 'react';
+import {speak,stopSpeech} from '../utils/speech.js';
+import {scoreComprehension,compareDictation} from '../utils/extended-skills.js';
+import {recordSkillPractice} from '../utils/skill-practice.js';
+import scenarios from '../data/extended-skills.json';
+export default function ExtendedSkills({track,band,progress,setProgress}){
+ const lesson=scenarios.find(s=>s.track===track&&s.band===band);
+ const [skill,setSkill]=useState('reading'),[answers,setAnswers]=useState({}),[result,setResult]=useState(null),[shown,setShown]=useState(false),[rate,setRate]=useState('0.85'),[accent,setAccent]=useState('en-US'),[dictation,setDictation]=useState(''),[dictationResult,setDictationResult]=useState(null),[notice,setNotice]=useState('');
+ useEffect(()=>()=>stopSpeech(),[]);
+ const questions=lesson[skill].questions;
+ const reset=()=>{stopSpeech();setAnswers({});setResult(null);setShown(false);setDictation('');setDictationResult(null);setNotice('');};
+ const play=text=>{setNotice(speak(text,Number(rate),accent)?'':'Thiết bị chưa hỗ trợ phát giọng mẫu.');};
+ const grade=async()=>{const next=scoreComprehension(questions,answers);if(!next)return;setResult(next);if(!await setProgress(p=>recordSkillPractice(p,lesson.id,skill,next.score),{requireDurable:true}))setNotice('Chưa lưu được kết quả trên thiết bị.');};
+ const last=progress.skillPractice?.[lesson.id+':'+skill];
+ return <section className="skill-studio extended-skills" aria-label="Luyện nghe đọc mở rộng">
+ <h4>Luyện nghe đọc mở rộng</h4><p>{lesson.title} · {band}</p><p className="quiet-hint">Bài luyện bổ sung, không cộng XP. Kết quả gần nhất: {last?last.score+'%':'—'}.</p>
+ <div className="studio-tabs"><button type="button" className="secondary-button" aria-pressed={skill==='reading'} onClick={()=>{reset();setSkill('reading');}}>Đọc chuyên sâu</button><button type="button" className="secondary-button" aria-pressed={skill==='listening'} onClick={()=>{reset();setSkill('listening');}}>Nghe chuyên sâu</button></div>
+ {skill==='reading'?<p className="studio-passage" lang="en">{lesson.reading.text}</p>:<><p>Nghe hội thoại, trả lời hai câu rồi xem giải thích. Có thể nghe lại từng lượt lời.</p><div className="studio-settings"><label>Giọng nghe mở rộng<select value={accent} onChange={e=>setAccent(e.target.value)}><option value="en-US">Mỹ</option><option value="en-GB">Anh</option></select></label><label>Tốc độ mở rộng<select value={rate} onChange={e=>setRate(e.target.value)}><option value="0.65">Chậm</option><option value="0.85">Vừa</option><option value="1">Tự nhiên</option></select></label></div><div className="studio-actions"><button type="button" className="primary-button" onClick={()=>play(lesson.listening.dialogue.map(l=>l.speaker+': '+l.text).join(' '))}>Nghe toàn bộ</button><button type="button" className="secondary-button" onClick={stopSpeech}>Dừng âm thanh</button><button type="button" className="secondary-button" aria-expanded={shown} onClick={()=>setShown(v=>!v)}>{shown?'Ẩn lời thoại mở rộng':'Hiện lời thoại mở rộng'}</button></div>
+ <div className="studio-actions">{lesson.listening.dialogue.map((l,i)=><button type="button" key={i} className="secondary-button" onClick={()=>play(l.text)}>Nghe lượt {i+1}</button>)}</div>{shown&&<div className="studio-passage" lang="en">{lesson.listening.dialogue.map((l,i)=><p key={i}><strong>{l.speaker}:</strong> {l.text}</p>)}</div>}
+ <h5>Chép chính tả</h5><button type="button" className="secondary-button" onClick={()=>play(lesson.listening.dictation)}>Nghe câu chép chính tả</button><label>Chép lại câu nghe được<input className="exercise-input" value={dictation} onChange={e=>{setDictation(e.target.value);setDictationResult(null);}} maxLength={500}/></label><button type="button" className="secondary-button" disabled={!dictation.trim()} onClick={()=>setDictationResult(compareDictation(lesson.listening.dictation,dictation))}>Kiểm tra chính tả</button>{dictationResult!==null&&<p role="status">{dictationResult?'Khớp câu mẫu.':'Chưa khớp. Câu mẫu: '+lesson.listening.dictation}</p>}</>}
+ {questions.map((q,i)=><fieldset className="studio-question" key={q.id}><legend>{i+1}. {q.prompt}</legend>{q.options.map((option,j)=><label key={j}><input type="radio" name={lesson.id+'-'+skill+'-'+q.id} checked={answers[q.id]===j} disabled={Boolean(result)} onChange={()=>setAnswers(old=>({...old,[q.id]:j}))}/>{option}</label>)}{result&&<p>{answers[q.id]===q.answer?'Đúng.':'Chưa đúng.'} {q.explanation}</p>}</fieldset>)}
+ {result?<><p role="status">Kết quả: {result.correct}/{result.total} câu đúng ({result.score}%).</p><button type="button" className="secondary-button" onClick={reset}>Làm lại bài mở rộng</button></>:<button type="button" className="primary-button" disabled={questions.some(q=>answers[q.id]===undefined)} onClick={grade}>Nộp bài mở rộng</button>}{notice&&<p role="alert">{notice}</p>}
+ </section>;
+}
