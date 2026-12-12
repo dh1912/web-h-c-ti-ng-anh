@@ -15,6 +15,12 @@ jobs:
       - run: npm run curriculum:build
       - run: git diff --exit-code -- src/data/course.json src/data/it-course.json
       - run: npm run acceptance:curriculum
+      - run: npm run curriculum:audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-audit
+          path: .curriculum-audit/report.json
+          include-hidden-files: true
       - run: npm run lint
       - run: npm run build
       - run: npm run test:exam-dist

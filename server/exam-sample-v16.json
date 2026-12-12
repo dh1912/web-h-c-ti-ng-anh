@@ -1,0 +1,866 @@
+[
+  {
+    "track": "general",
+    "level": "A1",
+    "prompt": "The books ___ on the shelf.",
+    "options": [
+      "are",
+      "is",
+      "am",
+      "be"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A1",
+    "prompt": "I have two ___.",
+    "options": [
+      "pencils",
+      "pencil",
+      "penciles",
+      "pencil's"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A1",
+    "prompt": "Which word means 'bữa tối'?",
+    "options": [
+      "dinner",
+      "breakfast",
+      "lunch",
+      "morning"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A1",
+    "prompt": "Where is your bag? — It is ___ the chair.",
+    "options": [
+      "under",
+      "yesterday",
+      "three",
+      "very"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A1",
+    "prompt": "She ___ her teeth every morning.",
+    "options": [
+      "brushes",
+      "brush",
+      "brushing",
+      "brushed by"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A1",
+    "prompt": "Choose a polite request.",
+    "options": [
+      "A cup of tea, please.",
+      "Tea cup am.",
+      "Please is tea.",
+      "Cup tea are."
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A2",
+    "prompt": "If it rains tomorrow, we ___ inside.",
+    "options": [
+      "will stay",
+      "stayed",
+      "staying",
+      "would stayed"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A2",
+    "prompt": "I ___ my aunt last Sunday.",
+    "options": [
+      "visited",
+      "visit",
+      "visiting",
+      "have visit"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A2",
+    "prompt": "Would you like ___ with us?",
+    "options": [
+      "to come",
+      "coming to",
+      "come",
+      "comes"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A2",
+    "prompt": "Which word means 'đổi hàng'?",
+    "options": [
+      "exchange",
+      "receipt",
+      "cashier",
+      "aisle"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A2",
+    "prompt": "Read: The shop closes at six. Lee arrives at seven. Why cannot Lee shop?",
+    "options": [
+      "The shop is closed.",
+      "Lee has no money.",
+      "The shop is busy.",
+      "Lee arrives early."
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "A2",
+    "prompt": "This bag is ___ than that one.",
+    "options": [
+      "heavier",
+      "heaviest",
+      "more heavy than",
+      "heavy"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B1",
+    "prompt": "While I ___ home, it began to rain.",
+    "options": [
+      "was walking",
+      "walked by",
+      "am walk",
+      "have walked"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B1",
+    "prompt": "Avoid ___ too much information at once.",
+    "options": [
+      "giving",
+      "give",
+      "to gave",
+      "gave"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B1",
+    "prompt": "I have lived here ___ five years.",
+    "options": [
+      "for",
+      "since",
+      "at",
+      "during of"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B1",
+    "prompt": "What does 'postpone' mean?",
+    "options": [
+      "Move to a later time",
+      "Move to an earlier time",
+      "Remove permanently",
+      "Confirm immediately"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B1",
+    "prompt": "Read: Eva chose the train because the flight was cancelled. What influenced her decision?",
+    "options": [
+      "The flight cancellation",
+      "A lower train speed",
+      "Her dislike of trains",
+      "The hotel checkout"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B1",
+    "prompt": "I wish I ___ more time to practise.",
+    "options": [
+      "had",
+      "have",
+      "will have",
+      "having"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B2",
+    "prompt": "Although the plan is costly, it ___ be worthwhile.",
+    "options": [
+      "may",
+      "is to",
+      "would to",
+      "has to be to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B2",
+    "prompt": "The report, ___ contains new evidence, was published yesterday.",
+    "options": [
+      "which",
+      "that",
+      "who",
+      "where"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B2",
+    "prompt": "If we had more resources, we ___ expand the project.",
+    "options": [
+      "could",
+      "will",
+      "can to",
+      "had"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B2",
+    "prompt": "A counterargument is ___.",
+    "options": [
+      "an argument against a claim",
+      "a repetition of the conclusion",
+      "a list of unrelated facts",
+      "an unconditional agreement"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B2",
+    "prompt": "Read: The survey includes only commuters who use the bus daily. What limits its conclusions about all commuters?",
+    "options": [
+      "The restricted sample",
+      "The use of a survey at all",
+      "The length of bus routes",
+      "The inclusion of daily riders alone proves causality"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "B2",
+    "prompt": "The proposal was rejected ___ its potential benefits.",
+    "options": [
+      "despite",
+      "although",
+      "despite of",
+      "because to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C1",
+    "prompt": "Having ___ the evidence, the panel revised its conclusion.",
+    "options": [
+      "examined",
+      "examining",
+      "examine",
+      "examines"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C1",
+    "prompt": "Not until the report appeared ___ the issue receive attention.",
+    "options": [
+      "did",
+      "had to",
+      "was to",
+      "has to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C1",
+    "prompt": "The results may have been affected by factors not included in the analysis. Which wording best reflects this?",
+    "options": [
+      "The conclusion remains tentative.",
+      "The conclusion is certain.",
+      "All other factors were irrelevant.",
+      "Causality has been proved."
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C1",
+    "prompt": "To substantiate a claim is to ___.",
+    "options": [
+      "support it with evidence",
+      "conceal its assumptions",
+      "repeat it more loudly",
+      "replace it with speculation"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C1",
+    "prompt": "Read: Both groups improved, but no untreated comparison group was included. Which inference is unwarranted?",
+    "options": [
+      "The intervention caused all the improvement.",
+      "Both groups improved.",
+      "A comparison group was absent.",
+      "Other influences remain possible."
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C1",
+    "prompt": "It is the distribution of benefits ___ warrants scrutiny.",
+    "options": [
+      "that",
+      "where",
+      "what",
+      "whom"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C2",
+    "prompt": "___ the agreement to collapse, the parties would need a new framework.",
+    "options": [
+      "Were",
+      "Was",
+      "Are",
+      "Having"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C2",
+    "prompt": "Compelling ___ the account is, it leaves a crucial premise untested.",
+    "options": [
+      "as",
+      "because",
+      "so",
+      "despite of"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C2",
+    "prompt": "The phrase 'only a minor adjustment' can function as understatement when ___.",
+    "options": [
+      "the actual change is substantial",
+      "the change is literally minor and accurately described",
+      "the speaker gives an exact neutral measurement",
+      "no change occurs and the phrase is never used"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C2",
+    "prompt": "An inference is defeasible if ___.",
+    "options": [
+      "new evidence may defeat it",
+      "it is true by definition",
+      "it cannot be revised in any circumstance",
+      "it is unrelated to its premises"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C2",
+    "prompt": "Read: The authors accept the descriptive findings but dispute the recommendation. What distinction are they making?",
+    "options": [
+      "Evidence about what is versus judgment about what should be",
+      "Evidence versus absence of all data",
+      "Agreement on policy versus agreement on all implementation",
+      "An argument versus its typography"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "general",
+    "level": "C2",
+    "prompt": "The claim holds insofar ___ its assumptions remain valid.",
+    "options": [
+      "as",
+      "of",
+      "that to",
+      "where of"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A1",
+    "prompt": "Click ___ icon on the screen.",
+    "options": [
+      "the",
+      "are",
+      "did",
+      "very"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A1",
+    "prompt": "These ___ two files.",
+    "options": [
+      "are",
+      "is",
+      "am",
+      "be"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A1",
+    "prompt": "Which word means 'máy quét'?",
+    "options": [
+      "scanner",
+      "speaker",
+      "charger",
+      "keyboard"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A1",
+    "prompt": "The mouse is ___ the desk.",
+    "options": [
+      "on",
+      "very",
+      "today",
+      "two"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A1",
+    "prompt": "You can ___ the document.",
+    "options": [
+      "save",
+      "saves",
+      "saving",
+      "saved to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A1",
+    "prompt": "Which instruction asks a user to close an app?",
+    "options": [
+      "Close the application.",
+      "The app is blue.",
+      "Open the keyboard.",
+      "Is the app running?"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A2",
+    "prompt": "Could you ___ the router, please?",
+    "options": [
+      "restart",
+      "restarts",
+      "restarting",
+      "restarted"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A2",
+    "prompt": "First save your work; ___ install the update.",
+    "options": [
+      "then",
+      "never of",
+      "because to",
+      "yesterday of"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A2",
+    "prompt": "The user ___ the file yesterday.",
+    "options": [
+      "downloaded",
+      "downloads",
+      "downloading",
+      "download"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A2",
+    "prompt": "Which action reverses the last edit?",
+    "options": [
+      "Undo",
+      "Upload",
+      "Print",
+      "Refresh the router"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A2",
+    "prompt": "Read: A form says 'Email is required'. What is missing?",
+    "options": [
+      "An email address",
+      "A printer",
+      "A folder name",
+      "A network cable"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "A2",
+    "prompt": "The cable is loose. You should ___ it.",
+    "options": [
+      "reconnect",
+      "reconnects",
+      "reconnecting",
+      "reconnected"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B1",
+    "prompt": "A client is a program ___ sends requests.",
+    "options": [
+      "that",
+      "who",
+      "when",
+      "whose"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B1",
+    "prompt": "The tests ___ run before each release.",
+    "options": [
+      "are",
+      "is",
+      "has",
+      "be to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B1",
+    "prompt": "Could you tell me where the logs ___?",
+    "options": [
+      "are",
+      "is",
+      "does",
+      "be to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B1",
+    "prompt": "An endpoint returns a status code. What does the code describe?",
+    "options": [
+      "The outcome of an HTTP request",
+      "The screen size",
+      "The file extension of the client",
+      "The length of a password"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B1",
+    "prompt": "Read: A test passes locally but fails on the CI runner. Which detail is useful for diagnosis?",
+    "options": [
+      "Differences in the environments",
+      "The developer's favourite colour",
+      "The repository logo",
+      "The length of the branch name alone"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B1",
+    "prompt": "We have ___ the failing test.",
+    "options": [
+      "fixed",
+      "fix",
+      "fixing",
+      "fixes"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B2",
+    "prompt": "Each record ___ a unique identifier.",
+    "options": [
+      "has",
+      "have",
+      "having",
+      "are"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B2",
+    "prompt": "The reviewer suggested that we ___ the function.",
+    "options": [
+      "simplify",
+      "simplifies",
+      "simplified to",
+      "simplifying"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B2",
+    "prompt": "The service must ___ untrusted input.",
+    "options": [
+      "validate",
+      "validates",
+      "validating",
+      "validated to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B2",
+    "prompt": "A primary key is used to ___.",
+    "options": [
+      "identify a record uniquely",
+      "store every duplicate row",
+      "hide all database columns",
+      "replace every foreign key"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B2",
+    "prompt": "Read: A feature works with a mouse but cannot be activated by keyboard. What is a reasonable next step?",
+    "options": [
+      "Inspect keyboard focus and activation",
+      "Remove all labels",
+      "Increase only the image size",
+      "Ignore keyboard users"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "B2",
+    "prompt": "The records have been ___ before loading.",
+    "options": [
+      "validated",
+      "validate",
+      "validating",
+      "validates"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C1",
+    "prompt": "Metrics ___ at the gateway can reveal delays.",
+    "options": [
+      "collected",
+      "collect",
+      "collects",
+      "collecting by"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C1",
+    "prompt": "The greater the load, the ___ the waiting time may become.",
+    "options": [
+      "longer",
+      "longest",
+      "long",
+      "more long"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C1",
+    "prompt": "The team should have ___ the migration before release.",
+    "options": [
+      "tested",
+      "test",
+      "testing",
+      "tests"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C1",
+    "prompt": "Idempotent processing means repeated execution ___.",
+    "options": [
+      "has the same intended effect",
+      "always takes zero time",
+      "never involves a retry",
+      "requires every input to be different"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C1",
+    "prompt": "Read: CPU usage approaches its limit, throughput stops increasing, and queue age grows. Which interpretation is supported?",
+    "options": [
+      "The system may be saturated.",
+      "Throughput is unlimited.",
+      "The queue is empty.",
+      "No bottleneck can exist."
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C1",
+    "prompt": "An index may be useful ___ the predicate is selective.",
+    "options": [
+      "when",
+      "when of",
+      "during of",
+      "whereby of"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C2",
+    "prompt": "We require that every update ___ the invariant.",
+    "options": [
+      "preserve",
+      "preserves",
+      "preserving",
+      "preserved to"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C2",
+    "prompt": "Had the team validated recovery, the impact might have ___ smaller.",
+    "options": [
+      "been",
+      "be",
+      "being",
+      "was"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C2",
+    "prompt": "The approach is viable, ___ resource-intensive.",
+    "options": [
+      "albeit",
+      "because to",
+      "unless of",
+      "where of"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C2",
+    "prompt": "Linearizability requires operations to appear ___.",
+    "options": [
+      "to take effect at an instant between invocation and response",
+      "to converge eventually regardless of ordering",
+      "to run with identical physical timestamps",
+      "to be executed by one thread globally"
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C2",
+    "prompt": "Read: A benchmark is reproducible on one workload but performs differently on another. Which conclusion is warranted?",
+    "options": [
+      "Reproducibility does not establish generalizability.",
+      "The first experiment must be fraudulent.",
+      "The model is universally valid.",
+      "All benchmarks are useless."
+    ],
+    "answer": 0
+  },
+  {
+    "track": "it",
+    "level": "C2",
+    "prompt": "The guarantee holds only ___ the assumptions are met.",
+    "options": [
+      "if",
+      "when of",
+      "provided to",
+      "where of"
+    ],
+    "answer": 0
+  }
+]

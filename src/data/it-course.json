@@ -69,6 +69,48 @@
               "/tiːm/",
               "nhóm",
               "I work with a small team."
+            ],
+            [
+              "processor",
+              "/ˈpɹɑˌsɛsɚ/",
+              "bộ xử lý",
+              "The processor is inside the computer."
+            ],
+            [
+              "motherboard",
+              "/ˈmʌðɚˌbɔɹd/",
+              "bo mạch chủ",
+              "The motherboard connects the parts."
+            ],
+            [
+              "case",
+              "/keɪs/",
+              "vỏ máy",
+              "The case is black."
+            ],
+            [
+              "fan",
+              "/fæn/",
+              "quạt",
+              "The fan keeps the computer cool."
+            ],
+            [
+              "drive",
+              "/dɹaɪv/",
+              "ổ đĩa",
+              "The drive stores files."
+            ],
+            [
+              "chip",
+              "/tʃɪp/",
+              "vi mạch",
+              "The chip is small."
+            ],
+            [
+              "card",
+              "/kɑɹd/",
+              "thẻ, bo mạch",
+              "This card adds a feature."
             ]
           ],
           "grammar": {
@@ -116,7 +158,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "I work with a small team"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U2",
@@ -182,6 +225,78 @@
               "/lɒɡ ɪn/",
               "đăng nhập",
               "I log in to my account."
+            ],
+            [
+              "profile",
+              "/ˈpɹoʊˌfaɪl/",
+              "hồ sơ",
+              "Open your profile."
+            ],
+            [
+              "avatar",
+              "/ˈævəˌtɑɹ/",
+              "ảnh đại diện",
+              "Choose an avatar."
+            ],
+            [
+              "pin",
+              "/pɪn/",
+              "mã PIN",
+              "Enter your pin."
+            ],
+            [
+              "fingerprint",
+              "/ˈfɪŋɡɚˌpɹɪnt/",
+              "dấu vân tay",
+              "Use a fingerprint."
+            ],
+            [
+              "face",
+              "/feɪs/",
+              "khuôn mặt",
+              "Show your face to the camera."
+            ],
+            [
+              "unlock",
+              "/ənˈlɑk/",
+              "mở khóa",
+              "Unlock the device."
+            ],
+            [
+              "private",
+              "/ˈpɹaɪvət/",
+              "riêng tư",
+              "Keep your account private."
+            ],
+            [
+              "public",
+              "/ˈpʌblɪk/",
+              "công khai",
+              "This profile is public."
+            ],
+            [
+              "safe",
+              "/seɪf/",
+              "an toàn",
+              "Choose a safe password."
+            ],
+            [
+              "unsafe",
+              "/ənˈseɪf/",
+              "không an toàn",
+              "This password is unsafe."
+            ],
+            [
+              "remember",
+              "/ɹɪˈmɛmbɚ/",
+              "ghi nhớ",
+              "Remember your username."
+            ],
+            [
+              "forget",
+              "/fɚˈɡɛt/",
+              "quên",
+              "Do not forget your password."
             ]
           ],
           "grammar": {
@@ -229,7 +344,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Open the application and log in"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U3",
@@ -265,6 +381,24 @@
               "/dɪˈliːt/",
               "xóa",
               "Do not delete the file."
+            ],
+            [
+              "trash",
+              "/tɹæʃ/",
+              "thùng rác",
+              "Look in the trash."
+            ],
+            [
+              "bin",
+              "/bɪn/",
+              "thùng rác",
+              "Restore the file from the bin."
+            ],
+            [
+              "hidden",
+              "/ˈhɪdən/",
+              "ẩn",
+              "Show hidden files."
             ]
           ],
           "grammar": {
@@ -311,7 +445,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Open the document"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U4",
@@ -377,6 +512,78 @@
               "/ˌʌpˈləʊd/",
               "tải lên",
               "Upload a photo."
+            ],
+            [
+              "toolbar",
+              "/ˈtulˌbɑɹ/",
+              "thanh công cụ",
+              "Open the toolbar."
+            ],
+            [
+              "sidebar",
+              "/ˈsaɪdˌbɑɹ/",
+              "thanh bên",
+              "Show the sidebar."
+            ],
+            [
+              "tab",
+              "/tæb/",
+              "thẻ",
+              "Open a new tab."
+            ],
+            [
+              "panel",
+              "/ˈpænəl/",
+              "bảng điều khiển",
+              "Open the panel."
+            ],
+            [
+              "dialog",
+              "/ˈdaɪəlɔɡ/",
+              "hộp thoại",
+              "Close the dialog."
+            ],
+            [
+              "popup",
+              "/ˈpɑˌpʌp/",
+              "cửa sổ bật lên",
+              "Close the popup."
+            ],
+            [
+              "slider",
+              "/ˈslaɪdɚ/",
+              "thanh trượt",
+              "Move the slider."
+            ],
+            [
+              "toggle",
+              "/ˈtɑɡəl/",
+              "nút bật tắt",
+              "Use the toggle."
+            ],
+            [
+              "badge",
+              "/bædʒ/",
+              "nhãn nhỏ",
+              "Read the badge."
+            ],
+            [
+              "zoom",
+              "/zum/",
+              "thu phóng",
+              "Use zoom to read the text."
+            ],
+            [
+              "maximize",
+              "/ˈmæksəˌmaɪz/",
+              "phóng to cửa sổ",
+              "Maximize the window."
+            ],
+            [
+              "minimize",
+              "/ˈmɪnəˌmaɪz/",
+              "thu nhỏ cửa sổ",
+              "Minimize the window."
             ]
           ],
           "grammar": {
@@ -423,7 +630,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Scroll down"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U5",
@@ -489,6 +697,54 @@
               "/skriːn/",
               "màn hình",
               "Clean the screen."
+            ],
+            [
+              "joystick",
+              "/ˈdʒɔɪˌstɪk/",
+              "cần điều khiển",
+              "Move the joystick."
+            ],
+            [
+              "projector",
+              "/pɹəˈdʒɛktɚ/",
+              "máy chiếu",
+              "Turn on the projector."
+            ],
+            [
+              "dock",
+              "/dɑk/",
+              "đế kết nối",
+              "Use the dock."
+            ],
+            [
+              "stylus",
+              "/ˈstaɪləs/",
+              "bút cảm ứng",
+              "Write with the stylus."
+            ],
+            [
+              "stand",
+              "/stænd/",
+              "giá đỡ",
+              "Place the monitor on the stand."
+            ],
+            [
+              "knob",
+              "/nɑb/",
+              "núm vặn",
+              "Turn the knob."
+            ],
+            [
+              "lever",
+              "/ˈlɛvɚ/",
+              "cần gạt",
+              "Move the lever."
+            ],
+            [
+              "antenna",
+              "/ænˈtɛnə/",
+              "ăng ten",
+              "Adjust the antenna."
             ]
           ],
           "grammar": {
@@ -535,7 +791,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Plug in the cable"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U6",
@@ -631,6 +888,36 @@
               "/ˈmeɪlbɒks/",
               "hộp thư",
               "Open your mailbox."
+            ],
+            [
+              "compose",
+              "/kəmˈpoʊz/",
+              "soạn thư",
+              "Compose an email."
+            ],
+            [
+              "receive",
+              "/ɹəˈsiv/",
+              "nhận",
+              "Receive a message."
+            ],
+            [
+              "spam",
+              "/spæm/",
+              "thư rác",
+              "Check the spam folder."
+            ],
+            [
+              "junk",
+              "/dʒʌŋk/",
+              "thư rác",
+              "Move the email to junk."
+            ],
+            [
+              "unread",
+              "/ənˈɹɛd/",
+              "chưa đọc",
+              "Open the unread email."
             ]
           ],
           "grammar": {
@@ -677,7 +964,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Check your inbox"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U7",
@@ -773,6 +1061,42 @@
               "/ˈfɔːmæt/",
               "định dạng",
               "Format the paragraph."
+            ],
+            [
+              "underline",
+              "/ˈʌndɚˌlaɪn/",
+              "gạch chân",
+              "Underline the word."
+            ],
+            [
+              "apostrophe",
+              "/əˈpɑstɹəˌfi/",
+              "dấu nháy đơn",
+              "Type an apostrophe."
+            ],
+            [
+              "hyphen",
+              "/ˈhaɪfən/",
+              "dấu nối",
+              "Add a hyphen."
+            ],
+            [
+              "colon",
+              "/ˈkoʊlən/",
+              "dấu hai chấm",
+              "Type a colon."
+            ],
+            [
+              "indentation",
+              "/ˌɪnˌdɛnˈteɪʃən/",
+              "độ thụt lề",
+              "Change the indentation."
+            ],
+            [
+              "clipboard",
+              "/ˈklɪpˌbɔɹd/",
+              "bộ nhớ tạm",
+              "Copy to the clipboard."
             ]
           ],
           "grammar": {
@@ -904,7 +1228,8 @@
               "prompt": "Nghe và chép thao tác văn bản.",
               "answer": "Save the document"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A1-U8",
@@ -2621,6 +2946,48 @@
               "/ˈvɜːʃn/",
               "phiên bản",
               "I use the latest version."
+            ],
+            [
+              "homepage",
+              "/ˈhoʊmˌpeɪdʒ/",
+              "trang chủ",
+              "Open the homepage."
+            ],
+            [
+              "webpage",
+              "/ˈwɛbpɪdʒ/",
+              "trang web",
+              "Read the webpage."
+            ],
+            [
+              "hyperlink",
+              "/ˈhaɪpɚlɪŋk/",
+              "siêu liên kết",
+              "Follow the hyperlink."
+            ],
+            [
+              "bookmark",
+              "/ˈbʊkmɑɹk/",
+              "dấu trang",
+              "Save a bookmark."
+            ],
+            [
+              "browsing",
+              "/ˈbɹaʊzɪŋ/",
+              "duyệt web",
+              "Clear browsing history."
+            ],
+            [
+              "reload",
+              "/ɹiˈloʊd/",
+              "tải lại",
+              "Reload the page."
+            ],
+            [
+              "refresh",
+              "/ɹɪˈfɹɛʃ/",
+              "làm mới",
+              "Refresh the page."
             ]
           ],
           "grammar": {
@@ -2668,7 +3035,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "This application runs in your browser"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U2",
@@ -2734,6 +3102,66 @@
               "/ˈkwestʃən/",
               "câu hỏi",
               "I have a question about the project."
+            ],
+            [
+              "tester",
+              "/ˈtɛstɚ/",
+              "người kiểm thử",
+              "The tester checks the feature."
+            ],
+            [
+              "analyst",
+              "/ˈænəlɪst/",
+              "chuyên viên phân tích",
+              "The analyst reviews requirements."
+            ],
+            [
+              "coordinator",
+              "/koʊˈɔɹdəˌneɪtɚ/",
+              "người điều phối",
+              "Contact the coordinator."
+            ],
+            [
+              "mentor",
+              "/ˈmɛnˌtɔɹ/",
+              "người hướng dẫn",
+              "Learn from a mentor."
+            ],
+            [
+              "teammate",
+              "/ˈtiˌmeɪt/",
+              "đồng đội",
+              "Help your teammate."
+            ],
+            [
+              "standup",
+              "/ˈstænˌdʌp/",
+              "buổi họp nhanh",
+              "Join the daily standup."
+            ],
+            [
+              "assignment",
+              "/əˈsaɪnmənt/",
+              "việc được giao",
+              "Complete the assignment."
+            ],
+            [
+              "workshop",
+              "/ˈwɝkˌʃɑp/",
+              "buổi thực hành",
+              "Attend a workshop."
+            ],
+            [
+              "brainstorm",
+              "/ˈbɹeɪnˌstɔɹm/",
+              "động não",
+              "Brainstorm solutions together."
+            ],
+            [
+              "pair",
+              "/pɛɹ/",
+              "ghép cặp",
+              "Pair with another developer."
             ]
           ],
           "grammar": {
@@ -2781,7 +3209,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "We work together on the project"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U3",
@@ -2817,6 +3246,42 @@
               "/ˈæktʃuəl/",
               "thực tế",
               "Describe the actual result."
+            ],
+            [
+              "freeze",
+              "/fɹiz/",
+              "đóng băng",
+              "The app may freeze."
+            ],
+            [
+              "glitch",
+              "/ɡlɪtʃ/",
+              "lỗi nhỏ bất thường",
+              "A glitch affects the display."
+            ],
+            [
+              "screenshot",
+              "/ˈskɹinˌʃɑt/",
+              "ảnh chụp màn hình",
+              "Attach a screenshot."
+            ],
+            [
+              "frequency",
+              "/ˈfɹikwənsi/",
+              "tần suất",
+              "Record the frequency."
+            ],
+            [
+              "intermittent",
+              "/ˌɪntɚˈmɪtənt/",
+              "lúc có lúc không",
+              "The issue is intermittent."
+            ],
+            [
+              "workaround",
+              "/ˈwɝkɚˈaʊnd/",
+              "cách khắc phục tạm",
+              "Describe a workaround."
             ]
           ],
           "grammar": {
@@ -2863,7 +3328,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Describe the expected result"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U4",
@@ -2929,6 +3395,72 @@
               "/sɒlv/",
               "giải quyết",
               "We can solve this problem."
+            ],
+            [
+              "troubleshoot",
+              "/ˈtɹʌbəlˌʃut/",
+              "khắc phục sự cố",
+              "Troubleshoot the connection."
+            ],
+            [
+              "diagnose",
+              "/ˌdaɪəɡˈnoʊs/",
+              "chẩn đoán",
+              "Diagnose the problem."
+            ],
+            [
+              "instruction",
+              "/ˌɪnˈstɹʌkʃən/",
+              "hướng dẫn",
+              "Follow the instruction."
+            ],
+            [
+              "guidance",
+              "/ˈɡaɪdəns/",
+              "sự hướng dẫn",
+              "Offer clear guidance."
+            ],
+            [
+              "technician",
+              "/tɛkˈnɪʃən/",
+              "kỹ thuật viên",
+              "Ask the technician."
+            ],
+            [
+              "manual",
+              "/ˈmænjuəl/",
+              "sổ hướng dẫn",
+              "Read the manual."
+            ],
+            [
+              "tutorial",
+              "/tuˈtɔɹiəl/",
+              "bài hướng dẫn",
+              "Follow a tutorial."
+            ],
+            [
+              "walkthrough",
+              "/ˈwɔkθɹaʊ/",
+              "hướng dẫn từng bước",
+              "Use the walkthrough."
+            ],
+            [
+              "reboot",
+              "/ɹiˈbut/",
+              "khởi động lại",
+              "Reboot the computer."
+            ],
+            [
+              "reinstall",
+              "/ˌɹiɪnˈstɑl/",
+              "cài đặt lại",
+              "Reinstall the application."
+            ],
+            [
+              "troubleshooting",
+              "/ˈtɹʌbəlˌʃutɪŋ/",
+              "quá trình xử lý lỗi",
+              "Start troubleshooting."
             ]
           ],
           "grammar": {
@@ -2975,7 +3507,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Contact support"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U5",
@@ -3041,6 +3574,24 @@
               "/ˈəʊnə/",
               "người phụ trách",
               "Who is the owner?"
+            ],
+            [
+              "backlog",
+              "/ˈbæˌklɑɡ/",
+              "danh sách việc tồn",
+              "Review the backlog."
+            ],
+            [
+              "watcher",
+              "/ˈwɑtʃɚ/",
+              "người theo dõi",
+              "Add a watcher."
+            ],
+            [
+              "checklist",
+              "/ˈtʃɛˌklɪst/",
+              "danh sách kiểm tra",
+              "Complete the checklist."
             ]
           ],
           "grammar": {
@@ -3087,7 +3638,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Attach a screenshot"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U6",
@@ -3183,6 +3735,42 @@
               "/reɪndʒ/",
               "vùng ô",
               "Select a range."
+            ],
+            [
+              "worksheet",
+              "/ˈwɝkˌʃit/",
+              "trang tính",
+              "Add a worksheet."
+            ],
+            [
+              "workbook",
+              "/ˈwɝkˌbʊk/",
+              "sổ bảng tính",
+              "Save the workbook."
+            ],
+            [
+              "function",
+              "/ˈfʌŋkʃən/",
+              "hàm",
+              "Use a function."
+            ],
+            [
+              "total",
+              "/ˈtoʊtəl/",
+              "tổng",
+              "Check the total."
+            ],
+            [
+              "ascending",
+              "/əˈsɛndɪŋ/",
+              "tăng dần",
+              "Sort in ascending order."
+            ],
+            [
+              "descending",
+              "/dɪˈsɛndɪŋ/",
+              "giảm dần",
+              "Sort in descending order."
             ]
           ],
           "grammar": {
@@ -3229,7 +3817,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Sort the data"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U7",
@@ -3325,6 +3914,18 @@
               "/ˈseʃn/",
               "phiên đăng nhập",
               "End the session."
+            ],
+            [
+              "logout",
+              "/ˈlɔˌɡaʊt/",
+              "đăng xuất",
+              "Use the logout button."
+            ],
+            [
+              "incorrect",
+              "/ˌɪnkɚˈɛkt/",
+              "không đúng",
+              "The code is incorrect."
             ]
           ],
           "grammar": {
@@ -3451,7 +4052,8 @@
               "prompt": "Nghe và chép hướng dẫn trên màn hình.",
               "answer": "Confirm your choice"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-A2-U8",
@@ -5168,6 +5770,48 @@
               "/rɪˈɡreʃn/",
               "lỗi phát sinh sau thay đổi",
               "The regression appeared after the parser refactor."
+            ],
+            [
+              "stack",
+              "/stæk/",
+              "ngăn xếp",
+              "Inspect the call stack."
+            ],
+            [
+              "frame",
+              "/fɹeɪm/",
+              "khung thực thi",
+              "Select the relevant stack frame."
+            ],
+            [
+              "diagnostic",
+              "/ˌdaɪəɡˈnɑstɪk/",
+              "thông tin chẩn đoán",
+              "Collect diagnostic information."
+            ],
+            [
+              "compile",
+              "/kəmˈpaɪl/",
+              "biên dịch",
+              "Compile the project."
+            ],
+            [
+              "compiler",
+              "/kəmˈpaɪlɚ/",
+              "trình biên dịch",
+              "The compiler reports an error."
+            ],
+            [
+              "instrumentation",
+              "/ˌɪnstɹəˌmɛnˈteɪʃən/",
+              "gắn công cụ đo",
+              "Add instrumentation around the operation."
+            ],
+            [
+              "logger",
+              "/ˈlɑɡɚ/",
+              "bộ ghi nhật ký",
+              "Configure the logger."
             ]
           ],
           "grammar": {
@@ -5220,7 +5864,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The stack trace points to an unhandled exception"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U2",
@@ -5286,6 +5931,48 @@
               "/rɪˈliːs ˌkændɪdət/",
               "bản ứng viên phát hành",
               "The release candidate passed the integration suite."
+            ],
+            [
+              "runner",
+              "/ˈɹʌnɚ/",
+              "trình thực thi job",
+              "The runner executes the tests."
+            ],
+            [
+              "matrix",
+              "/ˈmeɪtɹɪks/",
+              "ma trận",
+              "Configure the build matrix."
+            ],
+            [
+              "trigger",
+              "/ˈtɹɪɡɚ/",
+              "sự kiện kích hoạt",
+              "Choose a workflow trigger."
+            ],
+            [
+              "lint",
+              "/lɪnt/",
+              "kiểm tra quy tắc mã",
+              "Run lint before building."
+            ],
+            [
+              "stage",
+              "/steɪdʒ/",
+              "giai đoạn",
+              "The test stage must pass."
+            ],
+            [
+              "parallel",
+              "/ˈpɛɹəˌlɛl/",
+              "song song",
+              "Run independent jobs in parallel."
+            ],
+            [
+              "sequential",
+              "/səˈkwɛnʃəl/",
+              "tuần tự",
+              "Run dependent steps in sequential order."
             ]
           ],
           "grammar": {
@@ -5342,7 +6029,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The signed artifact is deployed to staging"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U3",
@@ -5378,6 +6066,78 @@
               "/rɪˈpɒzɪtəri/",
               "kho mã nguồn",
               "Clone the repository."
+            ],
+            [
+              "clone",
+              "/kloʊn/",
+              "sao chép kho mã",
+              "Clone the repository."
+            ],
+            [
+              "fetch",
+              "/fɛtʃ/",
+              "tải thông tin nhánh",
+              "Fetch the latest changes."
+            ],
+            [
+              "pull",
+              "/pʊl/",
+              "kéo thay đổi",
+              "Pull changes from the remote."
+            ],
+            [
+              "push",
+              "/pʊʃ/",
+              "đẩy thay đổi",
+              "Push your branch."
+            ],
+            [
+              "stash",
+              "/stæʃ/",
+              "cất thay đổi tạm",
+              "Stash incomplete edits."
+            ],
+            [
+              "diff",
+              "/dɪf/",
+              "bản khác biệt",
+              "Inspect the diff."
+            ],
+            [
+              "upstream",
+              "/ˈʌpˈstɹim/",
+              "nhánh hoặc nguồn phía trên",
+              "Track the upstream branch."
+            ],
+            [
+              "downstream",
+              "/ˈdaʊnˈstɹim/",
+              "phía sử dụng tiếp",
+              "Notify downstream consumers."
+            ],
+            [
+              "origin",
+              "/ˈɔɹədʒən/",
+              "nguồn gốc từ xa",
+              "Fetch changes from origin."
+            ],
+            [
+              "staging",
+              "/ˈsteɪdʒɪŋ/",
+              "vùng chờ commit",
+              "Check the staging area."
+            ],
+            [
+              "amend",
+              "/əˈmɛnd/",
+              "sửa đổi commit",
+              "Amend the latest local commit."
+            ],
+            [
+              "revert",
+              "/ɹɪˈvɝt/",
+              "hoàn tác bằng commit mới",
+              "Revert a faulty change."
             ]
           ],
           "grammar": {
@@ -5424,7 +6184,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Resolve the conflict"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U4",
@@ -5490,6 +6251,96 @@
               "/ˌriːˈtraɪ/",
               "thử lại",
               "Retry after a temporary error."
+            ],
+            [
+              "representation",
+              "/ˌɹɛpɹəzɛnˈteɪʃən/",
+              "biểu diễn",
+              "JSON is one representation."
+            ],
+            [
+              "parameter",
+              "/pɚˈæmətɚ/",
+              "tham số",
+              "Validate each parameter."
+            ],
+            [
+              "body",
+              "/ˈbɑdi/",
+              "thân yêu cầu",
+              "Read the request body."
+            ],
+            [
+              "compression",
+              "/kəmˈpɹɛʃən/",
+              "nén",
+              "Enable response compression."
+            ],
+            [
+              "pagination",
+              "/ˌpædʒəˈneɪʃən/",
+              "phân trang",
+              "Use pagination for long lists."
+            ],
+            [
+              "media",
+              "/ˈmidiə/",
+              "loại phương tiện",
+              "Check the media type."
+            ],
+            [
+              "multipart",
+              "/ˈmʌltiˌpɑɹt/",
+              "nhiều phần",
+              "Use multipart encoding for files."
+            ],
+            [
+              "stateless",
+              "/ˈsteɪtlɪs/",
+              "không lưu trạng thái phiên tại máy xử lý",
+              "Keep the service stateless."
+            ],
+            [
+              "throttle",
+              "/ˈθɹɑtəl/",
+              "giới hạn tốc độ",
+              "Throttle excessive requests."
+            ],
+            [
+              "proxy",
+              "/ˈpɹɑksi/",
+              "máy chủ trung gian",
+              "Route the request through a proxy."
+            ],
+            [
+              "intermediary",
+              "/ˌɪnɚˈmidiɛɹi/",
+              "bên trung gian",
+              "An intermediary forwards requests."
+            ],
+            [
+              "segment",
+              "/ˈsɛɡmənt/",
+              "phân đoạn",
+              "The protocol transmits a segment."
+            ],
+            [
+              "fragment",
+              "/ˈfɹæɡmənt/",
+              "mảnh dữ liệu",
+              "Reassemble each fragment."
+            ],
+            [
+              "octet",
+              "/ɑkˈtɛt/",
+              "nhóm tám bit",
+              "An octet contains eight bits."
+            ],
+            [
+              "binary",
+              "/ˈbaɪnɚi/",
+              "nhị phân",
+              "Encode the data in binary."
             ]
           ],
           "grammar": {
@@ -5536,7 +6387,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Validate the payload"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U5",
@@ -5602,6 +6454,60 @@
               "/rɪˈɡreʃn/",
               "hồi quy",
               "Check for a regression."
+            ],
+            [
+              "mock",
+              "/mɑk/",
+              "đối tượng giả lập",
+              "Use a mock for the provider."
+            ],
+            [
+              "stub",
+              "/stʌb/",
+              "đối tượng thay thế đơn giản",
+              "Return a value from the stub."
+            ],
+            [
+              "spy",
+              "/spaɪ/",
+              "đối tượng ghi lại lời gọi",
+              "A spy records invocations."
+            ],
+            [
+              "harness",
+              "/ˈhɑɹnəs/",
+              "khung chạy kiểm thử",
+              "The harness starts the service."
+            ],
+            [
+              "smoke",
+              "/smoʊk/",
+              "kiểm thử sơ bộ",
+              "Run a smoke test."
+            ],
+            [
+              "flaky",
+              "/ˈfleɪki/",
+              "thất thường",
+              "Investigate a flaky test."
+            ],
+            [
+              "isolated",
+              "/ˈaɪsəˌleɪtəd/",
+              "được cô lập",
+              "Use an isolated database."
+            ],
+            [
+              "equivalence",
+              "/ɪˈkwɪvələns/",
+              "tương đương",
+              "Define an equivalence class."
+            ],
+            [
+              "mutation",
+              "/mjuˈteɪʃən/",
+              "đột biến kiểm thử",
+              "Mutation testing checks test strength."
             ]
           ],
           "grammar": {
@@ -5648,7 +6554,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Run the test suite"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U6",
@@ -5744,6 +6651,36 @@
               "/trænˈzækʃn/",
               "giao dịch",
               "Start a transaction."
+            ],
+            [
+              "database",
+              "/ˈdeɪtəˌbeɪs/",
+              "cơ sở dữ liệu",
+              "Query the database."
+            ],
+            [
+              "relation",
+              "/ɹiˈleɪʃən/",
+              "quan hệ",
+              "A relation has attributes."
+            ],
+            [
+              "distinct",
+              "/dɪˈstɪŋkt/",
+              "khác nhau",
+              "Select distinct values."
+            ],
+            [
+              "alias",
+              "/ˈeɪliəs/",
+              "bí danh",
+              "Give the table an alias."
+            ],
+            [
+              "correlated",
+              "/ˈkɔɹəˌleɪtəd/",
+              "có tương quan",
+              "A correlated subquery references the outer query."
             ]
           ],
           "grammar": {
@@ -5790,7 +6727,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Inspect the schema"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U7",
@@ -5886,6 +6824,66 @@
               "/ɪkˈspleɪn/",
               "giải thích",
               "Explain your reasoning."
+            ],
+            [
+              "elaborate",
+              "/ɪˈlæbɹət/",
+              "giải thích thêm",
+              "Could you elaborate on the issue?"
+            ],
+            [
+              "specify",
+              "/ˈspɛsəˌfaɪ/",
+              "nêu cụ thể",
+              "Specify the affected version."
+            ],
+            [
+              "describe",
+              "/dɪˈskɹaɪb/",
+              "mô tả",
+              "Describe the environment."
+            ],
+            [
+              "demonstrate",
+              "/ˈdɛmənˌstɹeɪt/",
+              "minh họa",
+              "Demonstrate the failing case."
+            ],
+            [
+              "summarize",
+              "/ˈsʌmɚˌaɪz/",
+              "tóm tắt",
+              "Summarize what you tried."
+            ],
+            [
+              "investigation",
+              "/ˌɪnˌvɛstəˈɡeɪʃən/",
+              "cuộc điều tra",
+              "Document the investigation."
+            ],
+            [
+              "diagnosis",
+              "/ˌdaɪəɡˈnoʊsəs/",
+              "chẩn đoán",
+              "Explain the diagnosis."
+            ],
+            [
+              "reproduction",
+              "/ˌɹipɹəˈdʌkʃən/",
+              "tái hiện",
+              "Provide a minimal reproduction."
+            ],
+            [
+              "circumstance",
+              "/ˈsɝkəmˌstæns/",
+              "hoàn cảnh",
+              "Describe the circumstance."
+            ],
+            [
+              "concise",
+              "/kənˈsaɪs/",
+              "ngắn gọn",
+              "Write a concise explanation."
             ]
           ],
           "grammar": {
@@ -6012,7 +7010,8 @@
               "prompt": "Nghe và chép lời yêu cầu hỗ trợ.",
               "answer": "Describe the expected behaviour"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B1-U8",
@@ -7729,6 +8728,60 @@
               "/ˈbækˌpreʃə/",
               "cơ chế phản áp",
               "Backpressure prevents a fast producer from overwhelming the consumer."
+            ],
+            [
+              "architecture",
+              "/ˈɑɹkəˌtɛktʃɚ/",
+              "kiến trúc",
+              "Document the architecture."
+            ],
+            [
+              "module",
+              "/ˈmɑdʒul/",
+              "mô đun",
+              "Separate responsibilities by module."
+            ],
+            [
+              "subsystem",
+              "/ˈsʌbˌsɪstəm/",
+              "hệ thống con",
+              "The subsystem handles notifications."
+            ],
+            [
+              "monolith",
+              "/ˈmɑnəˌlɪθ/",
+              "hệ thống nguyên khối",
+              "A modular monolith can be appropriate."
+            ],
+            [
+              "coupling",
+              "/ˈkʌplɪŋ/",
+              "mức phụ thuộc",
+              "Reduce unnecessary coupling."
+            ],
+            [
+              "elasticity",
+              "/ˌiˌlæˈstɪsəti/",
+              "khả năng co giãn",
+              "Elasticity adapts capacity to demand."
+            ],
+            [
+              "partitioning",
+              "/pɑɹˈtɪʃənɪŋ/",
+              "phân vùng",
+              "Partitioning can improve manageability."
+            ],
+            [
+              "topology",
+              "/təˈpɔlədʒi/",
+              "cấu trúc kết nối",
+              "Document the network topology."
+            ],
+            [
+              "orchestration",
+              "/ˌɔɹkəˈstɹeɪʃən/",
+              "điều phối",
+              "Orchestration manages components."
             ]
           ],
           "grammar": {
@@ -7781,7 +8834,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The circuit breaker isolates failures from the checkout path"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U2",
@@ -7847,6 +8901,48 @@
               "/θret ˈmɒdl/",
               "mô hình mối đe dọa",
               "The threat model identifies privilege-escalation risks."
+            ],
+            [
+              "cipher",
+              "/ˈsaɪfɚ/",
+              "mã hóa bằng thuật toán",
+              "Choose a supported cipher."
+            ],
+            [
+              "certificate",
+              "/sɚˈtɪfɪkət/",
+              "chứng chỉ số",
+              "Verify the certificate."
+            ],
+            [
+              "handshake",
+              "/ˈhændˌʃeɪk/",
+              "bắt tay",
+              "The TLS handshake establishes a connection."
+            ],
+            [
+              "escaping",
+              "/ɪˈskeɪpɪŋ/",
+              "thoát ký tự",
+              "Escaping depends on the output context."
+            ],
+            [
+              "injection",
+              "/ˌɪnˈdʒɛkʃən/",
+              "chèn mã không mong muốn",
+              "Prevent injection through parameterized queries."
+            ],
+            [
+              "spoofing",
+              "/ˈspufɪŋ/",
+              "giả mạo",
+              "Authentication reduces spoofing risk."
+            ],
+            [
+              "tampering",
+              "/ˈtæmpɚɪŋ/",
+              "can thiệp trái phép",
+              "Detect tampering with data."
             ]
           ],
           "grammar": {
@@ -7899,7 +8995,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The request signature protects the payload from tampering"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U3",
@@ -7935,6 +9032,18 @@
               "/ɪnˈteɡrəti/",
               "tính toàn vẹn",
               "Maintain data integrity."
+            ],
+            [
+              "differential",
+              "/ˌdɪfɚˈɛnʃəl/",
+              "chênh lệch",
+              "A differential backup records changes."
+            ],
+            [
+              "corruption",
+              "/kɚˈʌpʃən/",
+              "hỏng dữ liệu",
+              "Detect data corruption."
             ]
           ],
           "grammar": {
@@ -7981,7 +9090,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Maintain data integrity"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U4",
@@ -8047,6 +9157,48 @@
               "/rɪˈvɪʒn/",
               "bản chỉnh sửa",
               "Submit a revision."
+            ],
+            [
+              "idiomatic",
+              "/ˌɪdiəˈmætɪk/",
+              "tự nhiên theo ngôn ngữ lập trình",
+              "Prefer idiomatic code."
+            ],
+            [
+              "readable",
+              "/ˈɹidəbəl/",
+              "dễ đọc",
+              "Choose readable names."
+            ],
+            [
+              "modular",
+              "/ˈmɑdʒəlɚ/",
+              "có tính mô đun",
+              "Use a modular design."
+            ],
+            [
+              "naming",
+              "/ˈneɪmɪŋ/",
+              "đặt tên",
+              "Improve naming consistency."
+            ],
+            [
+              "complexity",
+              "/kəmˈplɛksəti/",
+              "độ phức tạp",
+              "Reduce unnecessary complexity."
+            ],
+            [
+              "duplication",
+              "/ˌdjupləˈkeɪʃən/",
+              "trùng lặp",
+              "Remove code duplication."
+            ],
+            [
+              "nitpick",
+              "/ˈnɪtpɪk/",
+              "nhận xét nhỏ",
+              "Distinguish a nitpick from a blocker."
             ]
           ],
           "grammar": {
@@ -8093,7 +9245,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Test the edge case"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U5",
@@ -8159,6 +9312,36 @@
               "/ˌjuːzəˈbɪləti/",
               "khả năng sử dụng",
               "Evaluate usability."
+            ],
+            [
+              "legibility",
+              "/ˌlɛdʒəˈbɪləti/",
+              "khả năng đọc rõ",
+              "Improve legibility."
+            ],
+            [
+              "captioning",
+              "/ˈkæpʃənɪŋ/",
+              "tạo phụ đề",
+              "Provide captioning for video."
+            ],
+            [
+              "descriptor",
+              "/dɪˈskɹɪpˌtɝ/",
+              "mô tả",
+              "Use a meaningful descriptor."
+            ],
+            [
+              "magnification",
+              "/ˌmæɡnəfəˈkeɪʃən/",
+              "phóng đại",
+              "Check layout under magnification."
+            ],
+            [
+              "motion",
+              "/ˈmoʊʃən/",
+              "chuyển động",
+              "Respect reduced motion preferences."
             ]
           ],
           "grammar": {
@@ -8205,7 +9388,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Restore keyboard focus"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U6",
@@ -8301,6 +9485,30 @@
               "/ˌɪtəˈreɪʃn/",
               "lần lặp cải tiến",
               "Test each iteration."
+            ],
+            [
+              "discovery",
+              "/dɪˈskʌvɚi/",
+              "khám phá",
+              "Support feature discovery."
+            ],
+            [
+              "hierarchy",
+              "/ˈhaɪɚˌɑɹki/",
+              "thứ bậc",
+              "Establish a clear visual hierarchy."
+            ],
+            [
+              "abandonment",
+              "/əˈbændənmənt/",
+              "bỏ dở",
+              "Investigate form abandonment."
+            ],
+            [
+              "satisfaction",
+              "/ˌsætəˈsfækʃən/",
+              "sự hài lòng",
+              "Measure user satisfaction."
             ]
           ],
           "grammar": {
@@ -8347,7 +9555,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Test the prototype"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U7",
@@ -8443,6 +9652,60 @@
               "/ɪnˈteɡrəti/",
               "tính toàn vẹn",
               "Protect data integrity."
+            ],
+            [
+              "conceptual",
+              "/kənˈsɛptʃuəl/",
+              "thuộc khái niệm",
+              "Start with a conceptual model."
+            ],
+            [
+              "physical",
+              "/ˈfɪzɪkəl/",
+              "thuộc triển khai vật lý",
+              "Choose a physical storage model."
+            ],
+            [
+              "multiplicity",
+              "/ˌmʌltəˈplɪsɪti/",
+              "số lượng quan hệ",
+              "Specify relationship multiplicity."
+            ],
+            [
+              "unique",
+              "/juˈnik/",
+              "duy nhất",
+              "Use a unique constraint."
+            ],
+            [
+              "composite",
+              "/kəmˈpɑzət/",
+              "tổ hợp",
+              "Define a composite key."
+            ],
+            [
+              "surrogate",
+              "/ˈsɝəɡət/",
+              "thay thế",
+              "A surrogate key has no business meaning."
+            ],
+            [
+              "natural",
+              "/ˈnætʃɚəl/",
+              "tự nhiên",
+              "A natural key uses domain attributes."
+            ],
+            [
+              "functional",
+              "/ˈfʌŋkʃənəl/",
+              "hàm số",
+              "Document each functional dependency."
+            ],
+            [
+              "enumeration",
+              "/ɪˌnumɚˈeɪʃən/",
+              "liệt kê",
+              "Use an enumeration for finite choices."
             ]
           ],
           "grammar": {
@@ -8569,7 +9832,8 @@
               "prompt": "Nghe và chép yêu cầu dữ liệu.",
               "answer": "Maintain consistency"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-B2-U8",
@@ -10286,6 +11550,66 @@
               "/ˈɡreɪsfl ˌdiːɡrəˈdeɪʃn/",
               "suy giảm có kiểm soát",
               "Graceful degradation keeps search available during an outage."
+            ],
+            [
+              "leader",
+              "/ˈlidɚ/",
+              "nút lãnh đạo",
+              "The leader proposes entries."
+            ],
+            [
+              "follower",
+              "/ˈfɑloʊɚ/",
+              "nút theo sau",
+              "A follower receives log entries."
+            ],
+            [
+              "election",
+              "/ɪˈlɛkʃən/",
+              "bầu chọn",
+              "A new election begins after timeout."
+            ],
+            [
+              "term",
+              "/tɝm/",
+              "nhiệm kỳ",
+              "The term increases after an election."
+            ],
+            [
+              "lease",
+              "/lis/",
+              "quyền có thời hạn",
+              "A lease expires after a specified duration."
+            ],
+            [
+              "fencing",
+              "/ˈfɛnsɪŋ/",
+              "ngăn tác nhân lỗi thời",
+              "Fencing prevents stale writers."
+            ],
+            [
+              "gossip",
+              "/ˈɡɑsəp/",
+              "truyền tin lan truyền",
+              "Gossip disseminates membership information."
+            ],
+            [
+              "membership",
+              "/ˈmɛmbɚˌʃɪp/",
+              "thành viên cụm",
+              "Membership changes need coordination."
+            ],
+            [
+              "heartbeat",
+              "/ˈhɑɹtˌbit/",
+              "tín hiệu sống",
+              "A heartbeat indicates recent activity."
+            ],
+            [
+              "causal",
+              "/ˈkɔzəl/",
+              "mang tính nhân quả",
+              "Causal ordering preserves dependencies."
             ]
           ],
           "grammar": {
@@ -10338,7 +11662,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Clock skew can invalidate an otherwise valid lease"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U2",
@@ -10404,6 +11729,90 @@
               "/kənˈtenʃn/",
               "tranh chấp tài nguyên",
               "Lock contention increases as the number of workers grows."
+            ],
+            [
+              "articulate",
+              "/ɑɹˈtɪkjəˌleɪt/",
+              "diễn đạt rõ ràng",
+              "Articulate the tradeoff."
+            ],
+            [
+              "delineate",
+              "/dɪˈlɪniˌeɪt/",
+              "phác họa rõ",
+              "Delineate the responsibilities."
+            ],
+            [
+              "enumerate",
+              "/ɪˈnumɚˌeɪt/",
+              "liệt kê",
+              "Enumerate the assumptions."
+            ],
+            [
+              "exemplify",
+              "/ɪɡˈzɛmpləˌfaɪ/",
+              "minh họa bằng ví dụ",
+              "Exemplify the error handling."
+            ],
+            [
+              "formulate",
+              "/ˈfɔɹmjəˌleɪt/",
+              "xây dựng phát biểu",
+              "Formulate a concise problem statement."
+            ],
+            [
+              "elaboration",
+              "/ɪˌlæbɚˈeɪʃən/",
+              "diễn giải chi tiết",
+              "Include elaboration where needed."
+            ],
+            [
+              "abbreviation",
+              "/əˌbɹiviˈeɪʃən/",
+              "chữ viết tắt",
+              "Define each abbreviation."
+            ],
+            [
+              "glossary",
+              "/ˈɡlɔsɚi/",
+              "bảng thuật ngữ",
+              "Maintain a shared glossary."
+            ],
+            [
+              "appendix",
+              "/əˈpɛndɪks/",
+              "phụ lục",
+              "Move detailed evidence to an appendix."
+            ],
+            [
+              "annotation",
+              "/ˌænəˈteɪʃən/",
+              "chú thích",
+              "Add an annotation to the diagram."
+            ],
+            [
+              "diagrammatic",
+              "/ˌdaɪəɡɹəˈmætɪk/",
+              "dưới dạng sơ đồ",
+              "Use a diagrammatic representation."
+            ],
+            [
+              "succinct",
+              "/səkˈsɪŋkt/",
+              "súc tích",
+              "Give a succinct technical explanation."
+            ],
+            [
+              "unambiguous",
+              "/ˌʌnæmˈbɪɡjəwəs/",
+              "không mơ hồ",
+              "Write unambiguous requirements."
+            ],
+            [
+              "exhaustive",
+              "/ɪɡˈzɔstɪv/",
+              "đầy đủ mọi trường hợp",
+              "An exhaustive list is not always necessary."
             ]
           ],
           "grammar": {
@@ -10456,7 +11865,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The migration preserves backward compatibility for older clients"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U3",
@@ -10492,6 +11902,30 @@
               "/ˈtreɪd ɒf/",
               "sự đánh đổi",
               "Explain the trade-off."
+            ],
+            [
+              "locality",
+              "/loʊˈkæləti/",
+              "tính cục bộ",
+              "Data locality affects performance."
+            ],
+            [
+              "simplicity",
+              "/sɪmˈplɪsəti/",
+              "tính đơn giản",
+              "Simplicity can improve reliability."
+            ],
+            [
+              "portability",
+              "/ˌpɔɹtəˈbɪlɪti/",
+              "khả năng chuyển môi trường",
+              "Assess deployment portability."
+            ],
+            [
+              "adaptability",
+              "/əˌdæptəˈbɪləti/",
+              "khả năng thích ứng",
+              "Adaptability matters as requirements change."
             ]
           ],
           "grammar": {
@@ -10538,7 +11972,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Identify the bottleneck"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U4",
@@ -10604,6 +12039,54 @@
               "/ˈsɑːmplɪŋ/",
               "lấy mẫu",
               "Choose a suitable sampling rate."
+            ],
+            [
+              "instrument",
+              "/ˈɪnstɹəmənt/",
+              "gắn đo lường",
+              "Instrument the critical operation."
+            ],
+            [
+              "granular",
+              "/ˈɡɹænjəlɚ/",
+              "chi tiết",
+              "Collect granular timings when needed."
+            ],
+            [
+              "counter",
+              "/ˈkaʊntɚ/",
+              "bộ đếm tích lũy",
+              "A counter records cumulative events."
+            ],
+            [
+              "gauge",
+              "/ɡeɪdʒ/",
+              "chỉ số tức thời",
+              "A gauge measures current memory usage."
+            ],
+            [
+              "dimension",
+              "/dɪˈmɛnʃən/",
+              "chiều phân loại",
+              "Limit high-cardinality dimensions."
+            ],
+            [
+              "labeling",
+              "/ˈleɪbəlɪŋ/",
+              "gắn nhãn",
+              "Consistent labeling improves queries."
+            ],
+            [
+              "anomaly",
+              "/əˈnɑməli/",
+              "bất thường",
+              "Investigate the anomaly."
+            ],
+            [
+              "outage",
+              "/ˈaʊtədʒ/",
+              "gián đoạn dịch vụ",
+              "Record the duration of the outage."
             ]
           ],
           "grammar": {
@@ -10650,7 +12133,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Inspect the trace"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U5",
@@ -10716,6 +12200,48 @@
               "/ˌdeɡrəˈdeɪʃn/",
               "suy giảm",
               "Monitor service degradation."
+            ],
+            [
+              "blueprint",
+              "/ˈbluˌpɹɪnt/",
+              "bản thiết kế",
+              "Maintain a deployment blueprint."
+            ],
+            [
+              "immutable",
+              "/ˌɪˈmjutəbəl/",
+              "bất biến",
+              "Deploy an immutable artifact."
+            ],
+            [
+              "decommission",
+              "/dikəˈmɪʃən/",
+              "ngừng vận hành",
+              "Decommission unused resources safely."
+            ],
+            [
+              "orchestrate",
+              "/ˈɔɹkɪˌstɹeɪt/",
+              "điều phối",
+              "Orchestrate dependent services."
+            ],
+            [
+              "bootstrap",
+              "/ˈbutˌstɹæp/",
+              "khởi tạo",
+              "Bootstrap the environment."
+            ],
+            [
+              "promote",
+              "/pɹəˈmoʊt/",
+              "đưa lên môi trường tiếp theo",
+              "Promote the verified artifact."
+            ],
+            [
+              "signing",
+              "/ˈsaɪnɪŋ/",
+              "ký xác nhận",
+              "Artifact signing supports verification."
             ]
           ],
           "grammar": {
@@ -10762,7 +12288,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Prepare a rollback"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U6",
@@ -10858,6 +12385,48 @@
               "/ˈbækpreʃə/",
               "điều tiết áp lực ngược",
               "Apply backpressure to the producer."
+            ],
+            [
+              "heap",
+              "/hip/",
+              "vùng nhớ heap",
+              "Inspect heap usage."
+            ],
+            [
+              "garbage",
+              "/ˈɡɑɹbɪdʒ/",
+              "rác bộ nhớ",
+              "Garbage collection reclaims unused objects."
+            ],
+            [
+              "fragmentation",
+              "/ˌfɹæɡmənˈteɪʃən/",
+              "phân mảnh",
+              "Fragmentation can increase memory overhead."
+            ],
+            [
+              "amortization",
+              "/ˌæmɚtɪˈzeɪʃən/",
+              "phân bổ chi phí dần",
+              "Amortization spreads expensive operations."
+            ],
+            [
+              "asymptotic",
+              "/ˈæsɪmpˌtɔtɪk/",
+              "tiệm cận",
+              "Consider asymptotic behaviour."
+            ],
+            [
+              "hotspot",
+              "/ˈhɑtˌspɑt/",
+              "điểm nóng hiệu năng",
+              "Optimize the measured hotspot."
+            ],
+            [
+              "throttling",
+              "/ˈθɹɑtəlɪŋ/",
+              "giới hạn tốc độ",
+              "Throttling controls excess demand."
             ]
           ],
           "grammar": {
@@ -10904,7 +12473,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Establish a baseline"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U7",
@@ -11000,6 +12570,36 @@
               "/rɪˈɡreʃn/",
               "suy giảm so với trước",
               "Check for a performance regression."
+            ],
+            [
+              "steady",
+              "/ˈstɛdi/",
+              "ổn định",
+              "Measure performance in a steady state."
+            ],
+            [
+              "occupancy",
+              "/ˈɑkjəpənsi/",
+              "mức chiếm dụng",
+              "Monitor resource occupancy."
+            ],
+            [
+              "exponential",
+              "/ˌɛkspoʊˈnɛnʃəl/",
+              "theo hàm mũ",
+              "Exponential growth needs careful limits."
+            ],
+            [
+              "asynchronous",
+              "/ˈeɪˈsɪŋkɹənəs/",
+              "bất đồng bộ",
+              "Asynchronous processing can hide waiting."
+            ],
+            [
+              "synchronous",
+              "/ˈsɪŋkɹənəs/",
+              "đồng bộ",
+              "Synchronous calls wait for completion."
             ]
           ],
           "grammar": {
@@ -11129,7 +12729,8 @@
               "prompt": "Nghe và chép chỉ dẫn kiểm thử hiệu năng.",
               "answer": "Increase concurrency gradually"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C1-U8",
@@ -12846,6 +14447,66 @@
               "/kənˈfaʊndɪŋ ˈveəriəbl/",
               "biến gây nhiễu",
               "The analysis controls for a plausible confounding variable."
+            ],
+            [
+              "monograph",
+              "/ˈmɑnəˌɡɹæf/",
+              "chuyên khảo",
+              "The monograph explains the theory."
+            ],
+            [
+              "proceedings",
+              "/pɹoʊˈsidɪŋz/",
+              "kỷ yếu hội nghị",
+              "Search the conference proceedings."
+            ],
+            [
+              "methodological",
+              "/ˌmɛθədəˈlɑdʒɪkəl/",
+              "thuộc phương pháp",
+              "Identify methodological limitations."
+            ],
+            [
+              "theoretical",
+              "/ˌθiɚˈɛtɪkəl/",
+              "lý thuyết",
+              "The theoretical result has assumptions."
+            ],
+            [
+              "formalism",
+              "/ˈfɔɹməˌlɪzəm/",
+              "hình thức luận",
+              "The paper introduces a formalism."
+            ],
+            [
+              "lemma",
+              "/ˈlɛmə/",
+              "bổ đề",
+              "The lemma supports the main theorem."
+            ],
+            [
+              "theorem",
+              "/ˈθɪɹəm/",
+              "định lý",
+              "Examine the theorem's conditions."
+            ],
+            [
+              "axiom",
+              "/ˈæksiəm/",
+              "tiên đề",
+              "The system assumes an axiom."
+            ],
+            [
+              "derivation",
+              "/ˌdɛɹəˈveɪʃən/",
+              "dẫn xuất",
+              "Check the derivation."
+            ],
+            [
+              "substantive",
+              "/ˈsʌbstəntɪv/",
+              "thực chất",
+              "The review identifies a substantive issue."
             ]
           ],
           "grammar": {
@@ -12898,7 +14559,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The evidence is consistent with the proposed mechanism"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U2",
@@ -12964,6 +14626,54 @@
               "/ˌsekənd ˈɔːdə ɪˈfekt/",
               "tác động bậc hai",
               "The team considered second-order effects on support workload."
+            ],
+            [
+              "adjudicate",
+              "/əˈdʒudɪˌkeɪt/",
+              "phân xử",
+              "Adjudicate competing proposals transparently."
+            ],
+            [
+              "arbitrate",
+              "/ˈɑɹbəˌtɹeɪt/",
+              "phân xử trung gian",
+              "A neutral panel may arbitrate the dispute."
+            ],
+            [
+              "pragmatism",
+              "/ˈpɹæɡməˌtɪzəm/",
+              "chủ nghĩa thực dụng",
+              "Pragmatism balances constraints and ideals."
+            ],
+            [
+              "prerequisite",
+              "/pɹiˈɹɛkwəzət/",
+              "điều kiện tiên quyết",
+              "Identify each prerequisite."
+            ],
+            [
+              "conditional",
+              "/kənˈdɪʃənəl/",
+              "có điều kiện",
+              "Grant conditional approval."
+            ],
+            [
+              "reversible",
+              "/ɹɪˈvɝsəbəl/",
+              "có thể đảo ngược",
+              "Prefer reversible experiments."
+            ],
+            [
+              "counterproposal",
+              "/ˈkaʊntɚpɹəˌpoʊzəl/",
+              "đề xuất đối ứng",
+              "Consider a documented counterproposal."
+            ],
+            [
+              "consensual",
+              "/kənˈsɛnsuəl/",
+              "dựa trên đồng thuận",
+              "A consensual decision requires genuine agreement."
             ]
           ],
           "grammar": {
@@ -13016,7 +14726,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The recommendation is subject to a resilience review"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U3",
@@ -13052,6 +14763,66 @@
               "/ˌpəʊstˈmɔːtəm/",
               "báo cáo sau sự cố",
               "Write a blameless postmortem."
+            ],
+            [
+              "retrospective",
+              "/ˌɹɛtɹəˈspɛktɪv/",
+              "hồi cứu",
+              "Conduct a retrospective after recovery."
+            ],
+            [
+              "chronology",
+              "/kɹəˈnɑlədʒi/",
+              "trình tự thời gian",
+              "Reconstruct the incident chronology."
+            ],
+            [
+              "precipitate",
+              "/pɹɪˈsɪpɪˌteɪt/",
+              "gây ra đột ngột",
+              "A configuration change may precipitate failure."
+            ],
+            [
+              "latent",
+              "/ˈleɪtənt/",
+              "tiềm ẩn",
+              "Investigate latent system weaknesses."
+            ],
+            [
+              "proximate",
+              "/ˈpɹɑksəmət/",
+              "gần trực tiếp",
+              "Identify the proximate cause."
+            ],
+            [
+              "systemic",
+              "/sɪˈstɛmɪk/",
+              "mang tính hệ thống",
+              "Address systemic contributing factors."
+            ],
+            [
+              "cascading",
+              "/kæˈskeɪdɪŋ/",
+              "lan truyền dây chuyền",
+              "Prevent cascading failures."
+            ],
+            [
+              "recurrence",
+              "/ɹɪˈkɝəns/",
+              "tái diễn",
+              "Prevent recurrence through verified controls."
+            ],
+            [
+              "blameless",
+              "/ˈbleɪmləs/",
+              "không đổ lỗi cá nhân",
+              "Use a blameless review process."
+            ],
+            [
+              "accountable",
+              "/əˈkaʊntəbəl/",
+              "chịu trách nhiệm",
+              "Assign an accountable owner."
             ]
           ],
           "grammar": {
@@ -13098,7 +14869,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Identify the root cause"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U4",
@@ -13164,6 +14936,18 @@
               "/prəˈvɪʒn/",
               "điều khoản, sự dự liệu",
               "Make provision for rollback."
+            ],
+            [
+              "supersede",
+              "/ˌsupɚˈsid/",
+              "thay thế",
+              "A later record may supersede this one."
+            ],
+            [
+              "precedent",
+              "/ˈpɹɛsɪdənt/",
+              "tiền lệ",
+              "Do not treat a prior decision as absolute precedent."
             ]
           ],
           "grammar": {
@@ -13210,7 +14994,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Document the rationale"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U5",
@@ -13276,6 +15061,66 @@
               "/ˌverɪfɪˈkeɪʃn/",
               "xác minh",
               "Perform formal verification."
+            ],
+            [
+              "formal",
+              "/ˈfɔɹməl/",
+              "hình thức",
+              "Write a formal specification."
+            ],
+            [
+              "universal",
+              "/ˌjunəˈvɝsəl/",
+              "phổ quát",
+              "A universal quantifier ranges over all elements."
+            ],
+            [
+              "existential",
+              "/ˌɛɡˌzɪˈstɛnʃəl/",
+              "tồn tại",
+              "An existential statement requires a witness."
+            ],
+            [
+              "soundness",
+              "/ˈsaʊndnəs/",
+              "tính đúng đắn của suy diễn",
+              "Prove soundness of the rules."
+            ],
+            [
+              "completeness",
+              "/kəmˈplitnəs/",
+              "tính đầy đủ",
+              "Completeness requires a separate argument."
+            ],
+            [
+              "inductive",
+              "/ˌɪnˈdʌktɪv/",
+              "quy nạp",
+              "An inductive invariant is preserved by transitions."
+            ],
+            [
+              "termination",
+              "/tɚməˈneɪʃən/",
+              "kết thúc",
+              "Prove termination for finite inputs."
+            ],
+            [
+              "isomorphism",
+              "/ˌaɪsəˈmɔɹfɪzəm/",
+              "đẳng cấu",
+              "An isomorphism has an inverse."
+            ],
+            [
+              "reflexive",
+              "/ɹəˈflɛksɪv/",
+              "phản xạ",
+              "Equality is reflexive."
+            ],
+            [
+              "symmetric",
+              "/səˈmɛtɹɪk/",
+              "đối xứng",
+              "Equality is symmetric."
             ]
           ],
           "grammar": {
@@ -13322,7 +15167,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Preserve the invariant"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U6",
@@ -13418,6 +15264,18 @@
               "/ˈkɒnflɪkt əv ˈɪntrəst/",
               "xung đột lợi ích",
               "Disclose a conflict of interest."
+            ],
+            [
+              "confounding",
+              "/kənˈfaʊndɪŋ/",
+              "gây nhiễu",
+              "Control for confounding factors."
+            ],
+            [
+              "estimator",
+              "/ɛˈstɪmətɚ/",
+              "hàm ước lượng",
+              "Compare estimator properties."
             ]
           ],
           "grammar": {
@@ -13464,7 +15322,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Quantify uncertainty"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U7",
@@ -13560,6 +15419,36 @@
               "/ˌdjʊərəˈbɪləti/",
               "tính bền vững",
               "Verify durability."
+            ],
+            [
+              "convergent",
+              "/kənˈvɝdʒənt/",
+              "hội tụ",
+              "A convergent resolver produces agreement."
+            ],
+            [
+              "divergent",
+              "/daɪˈvɝdʒənt/",
+              "phân kỳ",
+              "Divergent replicas need reconciliation."
+            ],
+            [
+              "vector",
+              "/ˈvɛktɚ/",
+              "vectơ",
+              "A vector clock can represent causal history."
+            ],
+            [
+              "tombstone",
+              "/ˈtumˌstoʊn/",
+              "dấu xóa",
+              "A tombstone represents a deletion."
+            ],
+            [
+              "confluence",
+              "/ˈkɑnfluəns/",
+              "tính hội tụ kết quả",
+              "Confluence ensures equivalent final states."
             ]
           ],
           "grammar": {
@@ -13689,7 +15578,8 @@
               "prompt": "Nghe và chép yêu cầu về hệ phân tán.",
               "answer": "Verify durability"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "IT-C2-U8",

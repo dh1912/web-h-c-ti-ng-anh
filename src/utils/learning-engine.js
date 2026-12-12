@@ -1,3 +1,4 @@
+import {mostInformative} from './placement-irt.js';
 import {vocabularyBank} from './vocabulary-practice.js';
 export const bands=['A1','A2','B1','B2','C1','C2'];
 // Keep server's existing balanced placement contract: 20 unique questions, >=3 per band.
@@ -26,7 +27,7 @@ export function practiceSummary(progress,levels){
   skills[skill].total++;skills[skill].correct+=Number(result.correct);
   if(!result.correct)mistakes.push({key,unit,index,exercise,mistakes:result.mistakes});
  });
- for(const level of levels)for(const item of vocabularyBank(level)){const result=progress.vocabularyPractice?.[item.id];if(result){skills.vocabulary.total++;skills.vocabulary.correct+=Number(result.correct);}}
+ if(Object.keys(progress.vocabularyPractice||{}).length)for(const level of levels)for(const item of vocabularyBank(level)){const result=progress.vocabularyPractice?.[item.id];if(result){skills.vocabulary.total++;skills.vocabulary.correct+=Number(result.correct);}}
  return {skills,mistakes:mistakes.sort((a,b)=>b.mistakes-a.mistakes)};
 }
 export function capstoneQuestions(level){
@@ -55,12 +56,12 @@ export function dueVocabulary(words,progress,today){
 }
 
 // Select from the full bank at each step. Reserve enough slots for three questions per band.
-export function nextPlacementQuestion(pool,answered,previousCorrect,total=20){
+export function nextPlacementQuestion(pool,answered,previousCorrect,total=20,history){
  const unused=pool.filter(q=>!answered.some(a=>a[5]===q[5]));
  const counts=Object.fromEntries(bands.map(b=>[b,answered.filter(q=>q[4]===b).length]));
  const remaining=total-answered.length;
  const deficit=bands.reduce((sum,b)=>sum+Math.max(0,3-counts[b]),0);
  if(remaining<=0)return null;
  const candidates=remaining<=deficit?unused.filter(q=>counts[q[4]]<3):unused;
- return adaptiveNext(candidates,[],answered.at(-1),previousCorrect);
+ return Array.isArray(history)&&history.length===answered.length&&answered.length>0?mostInformative(candidates,answered,history):adaptiveNext(candidates,[],answered.at(-1),previousCorrect);
 }

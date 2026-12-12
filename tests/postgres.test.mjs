@@ -55,6 +55,19 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
       assert.equal((await put(alice.cookie,a,1,initialProgress)).status,409);
       assert.equal((await get(bob.cookie)).body.revision,0);
       assert.equal((await get('')).status,401);
+      // Full-size formative history, with no unverified unit scores or XP claims.
+      const {scheduleReview}=await import('../src/utils/fsrs-review.js');
+      const {vocabularyBank}=await import('../src/utils/vocabulary-practice.js');
+      const courses=['course.json','it-course.json'].flatMap(name=>JSON.parse(readFileSync(new URL('../src/data/'+name,import.meta.url),'utf8')).levels);
+      const units=courses.flatMap(l=>l.units),words=[...new Set(units.flatMap(u=>u.vocabulary.map(w=>w[0])))],at='2026-12-12T00:00:00.000Z';
+      const review=scheduleReview({},3,new Date(at)),entry={correct:true,at,mistakes:0};
+      const full={...initialProgress,learnedWords:words,reviews:Object.fromEntries(words.map(w=>[w,review])),practiceResults:Object.fromEntries(units.flatMap(u=>u.exercises.map((_,i)=>[u.id+':'+i,entry]))),vocabularyPractice:Object.fromEntries(courses.flatMap(l=>vocabularyBank(l).map(q=>[q.id,entry])))};
+      assert.ok(Buffer.byteLength(JSON.stringify(full),'utf8')>1_000_000);
+      const saved=await put(alice.cookie,a,2,full);assert.equal(saved.status,200);assert.equal(saved.body.revision,3);
+      const read=await get(alice.cookie);assert.deepEqual(read.body.progress.reviews,full.reviews);assert.deepEqual(read.body.progress.vocabularyPractice,full.vocabularyPractice);
+      // Return fixture to its original empty learning state for subsequent tests.
+      assert.equal((await put(alice.cookie,a,3,initialProgress)).status,200);
+
     });
     await t.test('wrong password, login limit, expired session and logout',async()=>{
       for(let i=0;i<10;i++){const r=await request(auth,{method:'POST',action:'login',body:{email:'unknown@example.test',password}});assert.equal(r.status,401);}

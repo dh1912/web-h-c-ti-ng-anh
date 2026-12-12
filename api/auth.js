@@ -1,4 +1,6 @@
 import {observeHandler} from '../server/observe.js';
+import {canInspectCurriculum,curriculumOverview} from '../server/admin-curriculum.js';
+import {parsePrivateBank} from '../server/private-exam-bank.js';
 import {createExamQuestions,publicExam,scoreExam} from '../server/exam-bank.js';
 import {mailConfigured,sendAccountMail,deviceLabel} from '../server/email-security.js';
 import { neon } from '@neondatabase/serverless';
@@ -212,12 +214,19 @@ return async function handler(req, res) {
       return changed.length?json(res,200,{ok:true,verified:true}):json(res,400,{error:'Mã không hợp lệ hoặc đã hết hạn.'});
     }
     if (req.method === 'GET' && action === 'session') return json(res, 200, { user: { name: user.name, email: user.email } });
+    if(req.method==='GET'&&action==='admin-curriculum'){
+      if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS))return json(res,403,{error:'Bạn không có quyền xem báo cáo quản trị.'});
+      return json(res,200,curriculumOverview());
+    }
     if(req.method==='POST'&&action==='exam-start'){
       if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
       if(!await takeRateLimit(sql,hashToken('exam-start:'+user.email),5))return json(res,429,{error:'Quá nhiều lần bắt đầu kiểm tra.'});
-      const questions=createExamQuestions(),examId=randomUUID(),expiresAt=new Date(Date.now()+20*60000).toISOString();
+      const track=data.track??'mixed',level=data.level??'all';
+      if(!['mixed','general','it'].includes(track)||!['all','A1','A2','B1','B2','C1','C2'].includes(level))return json(res,400,{error:'Phạm vi kiểm tra không hợp lệ.'});
+      let privateBank,questions;try{privateBank=parsePrivateBank(process.env.LINGUA_EXAM_BANK_JSON);questions=createExamQuestions({track,level,privateBank});}catch{return json(res,503,{error:'Ngân hàng kiểm tra chưa sẵn sàng.'});}
+      const examId=randomUUID(),expiresAt=new Date(Date.now()+20*60000).toISOString();
       await sql`INSERT INTO exam_sessions(id,user_id,questions,expires_at) VALUES (${examId},${user.id},${JSON.stringify(questions)}::jsonb,${expiresAt})`;
-      return json(res,200,{examId,expiresAt,questions:publicExam(questions)});
+      return json(res,200,{examId,expiresAt,questions:publicExam(questions),bankMode:privateBank?'private':'sample',track,level});
     }
     if(req.method==='POST'&&action==='exam-submit'){
       if(data.email!==user.email||!validEventId(data.examId))return json(res,400,{error:'Bài kiểm tra không hợp lệ.'});
@@ -291,7 +300,6 @@ return async function handler(req, res) {
       let progress = data.progress;
       if (data.email !== user.email) return json(res, 409, { error: 'Tài khoản đã thay đổi. Vui lòng tải lại trước khi đồng bộ.' });
       if (!validProgress(progress) || !validRevision(data.revision)) return json(res, 400, { error: 'Tiến độ hoặc phiên bản dữ liệu không hợp lệ.' });
-      if (!progress || typeof progress !== 'object' || Array.isArray(progress) || JSON.stringify(progress).length > 1_000_000) return json(res, 400, { error: 'Dữ liệu tiến độ không hợp lệ.' });
       const old = await sql`SELECT progress FROM learning_progress WHERE user_id=${user.id}`;
       const verified = await sql`SELECT unit_id, MAX(score) AS score FROM lesson_attempts WHERE user_id=${user.id} GROUP BY unit_id`;
       const authoritative=mergeVerifiedScores(old[0]?.progress,verified);

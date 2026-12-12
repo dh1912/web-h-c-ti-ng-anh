@@ -69,6 +69,66 @@
               "/ˌɡʊdˈbaɪ/",
               "tạm biệt",
               "Goodbye, see you soon."
+            ],
+            [
+              "surname",
+              "/ˈsɝˌneɪm/",
+              "họ",
+              "What is your surname?"
+            ],
+            [
+              "nickname",
+              "/ˈnɪkˌneɪm/",
+              "biệt danh",
+              "My nickname is Sam."
+            ],
+            [
+              "age",
+              "/eɪdʒ/",
+              "tuổi",
+              "What is your age?"
+            ],
+            [
+              "nationality",
+              "/ˌnæʃəˈnæləti/",
+              "quốc tịch",
+              "What is your nationality?"
+            ],
+            [
+              "country",
+              "/ˈkʌntɹi/",
+              "quốc gia",
+              "Vietnam is my country."
+            ],
+            [
+              "town",
+              "/taʊn/",
+              "thị trấn",
+              "I live in a small town."
+            ],
+            [
+              "village",
+              "/ˈvɪlədʒ/",
+              "làng",
+              "She lives in a village."
+            ],
+            [
+              "classmate",
+              "/ˈklæˌsmeɪt/",
+              "bạn cùng lớp",
+              "Meet my classmate."
+            ],
+            [
+              "friendship",
+              "/ˈfɹɛndʃɪp/",
+              "tình bạn",
+              "Friendship is important."
+            ],
+            [
+              "birthday",
+              "/ˈbɝθˌdeɪ/",
+              "sinh nhật",
+              "Today is my birthday."
             ]
           ],
           "grammar": {
@@ -116,7 +176,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Nice to meet you"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U2",
@@ -182,6 +243,84 @@
               "/lɪv/",
               "sống",
               "I live with my family."
+            ],
+            [
+              "aunt",
+              "/ænt/",
+              "dì, cô",
+              "My aunt lives nearby."
+            ],
+            [
+              "uncle",
+              "/ˈʌŋkəl/",
+              "chú, bác",
+              "My uncle is a driver."
+            ],
+            [
+              "cousin",
+              "/ˈkʌzən/",
+              "anh chị em họ",
+              "My cousin is ten."
+            ],
+            [
+              "grandmother",
+              "/ˈɡɹændˌmʌðɚ/",
+              "bà",
+              "My grandmother likes tea."
+            ],
+            [
+              "grandfather",
+              "/ˈɡɹændˌfɑðɚ/",
+              "ông",
+              "My grandfather reads books."
+            ],
+            [
+              "grandparent",
+              "/ˈɡɹændˌpɛɹənt/",
+              "ông hoặc bà",
+              "I visit a grandparent."
+            ],
+            [
+              "son",
+              "/sʌn/",
+              "con trai",
+              "Her son is at school."
+            ],
+            [
+              "daughter",
+              "/ˈdɔtɚ/",
+              "con gái",
+              "His daughter is six."
+            ],
+            [
+              "husband",
+              "/ˈhʌzbənd/",
+              "chồng",
+              "Her husband works here."
+            ],
+            [
+              "wife",
+              "/waɪf/",
+              "vợ",
+              "His wife is a teacher."
+            ],
+            [
+              "baby",
+              "/ˈbeɪbi/",
+              "em bé",
+              "The baby is asleep."
+            ],
+            [
+              "parent",
+              "/ˈpɛɹənt/",
+              "cha hoặc mẹ",
+              "A parent signs the form."
+            ],
+            [
+              "twin",
+              "/twɪn/",
+              "anh chị em sinh đôi",
+              "She has a twin."
             ]
           ],
           "grammar": {
@@ -229,7 +368,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "My family is small"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U3",
@@ -265,6 +405,132 @@
               "/ˈwɔːtə/",
               "nước",
               "I would like water."
+            ],
+            [
+              "coffee",
+              "/ˈkɑfi/",
+              "cà phê",
+              "I drink coffee."
+            ],
+            [
+              "waiter",
+              "/ˈweɪtɚ/",
+              "bồi bàn nam",
+              "The waiter brings water."
+            ],
+            [
+              "waitress",
+              "/ˈweɪtɹəs/",
+              "bồi bàn nữ",
+              "Ask the waitress."
+            ],
+            [
+              "sandwich",
+              "/ˈsændwɪtʃ/",
+              "bánh mì kẹp",
+              "I want a sandwich."
+            ],
+            [
+              "salad",
+              "/ˈsæləd/",
+              "sa lát",
+              "She orders a salad."
+            ],
+            [
+              "soup",
+              "/sup/",
+              "súp",
+              "The soup is hot."
+            ],
+            [
+              "sugar",
+              "/ˈʃʊɡɚ/",
+              "đường",
+              "I need some sugar."
+            ],
+            [
+              "spoon",
+              "/spun/",
+              "thìa",
+              "Use a spoon."
+            ],
+            [
+              "fork",
+              "/fɔɹk/",
+              "nĩa",
+              "I need a fork."
+            ],
+            [
+              "knife",
+              "/naɪf/",
+              "dao",
+              "Put the knife here."
+            ],
+            [
+              "bowl",
+              "/boʊl/",
+              "bát",
+              "A bowl of soup, please."
+            ],
+            [
+              "straw",
+              "/stɹɔ/",
+              "ống hút",
+              "Do you need a straw?"
+            ],
+            [
+              "kettle",
+              "/ˈkɛtəl/",
+              "ấm đun nước",
+              "Fill the kettle."
+            ],
+            [
+              "jug",
+              "/dʒʌɡ/",
+              "bình có quai",
+              "Pour water from the jug."
+            ],
+            [
+              "mug",
+              "/mʌɡ/",
+              "cốc có quai",
+              "I have a coffee mug."
+            ],
+            [
+              "toast",
+              "/toʊst/",
+              "bánh mì nướng",
+              "I eat toast for breakfast."
+            ],
+            [
+              "muffin",
+              "/ˈmʌfən/",
+              "bánh muffin",
+              "Try a blueberry muffin."
+            ],
+            [
+              "pancake",
+              "/ˈpænˌkeɪk/",
+              "bánh kếp",
+              "She orders a pancake."
+            ],
+            [
+              "honey",
+              "/ˈhʌni/",
+              "mật ong",
+              "Add some honey."
+            ],
+            [
+              "pepper",
+              "/ˈpɛpɚ/",
+              "hạt tiêu",
+              "Add a little pepper."
+            ],
+            [
+              "mustard",
+              "/ˈmʌstɚd/",
+              "mù tạt",
+              "Do you want mustard?"
             ]
           ],
           "grammar": {
@@ -311,7 +577,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Can I have the bill"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U4",
@@ -377,6 +644,84 @@
               "/ˌwiːkˈend/",
               "cuối tuần",
               "I rest at the weekend."
+            ],
+            [
+              "alarm",
+              "/əˈlɑɹm/",
+              "báo thức",
+              "My alarm rings at six."
+            ],
+            [
+              "brush",
+              "/bɹʌʃ/",
+              "chải",
+              "I brush my teeth."
+            ],
+            [
+              "toothbrush",
+              "/ˈtuθbɹəʃ/",
+              "bàn chải răng",
+              "This is my toothbrush."
+            ],
+            [
+              "toothpaste",
+              "/ˈtuθˌpeɪst/",
+              "kem đánh răng",
+              "Buy some toothpaste."
+            ],
+            [
+              "soap",
+              "/soʊp/",
+              "xà phòng",
+              "Wash with soap."
+            ],
+            [
+              "towel",
+              "/ˈtaʊəl/",
+              "khăn lau",
+              "Use a clean towel."
+            ],
+            [
+              "comb",
+              "/koʊm/",
+              "lược",
+              "I need a comb."
+            ],
+            [
+              "wash",
+              "/wɑʃ/",
+              "rửa",
+              "Wash your hands."
+            ],
+            [
+              "shave",
+              "/ʃeɪv/",
+              "cạo râu",
+              "He will shave."
+            ],
+            [
+              "dinner",
+              "/ˈdɪnɚ/",
+              "bữa tối",
+              "We eat dinner at seven."
+            ],
+            [
+              "nap",
+              "/næp/",
+              "giấc ngủ ngắn",
+              "I take a nap."
+            ],
+            [
+              "midnight",
+              "/ˈmɪdˌnaɪt/",
+              "nửa đêm",
+              "It is midnight."
+            ],
+            [
+              "noon",
+              "/nun/",
+              "buổi trưa",
+              "See you at noon."
             ]
           ],
           "grammar": {
@@ -423,7 +768,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "I study in the evening"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U5",
@@ -489,6 +835,192 @@
               "/ˈkiːləʊ/",
               "kilôgam",
               "A kilo of rice, please."
+            ],
+            [
+              "carrot",
+              "/ˈkæɹət/",
+              "cà rốt",
+              "Buy a carrot."
+            ],
+            [
+              "potato",
+              "/pəˈteɪˌtoʊ/",
+              "khoai tây",
+              "Peel the potato."
+            ],
+            [
+              "onion",
+              "/ˈʌnjən/",
+              "hành tây",
+              "Cut the onion."
+            ],
+            [
+              "cucumber",
+              "/ˈkjukəmbɚ/",
+              "dưa leo",
+              "I want a cucumber."
+            ],
+            [
+              "lettuce",
+              "/ˈlɛtəs/",
+              "xà lách",
+              "Wash the lettuce."
+            ],
+            [
+              "cabbage",
+              "/ˈkæbədʒ/",
+              "bắp cải",
+              "Cook the cabbage."
+            ],
+            [
+              "grape",
+              "/ɡɹeɪp/",
+              "nho",
+              "Eat a grape."
+            ],
+            [
+              "pear",
+              "/pɛɹ/",
+              "lê",
+              "This pear is sweet."
+            ],
+            [
+              "peach",
+              "/pitʃ/",
+              "đào",
+              "She buys a peach."
+            ],
+            [
+              "lemon",
+              "/ˈlɛmən/",
+              "chanh vàng",
+              "Slice the lemon."
+            ],
+            [
+              "melon",
+              "/ˈmɛlən/",
+              "dưa",
+              "The melon is ripe."
+            ],
+            [
+              "cheese",
+              "/tʃiz/",
+              "phô mai",
+              "We need cheese."
+            ],
+            [
+              "butter",
+              "/ˈbʌtɚ/",
+              "bơ",
+              "Put butter on the bread."
+            ],
+            [
+              "yogurt",
+              "/ˈjoʊɡɚt/",
+              "sữa chua",
+              "I eat yogurt."
+            ],
+            [
+              "flour",
+              "/ˈflaʊɚ/",
+              "bột mì",
+              "Buy some flour."
+            ],
+            [
+              "beef",
+              "/bif/",
+              "thịt bò",
+              "We cook beef."
+            ],
+            [
+              "pineapple",
+              "/ˈpaɪˌnæpəl/",
+              "dứa",
+              "Cut the pineapple."
+            ],
+            [
+              "mango",
+              "/ˈmæŋɡoʊ/",
+              "xoài",
+              "This mango is sweet."
+            ],
+            [
+              "papaya",
+              "/pəˈpaɪə/",
+              "đu đủ",
+              "Buy a papaya."
+            ],
+            [
+              "watermelon",
+              "/ˈwɔtɚˌmɛlən/",
+              "dưa hấu",
+              "The watermelon is heavy."
+            ],
+            [
+              "coconut",
+              "/ˈkoʊkəˌnʌt/",
+              "dừa",
+              "Drink coconut water."
+            ],
+            [
+              "pumpkin",
+              "/ˈpʌmpkɪn/",
+              "bí đỏ",
+              "Cook the pumpkin."
+            ],
+            [
+              "spinach",
+              "/ˈspɪnətʃ/",
+              "rau bina",
+              "Wash the spinach."
+            ],
+            [
+              "broccoli",
+              "/ˈbɹɑkəli/",
+              "bông cải xanh",
+              "Buy some broccoli."
+            ],
+            [
+              "cauliflower",
+              "/ˈkɑləˌflaʊɚ/",
+              "súp lơ trắng",
+              "Steam the cauliflower."
+            ],
+            [
+              "garlic",
+              "/ˈɡɑɹlɪk/",
+              "tỏi",
+              "Add a little garlic."
+            ],
+            [
+              "ginger",
+              "/ˈdʒɪndʒɚ/",
+              "gừng",
+              "Slice the ginger."
+            ],
+            [
+              "mushroom",
+              "/ˈmʌʃɹum/",
+              "nấm",
+              "Cut the mushroom."
+            ],
+            [
+              "peanut",
+              "/ˈpinət/",
+              "đậu phộng",
+              "This snack contains peanut."
+            ],
+            [
+              "almond",
+              "/ˈɑmənd/",
+              "hạnh nhân",
+              "Eat an almond."
+            ],
+            [
+              "walnut",
+              "/ˈwɔlˌnʌt/",
+              "óc chó",
+              "Crack the walnut."
             ]
           ],
           "grammar": {
@@ -535,7 +1067,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The fruit is fresh"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U6",
@@ -631,6 +1164,84 @@
               "/ˈɡɑːdn/",
               "vườn",
               "There is a small garden."
+            ],
+            [
+              "bakery",
+              "/ˈbeɪkɚi/",
+              "tiệm bánh",
+              "The bakery is open."
+            ],
+            [
+              "butcher",
+              "/ˈbʊtʃɚ/",
+              "người bán thịt",
+              "Ask the butcher."
+            ],
+            [
+              "playground",
+              "/ˈpleɪˌɡɹaʊnd/",
+              "sân chơi",
+              "Children use the playground."
+            ],
+            [
+              "fountain",
+              "/ˈfaʊntən/",
+              "đài phun nước",
+              "Meet at the fountain."
+            ],
+            [
+              "sidewalk",
+              "/ˈsaɪdˌwɔk/",
+              "vỉa hè",
+              "Walk on the sidewalk."
+            ],
+            [
+              "pavement",
+              "/ˈpeɪvmənt/",
+              "vỉa hè (Anh)",
+              "Stand on the pavement."
+            ],
+            [
+              "avenue",
+              "/ˈævəˌnu/",
+              "đại lộ",
+              "Turn onto the avenue."
+            ],
+            [
+              "alley",
+              "/ˈæli/",
+              "hẻm",
+              "The alley is narrow."
+            ],
+            [
+              "bench",
+              "/bɛntʃ/",
+              "ghế băng",
+              "Sit on the bench."
+            ],
+            [
+              "pool",
+              "/pul/",
+              "hồ bơi",
+              "The pool is closed."
+            ],
+            [
+              "stadium",
+              "/ˈsteɪdiəm/",
+              "sân vận động",
+              "Go to the stadium."
+            ],
+            [
+              "police",
+              "/pəˈlis/",
+              "cảnh sát",
+              "Call the police."
+            ],
+            [
+              "schoolyard",
+              "/ˈskulˌjɑɹd/",
+              "sân trường",
+              "Meet in the schoolyard."
             ]
           ],
           "grammar": {
@@ -677,7 +1288,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "The school is near here"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U7",
@@ -773,6 +1385,150 @@
               "/ˈɡɑːdn/",
               "vườn",
               "We have a small garden."
+            ],
+            [
+              "ceiling",
+              "/ˈsilɪŋ/",
+              "trần nhà",
+              "Look at the ceiling."
+            ],
+            [
+              "roof",
+              "/ɹuf/",
+              "mái nhà",
+              "The roof is red."
+            ],
+            [
+              "stairs",
+              "/stɛɹz/",
+              "cầu thang",
+              "Go up the stairs."
+            ],
+            [
+              "balcony",
+              "/ˈbælkəni/",
+              "ban công",
+              "Stand on the balcony."
+            ],
+            [
+              "garage",
+              "/ɡɚˈɑʒ/",
+              "ga ra",
+              "The car is in the garage."
+            ],
+            [
+              "curtain",
+              "/ˈkɝtən/",
+              "rèm",
+              "Close the curtain."
+            ],
+            [
+              "carpet",
+              "/ˈkɑɹpət/",
+              "thảm",
+              "The carpet is soft."
+            ],
+            [
+              "mirror",
+              "/ˈmɪɹɚ/",
+              "gương",
+              "Look in the mirror."
+            ],
+            [
+              "pillow",
+              "/ˈpɪloʊ/",
+              "gối",
+              "This pillow is clean."
+            ],
+            [
+              "mattress",
+              "/ˈmætɹəs/",
+              "nệm",
+              "The mattress is new."
+            ],
+            [
+              "wardrobe",
+              "/ˈwɔɹˌdɹoʊb/",
+              "tủ quần áo",
+              "Open the wardrobe."
+            ],
+            [
+              "drawer",
+              "/dɹɔɹ/",
+              "ngăn kéo",
+              "Close the drawer."
+            ],
+            [
+              "fridge",
+              "/fɹɪdʒ/",
+              "tủ lạnh",
+              "Put milk in the fridge."
+            ],
+            [
+              "oven",
+              "/ˈʌvən/",
+              "lò nướng",
+              "The oven is hot."
+            ],
+            [
+              "sink",
+              "/sɪŋk/",
+              "bồn rửa",
+              "Wash the cup in the sink."
+            ],
+            [
+              "broom",
+              "/bɹum/",
+              "chổi",
+              "Use a broom."
+            ],
+            [
+              "bucket",
+              "/ˈbʌkət/",
+              "xô",
+              "Fill the bucket."
+            ],
+            [
+              "mop",
+              "/mɑp/",
+              "cây lau nhà",
+              "Use the mop."
+            ],
+            [
+              "doormat",
+              "/ˈdɔɹˌmæt/",
+              "thảm chùi chân",
+              "Stand on the doormat."
+            ],
+            [
+              "kitchenware",
+              "/ˈkɪtʃənˌwɛɹ/",
+              "đồ dùng nhà bếp",
+              "Store kitchenware in the cupboard."
+            ],
+            [
+              "cupboard",
+              "/ˈkʌbɚd/",
+              "tủ đựng đồ",
+              "Open the cupboard."
+            ],
+            [
+              "sponge",
+              "/spʌndʒ/",
+              "miếng bọt biển",
+              "Wash with a sponge."
+            ],
+            [
+              "detergent",
+              "/dɪˈtɝdʒənt/",
+              "chất tẩy rửa",
+              "Use a little detergent."
+            ],
+            [
+              "quilt",
+              "/kwɪlt/",
+              "chăn bông",
+              "The quilt is warm."
             ]
           ],
           "grammar": {
@@ -899,7 +1655,8 @@
               "prompt": "Nghe và chép câu về đồ đạc.",
               "answer": "Turn on the lamp"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A1-U8",
@@ -2616,6 +3373,66 @@
               "/ruːˈtiːn/",
               "thói quen",
               "My routine is quite simple."
+            ],
+            [
+              "diary",
+              "/ˈdaɪɚi/",
+              "nhật ký",
+              "Write in your diary."
+            ],
+            [
+              "journal",
+              "/ˈdʒɝnəl/",
+              "sổ ghi chép",
+              "Keep a journal."
+            ],
+            [
+              "errand",
+              "/ˈɛɹənd/",
+              "việc vặt",
+              "I have an errand to run."
+            ],
+            [
+              "laundry",
+              "/ˈlɔndɹi/",
+              "quần áo giặt",
+              "Do the laundry."
+            ],
+            [
+              "housework",
+              "/ˈhaʊˌswɝk/",
+              "việc nhà",
+              "We share the housework."
+            ],
+            [
+              "tidy",
+              "/ˈtaɪdi/",
+              "dọn gọn",
+              "Tidy your room."
+            ],
+            [
+              "stretch",
+              "/stɹɛtʃ/",
+              "duỗi người",
+              "Stretch before exercise."
+            ],
+            [
+              "oversleep",
+              "/ˌoʊvɚˈslip/",
+              "ngủ quên",
+              "I sometimes oversleep."
+            ],
+            [
+              "leisure",
+              "/ˈlɛʒɚ/",
+              "thời gian rảnh",
+              "Enjoy your leisure time."
+            ],
+            [
+              "chores",
+              "/tʃɔɹz/",
+              "việc nhà",
+              "Finish your chores."
             ]
           ],
           "grammar": {
@@ -2666,7 +3483,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "I finish work at five"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U2",
@@ -2732,6 +3550,156 @@
               "/təˈɡeðə/",
               "cùng nhau",
               "Let's go together."
+            ],
+            [
+              "barbecue",
+              "/ˈbɑɹbɪˌkju/",
+              "tiệc nướng",
+              "We plan a barbecue."
+            ],
+            [
+              "outing",
+              "/ˈaʊtɪŋ/",
+              "buổi đi chơi",
+              "Join the family outing."
+            ],
+            [
+              "festival",
+              "/ˈfɛstəvəl/",
+              "lễ hội",
+              "Visit the festival."
+            ],
+            [
+              "concert",
+              "/ˈkɑnsɚt/",
+              "buổi hòa nhạc",
+              "Go to a concert."
+            ],
+            [
+              "exhibition",
+              "/ˌɛksəˈbɪʃən/",
+              "triển lãm",
+              "See the exhibition."
+            ],
+            [
+              "theatre",
+              "/ˈθiətɚ/",
+              "nhà hát",
+              "Meet at the theatre."
+            ],
+            [
+              "bowling",
+              "/ˈboʊlɪŋ/",
+              "chơi bowling",
+              "We are going bowling."
+            ],
+            [
+              "swimming",
+              "/ˈswɪmɪŋ/",
+              "bơi",
+              "Let's go swimming."
+            ],
+            [
+              "skating",
+              "/ˈskeɪtɪŋ/",
+              "trượt băng",
+              "She likes skating."
+            ],
+            [
+              "cycling",
+              "/ˈsaɪkəlɪŋ/",
+              "đạp xe",
+              "Try cycling this weekend."
+            ],
+            [
+              "photography",
+              "/fəˈtɑɡɹəfi/",
+              "nhiếp ảnh",
+              "I enjoy photography."
+            ],
+            [
+              "painting",
+              "/ˈpeɪntɪŋ/",
+              "vẽ tranh",
+              "Painting is relaxing."
+            ],
+            [
+              "gardening",
+              "/ˈɡɑɹdənɪŋ/",
+              "làm vườn",
+              "He enjoys gardening."
+            ],
+            [
+              "zoo",
+              "/zu/",
+              "sở thú",
+              "Visit the zoo."
+            ],
+            [
+              "aquarium",
+              "/əˈkwɛɹiəm/",
+              "thủy cung",
+              "We went to the aquarium."
+            ],
+            [
+              "gallery",
+              "/ˈɡælɚi/",
+              "phòng triển lãm",
+              "Meet at the gallery."
+            ],
+            [
+              "fairground",
+              "/ˈfɛɹˌɡɹaʊnd/",
+              "khu hội chợ",
+              "The fairground is busy."
+            ],
+            [
+              "circus",
+              "/ˈsɝkəs/",
+              "rạp xiếc",
+              "They visited the circus."
+            ],
+            [
+              "hobby",
+              "/ˈhɑbi/",
+              "sở thích",
+              "Painting is my hobby."
+            ],
+            [
+              "knitting",
+              "/ˈnɪtɪŋ/",
+              "đan len",
+              "She enjoys knitting."
+            ],
+            [
+              "puzzle",
+              "/ˈpʌzəl/",
+              "trò giải đố",
+              "Solve the puzzle."
+            ],
+            [
+              "origami",
+              "/ˌɔɹiˈɡɑˌmi/",
+              "nghệ thuật gấp giấy",
+              "Try origami this weekend."
+            ],
+            [
+              "chess",
+              "/tʃɛs/",
+              "cờ vua",
+              "We play chess."
+            ],
+            [
+              "karaoke",
+              "/ˌkɛɹiˈoʊki/",
+              "hát karaoke",
+              "Join us for karaoke."
+            ],
+            [
+              "drumming",
+              "/ˈdɹʌmɪŋ/",
+              "chơi trống",
+              "He enjoys drumming."
             ]
           ],
           "grammar": {
@@ -2779,7 +3747,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Let's go together tomorrow"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U3",
@@ -2815,6 +3784,90 @@
               "/brɪdʒ/",
               "cầu",
               "Walk across the bridge."
+            ],
+            [
+              "landmark",
+              "/ˈlændˌmɑɹk/",
+              "mốc nhận diện",
+              "Use the tower as a landmark."
+            ],
+            [
+              "roundabout",
+              "/ˈɹaʊndəˌbaʊt/",
+              "vòng xuyến",
+              "Turn at the roundabout."
+            ],
+            [
+              "intersection",
+              "/ˌɪntɚˈsɛkʃən/",
+              "giao lộ",
+              "Stop at the intersection."
+            ],
+            [
+              "junction",
+              "/ˈdʒʌŋkʃən/",
+              "ngã rẽ",
+              "Wait at the junction."
+            ],
+            [
+              "underpass",
+              "/ˈʌndɚˌpæs/",
+              "đường chui",
+              "Use the underpass."
+            ],
+            [
+              "overpass",
+              "/ˈoʊvɚˌpæs/",
+              "cầu vượt",
+              "Cross the overpass."
+            ],
+            [
+              "footpath",
+              "/ˈfʊtˌpæθ/",
+              "lối đi bộ",
+              "Follow the footpath."
+            ],
+            [
+              "direction",
+              "/dɚˈɛkʃən/",
+              "hướng",
+              "Ask for directions."
+            ],
+            [
+              "distance",
+              "/ˈdɪstəns/",
+              "khoảng cách",
+              "Check the distance."
+            ],
+            [
+              "nearby",
+              "/ˈnɪɹˈbaɪ/",
+              "ở gần",
+              "There is a shop nearby."
+            ],
+            [
+              "across",
+              "/əˈkɹɔs/",
+              "bên kia",
+              "Walk across the road."
+            ],
+            [
+              "past",
+              "/pæst/",
+              "qua khỏi",
+              "Walk past the library."
+            ],
+            [
+              "along",
+              "/əˈlɔŋ/",
+              "dọc theo",
+              "Walk along the river."
+            ],
+            [
+              "towards",
+              "/təˈwɔɹdz/",
+              "hướng về",
+              "Head towards the park."
             ]
           ],
           "grammar": {
@@ -2861,7 +3914,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Go straight"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U4",
@@ -2927,6 +3981,78 @@
               "/əˈfɔːd/",
               "có khả năng chi trả",
               "I cannot afford that coat."
+            ],
+            [
+              "cashier",
+              "/kæˈʃɪɹ/",
+              "thu ngân",
+              "Ask the cashier."
+            ],
+            [
+              "checkout",
+              "/ˈtʃɛˌkaʊt/",
+              "quầy thanh toán",
+              "Go to the checkout."
+            ],
+            [
+              "aisle",
+              "/aɪl/",
+              "lối đi giữa kệ",
+              "Find the correct aisle."
+            ],
+            [
+              "trolley",
+              "/ˈtɹɑli/",
+              "xe đẩy",
+              "Use a shopping trolley."
+            ],
+            [
+              "fitting",
+              "/ˈfɪtɪŋ/",
+              "thử đồ",
+              "The fitting room is free."
+            ],
+            [
+              "fabric",
+              "/ˈfæbɹɪk/",
+              "vải",
+              "Feel the fabric."
+            ],
+            [
+              "tight",
+              "/taɪt/",
+              "chật",
+              "The trousers are tight."
+            ],
+            [
+              "damaged",
+              "/ˈdæmədʒd/",
+              "bị hỏng",
+              "This item is damaged."
+            ],
+            [
+              "packaging",
+              "/ˈpækɪdʒɪŋ/",
+              "bao bì",
+              "Keep the packaging."
+            ],
+            [
+              "bargain",
+              "/ˈbɑɹɡən/",
+              "món hời",
+              "That coat is a bargain."
+            ],
+            [
+              "promotion",
+              "/pɹəˈmoʊʃən/",
+              "khuyến mãi",
+              "Check the promotion."
+            ],
+            [
+              "returnable",
+              "/ɹiˈtɝnəbəl/",
+              "có thể trả lại",
+              "Is this item returnable?"
             ]
           ],
           "grammar": {
@@ -2973,7 +4099,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Keep your receipt"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U5",
@@ -3039,6 +4166,84 @@
               "/rɪˈkʌvə/",
               "hồi phục",
               "I hope you recover soon."
+            ],
+            [
+              "dentist",
+              "/ˈdɛntəst/",
+              "nha sĩ",
+              "Visit the dentist."
+            ],
+            [
+              "backache",
+              "/ˈbæˌkeɪk/",
+              "đau lưng",
+              "He has a backache."
+            ],
+            [
+              "sneeze",
+              "/sniz/",
+              "hắt hơi",
+              "Cover your mouth when you sneeze."
+            ],
+            [
+              "sore",
+              "/sɔɹ/",
+              "đau rát",
+              "I have a sore throat."
+            ],
+            [
+              "throat",
+              "/θɹoʊt/",
+              "họng",
+              "My throat hurts."
+            ],
+            [
+              "rash",
+              "/ɹæʃ/",
+              "phát ban",
+              "There is a rash."
+            ],
+            [
+              "bruise",
+              "/bɹuz/",
+              "vết bầm",
+              "Show the bruise."
+            ],
+            [
+              "swelling",
+              "/ˈswɛlɪŋ/",
+              "sưng",
+              "The swelling is painful."
+            ],
+            [
+              "allergy",
+              "/ˈælɚdʒi/",
+              "dị ứng",
+              "Tell the doctor about your allergy."
+            ],
+            [
+              "prescription",
+              "/pɹəˈskɹɪpʃən/",
+              "đơn thuốc",
+              "Bring your prescription."
+            ],
+            [
+              "medicine",
+              "/ˈmɛdəsən/",
+              "thuốc",
+              "Take the medicine as directed."
+            ],
+            [
+              "tablet",
+              "/ˈtæblət/",
+              "viên thuốc",
+              "Ask about the tablet."
+            ],
+            [
+              "bandage",
+              "/ˈbændɪdʒ/",
+              "băng vết thương",
+              "Use a clean bandage."
             ]
           ],
           "grammar": {
@@ -3085,7 +4290,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "I have a headache"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U6",
@@ -3181,6 +4387,48 @@
               "/rɒŋ/",
               "sai",
               "You have the wrong number."
+            ],
+            [
+              "dial",
+              "/ˈdaɪəl/",
+              "quay số",
+              "Dial the number."
+            ],
+            [
+              "caller",
+              "/ˈkɔlɚ/",
+              "người gọi",
+              "The caller is waiting."
+            ],
+            [
+              "reception",
+              "/ɹɪˈsɛpʃən/",
+              "tín hiệu thu",
+              "The reception is poor."
+            ],
+            [
+              "operator",
+              "/ˈɑpɚˌeɪtɚ/",
+              "tổng đài viên",
+              "Ask the operator."
+            ],
+            [
+              "engaged",
+              "/ɛnˈɡeɪdʒd/",
+              "đang bận máy",
+              "The number is engaged."
+            ],
+            [
+              "reachable",
+              "/ˈɹitʃəbəl/",
+              "liên lạc được",
+              "She is reachable by phone."
+            ],
+            [
+              "callback",
+              "/ˈkɔlˌbæk/",
+              "cuộc gọi lại",
+              "Request a callback."
             ]
           ],
           "grammar": {
@@ -3227,7 +4475,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Please hold for a moment"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U7",
@@ -3323,6 +4572,66 @@
               "/əˈbrɔːd/",
               "ở nước ngoài",
               "They travel abroad."
+            ],
+            [
+              "itinerary",
+              "/aɪˈtɪnɚˌɛɹi/",
+              "hành trình chi tiết",
+              "Check the itinerary."
+            ],
+            [
+              "hostel",
+              "/ˈhɑstəl/",
+              "nhà trọ",
+              "Book a hostel."
+            ],
+            [
+              "campsite",
+              "/ˈkæmpˌsaɪt/",
+              "bãi cắm trại",
+              "Find a campsite."
+            ],
+            [
+              "excursion",
+              "/ɪkˈskɝʒən/",
+              "chuyến tham quan",
+              "Join an excursion."
+            ],
+            [
+              "sightseeing",
+              "/ˈsaɪtˈsiɪŋ/",
+              "tham quan",
+              "Go sightseeing."
+            ],
+            [
+              "tourist",
+              "/ˈtʊɹəst/",
+              "du khách",
+              "Help a tourist."
+            ],
+            [
+              "currency",
+              "/ˈkɝənsi/",
+              "tiền tệ",
+              "Check the currency."
+            ],
+            [
+              "visa",
+              "/ˈvizə/",
+              "thị thực",
+              "Apply for a visa."
+            ],
+            [
+              "boarding",
+              "/ˈbɔɹdɪŋ/",
+              "lên máy bay",
+              "Boarding starts at nine."
+            ],
+            [
+              "fare",
+              "/fɛɹ/",
+              "giá vé",
+              "Pay the fare."
             ]
           ],
           "grammar": {
@@ -3455,7 +4764,8 @@
               "prompt": "Nghe và chép câu về chuyến đi.",
               "answer": "Check the schedule"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "A2-U8",
@@ -5172,6 +6482,90 @@
               "/ədˈventʃə/",
               "cuộc phiêu lưu",
               "It was a real adventure."
+            ],
+            [
+              "childhood",
+              "/ˈtʃaɪldˌhʊd/",
+              "thời thơ ấu",
+              "She remembers her childhood."
+            ],
+            [
+              "adolescence",
+              "/ˌædəˈlɛsəns/",
+              "tuổi thiếu niên",
+              "Adolescence can be challenging."
+            ],
+            [
+              "ancestor",
+              "/ˈænˌsɛstɚ/",
+              "tổ tiên",
+              "He researched an ancestor."
+            ],
+            [
+              "descendant",
+              "/dɪˈsɛndənt/",
+              "hậu duệ",
+              "A descendant kept the letter."
+            ],
+            [
+              "memoir",
+              "/ˈmɛmˌwɑɹ/",
+              "hồi ký",
+              "She wrote a memoir."
+            ],
+            [
+              "recollection",
+              "/ˌɹɛkəˈlɛkʃən/",
+              "hồi ức",
+              "His recollection differs from mine."
+            ],
+            [
+              "episode",
+              "/ˈɛpəˌsoʊd/",
+              "giai đoạn sự việc",
+              "It was a memorable episode."
+            ],
+            [
+              "occasion",
+              "/əˈkeɪʒən/",
+              "dịp",
+              "It was a special occasion."
+            ],
+            [
+              "era",
+              "/ˈɛɹə/",
+              "thời đại",
+              "The era ended abruptly."
+            ],
+            [
+              "decade",
+              "/dɛˈkeɪd/",
+              "thập kỷ",
+              "A decade passed."
+            ],
+            [
+              "century",
+              "/ˈsɛntʃɚi/",
+              "thế kỷ",
+              "The building dates back a century."
+            ],
+            [
+              "formerly",
+              "/ˈfɔɹmɚli/",
+              "trước kia",
+              "The site was formerly a factory."
+            ],
+            [
+              "eventually",
+              "/ɪˈvɛntʃəwəli/",
+              "cuối cùng",
+              "They eventually returned."
+            ],
+            [
+              "meanwhile",
+              "/ˈminˌwaɪl/",
+              "trong khi đó",
+              "Meanwhile, we waited outside."
             ]
           ],
           "grammar": {
@@ -5222,7 +6616,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "It was a wonderful experience"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U2",
@@ -5288,6 +6683,84 @@
               "/ˌwel ˈbiːɪŋ/",
               "sức khỏe toàn diện",
               "Sleep supports your well-being."
+            ],
+            [
+              "nutrition",
+              "/nuˈtɹɪʃən/",
+              "dinh dưỡng",
+              "Learn about nutrition."
+            ],
+            [
+              "nutrient",
+              "/ˈnutɹiənt/",
+              "chất dinh dưỡng",
+              "Fiber is an important nutrient."
+            ],
+            [
+              "protein",
+              "/ˈpɹoʊˌtin/",
+              "chất đạm",
+              "Beans contain protein."
+            ],
+            [
+              "carbohydrate",
+              "/ˌkɑɹboʊˈhaɪˌdɹeɪt/",
+              "chất bột đường",
+              "Rice contains carbohydrate."
+            ],
+            [
+              "fiber",
+              "/ˈfaɪbɚ/",
+              "chất xơ",
+              "Vegetables provide fiber."
+            ],
+            [
+              "vitamin",
+              "/ˈvaɪtəmən/",
+              "vitamin",
+              "Vitamin C is found in fruit."
+            ],
+            [
+              "mineral",
+              "/ˈmɪnɚəl/",
+              "khoáng chất",
+              "Iron is a mineral."
+            ],
+            [
+              "portion",
+              "/ˈpɔɹʃən/",
+              "khẩu phần",
+              "Serve a small portion."
+            ],
+            [
+              "calorie",
+              "/ˈkælɚi/",
+              "đơn vị năng lượng",
+              "A calorie measures energy."
+            ],
+            [
+              "hydration",
+              "/haɪˈdɹeɪʃən/",
+              "việc cung cấp đủ nước",
+              "Hydration matters during exercise."
+            ],
+            [
+              "moderation",
+              "/ˌmɑdɚˈeɪʃən/",
+              "sự điều độ",
+              "Enjoy treats in moderation."
+            ],
+            [
+              "vegetarian",
+              "/ˌvɛdʒəˈtɛˌɹiən/",
+              "người ăn chay",
+              "A vegetarian avoids meat."
+            ],
+            [
+              "wellbeing",
+              "/ˌwɛlˈbiɪŋ/",
+              "sức khỏe tổng thể",
+              "Rest supports wellbeing."
             ]
           ],
           "grammar": {
@@ -5335,7 +6808,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Regular exercise gives you energy"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U3",
@@ -5371,6 +6845,66 @@
               "/kənˈviːniənt/",
               "thuận tiện",
               "Is Friday convenient?"
+            ],
+            [
+              "venue",
+              "/ˈvɛnju/",
+              "địa điểm tổ chức",
+              "Confirm the venue."
+            ],
+            [
+              "arrangement",
+              "/ɚˈeɪndʒmənt/",
+              "sự sắp xếp",
+              "Make an arrangement."
+            ],
+            [
+              "cancellation",
+              "/ˌkænsəˈleɪʃən/",
+              "việc hủy",
+              "We received a cancellation."
+            ],
+            [
+              "confirmation",
+              "/ˌkɑnfɚˈmeɪʃən/",
+              "xác nhận",
+              "Wait for confirmation."
+            ],
+            [
+              "notification",
+              "/ˌnoʊtəfəˈkeɪʃən/",
+              "thông báo",
+              "Read the notification."
+            ],
+            [
+              "attendee",
+              "/əˈtɛnˈdi/",
+              "người dự",
+              "Each attendee needs a badge."
+            ],
+            [
+              "gathering",
+              "/ˈɡæðɚɪŋ/",
+              "buổi tụ họp",
+              "Plan a gathering."
+            ],
+            [
+              "reunion",
+              "/ɹiˈunjən/",
+              "buổi đoàn tụ",
+              "Attend the reunion."
+            ],
+            [
+              "ceremony",
+              "/ˈsɛɹəˌmoʊni/",
+              "buổi lễ",
+              "The ceremony starts at noon."
+            ],
+            [
+              "postpone",
+              "/poʊstˈpoʊn/",
+              "hoãn",
+              "We may postpone the meeting."
             ]
           ],
           "grammar": {
@@ -5417,7 +6951,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Please confirm the time"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U4",
@@ -5483,6 +7018,90 @@
               "/ˌkɒmpenˈseɪʃn/",
               "bồi thường",
               "Ask about compensation."
+            ],
+            [
+              "disruption",
+              "/dɪsˈɹʌpʃən/",
+              "sự gián đoạn",
+              "The disruption affected flights."
+            ],
+            [
+              "reroute",
+              "/ɹiˈɹut/",
+              "đổi tuyến",
+              "The airline may reroute passengers."
+            ],
+            [
+              "diversion",
+              "/daɪˈvɝʒən/",
+              "chuyển hướng",
+              "There was a diversion."
+            ],
+            [
+              "customs",
+              "/ˈkʌstəmz/",
+              "hải quan",
+              "Go through customs."
+            ],
+            [
+              "immigration",
+              "/ˌɪməˈɡɹeɪʃən/",
+              "kiểm soát nhập cảnh",
+              "Wait at immigration."
+            ],
+            [
+              "baggage",
+              "/ˈbæɡədʒ/",
+              "hành lý",
+              "Collect your baggage."
+            ],
+            [
+              "carousel",
+              "/ˈkɛɹəˌsɛl/",
+              "băng chuyền hành lý",
+              "Wait by the carousel."
+            ],
+            [
+              "claimant",
+              "/ˈkleɪmənt/",
+              "người yêu cầu bồi hoàn",
+              "The claimant submitted receipts."
+            ],
+            [
+              "overbooking",
+              "/ˈoʊvɚˌbʊkɪŋ/",
+              "đặt chỗ quá số lượng",
+              "Overbooking caused a delay."
+            ],
+            [
+              "reimbursement",
+              "/ˌɹiɪmˈbɝsmənt/",
+              "hoàn trả chi phí",
+              "Request reimbursement."
+            ],
+            [
+              "voucher",
+              "/ˈvaʊtʃɚ/",
+              "phiếu đổi dịch vụ",
+              "Use the meal voucher."
+            ],
+            [
+              "overnight",
+              "/ˈoʊvɚˈnaɪt/",
+              "qua đêm",
+              "We stayed overnight."
+            ],
+            [
+              "stranded",
+              "/ˈstɹændɪd/",
+              "mắc kẹt",
+              "Passengers were stranded."
+            ],
+            [
+              "misplace",
+              "/mɪˈspleɪs/",
+              "để thất lạc",
+              "Do not misplace your passport."
             ]
           ],
           "grammar": {
@@ -5529,7 +7148,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "We missed our connection"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U5",
@@ -5595,6 +7215,144 @@
               "/ˌkwɒlɪfɪˈkeɪʃn/",
               "bằng cấp, năng lực",
               "List your qualifications."
+            ],
+            [
+              "vacancy",
+              "/ˈveɪkənsi/",
+              "vị trí tuyển dụng",
+              "Apply for the vacancy."
+            ],
+            [
+              "recruiter",
+              "/ɹɪˈkɹutɚ/",
+              "người tuyển dụng",
+              "Contact the recruiter."
+            ],
+            [
+              "applicant",
+              "/ˈæplɪkənt/",
+              "ứng viên",
+              "Each applicant submits a form."
+            ],
+            [
+              "candidate",
+              "/ˈkændədeɪt/",
+              "ứng viên được xem xét",
+              "Interview the candidate."
+            ],
+            [
+              "internship",
+              "/ˈɪntɚnˌʃɪp/",
+              "kỳ thực tập",
+              "Complete an internship."
+            ],
+            [
+              "apprentice",
+              "/əˈpɹɛntəs/",
+              "người học việc",
+              "Train as an apprentice."
+            ],
+            [
+              "trainee",
+              "/ˈtɹeɪˈni/",
+              "người tập sự",
+              "The trainee needs guidance."
+            ],
+            [
+              "supervisor",
+              "/ˈsupɚˌvaɪzɚ/",
+              "người giám sát",
+              "Ask your supervisor."
+            ],
+            [
+              "employer",
+              "/ɛmˈplɔɪɚ/",
+              "người sử dụng lao động",
+              "Contact the employer."
+            ],
+            [
+              "employee",
+              "/ɛmˈplɔɪi/",
+              "nhân viên",
+              "Each employee has duties."
+            ],
+            [
+              "occupation",
+              "/ˌɑkjəˈpeɪʃən/",
+              "nghề nghiệp",
+              "State your occupation."
+            ],
+            [
+              "profession",
+              "/pɹəˈfɛʃən/",
+              "nghề chuyên môn",
+              "Teaching is a profession."
+            ],
+            [
+              "resignation",
+              "/ˌɹɛzəɡˈneɪʃən/",
+              "đơn xin nghỉ",
+              "He submitted his resignation."
+            ],
+            [
+              "portfolio",
+              "/pɔɹtˈfoʊliˌoʊ/",
+              "hồ sơ năng lực",
+              "Prepare a portfolio."
+            ],
+            [
+              "interviewee",
+              "/ˌɪntɚvjuˈi/",
+              "người được phỏng vấn",
+              "The interviewee answered clearly."
+            ],
+            [
+              "pension",
+              "/ˈpɛnʃən/",
+              "lương hưu",
+              "Learn about the pension."
+            ],
+            [
+              "payroll",
+              "/ˈpeɪˌɹoʊl/",
+              "bảng lương",
+              "Payroll is processed monthly."
+            ],
+            [
+              "probation",
+              "/pɹoʊˈbeɪʃən/",
+              "thời gian thử việc",
+              "Her probation ends next month."
+            ],
+            [
+              "recruitment",
+              "/ɹəˈkɹutmənt/",
+              "tuyển dụng",
+              "The firm manages recruitment."
+            ],
+            [
+              "orientation",
+              "/ˌɔɹiɛnˈteɪʃən/",
+              "buổi định hướng",
+              "The orientation starts at nine."
+            ],
+            [
+              "diploma",
+              "/dɪˈploʊmɑ/",
+              "văn bằng",
+              "She earned a diploma."
+            ],
+            [
+              "expertise",
+              "/ˌɛkspɚˈtiz/",
+              "chuyên môn",
+              "Explain your expertise."
+            ],
+            [
+              "accomplishment",
+              "/əˈkɑmplɪʃmənt/",
+              "thành tựu",
+              "Describe an accomplishment."
             ]
           ],
           "grammar": {
@@ -5641,7 +7399,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "We met the deadline"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U6",
@@ -5737,6 +7496,60 @@
               "/rɪˈleɪʃnʃɪp/",
               "mối quan hệ",
               "Build a better relationship."
+            ],
+            [
+              "tension",
+              "/ˈtɛnʃən/",
+              "căng thẳng",
+              "The discussion created tension."
+            ],
+            [
+              "frustration",
+              "/fɹəˈstɹeɪʃən/",
+              "bực bội",
+              "She expressed frustration."
+            ],
+            [
+              "apology",
+              "/əˈpɑləˌdʒi/",
+              "lời xin lỗi",
+              "He offered an apology."
+            ],
+            [
+              "dispute",
+              "/dɪsˈpjut/",
+              "tranh chấp",
+              "Resolve the dispute."
+            ],
+            [
+              "accuse",
+              "/əˈkjuz/",
+              "buộc tội",
+              "Do not accuse without evidence."
+            ],
+            [
+              "criticize",
+              "/ˈkɹɪtɪˌsaɪz/",
+              "chỉ trích",
+              "Avoid attacking people when you criticize."
+            ],
+            [
+              "reassure",
+              "/ˌɹiəˈʃʊɹ/",
+              "trấn an",
+              "Reassure your colleague."
+            ],
+            [
+              "forgive",
+              "/fɚˈɡɪv/",
+              "tha thứ",
+              "She chose to forgive."
+            ],
+            [
+              "respectful",
+              "/ɹɪˈspɛktfəl/",
+              "tôn trọng",
+              "Keep the conversation respectful."
             ]
           ],
           "grammar": {
@@ -5783,7 +7596,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "We respect your opinion"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U7",
@@ -5879,6 +7693,90 @@
               "/ɪmˈpruːv/",
               "cải thiện",
               "Improve your routine."
+            ],
+            [
+              "discipline",
+              "/ˈdɪsəplən/",
+              "tính kỷ luật",
+              "Daily practice requires discipline."
+            ],
+            [
+              "persistence",
+              "/pɚˈsɪstəns/",
+              "sự kiên trì",
+              "Persistence helps build habits."
+            ],
+            [
+              "setback",
+              "/ˈsɛtˌbæk/",
+              "trở ngại nhất thời",
+              "A setback need not stop progress."
+            ],
+            [
+              "fatigue",
+              "/fəˈtiɡ/",
+              "mệt mỏi",
+              "Rest reduces fatigue."
+            ],
+            [
+              "endurance",
+              "/ˈɛndɚəns/",
+              "sức bền",
+              "Walking improves endurance."
+            ],
+            [
+              "stamina",
+              "/ˈstæmənə/",
+              "thể lực bền bỉ",
+              "Build stamina gradually."
+            ],
+            [
+              "flexibility",
+              "/ˌflɛksəˈbɪləti/",
+              "độ linh hoạt",
+              "Stretching improves flexibility."
+            ],
+            [
+              "posture",
+              "/ˈpɑstʃɚ/",
+              "tư thế",
+              "Maintain good posture."
+            ],
+            [
+              "breathing",
+              "/ˈbɹiðɪŋ/",
+              "hít thở",
+              "Focus on steady breathing."
+            ],
+            [
+              "relaxation",
+              "/ˌɹilækˈseɪʃən/",
+              "thư giãn",
+              "Make time for relaxation."
+            ],
+            [
+              "sedentary",
+              "/ˈsɛdənˌtɛɹi/",
+              "ít vận động",
+              "Avoid a sedentary routine."
+            ],
+            [
+              "restful",
+              "/ˈɹɛstfəl/",
+              "giúp nghỉ ngơi",
+              "Aim for restful sleep."
+            ],
+            [
+              "manageable",
+              "/ˈmænɪdʒəbəl/",
+              "có thể thực hiện",
+              "Set a manageable goal."
+            ],
+            [
+              "sensible",
+              "/ˈsɛnsəbəl/",
+              "hợp lý",
+              "Choose a sensible routine."
             ]
           ],
           "grammar": {
@@ -6010,7 +7908,8 @@
               "prompt": "Nghe và chép câu về thói quen.",
               "answer": "Set a realistic goal"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B1-U8",
@@ -7727,6 +9626,72 @@
               "/ˈaʊtkʌm/",
               "kết quả",
               "The outcome exceeded expectations."
+            ],
+            [
+              "automation",
+              "/ɔtəˈmeɪʃən/",
+              "tự động hóa",
+              "Automation changes job roles."
+            ],
+            [
+              "redundant",
+              "/ɹɪˈdʌndənt/",
+              "dư thừa",
+              "Some tasks become redundant."
+            ],
+            [
+              "restructuring",
+              "/ɹiˈstɹʌktʃɚɪŋ/",
+              "tái cơ cấu",
+              "The firm announced restructuring."
+            ],
+            [
+              "workforce",
+              "/ˈwɝkˌfɔɹs/",
+              "lực lượng lao động",
+              "Train the workforce."
+            ],
+            [
+              "employment",
+              "/ɛmˈplɔɪmənt/",
+              "việc làm",
+              "Study employment trends."
+            ],
+            [
+              "unemployment",
+              "/ˌʌnɪmˈplɔɪmənt/",
+              "thất nghiệp",
+              "The policy addresses unemployment."
+            ],
+            [
+              "contractor",
+              "/ˈkɑnˌtɹæktɚ/",
+              "nhà thầu",
+              "Hire a specialist contractor."
+            ],
+            [
+              "freelance",
+              "/ˈfɹiˌlæns/",
+              "làm tự do",
+              "She does freelance work."
+            ],
+            [
+              "hybrid",
+              "/ˈhaɪbɹəd/",
+              "kết hợp",
+              "The team uses hybrid working."
+            ],
+            [
+              "turnover",
+              "/ˈtɝˌnoʊvɚ/",
+              "tỷ lệ nhân viên rời đi",
+              "Measure staff turnover."
+            ],
+            [
+              "productivity",
+              "/ˌpɹoʊdəkˈtɪvəti/",
+              "năng suất",
+              "Evaluate productivity carefully."
             ]
           ],
           "grammar": {
@@ -7774,7 +9739,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Constructive feedback helps teams improve"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U2",
@@ -7840,6 +9806,48 @@
               "/ˌɑːtɪˈfɪʃl/",
               "nhân tạo",
               "Artificial intelligence is developing."
+            ],
+            [
+              "adoption",
+              "/əˈdɑpʃən/",
+              "tiếp nhận",
+              "Technology adoption varies."
+            ],
+            [
+              "surveillance",
+              "/sɚˈveɪləns/",
+              "giám sát",
+              "Surveillance raises privacy questions."
+            ],
+            [
+              "exclusion",
+              "/ɪkˈskluʒən/",
+              "loại trừ",
+              "Digital exclusion affects access."
+            ],
+            [
+              "literacy",
+              "/ˈlɪtɚəsi/",
+              "khả năng hiểu biết",
+              "Digital literacy matters."
+            ],
+            [
+              "obsolescence",
+              "/ˌɑbsəˈlɛsəns/",
+              "lạc hậu",
+              "Plan for obsolescence."
+            ],
+            [
+              "algorithmic",
+              "/ˈælɡɚˌɪðəmɪk/",
+              "thuộc thuật toán",
+              "Assess algorithmic decisions."
+            ],
+            [
+              "autonomous",
+              "/ɔˈtɑnəməs/",
+              "tự chủ",
+              "Autonomous systems need oversight."
             ]
           ],
           "grammar": {
@@ -7887,7 +9895,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Privacy matters when we use technology"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U3",
@@ -7923,6 +9932,78 @@
               "/səˈdʒestʃən/",
               "đề xuất",
               "Thank you for the suggestion."
+            ],
+            [
+              "actionable",
+              "/ˈækʃənəbəl/",
+              "có thể thực hiện",
+              "Offer actionable advice."
+            ],
+            [
+              "diplomatic",
+              "/ˌdɪpləˈmætɪk/",
+              "khéo léo",
+              "Use diplomatic language."
+            ],
+            [
+              "tactful",
+              "/ˈtæktfəl/",
+              "tế nhị",
+              "Be tactful in criticism."
+            ],
+            [
+              "sensitive",
+              "/ˈsɛnsətɪv/",
+              "nhạy cảm",
+              "Handle sensitive issues carefully."
+            ],
+            [
+              "encouragement",
+              "/ɛnˈkɝɪdʒmənt/",
+              "động viên",
+              "Give encouragement."
+            ],
+            [
+              "praise",
+              "/pɹeɪz/",
+              "lời khen",
+              "Offer sincere praise."
+            ],
+            [
+              "critique",
+              "/kɹəˈtik/",
+              "nhận xét phân tích",
+              "Write a fair critique."
+            ],
+            [
+              "improvement",
+              "/ˌɪmˈpɹuvmənt/",
+              "cải thiện",
+              "Suggest an improvement."
+            ],
+            [
+              "shortcoming",
+              "/ˈʃɔɹtˌkʌmɪŋ/",
+              "thiếu sót",
+              "Identify a shortcoming."
+            ],
+            [
+              "weakness",
+              "/ˈwiknəs/",
+              "điểm yếu",
+              "Discuss a weakness."
+            ],
+            [
+              "receptive",
+              "/ɹɪˈsɛptɪv/",
+              "sẵn sàng tiếp thu",
+              "Be receptive to feedback."
+            ],
+            [
+              "defensive",
+              "/dɪˈfɛnsɪv/",
+              "phòng thủ",
+              "Avoid becoming defensive."
             ]
           ],
           "grammar": {
@@ -7969,7 +10050,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Be specific about the issue"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U4",
@@ -8035,6 +10117,72 @@
               "/əˈɡriːmənt/",
               "thỏa thuận",
               "We signed an agreement."
+            ],
+            [
+              "conciliation",
+              "/kənˌsɪliˈeɪʃən/",
+              "hòa giải",
+              "Conciliation may restore trust."
+            ],
+            [
+              "settlement",
+              "/ˈsɛtəlmənt/",
+              "thỏa thuận giải quyết",
+              "Seek a settlement."
+            ],
+            [
+              "counteroffer",
+              "/ˈkaʊntɚˌɔfɚ/",
+              "đề nghị đối ứng",
+              "Consider the counteroffer."
+            ],
+            [
+              "bargaining",
+              "/ˈbɑɹɡɪnɪŋ/",
+              "mặc cả",
+              "Bargaining requires preparation."
+            ],
+            [
+              "leeway",
+              "/ˈliˌweɪ/",
+              "dư địa linh hoạt",
+              "Allow some leeway."
+            ],
+            [
+              "discretion",
+              "/dɪˈskɹɛʃən/",
+              "quyền tự quyết",
+              "Use discretion wisely."
+            ],
+            [
+              "reciprocal",
+              "/ɹɪˈsɪpɹəkəl/",
+              "có đi có lại",
+              "Seek reciprocal benefits."
+            ],
+            [
+              "unacceptable",
+              "/ˌʌnækˈsɛptəbəl/",
+              "không thể chấp nhận",
+              "That condition is unacceptable."
+            ],
+            [
+              "reconsider",
+              "/ˌɹikənˈsɪdɚ/",
+              "xem xét lại",
+              "Reconsider the proposal."
+            ],
+            [
+              "withdraw",
+              "/wɪðˈdɹɔ/",
+              "rút lại",
+              "They may withdraw the offer."
+            ],
+            [
+              "finalize",
+              "/ˈfaɪnəˌlaɪz/",
+              "hoàn tất",
+              "Finalize the agreement."
             ]
           ],
           "grammar": {
@@ -8081,7 +10229,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "We reached a compromise"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U5",
@@ -8147,6 +10296,162 @@
               "/ˈɪmpækt/",
               "tác động",
               "Consider the environmental impact."
+            ],
+            [
+              "ecosystem",
+              "/ˈikoʊˌsɪstəm/",
+              "hệ sinh thái",
+              "Protect the ecosystem."
+            ],
+            [
+              "habitat",
+              "/ˈhæbəˌtæt/",
+              "môi trường sống",
+              "Restore the habitat."
+            ],
+            [
+              "deforestation",
+              "/dɪˌfɔɹɪˈsteɪʃən/",
+              "phá rừng",
+              "Deforestation reduces biodiversity."
+            ],
+            [
+              "erosion",
+              "/ɪˈɹoʊʒən/",
+              "xói mòn",
+              "Prevent soil erosion."
+            ],
+            [
+              "landfill",
+              "/ˈlændˌfɪl/",
+              "bãi chôn lấp",
+              "Reduce waste sent to landfill."
+            ],
+            [
+              "compost",
+              "/ˈkɑmpoʊst/",
+              "phân hữu cơ",
+              "Use compost in gardens."
+            ],
+            [
+              "biodegradable",
+              "/ˌbaɪoʊdəˈɡɹeɪdəbəl/",
+              "có thể phân hủy sinh học",
+              "Choose biodegradable packaging."
+            ],
+            [
+              "reusable",
+              "/ɹiˈuzəbəl/",
+              "tái sử dụng được",
+              "Carry a reusable bottle."
+            ],
+            [
+              "disposable",
+              "/dɪˈspoʊzəbəl/",
+              "dùng một lần",
+              "Avoid disposable cups."
+            ],
+            [
+              "efficiency",
+              "/ɪˈfɪʃənsi/",
+              "hiệu suất",
+              "Improve energy efficiency."
+            ],
+            [
+              "insulation",
+              "/ˌɪnsəˈleɪʃən/",
+              "cách nhiệt",
+              "Insulation reduces heat loss."
+            ],
+            [
+              "drought",
+              "/dɹaʊt/",
+              "hạn hán",
+              "The region faces drought."
+            ],
+            [
+              "scarcity",
+              "/ˈskɛɹsɪti/",
+              "khan hiếm",
+              "Water scarcity is serious."
+            ],
+            [
+              "footprint",
+              "/ˈfʊtˌpɹɪnt/",
+              "dấu chân tác động",
+              "Reduce your carbon footprint."
+            ],
+            [
+              "watershed",
+              "/ˈwɔtɚˌʃɛd/",
+              "lưu vực",
+              "Protect the watershed."
+            ],
+            [
+              "estuary",
+              "/ˈɛstʃuˌɛɹi/",
+              "cửa sông",
+              "The estuary supports wildlife."
+            ],
+            [
+              "wetland",
+              "/ˈwɛtˌlænd/",
+              "vùng đất ngập nước",
+              "Preserve the wetland."
+            ],
+            [
+              "peat",
+              "/pit/",
+              "than bùn",
+              "Peat stores carbon."
+            ],
+            [
+              "mangrove",
+              "/ˈmænˌɡɹoʊv/",
+              "cây ngập mặn",
+              "A mangrove protects the coast."
+            ],
+            [
+              "coral",
+              "/ˈkɔɹəl/",
+              "san hô",
+              "Protect coral from damage."
+            ],
+            [
+              "reef",
+              "/ɹif/",
+              "rạn san hô",
+              "The reef supports biodiversity."
+            ],
+            [
+              "species",
+              "/ˈspiʃiz/",
+              "loài",
+              "The forest contains many species."
+            ],
+            [
+              "endangered",
+              "/ɛnˈdeɪndʒɚd/",
+              "có nguy cơ tuyệt chủng",
+              "Protect endangered wildlife."
+            ],
+            [
+              "invasive",
+              "/ˌɪnˈveɪsɪv/",
+              "xâm lấn",
+              "Control invasive plants."
+            ],
+            [
+              "contaminant",
+              "/kənˈtæmənənt/",
+              "chất gây ô nhiễm",
+              "Identify the contaminant."
+            ],
+            [
+              "pesticide",
+              "/ˈpɛstəˌsaɪd/",
+              "thuốc trừ sâu",
+              "Reduce unnecessary pesticide use."
             ]
           ],
           "grammar": {
@@ -8193,7 +10498,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Reduce household waste"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U6",
@@ -8289,6 +10595,84 @@
               "/ɪnˌtɜːprɪˈteɪʃn/",
               "cách diễn giải",
               "Question the interpretation."
+            ],
+            [
+              "journalism",
+              "/ˈdʒɝnəˌlɪzəm/",
+              "nghề báo",
+              "Responsible journalism checks facts."
+            ],
+            [
+              "correspondent",
+              "/ˌkɔɹəˈspɑndənt/",
+              "phóng viên thường trú",
+              "The correspondent filed a report."
+            ],
+            [
+              "dispatch",
+              "/dɪˈspætʃ/",
+              "bản tin gửi về",
+              "Read the dispatch."
+            ],
+            [
+              "editorial",
+              "/ˌɛdəˈtɔɹiəl/",
+              "bài xã luận",
+              "An editorial expresses opinion."
+            ],
+            [
+              "commentary",
+              "/ˈkɑmənˌtɛɹi/",
+              "bình luận",
+              "The commentary examines policy."
+            ],
+            [
+              "broadcast",
+              "/ˈbɹɔdˌkæst/",
+              "chương trình phát sóng",
+              "Watch the broadcast."
+            ],
+            [
+              "bulletin",
+              "/ˈbʊlɪtən/",
+              "bản tin ngắn",
+              "Listen to the bulletin."
+            ],
+            [
+              "allegation",
+              "/ˌæləˈɡeɪʃən/",
+              "cáo buộc chưa xác minh",
+              "Investigate the allegation."
+            ],
+            [
+              "fabrication",
+              "/ˌfæbɹɪˈkeɪʃən/",
+              "thông tin bịa đặt",
+              "Expose the fabrication."
+            ],
+            [
+              "distortion",
+              "/dɪˈstɔɹʃən/",
+              "bóp méo",
+              "Avoid distortion of facts."
+            ],
+            [
+              "omission",
+              "/oʊˈmɪʃən/",
+              "bỏ sót",
+              "Notice the omission."
+            ],
+            [
+              "selective",
+              "/səˈlɛktɪv/",
+              "có chọn lọc",
+              "Selective reporting can mislead."
+            ],
+            [
+              "unverified",
+              "/ənˈvɛɹɪˌfaɪd/",
+              "chưa xác minh",
+              "The report is unverified."
             ]
           ],
           "grammar": {
@@ -8335,7 +10719,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Check the source"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U7",
@@ -8431,6 +10816,78 @@
               "/ˈvælɪd/",
               "hợp lệ",
               "That is a valid concern."
+            ],
+            [
+              "reasoning",
+              "/ˈɹizənɪŋ/",
+              "lập luận suy lý",
+              "Explain your reasoning."
+            ],
+            [
+              "logic",
+              "/ˈlɑdʒɪk/",
+              "lôgic",
+              "Examine the logic."
+            ],
+            [
+              "deduction",
+              "/dɪˈdʌkʃən/",
+              "suy diễn",
+              "The deduction follows from a premise."
+            ],
+            [
+              "induction",
+              "/ˌɪnˈdʌkʃən/",
+              "quy nạp",
+              "Induction uses observed patterns."
+            ],
+            [
+              "fallacy",
+              "/ˈfæləsi/",
+              "ngụy biện",
+              "Identify the fallacy."
+            ],
+            [
+              "inconsistency",
+              "/ˌɪnkənˈsɪstənsi/",
+              "không nhất quán",
+              "Point out the inconsistency."
+            ],
+            [
+              "contradiction",
+              "/ˌkɑntɹəˈdɪkʃən/",
+              "mâu thuẫn",
+              "Resolve the contradiction."
+            ],
+            [
+              "illustration",
+              "/ˌɪləˈstɹeɪʃən/",
+              "minh họa",
+              "Provide an illustration."
+            ],
+            [
+              "refutation",
+              "/ˌɹɛfjuˈteɪʃən/",
+              "bác bỏ",
+              "A refutation requires evidence."
+            ],
+            [
+              "cogent",
+              "/ˈkoʊdʒənt/",
+              "thuyết phục chặt chẽ",
+              "Offer a cogent argument."
+            ],
+            [
+              "tenable",
+              "/ˈtɛnəbəl/",
+              "có thể bảo vệ",
+              "Is the position tenable?"
+            ],
+            [
+              "convincing",
+              "/kənˈvɪnsɪŋ/",
+              "thuyết phục",
+              "Give a convincing explanation."
             ]
           ],
           "grammar": {
@@ -8562,7 +11019,8 @@
               "prompt": "Nghe và chép câu về lập luận.",
               "answer": "Consider another perspective"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "B2-U8",
@@ -10279,6 +12737,84 @@
               "/pəˈsweɪsɪv/",
               "có sức thuyết phục",
               "Use persuasive, precise language."
+            ],
+            [
+              "persuasion",
+              "/pɚˈsweɪʒən/",
+              "sự thuyết phục",
+              "Persuasion requires a credible argument."
+            ],
+            [
+              "eloquence",
+              "/ˈɛləkwəns/",
+              "tài hùng biện",
+              "Eloquence alone is insufficient."
+            ],
+            [
+              "appeal",
+              "/əˈpil/",
+              "lời kêu gọi",
+              "The appeal targets public concerns."
+            ],
+            [
+              "credence",
+              "/ˈkɹidəns/",
+              "sự tin tưởng",
+              "The evidence lends credence to the claim."
+            ],
+            [
+              "endorsement",
+              "/ɛnˈdɔɹsmənt/",
+              "sự ủng hộ",
+              "The proposal received an endorsement."
+            ],
+            [
+              "advocacy",
+              "/ˈædvəkəsi/",
+              "sự vận động ủng hộ",
+              "Advocacy should rely on evidence."
+            ],
+            [
+              "propaganda",
+              "/ˌpɹɑpəˈɡændə/",
+              "tuyên truyền",
+              "Distinguish propaganda from reporting."
+            ],
+            [
+              "manipulation",
+              "/məˌnɪpjəˈleɪʃən/",
+              "sự thao túng",
+              "Avoid emotional manipulation."
+            ],
+            [
+              "influence",
+              "/ˈɪnfluəns/",
+              "ảnh hưởng",
+              "Assess the influence of language."
+            ],
+            [
+              "emotive",
+              "/ɪˈmoʊtɪv/",
+              "gây cảm xúc",
+              "The author uses emotive language."
+            ],
+            [
+              "rhetorical",
+              "/ɹɪˈtɔɹɪkəl/",
+              "mang tính tu từ",
+              "Identify the rhetorical question."
+            ],
+            [
+              "evocative",
+              "/ɪˈvɑkətɪv/",
+              "gợi cảm xúc",
+              "The description is evocative."
+            ],
+            [
+              "exaggeration",
+              "/ɪɡˌzædʒɚˈeɪʃən/",
+              "sự phóng đại",
+              "Avoid exaggeration in the conclusion."
             ]
           ],
           "grammar": {
@@ -10326,7 +12862,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "A coherent argument acknowledges nuance"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U2",
@@ -10392,6 +12929,72 @@
               "/prəˈfaʊnd/",
               "sâu sắc",
               "Migration has a profound impact."
+            ],
+            [
+              "diaspora",
+              "/daɪˈæspɚə/",
+              "cộng đồng xa quê",
+              "The diaspora maintains traditions."
+            ],
+            [
+              "multilingual",
+              "/ˌmʌltiˈlɪŋwəl/",
+              "đa ngôn ngữ",
+              "The city is multilingual."
+            ],
+            [
+              "bilingual",
+              "/baɪˈlɪŋɡwəl/",
+              "song ngữ",
+              "She is a bilingual speaker."
+            ],
+            [
+              "linguistic",
+              "/lɪŋˈɡwɪstɪk/",
+              "thuộc ngôn ngữ",
+              "Linguistic diversity enriches society."
+            ],
+            [
+              "vernacular",
+              "/vɚˈnækjəlɚ/",
+              "tiếng bản địa",
+              "The writer uses local vernacular."
+            ],
+            [
+              "assimilation",
+              "/əˌsɪməˈleɪʃən/",
+              "đồng hóa",
+              "Assimilation may affect identity."
+            ],
+            [
+              "pluralism",
+              "/ˈplʊɹəˌlɪzəm/",
+              "đa nguyên",
+              "Pluralism allows diverse viewpoints."
+            ],
+            [
+              "affiliation",
+              "/əˌfɪliˈeɪʃən/",
+              "sự liên kết với nhóm",
+              "Affiliation can shape identity."
+            ],
+            [
+              "ethnocentric",
+              "/ˌɛθnoʊˈsɛntɹɪk/",
+              "lấy văn hóa mình làm trung tâm",
+              "Avoid an ethnocentric interpretation."
+            ],
+            [
+              "intercultural",
+              "/ˌɪntɚˈkʌltʃɚəl/",
+              "liên văn hóa",
+              "Develop intercultural competence."
+            ],
+            [
+              "linguist",
+              "/ˈlɪŋɡwɪst/",
+              "nhà ngôn ngữ học",
+              "A linguist studies language."
             ]
           ],
           "grammar": {
@@ -10439,7 +13042,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Language can create a profound sense of belonging"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U3",
@@ -10475,6 +13079,120 @@
               "/ˈplɔːzəbl/",
               "hợp lý, có vẻ đúng",
               "The explanation is plausible."
+            ],
+            [
+              "triangulation",
+              "/tɹaɪˌæŋɡjuˈleɪʃən/",
+              "đối chiếu nhiều nguồn",
+              "Triangulation strengthens an assessment."
+            ],
+            [
+              "rebut",
+              "/ɹɪˈbʌt/",
+              "bác lại",
+              "Rebut the claim with evidence."
+            ],
+            [
+              "discredit",
+              "/dɪˈskɹɛdət/",
+              "làm mất uy tín",
+              "Do not discredit evidence unfairly."
+            ],
+            [
+              "falsify",
+              "/ˈfɔlsəˌfaɪ/",
+              "bác bỏ bằng thực nghiệm",
+              "Try to falsify the hypothesis."
+            ],
+            [
+              "correlate",
+              "/ˈkɔɹəˌleɪt/",
+              "có tương quan",
+              "The measures correlate weakly."
+            ],
+            [
+              "confound",
+              "/kɑnˈfaʊnd/",
+              "gây nhiễu",
+              "External factors may confound the result."
+            ],
+            [
+              "anecdotal",
+              "/ˌænəkˈdoʊtəl/",
+              "dựa trên giai thoại",
+              "Anecdotal evidence has limitations."
+            ],
+            [
+              "systematic",
+              "/ˌsɪstəˈmætɪk/",
+              "có hệ thống",
+              "Conduct a systematic search."
+            ],
+            [
+              "observational",
+              "/ˌɑbzɚˈveɪʃənəl/",
+              "quan sát",
+              "An observational design has limitations."
+            ],
+            [
+              "unbiased",
+              "/ˌʌnˈbaɪəst/",
+              "không thiên lệch",
+              "Seek an unbiased estimate."
+            ],
+            [
+              "inconclusive",
+              "/ˌɪnkənˈklusɪv/",
+              "chưa kết luận được",
+              "The results remain inconclusive."
+            ],
+            [
+              "conclusive",
+              "/kənˈklusɪv/",
+              "có tính kết luận",
+              "The data are not conclusive."
+            ],
+            [
+              "extrapolate",
+              "/ɛkˈstɹæpəˌleɪt/",
+              "ngoại suy",
+              "Do not extrapolate beyond the sample."
+            ],
+            [
+              "conjecture",
+              "/kənˈdʒɛktʃɚ/",
+              "phỏng đoán",
+              "The explanation remains conjecture."
+            ],
+            [
+              "testimonial",
+              "/ˌtɛstəˈmoʊniəl/",
+              "lời chứng",
+              "A testimonial is not sufficient evidence."
+            ],
+            [
+              "authenticity",
+              "/ˌɔθənˈtɪsɪti/",
+              "tính xác thực",
+              "Check authenticity of the record."
+            ],
+            [
+              "admissibility",
+              "/ədˌmɪsəˈbɪləti/",
+              "khả năng được chấp nhận",
+              "Consider the admissibility of evidence."
+            ],
+            [
+              "objectivity",
+              "/ˌɑbdʒɛkˈtɪvɪti/",
+              "tính khách quan",
+              "Maintain objectivity."
+            ],
+            [
+              "reliance",
+              "/ɹɪˈlaɪəns/",
+              "sự dựa vào",
+              "Avoid excessive reliance on anecdotes."
             ]
           ],
           "grammar": {
@@ -10521,7 +13239,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "This is a tentative conclusion"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U4",
@@ -10587,6 +13306,66 @@
               "/ˌɪmplɪˈkeɪʃn/",
               "hàm ý",
               "Discuss the practical implication."
+            ],
+            [
+              "thematic",
+              "/θiˈmætɪk/",
+              "theo chủ đề",
+              "Use a thematic synthesis."
+            ],
+            [
+              "longitudinal",
+              "/ˌlɑndʒəˈtudənəl/",
+              "theo dõi theo thời gian",
+              "A longitudinal study tracks changes."
+            ],
+            [
+              "heterogeneity",
+              "/ˌhɛtɚədʒɪˈniəti/",
+              "tính không đồng nhất",
+              "Investigate heterogeneity across studies."
+            ],
+            [
+              "homogeneity",
+              "/ˌhɑmədʒəˈniəti/",
+              "tính đồng nhất",
+              "Homogeneity cannot be assumed."
+            ],
+            [
+              "integrate",
+              "/ˈɪntəˌɡɹeɪt/",
+              "tích hợp",
+              "Integrate evidence from several sources."
+            ],
+            [
+              "appraise",
+              "/əˈpɹeɪz/",
+              "đánh giá chất lượng",
+              "Appraise each study critically."
+            ],
+            [
+              "subgroup",
+              "/ˈsʌbˌɡɹup/",
+              "nhóm con",
+              "Examine each subgroup."
+            ],
+            [
+              "eligibility",
+              "/ˌɛlɪdʒəˈbɪlɪti/",
+              "điều kiện đủ tư cách",
+              "Define study eligibility."
+            ],
+            [
+              "screening",
+              "/ˈskɹinɪŋ/",
+              "sàng lọc",
+              "Record screening decisions."
+            ],
+            [
+              "retrieval",
+              "/ɹɪˈtɹivəl/",
+              "truy xuất",
+              "Document literature retrieval."
             ]
           ],
           "grammar": {
@@ -10633,7 +13412,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Evaluate the methodology"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U5",
@@ -10699,6 +13479,66 @@
               "/ˈɪndɪkeɪtə/",
               "chỉ số",
               "Select a meaningful indicator."
+            ],
+            [
+              "legislation",
+              "/ˌlɛdʒəˈsleɪʃən/",
+              "hệ thống quy định pháp luật",
+              "Review the legislation."
+            ],
+            [
+              "statute",
+              "/ˈstætʃut/",
+              "đạo luật",
+              "Read the relevant statute."
+            ],
+            [
+              "ordinance",
+              "/ˈɔɹdənəns/",
+              "quy định địa phương",
+              "The city adopted an ordinance."
+            ],
+            [
+              "regulation",
+              "/ˌɹɛɡjəˈleɪʃən/",
+              "quy định",
+              "Assess the regulation."
+            ],
+            [
+              "enforcement",
+              "/ɛnˈfɔɹsmənt/",
+              "thực thi",
+              "Enforcement affects outcomes."
+            ],
+            [
+              "exemption",
+              "/ɪɡˈzɛmpʃən/",
+              "miễn trừ",
+              "The policy contains an exemption."
+            ],
+            [
+              "subsidy",
+              "/ˈsʌbsɪdi/",
+              "trợ cấp",
+              "Evaluate the subsidy."
+            ],
+            [
+              "levy",
+              "/ˈlɛvi/",
+              "khoản thu bắt buộc",
+              "The proposal includes a levy."
+            ],
+            [
+              "redistribution",
+              "/ˌɹidɪstɹəˈbjuʃən/",
+              "tái phân phối",
+              "Assess redistribution effects."
+            ],
+            [
+              "consultative",
+              "/kənˈsʌltətɪv/",
+              "mang tính tham vấn",
+              "Use a consultative process."
             ]
           ],
           "grammar": {
@@ -10745,7 +13585,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Measure the outcome"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U6",
@@ -10841,6 +13682,72 @@
               "/əˈsʌmpʃn/",
               "giả định",
               "Identify the assumption."
+            ],
+            [
+              "premised",
+              "/ˈpɹɛməst/",
+              "dựa trên tiền đề",
+              "The conclusion is premised on an assumption."
+            ],
+            [
+              "inferential",
+              "/ˌɪnfɚˈɛnʃəl/",
+              "thuộc suy luận",
+              "Inspect the inferential step."
+            ],
+            [
+              "corollary",
+              "/ˈkɔɹəˌlɛɹi/",
+              "hệ quả trực tiếp",
+              "A corollary follows from the theorem."
+            ],
+            [
+              "countervailing",
+              "/ˈkaʊntɚˌveɪlɪŋ/",
+              "đối kháng cân bằng",
+              "Consider countervailing evidence."
+            ],
+            [
+              "ostensibly",
+              "/ɑˈstɛnsəbli/",
+              "có vẻ như",
+              "The rule is ostensibly neutral."
+            ],
+            [
+              "nonetheless",
+              "/ˌnʌnðəˈlɛs/",
+              "tuy vậy",
+              "Nonetheless, the concern remains."
+            ],
+            [
+              "consequently",
+              "/ˈkɑnsəkwəntli/",
+              "do đó",
+              "Consequently, the estimate changes."
+            ],
+            [
+              "accordingly",
+              "/əˈkɔɹdɪŋli/",
+              "theo đó",
+              "Adjust the conclusion accordingly."
+            ],
+            [
+              "notwithstanding",
+              "/ˌnɑtwɪθˈstændɪŋ/",
+              "bất chấp",
+              "The objection remains notwithstanding the revision."
+            ],
+            [
+              "henceforth",
+              "/ˈhɛnˈsfɔɹθ/",
+              "từ nay trở đi",
+              "The rule applies henceforth."
+            ],
+            [
+              "whereby",
+              "/wɛɹˈbaɪ/",
+              "theo đó",
+              "Describe the process whereby decisions are made."
             ]
           ],
           "grammar": {
@@ -10887,7 +13794,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Address the counterargument"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U7",
@@ -10983,6 +13891,48 @@
               "/ˈfɔːkɑːst/",
               "dự báo",
               "Update the forecast."
+            ],
+            [
+              "volatility",
+              "/ˌvɑləˈtɪləti/",
+              "tính biến động",
+              "Assess market volatility."
+            ],
+            [
+              "fluctuation",
+              "/ˌflʌktʃuˈeɪʃən/",
+              "dao động",
+              "A fluctuation may be temporary."
+            ],
+            [
+              "dispersion",
+              "/dɪˈspɝʒən/",
+              "độ phân tán",
+              "Compare measures of dispersion."
+            ],
+            [
+              "outlier",
+              "/ˈaʊtlaɪɚ/",
+              "giá trị ngoại lệ",
+              "Investigate the outlier."
+            ],
+            [
+              "probabilistic",
+              "/ˌpɹɑbəbɪˈlɪstək/",
+              "mang tính xác suất",
+              "Use a probabilistic model."
+            ],
+            [
+              "stochastic",
+              "/stoʊˈkæstɪk/",
+              "ngẫu nhiên",
+              "The process is stochastic."
+            ],
+            [
+              "approximation",
+              "/əˌpɹɑksəˈmeɪʃən/",
+              "xấp xỉ",
+              "This is an approximation."
             ]
           ],
           "grammar": {
@@ -11109,7 +14059,8 @@
               "prompt": "Nghe và chép câu về phân tích rủi ro.",
               "answer": "Prepare a contingency plan"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C1-U8",
@@ -12826,6 +15777,66 @@
               "/ˌkɒnsɪˈkwenʃl/",
               "quan trọng, có hệ quả lớn",
               "These are consequential choices."
+            ],
+            [
+              "deontology",
+              "/diɑnˈtɑlədʒi/",
+              "đạo đức học nghĩa vụ",
+              "Deontology emphasizes duties."
+            ],
+            [
+              "paternalism",
+              "/pəˈtɝnəˌlɪzəm/",
+              "chủ nghĩa gia trưởng",
+              "Critique paternalism carefully."
+            ],
+            [
+              "egalitarian",
+              "/ɪˌɡæləˈtɛɹiən/",
+              "theo chủ nghĩa bình đẳng",
+              "An egalitarian approach prioritizes equality."
+            ],
+            [
+              "restorative",
+              "/ɹəˈstɔɹətɪv/",
+              "mang tính phục hồi",
+              "Restorative justice emphasizes repair."
+            ],
+            [
+              "deprivation",
+              "/ˌdɛpɹəˈveɪʃən/",
+              "sự thiếu thốn",
+              "Address material deprivation."
+            ],
+            [
+              "alienation",
+              "/ˌeɪliəˈneɪʃən/",
+              "sự tha hóa",
+              "Consider experiences of alienation."
+            ],
+            [
+              "intrinsically",
+              "/ˌɪnˈtɹɪnsɪkəli/",
+              "tự thân",
+              "Is the act intrinsically wrong?"
+            ],
+            [
+              "permissible",
+              "/pɚˈmɪsəbəl/",
+              "được phép về đạo đức",
+              "Assess whether the action is permissible."
+            ],
+            [
+              "culpability",
+              "/ˌkʌlpəˈbɪlɪti/",
+              "trách nhiệm đối với lỗi",
+              "Culpability depends on knowledge and intent."
+            ],
+            [
+              "rectitude",
+              "/ˈɹɛktɪˌtud/",
+              "sự chính trực đạo đức",
+              "Moral rectitude is not mere conformity."
             ]
           ],
           "grammar": {
@@ -12873,7 +15884,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Transparency is an ethical imperative"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U2",
@@ -12939,6 +15951,66 @@
               "/trænsˈfɔːmətɪv/",
               "mang tính chuyển đổi",
               "Education can be transformative."
+            ],
+            [
+              "epistemology",
+              "/ɛˌpɪstəˈmɑləˌdʒi/",
+              "nhận thức luận",
+              "Epistemology examines knowledge."
+            ],
+            [
+              "ontology",
+              "/ɑnˈtɑlədʒi/",
+              "bản thể luận",
+              "Ontology examines what exists."
+            ],
+            [
+              "teleology",
+              "/ˈtiliˌɔləˌdʒi/",
+              "mục đích luận",
+              "Teleology explains phenomena by ends."
+            ],
+            [
+              "emergence",
+              "/ɪˈmɝdʒəns/",
+              "sự nổi sinh",
+              "Emergence can complicate prediction."
+            ],
+            [
+              "synergy",
+              "/ˈsɪnɚdʒi/",
+              "hiệu ứng phối hợp",
+              "Synergy depends on interaction."
+            ],
+            [
+              "trajectory",
+              "/tɹəˈdʒɛktɚi/",
+              "quỹ đạo phát triển",
+              "The trajectory is uncertain."
+            ],
+            [
+              "incremental",
+              "/ˌɪnkɹəˈmɛntəl/",
+              "từng bước",
+              "An incremental change can accumulate."
+            ],
+            [
+              "foresight",
+              "/ˈfɔɹˌsaɪt/",
+              "tầm nhìn xa",
+              "Strategic foresight explores possibilities."
+            ],
+            [
+              "prospective",
+              "/pɹəˈspɛktɪv/",
+              "hướng tới tương lai",
+              "Use a prospective analysis."
+            ],
+            [
+              "futurist",
+              "/ˈfjutʃɚɪst/",
+              "người nghiên cứu tương lai",
+              "A futurist explores scenarios."
             ]
           ],
           "grammar": {
@@ -12986,7 +16058,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Education can be profoundly transformative"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U3",
@@ -13022,6 +16095,84 @@
               "/ˈkwɒlɪfaɪd/",
               "có điều kiện",
               "Offer a qualified endorsement."
+            ],
+            [
+              "dissent",
+              "/dɪˈsɛnt/",
+              "bất đồng quan điểm",
+              "Record principled dissent."
+            ],
+            [
+              "dissension",
+              "/dɪˈsɛnʃən/",
+              "sự bất hòa",
+              "Dissension emerged over implementation."
+            ],
+            [
+              "contentious",
+              "/kənˈtɛnʃəs/",
+              "gây tranh cãi",
+              "The proposal remains contentious."
+            ],
+            [
+              "polemical",
+              "/pəˈlɛməkəl/",
+              "mang tính tranh luận gay gắt",
+              "The essay has a polemical tone."
+            ],
+            [
+              "intransigent",
+              "/ˌɪnˈtɹænsədʒənt/",
+              "không chịu nhượng bộ",
+              "An intransigent position impedes dialogue."
+            ],
+            [
+              "equanimity",
+              "/ˌikwəˈnɪmɪti/",
+              "sự điềm tĩnh",
+              "Maintain equanimity during criticism."
+            ],
+            [
+              "circumspect",
+              "/ˈsɝkəmˌspɛkt/",
+              "thận trọng",
+              "Be circumspect in public statements."
+            ],
+            [
+              "noncommittal",
+              "/ˈnɑnkəˈmɪtəl/",
+              "không cam kết",
+              "The response was noncommittal."
+            ],
+            [
+              "ambivalent",
+              "/æmˈbɪvələnt/",
+              "có cảm xúc trái chiều",
+              "She remains ambivalent about the reform."
+            ],
+            [
+              "equivocate",
+              "/ɪˈkwɪvəˌkeɪt/",
+              "nói nước đôi",
+              "Do not equivocate about the evidence."
+            ],
+            [
+              "demur",
+              "/dɪˈmɝ/",
+              "bày tỏ phản đối",
+              "Some delegates demur."
+            ],
+            [
+              "qualify",
+              "/ˈkwɑləˌfaɪ/",
+              "giới hạn nhận định",
+              "Qualify the broad claim."
+            ],
+            [
+              "obfuscate",
+              "/ˈɑbfəˌskeɪt/",
+              "làm mơ hồ",
+              "Technical jargon may obfuscate meaning."
             ]
           ],
           "grammar": {
@@ -13068,7 +16219,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "There is one important caveat"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U4",
@@ -13134,6 +16286,48 @@
               "/ˈrekənsaɪl/",
               "dung hòa",
               "Reconcile the competing interpretations."
+            ],
+            [
+              "euphemism",
+              "/ˈjufəˌmɪzəm/",
+              "uyển ngữ",
+              "The phrase is a euphemism."
+            ],
+            [
+              "antithesis",
+              "/ænˈtɪθəsəs/",
+              "phép đối lập",
+              "The speech uses antithesis."
+            ],
+            [
+              "anaphora",
+              "/əˈnæfɚə/",
+              "điệp đầu",
+              "Anaphora reinforces the message."
+            ],
+            [
+              "innuendo",
+              "/ˌɪnjuˈɛndoʊ/",
+              "ám chỉ bóng gió",
+              "The remark contains innuendo."
+            ],
+            [
+              "insinuation",
+              "/ˌɪnˌsɪnjuˈeɪʃən/",
+              "lời ám chỉ",
+              "Reject unsupported insinuation."
+            ],
+            [
+              "sarcasm",
+              "/ˈsɑɹˌkæzəm/",
+              "mỉa mai châm chọc",
+              "Sarcasm depends on tone."
+            ],
+            [
+              "equivocation",
+              "/ɪkwɪvəˈkeɪʃən/",
+              "sự đánh tráo nghĩa",
+              "Equivocation undermines the argument."
             ]
           ],
           "grammar": {
@@ -13180,7 +16374,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Analyse the rhetoric"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U5",
@@ -13246,6 +16441,42 @@
               "/ˈkwɒlɪfaɪd/",
               "có điều kiện",
               "Make a qualified claim."
+            ],
+            [
+              "abstraction",
+              "/æbˈstɹækʃən/",
+              "sự trừu tượng hóa",
+              "Abstraction suppresses irrelevant detail."
+            ],
+            [
+              "dichotomy",
+              "/daɪˈkɑtəmi/",
+              "lưỡng phân",
+              "Question the proposed dichotomy."
+            ],
+            [
+              "continuum",
+              "/kənˈtɪnjuəm/",
+              "phổ liên tục",
+              "The categories form a continuum."
+            ],
+            [
+              "gradation",
+              "/ɡɹeɪˈdeɪʃən/",
+              "sự phân cấp dần",
+              "Recognize gradation between extremes."
+            ],
+            [
+              "categorization",
+              "/ˌkætəɡɚɪˈzeɪʃən/",
+              "sự phân loại",
+              "Categorization involves criteria."
+            ],
+            [
+              "conceptualization",
+              "/kənˈsɛptʃwəlɪˌzeɪʃən/",
+              "khái niệm hóa",
+              "Compare alternative conceptualizations."
             ]
           ],
           "grammar": {
@@ -13292,7 +16523,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Question the premise"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U6",
@@ -13388,6 +16620,54 @@
               "/pəˈlɪsəmi/",
               "hiện tượng đa nghĩa",
               "Polysemy depends on context."
+            ],
+            [
+              "personification",
+              "/pɚˌsɑnəfəˈkeɪʃən/",
+              "nhân hóa",
+              "Personification attributes human traits."
+            ],
+            [
+              "oxymoron",
+              "/ˌɑkˈsiˈmɔɹɑn/",
+              "nghịch hợp",
+              "The phrase is an oxymoron."
+            ],
+            [
+              "paradoxical",
+              "/ˌpɛɹəˈdɑksɪkəl/",
+              "mang tính nghịch lý",
+              "The statement seems paradoxical."
+            ],
+            [
+              "evocation",
+              "/ˌivoʊˈkeɪʃən/",
+              "sự gợi lên",
+              "The evocation of memory is vivid."
+            ],
+            [
+              "symbolic",
+              "/sɪmˈbɑlɪk/",
+              "mang tính biểu tượng",
+              "The object has symbolic significance."
+            ],
+            [
+              "allegorical",
+              "/ˌæləˈɡɔɹəkəl/",
+              "mang tính phúng dụ",
+              "The story has an allegorical layer."
+            ],
+            [
+              "archetype",
+              "/ˈɑɹkɪˌtaɪp/",
+              "mẫu hình nguyên thủy",
+              "Identify the recurring archetype."
+            ],
+            [
+              "interplay",
+              "/ˈɪntɚˌpleɪ/",
+              "sự tương tác qua lại",
+              "Examine the interplay of images."
             ]
           ],
           "grammar": {
@@ -13434,7 +16714,8 @@
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Analyse the metaphor"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U7",
@@ -13530,6 +16811,42 @@
               "/ɪnˌtɜːprɪˈteɪʃn/",
               "cách diễn giải",
               "Compare each interpretation."
+            ],
+            [
+              "semantics",
+              "/sɪˈmæntɪks/",
+              "ngữ nghĩa học",
+              "Semantics examines linguistic meaning."
+            ],
+            [
+              "semiotics",
+              "/ˌsɛmiˈɑtɪks/",
+              "ký hiệu học",
+              "Semiotics analyzes signs."
+            ],
+            [
+              "interlocutor",
+              "/ˌɪntɚˈlɑkjətɚ/",
+              "người đối thoại",
+              "Consider the interlocutor's perspective."
+            ],
+            [
+              "utterance",
+              "/ˈʌtɚəns/",
+              "phát ngôn",
+              "Interpret the utterance in context."
+            ],
+            [
+              "discursive",
+              "/dɪˈskɝsɪv/",
+              "thuộc diễn ngôn",
+              "Analyze discursive practices."
+            ],
+            [
+              "ideological",
+              "/ˌaɪdiəˈlɑdʒɪkəl/",
+              "thuộc hệ tư tưởng",
+              "Identify ideological assumptions."
             ]
           ],
           "grammar": {
@@ -13656,7 +16973,8 @@
               "prompt": "Nghe và chép câu về diễn ngôn.",
               "answer": "Choose an appropriate register"
             }
-          ]
+          ],
+          "supplementPronunciation": "General American (CMU-derived)"
         },
         {
           "id": "C2-U8",

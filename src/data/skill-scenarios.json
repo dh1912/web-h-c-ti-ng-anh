@@ -1,0 +1,590 @@
+[
+  {
+    "id": "general-A1-skills-v1",
+    "track": "general",
+    "band": "A1",
+    "title": "A morning plan",
+    "reading": {
+      "text": "Mia gets up at seven. She has breakfast at home and takes the bus to school at eight. Her first lesson starts at nine.",
+      "prompt": "What time does Mia take the bus?",
+      "options": [
+        "At seven",
+        "At eight",
+        "At nine"
+      ],
+      "answer": 1
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Mia",
+          "text": "I have class at nine."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Let's take the bus at eight."
+        },
+        {
+          "speaker": "Mia",
+          "text": "Good idea. I will meet you at the bus stop."
+        }
+      ],
+      "prompt": "Where will they meet?",
+      "options": [
+        "At school",
+        "At the bus stop",
+        "At home"
+      ],
+      "answer": 1
+    },
+    "speaking": "I take the bus to school every morning.",
+    "writing": {
+      "prompt": "Write 3–4 sentences about your morning routine.",
+      "minWords": 25,
+      "criteria": [
+        "time",
+        "transport",
+        "activity"
+      ]
+    }
+  },
+  {
+    "id": "general-A2-skills-v1",
+    "track": "general",
+    "band": "A2",
+    "title": "A changed reservation",
+    "reading": {
+      "text": "A hotel emails Sara to explain that her room is unavailable on Friday. It offers a larger room for the same price on Saturday. Sara needs to arrive Friday, so she asks for another option.",
+      "prompt": "Why does Sara ask for another option?",
+      "options": [
+        "She needs a Friday room",
+        "She wants a cheaper room",
+        "She has cancelled her trip"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Guest",
+          "text": "I have a reservation for Friday."
+        },
+        {
+          "speaker": "Receptionist",
+          "text": "We can offer a room on Saturday at the same price."
+        },
+        {
+          "speaker": "Guest",
+          "text": "Could you check another hotel for Friday, please?"
+        }
+      ],
+      "prompt": "What does the guest ask the receptionist to do?",
+      "options": [
+        "Increase the price",
+        "Check another hotel",
+        "Cancel Saturday's room"
+      ],
+      "answer": 1
+    },
+    "speaking": "Could you check another hotel for Friday, please?",
+    "writing": {
+      "prompt": "Write a polite email requesting a change to a reservation.",
+      "minWords": 45,
+      "criteria": [
+        "greeting",
+        "request",
+        "date"
+      ]
+    }
+  },
+  {
+    "id": "general-B1-skills-v1",
+    "track": "general",
+    "band": "B1",
+    "title": "A community repair day",
+    "reading": {
+      "text": "A neighbourhood group plans a repair day to reduce waste. Volunteers will help residents mend clothes and simple household items. Participants must register so the organisers can arrange tools and enough space. Electrical repairs are excluded for safety.",
+      "prompt": "Why is registration required?",
+      "options": [
+        "To arrange resources and space",
+        "To sell new products",
+        "To collect repair fees"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Organiser",
+          "text": "We can repair clothes and simple household items."
+        },
+        {
+          "speaker": "Resident",
+          "text": "Can I bring a broken heater?"
+        },
+        {
+          "speaker": "Organiser",
+          "text": "No, electrical repairs are excluded. Please bring something else."
+        }
+      ],
+      "prompt": "What is excluded?",
+      "options": [
+        "Clothes",
+        "Electrical repairs",
+        "Simple household items"
+      ],
+      "answer": 1
+    },
+    "speaking": "Participants must register before the repair day.",
+    "writing": {
+      "prompt": "Write a short announcement explaining the event, registration and a limitation.",
+      "minWords": 65,
+      "criteria": [
+        "purpose",
+        "registration",
+        "limitation"
+      ]
+    }
+  },
+  {
+    "id": "general-B2-skills-v1",
+    "track": "general",
+    "band": "B2",
+    "title": "Flexible working",
+    "reading": {
+      "text": "A team trials flexible working hours for eight weeks. Attendance at core meetings remains compulsory. Early survey responses suggest that staff appreciate the change, but the manager postpones a permanent decision until customer response times and project deadlines have been evaluated.",
+      "prompt": "Why does the manager postpone the decision?",
+      "options": [
+        "To wait for evidence beyond staff opinions",
+        "To remove all meetings",
+        "To increase working hours"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Manager",
+          "text": "The initial survey is positive, but we need more evidence."
+        },
+        {
+          "speaker": "Colleague",
+          "text": "Should we also examine response times?"
+        },
+        {
+          "speaker": "Manager",
+          "text": "Yes, and whether project deadlines were met."
+        }
+      ],
+      "prompt": "Which evidence is requested in addition to survey responses?",
+      "options": [
+        "Office size",
+        "Customer response times and deadlines",
+        "The number of desks"
+      ],
+      "answer": 1
+    },
+    "speaking": "The initial findings are encouraging, but further evidence is needed.",
+    "writing": {
+      "prompt": "Write a balanced recommendation on flexible work, addressing one benefit and one limitation.",
+      "minWords": 90,
+      "criteria": [
+        "recommendation",
+        "benefit",
+        "limitation"
+      ]
+    }
+  },
+  {
+    "id": "general-C1-skills-v1",
+    "track": "general",
+    "band": "C1",
+    "title": "Interpreting a pilot study",
+    "reading": {
+      "text": "A city pilots a cheaper bus fare on two routes. Ridership increases during the trial, but fuel prices rise at the same time and a competing service is suspended. Researchers note that the change is promising yet cannot be attributed solely to the fare reduction. A comparison route and longer follow-up could strengthen the evaluation.",
+      "prompt": "Which conclusion is best supported?",
+      "options": [
+        "The fare alone caused all additional trips",
+        "The pilot coincided with higher ridership, but causal attribution is uncertain",
+        "The policy failed because fuel prices rose"
+      ],
+      "answer": 1
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Researcher",
+          "text": "Ridership increased, but two external factors changed."
+        },
+        {
+          "speaker": "Analyst",
+          "text": "We should compare a similar route without the fare change."
+        },
+        {
+          "speaker": "Researcher",
+          "text": "Agreed. We also need a longer follow-up period."
+        }
+      ],
+      "prompt": "What would strengthen the evaluation?",
+      "options": [
+        "A comparison route and longer follow-up",
+        "Ignoring external changes",
+        "Publishing only the favourable result"
+      ],
+      "answer": 0
+    },
+    "speaking": "The observed association does not establish a causal relationship.",
+    "writing": {
+      "prompt": "Summarise the evidence and propose a stronger evaluation design in a formal paragraph.",
+      "minWords": 120,
+      "criteria": [
+        "evidence",
+        "confounding",
+        "evaluation"
+      ]
+    }
+  },
+  {
+    "id": "general-C2-skills-v1",
+    "track": "general",
+    "band": "C2",
+    "title": "Negotiating shared principles",
+    "reading": {
+      "text": "A committee reaches consensus on an abstract principle of fairness, but members disagree about how it should guide allocation. Some prioritise equal shares; others prioritise need. The chair proposes recording the shared principle while explicitly documenting the unresolved operational disagreement. This avoids presenting a procedural agreement as substantive consensus.",
+      "prompt": "What distinction is central to the passage?",
+      "options": [
+        "Equal allocation always means fairness",
+        "Agreement on a principle differs from agreement on its application",
+        "Disagreement makes all agreements invalid"
+      ],
+      "answer": 1
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Chair",
+          "text": "We agree on fairness, but not yet on how to allocate resources."
+        },
+        {
+          "speaker": "Member",
+          "text": "The statement should make that distinction explicit."
+        },
+        {
+          "speaker": "Chair",
+          "text": "Then we can record agreement without concealing disagreement."
+        }
+      ],
+      "prompt": "What is the intended function of the statement?",
+      "options": [
+        "To imply unanimity",
+        "To avoid further discussion",
+        "To distinguish agreed principles from unresolved implementation"
+      ],
+      "answer": 2
+    },
+    "speaking": "The statement should not conflate procedural agreement with substantive consensus.",
+    "writing": {
+      "prompt": "Critically assess the proposed statement and formulate a qualified alternative.",
+      "minWords": 140,
+      "criteria": [
+        "distinction",
+        "qualification",
+        "alternative"
+      ]
+    }
+  },
+  {
+    "id": "it-A1-skills-v1",
+    "track": "it",
+    "band": "A1",
+    "title": "A help desk call",
+    "reading": {
+      "text": "Alex cannot hear a video meeting. The speaker volume is low. Alex checks the volume and turns it up. The sound is clear now.",
+      "prompt": "What was the problem?",
+      "options": [
+        "The volume was low",
+        "The camera was broken",
+        "The battery was empty"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Alex",
+          "text": "I cannot hear you."
+        },
+        {
+          "speaker": "Support",
+          "text": "Check the speaker volume."
+        },
+        {
+          "speaker": "Alex",
+          "text": "It is clear now. Thank you."
+        }
+      ],
+      "prompt": "What should Alex check?",
+      "options": [
+        "The keyboard",
+        "The speaker volume",
+        "The printer"
+      ],
+      "answer": 1
+    },
+    "speaking": "Please check the speaker volume.",
+    "writing": {
+      "prompt": "Write a short message to support describing a simple computer problem.",
+      "minWords": 25,
+      "criteria": [
+        "problem",
+        "device",
+        "request"
+      ]
+    }
+  },
+  {
+    "id": "it-A2-skills-v1",
+    "track": "it",
+    "band": "A2",
+    "title": "An application update",
+    "reading": {
+      "text": "The support team publishes an update. Users must save their work and close the application before installing it. The installer asks for a restart. After the restart, users should check the version number.",
+      "prompt": "What should users do before installing?",
+      "options": [
+        "Delete all files",
+        "Save work and close the application",
+        "Turn off the screen"
+      ],
+      "answer": 1
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "User",
+          "text": "Can I install the update now?"
+        },
+        {
+          "speaker": "Support",
+          "text": "First save your work and close the app."
+        },
+        {
+          "speaker": "User",
+          "text": "Then I restart and check the version, right?"
+        }
+      ],
+      "prompt": "What is the last check?",
+      "options": [
+        "The version number",
+        "The keyboard layout",
+        "The screen brightness"
+      ],
+      "answer": 0
+    },
+    "speaking": "Save your work before installing the update.",
+    "writing": {
+      "prompt": "Write instructions for a colleague to update an application safely.",
+      "minWords": 45,
+      "criteria": [
+        "preparation",
+        "installation",
+        "verification"
+      ]
+    }
+  },
+  {
+    "id": "it-B1-skills-v1",
+    "track": "it",
+    "band": "B1",
+    "title": "Reporting a reproducible bug",
+    "reading": {
+      "text": "A tester finds that importing a CSV file with an empty required field returns a success message, although the record is missing from the database. The behaviour occurs on version 2.1 but not 2.0. The tester prepares a minimal example and records expected and observed results.",
+      "prompt": "What is the observed inconsistency?",
+      "options": [
+        "The import reports success but the record is missing",
+        "The import returns a correct error",
+        "The old version cannot open a CSV"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Tester",
+          "text": "The import says success, but no record appears."
+        },
+        {
+          "speaker": "Developer",
+          "text": "Which version and input reproduce it?"
+        },
+        {
+          "speaker": "Tester",
+          "text": "Version two point one, with an empty required field."
+        }
+      ],
+      "prompt": "Which input reproduces the issue?",
+      "options": [
+        "A valid record",
+        "A file with an empty required field",
+        "A large image"
+      ],
+      "answer": 1
+    },
+    "speaking": "The import reports success, but the record is missing.",
+    "writing": {
+      "prompt": "Write a bug report including reproduction steps, expected behaviour and observed behaviour.",
+      "minWords": 65,
+      "criteria": [
+        "steps",
+        "expected",
+        "observed"
+      ]
+    }
+  },
+  {
+    "id": "it-B2-skills-v1",
+    "track": "it",
+    "band": "B2",
+    "title": "A deployment decision",
+    "reading": {
+      "text": "A new release reduces median latency but increases the error rate under peak load. The canary handles only a small share of traffic. The release manager halts expansion, compares the errors with the previous version and prepares a rollback if the threshold is exceeded.",
+      "prompt": "Why is the rollout halted?",
+      "options": [
+        "The error rate increased under peak load",
+        "The median latency decreased",
+        "There was no prior version"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Engineer",
+          "text": "Median latency improved, but errors increased."
+        },
+        {
+          "speaker": "Manager",
+          "text": "Keep the canary small and investigate the error rate."
+        },
+        {
+          "speaker": "Engineer",
+          "text": "I'll prepare rollback if we exceed the threshold."
+        }
+      ],
+      "prompt": "What does the manager request?",
+      "options": [
+        "Deploy to all users",
+        "Keep the canary small",
+        "Remove all monitoring"
+      ],
+      "answer": 1
+    },
+    "speaking": "Keep the rollout limited until the error rate is understood.",
+    "writing": {
+      "prompt": "Write a release recommendation that considers performance, risk and rollback.",
+      "minWords": 90,
+      "criteria": [
+        "performance",
+        "risk",
+        "rollback"
+      ]
+    }
+  },
+  {
+    "id": "it-C1-skills-v1",
+    "track": "it",
+    "band": "C1",
+    "title": "A delayed data pipeline",
+    "reading": {
+      "text": "A data pipeline begins to fall behind when incoming events exceed processing capacity. Retries amplify load because transient failures trigger immediate resubmission. The team introduces bounded exponential backoff and monitors queue age rather than relying solely on throughput. It also verifies that processing repeated event IDs does not duplicate results.",
+      "prompt": "Why is queue age monitored?",
+      "options": [
+        "To assess how long events wait",
+        "To count source files",
+        "To remove all retries"
+      ],
+      "answer": 0
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Engineer",
+          "text": "Immediate retries are amplifying the load."
+        },
+        {
+          "speaker": "Lead",
+          "text": "Introduce bounded backoff and monitor the oldest queued event."
+        },
+        {
+          "speaker": "Engineer",
+          "text": "We also need to verify idempotent processing."
+        }
+      ],
+      "prompt": "What correctness property must be verified?",
+      "options": [
+        "Idempotent processing",
+        "Unlimited retry speed",
+        "Identical timestamps"
+      ],
+      "answer": 0
+    },
+    "speaking": "Repeated delivery must not produce duplicate results.",
+    "writing": {
+      "prompt": "Write a technical incident analysis including contributing factors, mitigation and verification.",
+      "minWords": 120,
+      "criteria": [
+        "cause",
+        "mitigation",
+        "verification"
+      ]
+    }
+  },
+  {
+    "id": "it-C2-skills-v1",
+    "track": "it",
+    "band": "C2",
+    "title": "Consistency guarantees",
+    "reading": {
+      "text": "A distributed service accepts writes in two regions during a partition. When communication resumes, a deterministic resolver causes replicas to converge. The architecture document claims linearizability because final values agree. A reviewer rejects that inference: convergence after reconciliation does not establish that operations appeared to occur atomically in real time.",
+      "prompt": "Why is the claim of linearizability unsupported?",
+      "options": [
+        "Convergence is identical to linearizability",
+        "Final agreement alone cannot establish real-time atomic ordering",
+        "The system has no regions"
+      ],
+      "answer": 1
+    },
+    "listening": {
+      "dialogue": [
+        {
+          "speaker": "Reviewer",
+          "text": "Final agreement demonstrates convergence, not necessarily linearizability."
+        },
+        {
+          "speaker": "Architect",
+          "text": "We should qualify the guarantee and describe partition behaviour."
+        },
+        {
+          "speaker": "Reviewer",
+          "text": "Yes. Document the assumptions and a counterexample to the stronger claim."
+        }
+      ],
+      "prompt": "What does the reviewer ask the architect to document?",
+      "options": [
+        "An unconditional guarantee",
+        "Assumptions and a counterexample",
+        "Only the final value"
+      ],
+      "answer": 1
+    },
+    "speaking": "Convergence alone does not establish linearizability.",
+    "writing": {
+      "prompt": "Write an architecture review that distinguishes the two guarantees and proposes evidence for the claimed property.",
+      "minWords": 140,
+      "criteria": [
+        "guarantee",
+        "assumptions",
+        "evidence"
+      ]
+    }
+  }
+]

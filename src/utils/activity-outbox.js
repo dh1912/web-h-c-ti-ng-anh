@@ -38,6 +38,6 @@ export function applyVerifiedActivity(progress,item,result,date=new Date()){
  if(!result.correct)return next;
  const word=item.payload.word,today=dayKey(date),old=next.reviews[word];
  if(old?.lastReviewed===today)return next;
- const schedule=scheduleReview(old,item.payload.quality??4,date);
+ const schedule=scheduleReview(old,item.payload.quality??4,date,progress.reviewRetention?.value);
  return {...addStudy(next,0,date),learnedWords:[...new Set([...next.learnedWords,word])],reviews:{...next.reviews,[word]:schedule}};
 }

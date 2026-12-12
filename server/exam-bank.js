@@ -1,4 +1,5 @@
 // Dedicated server-only sample assessment bank. Production high-stakes tests require a private bank.
+import extra from './exam-sample-v16.json' with {type:'json'};
 import {randomInt} from 'node:crypto';
 const bank=[
  ['A1','I ___ a new student.',['am','is','are','be'],0],
@@ -21,8 +22,12 @@ const bank=[
  ['C2','The argument conflates correlation ___ causation.',['to','with','at','by'],1]
 ];
 function shuffle(items){const out=[...items];for(let i=out.length-1;i>0;i--){const j=randomInt(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;}
-export function createExamQuestions(){
- return shuffle(['A1','A2','B1','B2','C1','C2'].flatMap(level=>shuffle(bank.filter(q=>q[0]===level)).slice(0,2))).map(([level,prompt,options,answer],id)=>{
+export function createExamQuestions({track='mixed',level='all',privateBank=null}={}){
+ const pool=privateBank??[...bank.map(([level,prompt,options,answer])=>({track:'mixed',level,prompt,options,answer})),...extra];
+ const filtered=pool.filter(q=>(track==='mixed'||q.track===track)&&(level==='all'||q.level===level));
+ const selected=level==='all'?['A1','A2','B1','B2','C1','C2'].flatMap(b=>shuffle(filtered.filter(q=>q.level===b)).slice(0,2)):shuffle(filtered).slice(0,6);
+ if(selected.length!==(level==='all'?12:6))throw Error('Insufficient exam bank');
+ return shuffle(selected).map(({level,prompt,options,answer},id)=>{
   const shuffled=shuffle(options.map((text,i)=>({text,correct:i===answer})));
   return {id,level,prompt,options:shuffled.map(x=>x.text),answer:shuffled.findIndex(x=>x.correct)};
  });

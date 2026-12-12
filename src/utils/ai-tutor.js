@@ -355,7 +355,7 @@ export async function callAITutor({ messages, level = 'A1' }) {
     });
     if (response.ok) {
       const data = await response.json();
-      if (data.reply) return { reply: data.reply, source: data.provider || 'server' };
+      if (data.reply) return { reply: data.reply, source: data.provider || 'server', references:Array.isArray(data.references)?data.references:[] };
     }
   } catch {
     // Offline, capacitor, or no server key -> use built-in engine

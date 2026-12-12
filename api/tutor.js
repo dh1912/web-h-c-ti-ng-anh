@@ -1,3 +1,5 @@
+import {curriculumPrompt} from '../server/curriculum-retrieval.js';
+import {readJsonBody} from '../server/request-body.js';
 import {observeHandler} from '../server/observe.js';
 import { neon } from '@neondatabase/serverless';
 import { createHash } from 'node:crypto';
@@ -13,15 +15,8 @@ return async function handler(request, response) {
   if (!configured()) return response.status(503).json({ error: 'Máy chủ chưa cấu hình xác thực.' });
   const token = /(?:^|;\s*)lingua_session=([^;]+)/.exec(request.headers?.cookie || '')?.[1];
   if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return response.status(401).json({ error: 'Vui lòng đăng nhập.' });
-  let data = request.body;
-  if (!data || typeof data !== 'object') {
-    try {
-      let raw = '';
-      for await (const chunk of request) { raw += chunk; if (raw.length > 100000) return response.status(413).json({ error: 'Yêu cầu quá lớn.' }); }
-      data = raw ? JSON.parse(raw) : {};
-    } catch { data = {}; }
-  }
-
+  let data;try{data=await readJsonBody(request,100000);}catch(error){return response.status(error.message==='TOO_LARGE'?413:400).json({error:'Nội dung yêu cầu không hợp lệ hoặc quá lớn.'});}
+  if(!data||typeof data!=='object'||Array.isArray(data))return response.status(400).json({error:'Dữ liệu hội thoại không hợp lệ.'});
   const { messages = [], level = 'A1' } = data;
   if (!Array.isArray(messages) || !['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(level)) {
     return response.status(400).json({ error: 'Dữ liệu hội thoại không hợp lệ.' });
@@ -44,7 +39,8 @@ return async function handler(request, response) {
     const global=await sql`INSERT INTO tutor_service_daily(day,calls) VALUES (CURRENT_DATE,1) ON CONFLICT(day) DO UPDATE SET calls=tutor_service_daily.calls+1 WHERE tutor_service_daily.calls<${serviceCap} RETURNING calls`;
     if(!global.length)return response.status(429).json({error:'Dịch vụ AI đã đạt giới hạn sử dụng trong ngày.'});
   } catch { return response.status(503).json({ error: 'Tạm thời không thể xác thực.' }); }
-  const systemPrompt = `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`;
+  const context=curriculumPrompt(safeMessages.filter(m=>m.role==='user').at(-1)?.content,level);
+  const systemPrompt = `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`+context.text;
 
   // 1. Google Gemini API
   if (process.env.GEMINI_API_KEY) {
@@ -62,7 +58,7 @@ return async function handler(request, response) {
       });
       const geminiData = await geminiRes.json();
       const reply = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) return response.status(200).json({ reply, provider: 'gemini' });
+      if (reply) return response.status(200).json({ reply, provider: 'gemini', references:context.ids });
     } catch (err) {
       console.error('Gemini proxy error:', err?.name || 'UnknownError');
     }

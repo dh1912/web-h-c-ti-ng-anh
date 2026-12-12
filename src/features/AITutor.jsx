@@ -40,7 +40,7 @@ export default function AITutor({ level, onClose, production = false }) {
     setBusy(true);
     try {
       const result = await callAITutor({ messages: conversation, level });
-      setMessages((current) => [...current, { role: 'assistant', content: result.reply, source:result.source }]);
+      setMessages((current) => [...current, { role: 'assistant', content: result.reply, source:result.source,references:result.references }]);
     } catch {
       setMessages((current) => [
         ...current,
@@ -116,6 +116,7 @@ export default function AITutor({ level, onClose, production = false }) {
           <article key={i} className={`chat-message ${message.role === 'user' ? 'chat-user' : 'chat-ai'}`}>
             <span style={{ whiteSpace: 'pre-wrap' }}>{message.content}</span>
             {message.source && <small className="ai-source">Nguồn: {message.source==='builtin'?'Trợ lý theo quy tắc (ngoại tuyến)':message.source}</small>}
+            {message.references?.length>0&&<small className="ai-source">Ngữ cảnh truy xuất: {message.references.join(' · ')}</small>}
             {message.role === 'assistant' && i > 0 && (
               <button aria-label="Nghe câu trả lời" onClick={() => speak(message.content)}>
                 <Volume2 size={13} />

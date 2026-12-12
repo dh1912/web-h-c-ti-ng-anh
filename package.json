@@ -29,8 +29,9 @@
     "test:visual": "playwright test --config playwright.visual.config.mjs",
     "test:react-coverage": "node scripts/measure-react-coverage.mjs",
     "acceptance:targets": "node scripts/check-release-targets.mjs",
-    "curriculum:build": "node scripts/expand-curriculum.mjs",
-    "acceptance:curriculum": "node scripts/check-release-targets.mjs --curriculum-only"
+    "curriculum:build": "node scripts/expand-curriculum.mjs && node scripts/expand-vocabulary-v16.mjs",
+    "acceptance:curriculum": "node scripts/check-release-targets.mjs --curriculum-only",
+    "curriculum:audit": "node scripts/audit-curriculum.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
