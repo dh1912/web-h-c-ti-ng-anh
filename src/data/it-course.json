@@ -678,6 +678,233 @@
               "answer": "Check your inbox"
             }
           ]
+        },
+        {
+          "id": "IT-A1-U7",
+          "title": "Working with text",
+          "theme": "Thao tác văn bản",
+          "vocabulary": [
+            [
+              "text",
+              "/tekst/",
+              "văn bản",
+              "Select the text."
+            ],
+            [
+              "word",
+              "/wɜːd/",
+              "từ",
+              "Type a word."
+            ],
+            [
+              "line",
+              "/laɪn/",
+              "dòng",
+              "Read the next line."
+            ],
+            [
+              "paragraph",
+              "/ˈpærəɡrɑːf/",
+              "đoạn văn",
+              "Copy the paragraph."
+            ],
+            [
+              "bold",
+              "/bəʊld/",
+              "in đậm",
+              "Make it bold."
+            ],
+            [
+              "italic",
+              "/ɪˈtælɪk/",
+              "in nghiêng",
+              "Use italic text."
+            ],
+            [
+              "font",
+              "/fɒnt/",
+              "phông chữ",
+              "Choose a font."
+            ],
+            [
+              "cursor",
+              "/ˈkɜːsə/",
+              "con trỏ",
+              "Move the cursor."
+            ],
+            [
+              "select",
+              "/sɪˈlekt/",
+              "chọn",
+              "Select a word."
+            ],
+            [
+              "paste",
+              "/peɪst/",
+              "dán",
+              "Paste the text."
+            ],
+            [
+              "undo",
+              "/ʌnˈduː/",
+              "hoàn tác",
+              "Undo the last action."
+            ],
+            [
+              "space",
+              "/speɪs/",
+              "dấu cách",
+              "Add a space."
+            ],
+            [
+              "type",
+              "/taɪp/",
+              "gõ",
+              "Type your name."
+            ],
+            [
+              "save",
+              "/seɪv/",
+              "lưu",
+              "Save the document."
+            ],
+            [
+              "format",
+              "/ˈfɔːmæt/",
+              "định dạng",
+              "Format the paragraph."
+            ]
+          ],
+          "grammar": {
+            "title": "Đại từ this, that, these, those",
+            "explanation": "Dùng this/that với danh từ số ít; these/those với danh từ số nhiều. This/these chỉ gần, that/those chỉ xa.",
+            "examples": [
+              "This word is bold.",
+              "These lines are selected."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ lines are selected. (số nhiều, gần)",
+              "options": [
+                "This",
+                "These",
+                "That"
+              ],
+              "answer": "These"
+            },
+            {
+              "type": "fill",
+              "prompt": "This word ___ (be) bold.",
+              "answer": "is"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “text” là gì?",
+              "options": [
+                "từ",
+                "văn bản",
+                "dòng"
+              ],
+              "answer": "văn bản"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: word / is / bold / This",
+              "answer": "This word is bold"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Move the cursor"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "___ is my cursor. (số ít, gần)",
+              "answer": "This",
+              "options": [
+                "This",
+                "These",
+                "Those"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "___ buttons are far away. (số nhiều, xa)",
+              "answer": "Those"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "These words ___ (be) bold.",
+              "answer": "are"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which action reverses the last change?",
+              "answer": "undo",
+              "options": [
+                "paste",
+                "undo",
+                "save"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "The flashing marker where you type is the ___.",
+              "answer": "cursor"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which word means 'in nghiêng'?",
+              "answer": "italic",
+              "options": [
+                "italic",
+                "bold",
+                "space"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: Select the word. Click Bold. Save the document. What do you do after selecting the word?",
+              "answer": "Click Bold",
+              "options": [
+                "Save the document",
+                "Click Bold",
+                "Close the file"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: The editor shows three lines and one paragraph. How many lines does it show?",
+              "answer": "three",
+              "acceptedAnswers": [
+                "3",
+                "three lines",
+                "3 lines"
+              ]
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: text / the / Select",
+              "answer": "Select the text"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép thao tác văn bản.",
+              "answer": "Save the document"
+            }
+          ]
         }
       ]
     },
@@ -1357,6 +1584,228 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Sort the data"
+            }
+          ]
+        },
+        {
+          "id": "IT-A2-U7",
+          "title": "Understanding a login screen",
+          "theme": "Hiểu màn hình đăng nhập",
+          "vocabulary": [
+            [
+              "account",
+              "/əˈkaʊnt/",
+              "tài khoản",
+              "Create an account."
+            ],
+            [
+              "email",
+              "/ˈiːmeɪl/",
+              "thư điện tử",
+              "Enter your email."
+            ],
+            [
+              "username",
+              "/ˈjuːzəneɪm/",
+              "tên người dùng",
+              "Check your username."
+            ],
+            [
+              "password",
+              "/ˈpɑːswɜːd/",
+              "mật khẩu",
+              "Enter your password."
+            ],
+            [
+              "sign in",
+              "/saɪn ɪn/",
+              "đăng nhập",
+              "Sign in to the app."
+            ],
+            [
+              "sign out",
+              "/saɪn aʊt/",
+              "đăng xuất",
+              "Sign out when finished."
+            ],
+            [
+              "confirm",
+              "/kənˈfɜːm/",
+              "xác nhận",
+              "Confirm your choice."
+            ],
+            [
+              "field",
+              "/fiːld/",
+              "trường nhập liệu",
+              "Fill in the field."
+            ],
+            [
+              "button",
+              "/ˈbʌtn/",
+              "nút",
+              "Press the button."
+            ],
+            [
+              "required",
+              "/rɪˈkwaɪəd/",
+              "bắt buộc",
+              "This field is required."
+            ],
+            [
+              "invalid",
+              "/ɪnˈvælɪd/",
+              "không hợp lệ",
+              "The email is invalid."
+            ],
+            [
+              "success",
+              "/səkˈses/",
+              "thành công",
+              "Read the success message."
+            ],
+            [
+              "forgotten",
+              "/fəˈɡɒtn/",
+              "bị quên",
+              "Reset a forgotten password."
+            ],
+            [
+              "secure",
+              "/sɪˈkjʊə/",
+              "an toàn",
+              "Use a secure connection."
+            ],
+            [
+              "session",
+              "/ˈseʃn/",
+              "phiên đăng nhập",
+              "End the session."
+            ]
+          ],
+          "grammar": {
+            "title": "Imperatives với first, then, finally",
+            "explanation": "Dùng first, then, finally để mô tả thứ tự các bước; dùng động từ nguyên mẫu trong câu hướng dẫn.",
+            "examples": [
+              "First, enter your email address.",
+              "Then, press the sign-in button."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "First, ___ your email address.",
+              "options": [
+                "enter",
+                "enters",
+                "entering"
+              ],
+              "answer": "enter"
+            },
+            {
+              "type": "fill",
+              "prompt": "Then, ___ (press) the sign-in button.",
+              "answer": "press"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “account” là gì?",
+              "options": [
+                "thư điện tử",
+                "tài khoản",
+                "tên người dùng"
+              ],
+              "answer": "tài khoản"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: enter / your / email / address / First,",
+              "answer": "First, enter your email address"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Fill in the field"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "First, ___ (open) the application.",
+              "answer": "open"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "___, press Submit. (bước cuối cùng)",
+              "answer": "Finally",
+              "options": [
+                "Yesterday",
+                "Finally",
+                "Never"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "Then, ___ (check) the displayed message.",
+              "answer": "check"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A box where you type information is a ___.",
+              "answer": "field",
+              "options": [
+                "field",
+                "monitor",
+                "cable"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "A field that cannot be empty is ___.",
+              "answer": "required"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which phrase means 'đăng xuất'?",
+              "answer": "sign out",
+              "options": [
+                "sign out",
+                "sign in",
+                "sign up"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: The screen says 'Email is required'. The password field is already filled. What should the user do next?",
+              "answer": "Enter an email address",
+              "options": [
+                "Close the browser",
+                "Enter an email address",
+                "Change the screen size"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: After finishing, press Sign out to end your session. Which action ends the session? Sign ___.",
+              "answer": "out"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: the / message / Read / displayed",
+              "answer": "Read the displayed message"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép hướng dẫn trên màn hình.",
+              "answer": "Confirm your choice"
             }
           ]
         }
@@ -2054,6 +2503,228 @@
               "answer": "Inspect the schema"
             }
           ]
+        },
+        {
+          "id": "IT-B1-U7",
+          "title": "Asking technical questions",
+          "theme": "Đặt câu hỏi kỹ thuật",
+          "vocabulary": [
+            [
+              "clarification",
+              "/ˌklærɪfɪˈkeɪʃn/",
+              "làm rõ",
+              "Ask for clarification."
+            ],
+            [
+              "context",
+              "/ˈkɒntekst/",
+              "ngữ cảnh",
+              "Provide context."
+            ],
+            [
+              "environment",
+              "/ɪnˈvaɪrənmənt/",
+              "môi trường",
+              "Describe your environment."
+            ],
+            [
+              "version",
+              "/ˈvɜːʃn/",
+              "phiên bản",
+              "Check the version."
+            ],
+            [
+              "configuration",
+              "/kənˌfɪɡəˈreɪʃn/",
+              "cấu hình",
+              "Share the relevant configuration."
+            ],
+            [
+              "output",
+              "/ˈaʊtpʊt/",
+              "đầu ra",
+              "Inspect the output."
+            ],
+            [
+              "input",
+              "/ˈɪnpʊt/",
+              "đầu vào",
+              "Validate the input."
+            ],
+            [
+              "log",
+              "/lɒɡ/",
+              "nhật ký",
+              "Read the log."
+            ],
+            [
+              "example",
+              "/ɪɡˈzɑːmpl/",
+              "ví dụ",
+              "Provide a small example."
+            ],
+            [
+              "minimal",
+              "/ˈmɪnɪməl/",
+              "tối thiểu",
+              "Create a minimal reproduction."
+            ],
+            [
+              "expected",
+              "/ɪkˈspektɪd/",
+              "mong đợi",
+              "Describe the expected behaviour."
+            ],
+            [
+              "observed",
+              "/əbˈzɜːvd/",
+              "quan sát được",
+              "Report the observed result."
+            ],
+            [
+              "relevant",
+              "/ˈreləvənt/",
+              "liên quan",
+              "Include relevant details."
+            ],
+            [
+              "investigate",
+              "/ɪnˈvestɪɡeɪt/",
+              "điều tra",
+              "Investigate the issue."
+            ],
+            [
+              "explain",
+              "/ɪkˈspleɪn/",
+              "giải thích",
+              "Explain your reasoning."
+            ]
+          ],
+          "grammar": {
+            "title": "Indirect questions",
+            "explanation": "Sau Could you tell me / Do you know, dùng trật tự chủ ngữ trước động từ trong câu hỏi gián tiếp.",
+            "examples": [
+              "Could you tell me where the file is?",
+              "Do you know why the request failed?"
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Could you tell me where the file ___?",
+              "options": [
+                "is",
+                "does",
+                "has"
+              ],
+              "answer": "is"
+            },
+            {
+              "type": "fill",
+              "prompt": "Do you know why the request ___ (fail)?",
+              "answer": "failed"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “clarification” là gì?",
+              "options": [
+                "ngữ cảnh",
+                "làm rõ",
+                "môi trường"
+              ],
+              "answer": "làm rõ"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: you / tell / me / where / the / file / is / Could",
+              "answer": "Could you tell me where the file is"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Provide a small example"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "Which indirect question is correct?",
+              "answer": "Do you know where the log is?",
+              "options": [
+                "Do you know where is the log?",
+                "Do you know where the log is?",
+                "Do you know where the log be?"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "Could you tell me when the update ___ (finish)?",
+              "answer": "finished"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "Do you know how many requests the client ___ (send) yesterday?",
+              "answer": "sent"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A small example that demonstrates a problem is a minimal ___.",
+              "answer": "reproduction",
+              "options": [
+                "reproduction",
+                "permission",
+                "subscription"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "The actual result seen during a test is the ___ result.",
+              "answer": "observed"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which word refers to the software's settings?",
+              "answer": "configuration",
+              "options": [
+                "configuration",
+                "output",
+                "version"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: The bug occurs on version 2.1 when the user imports a CSV file. It does not occur on version 2.0. Which detail narrows the investigation?",
+              "answer": "The affected version",
+              "options": [
+                "The user's favourite colour",
+                "The affected version",
+                "The file's icon"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: A developer expected status 200, but observed status 400. What status was observed?",
+              "answer": "400"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: me / the / Could / file / is / where / tell / you",
+              "answer": "Could you tell me where the file is"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép lời yêu cầu hỗ trợ.",
+              "answer": "Describe the expected behaviour"
+            }
+          ]
         }
       ]
     },
@@ -2743,6 +3414,228 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Test the prototype"
+            }
+          ]
+        },
+        {
+          "id": "IT-B2-U7",
+          "title": "Designing data models",
+          "theme": "Thiết kế mô hình dữ liệu",
+          "vocabulary": [
+            [
+              "entity",
+              "/ˈentəti/",
+              "thực thể",
+              "Define an entity."
+            ],
+            [
+              "attribute",
+              "/ˈætrɪbjuːt/",
+              "thuộc tính",
+              "Specify each attribute."
+            ],
+            [
+              "relationship",
+              "/rɪˈleɪʃnʃɪp/",
+              "mối quan hệ",
+              "Model the relationship."
+            ],
+            [
+              "identifier",
+              "/aɪˈdentɪfaɪə/",
+              "mã định danh",
+              "Use a unique identifier."
+            ],
+            [
+              "schema",
+              "/ˈskiːmə/",
+              "lược đồ",
+              "Review the schema."
+            ],
+            [
+              "cardinality",
+              "/ˌkɑːdɪˈnæləti/",
+              "bội số quan hệ",
+              "Define the cardinality."
+            ],
+            [
+              "nullable",
+              "/ˈnʌləbl/",
+              "cho phép null",
+              "Mark optional fields as nullable."
+            ],
+            [
+              "constraint",
+              "/kənˈstreɪnt/",
+              "ràng buộc",
+              "Enforce the constraint."
+            ],
+            [
+              "normalization",
+              "/ˌnɔːməlaɪˈzeɪʃn/",
+              "chuẩn hóa",
+              "Consider normalization."
+            ],
+            [
+              "redundancy",
+              "/rɪˈdʌndənsi/",
+              "dư thừa",
+              "Reduce unnecessary redundancy."
+            ],
+            [
+              "foreign key",
+              "/ˈfɒrən kiː/",
+              "khóa ngoại",
+              "Define a foreign key."
+            ],
+            [
+              "primary key",
+              "/ˈpraɪməri kiː/",
+              "khóa chính",
+              "Choose a primary key."
+            ],
+            [
+              "record",
+              "/ˈrekɔːd/",
+              "bản ghi",
+              "Validate each record."
+            ],
+            [
+              "consistency",
+              "/kənˈsɪstənsi/",
+              "tính nhất quán",
+              "Maintain consistency."
+            ],
+            [
+              "integrity",
+              "/ɪnˈteɡrəti/",
+              "tính toàn vẹn",
+              "Protect data integrity."
+            ]
+          ],
+          "grammar": {
+            "title": "Quantifiers: each, every, all",
+            "explanation": "Each và every đi với danh từ đếm được số ít; all đi với danh từ số nhiều hoặc không đếm được.",
+            "examples": [
+              "Each record has a unique identifier.",
+              "All records must satisfy the constraint."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "Each record ___ a unique identifier.",
+              "options": [
+                "have",
+                "has",
+                "having"
+              ],
+              "answer": "has"
+            },
+            {
+              "type": "fill",
+              "prompt": "All records must ___ (satisfy) the constraint.",
+              "answer": "satisfy"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “entity” là gì?",
+              "options": [
+                "thuộc tính",
+                "thực thể",
+                "mối quan hệ"
+              ],
+              "answer": "thực thể"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: record / has / a / unique / identifier / Each",
+              "answer": "Each record has a unique identifier"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Review the schema"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "Every entity ___ (have) an identifier.",
+              "answer": "has"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "All optional fields ___ nullable.",
+              "answer": "are",
+              "options": [
+                "is",
+                "are",
+                "was"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "Each relationship ___ (require) a definition.",
+              "answer": "requires"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A field that uniquely identifies a record is a ___.",
+              "answer": "primary key",
+              "options": [
+                "foreign key",
+                "primary key",
+                "comment"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "A field permitted to contain NULL is ___.",
+              "answer": "nullable"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which term refers to duplicated unnecessary data?",
+              "answer": "redundancy",
+              "options": [
+                "redundancy",
+                "integrity",
+                "cardinality"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: Each order references exactly one customer. A customer may place many orders. What is the relationship from customer to orders?",
+              "answer": "One-to-many",
+              "options": [
+                "One-to-one",
+                "One-to-many",
+                "Many-to-one"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: The email column is optional and may contain NULL. Is it nullable? (yes/no)",
+              "answer": "yes"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: satisfy / records / the / All / must / constraint",
+              "answer": "All records must satisfy the constraint"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép yêu cầu dữ liệu.",
+              "answer": "Maintain consistency"
             }
           ]
         }
@@ -3436,6 +4329,231 @@
               "answer": "Establish a baseline"
             }
           ]
+        },
+        {
+          "id": "IT-C1-U7",
+          "title": "Performance analysis",
+          "theme": "Phân tích hiệu năng",
+          "vocabulary": [
+            [
+              "profiling",
+              "/ˈprəʊfaɪlɪŋ/",
+              "phân tích thực thi",
+              "Use profiling to locate bottlenecks."
+            ],
+            [
+              "baseline",
+              "/ˈbeɪslaɪn/",
+              "mốc so sánh",
+              "Establish a baseline."
+            ],
+            [
+              "percentile",
+              "/pəˈsentaɪl/",
+              "phân vị",
+              "Report the ninety-fifth percentile."
+            ],
+            [
+              "variance",
+              "/ˈveəriəns/",
+              "phương sai",
+              "Examine latency variance."
+            ],
+            [
+              "overhead",
+              "/ˈəʊvəhed/",
+              "chi phí phụ",
+              "Measure the overhead."
+            ],
+            [
+              "contention",
+              "/kənˈtenʃn/",
+              "tranh chấp tài nguyên",
+              "Investigate lock contention."
+            ],
+            [
+              "saturation",
+              "/ˌsætʃəˈreɪʃn/",
+              "bão hòa",
+              "Detect resource saturation."
+            ],
+            [
+              "utilization",
+              "/ˌjuːtɪlaɪˈzeɪʃn/",
+              "mức sử dụng",
+              "Monitor CPU utilization."
+            ],
+            [
+              "workload",
+              "/ˈwɜːkləʊd/",
+              "khối lượng công việc",
+              "Use a realistic workload."
+            ],
+            [
+              "benchmark",
+              "/ˈbentʃmɑːk/",
+              "phép đo chuẩn",
+              "Repeat the benchmark."
+            ],
+            [
+              "allocation",
+              "/ˌæləˈkeɪʃn/",
+              "cấp phát",
+              "Inspect memory allocation."
+            ],
+            [
+              "concurrency",
+              "/kənˈkʌrənsi/",
+              "tính đồng thời",
+              "Increase concurrency gradually."
+            ],
+            [
+              "queueing",
+              "/ˈkjuːɪŋ/",
+              "xếp hàng chờ",
+              "Analyse queueing delay."
+            ],
+            [
+              "throughput",
+              "/ˈθruːpʊt/",
+              "thông lượng",
+              "Measure throughput."
+            ],
+            [
+              "regression",
+              "/rɪˈɡreʃn/",
+              "suy giảm so với trước",
+              "Check for a performance regression."
+            ]
+          ],
+          "grammar": {
+            "title": "Comparative correlatives",
+            "explanation": "Cấu trúc The + comparative..., the + comparative... diễn tả hai đại lượng thay đổi có liên hệ, không tự chứng minh quan hệ nhân quả.",
+            "examples": [
+              "The larger the payload, the longer the transfer may take.",
+              "The more concurrent requests we serve, the greater the load may become."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The larger the payload, the ___ the transfer may take.",
+              "options": [
+                "long",
+                "longer",
+                "longest"
+              ],
+              "answer": "longer"
+            },
+            {
+              "type": "fill",
+              "prompt": "The more concurrent requests we serve, the ___ (great) the load may become.",
+              "answer": "greater"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “profiling” là gì?",
+              "options": [
+                "mốc so sánh",
+                "phân tích thực thi",
+                "phân vị"
+              ],
+              "answer": "phân tích thực thi"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: larger / the / payload, / the / longer / the / transfer / may / take / The",
+              "answer": "The larger the payload, the longer the transfer may take"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Establish a baseline"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "The greater the contention, the ___ the delay may become.",
+              "answer": "longer",
+              "options": [
+                "longer",
+                "long",
+                "longest"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The more memory we allocate, the ___ (high) the memory usage may be.",
+              "answer": "higher"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The faster the service responds, the ___ (short) the wait.",
+              "answer": "shorter"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A value below which 95% of observations fall is the 95th ___.",
+              "answer": "percentile",
+              "options": [
+                "percentile",
+                "variance",
+                "median"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "Competition for a shared lock is lock ___.",
+              "answer": "contention"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which metric counts operations completed per unit of time?",
+              "answer": "throughput",
+              "options": [
+                "throughput",
+                "latency",
+                "allocation"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: A service handles 1,000 requests per second at low load. At higher load, CPU reaches 100%, throughput stops increasing, and latency rises. Which observation is consistent with saturation?",
+              "answer": "Throughput plateaus while latency rises",
+              "options": [
+                "Throughput keeps increasing without limit",
+                "Throughput plateaus while latency rises",
+                "Latency is always zero"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: The median response time is 100 ms; P95 is 500 ms. Which metric reflects the slower tail: median or P95?",
+              "answer": "P95"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: the / The / transfer / longer / may / payload / larger / the / take",
+              "answer": "The larger the payload the longer the transfer may take",
+              "acceptedAnswers": [
+                "The larger the payload, the longer the transfer may take"
+              ]
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép chỉ dẫn kiểm thử hiệu năng.",
+              "answer": "Increase concurrency gradually"
+            }
+          ]
         }
       ]
     },
@@ -4125,6 +5243,231 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Quantify uncertainty"
+            }
+          ]
+        },
+        {
+          "id": "IT-C2-U7",
+          "title": "Distributed consistency",
+          "theme": "Tính nhất quán phân tán",
+          "vocabulary": [
+            [
+              "replication",
+              "/ˌreplɪˈkeɪʃn/",
+              "nhân bản dữ liệu",
+              "Evaluate replication lag."
+            ],
+            [
+              "convergence",
+              "/kənˈvɜːdʒəns/",
+              "sự hội tụ",
+              "Prove convergence."
+            ],
+            [
+              "divergence",
+              "/daɪˈvɜːdʒəns/",
+              "sự phân kỳ",
+              "Detect divergence."
+            ],
+            [
+              "partition",
+              "/pɑːˈtɪʃn/",
+              "phân vùng",
+              "Handle a network partition."
+            ],
+            [
+              "quorum",
+              "/ˈkwɔːrəm/",
+              "số thành viên tối thiểu",
+              "Require a quorum."
+            ],
+            [
+              "atomicity",
+              "/ˌætəˈmɪsəti/",
+              "tính nguyên tử",
+              "Preserve atomicity."
+            ],
+            [
+              "linearizability",
+              "/ˌlɪniəraɪzəˈbɪləti/",
+              "tính tuyến tính hóa",
+              "Define linearizability precisely."
+            ],
+            [
+              "causality",
+              "/kɔːˈzæləti/",
+              "quan hệ nhân quả",
+              "Preserve causality."
+            ],
+            [
+              "reconciliation",
+              "/ˌrekənsɪliˈeɪʃn/",
+              "hợp nhất sai khác",
+              "Perform reconciliation."
+            ],
+            [
+              "staleness",
+              "/ˈsteɪlnəs/",
+              "độ cũ của dữ liệu",
+              "Bound the staleness."
+            ],
+            [
+              "serialization",
+              "/ˌsɪəriəlaɪˈzeɪʃn/",
+              "tuần tự hóa",
+              "Discuss serialization guarantees."
+            ],
+            [
+              "idempotent",
+              "/ˌaɪdəmˈpəʊtənt/",
+              "có tính lũy đẳng",
+              "Make retries idempotent."
+            ],
+            [
+              "invariant",
+              "/ɪnˈveəriənt/",
+              "bất biến",
+              "Maintain the invariant."
+            ],
+            [
+              "conflict",
+              "/ˈkɒnflɪkt/",
+              "xung đột",
+              "Resolve the conflict."
+            ],
+            [
+              "durability",
+              "/ˌdjʊərəˈbɪləti/",
+              "tính bền vững",
+              "Verify durability."
+            ]
+          ],
+          "grammar": {
+            "title": "Cấu trúc provided that và unless",
+            "explanation": "Provided that nêu điều kiện đủ cho một phát biểu trong ngữ cảnh; unless nêu ngoại lệ. Cần phân biệt điều kiện được giả định với bảo đảm đã chứng minh.",
+            "examples": [
+              "The invariant holds provided that every update is atomic.",
+              "The replicas may diverge unless conflicting writes are reconciled."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The invariant holds provided ___ every update is atomic.",
+              "options": [
+                "that",
+                "to",
+                "of"
+              ],
+              "answer": "that"
+            },
+            {
+              "type": "fill",
+              "prompt": "The replicas may diverge ___ conflicting writes are reconciled.",
+              "answer": "unless"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “replication” là gì?",
+              "options": [
+                "sự hội tụ",
+                "nhân bản dữ liệu",
+                "sự phân kỳ"
+              ],
+              "answer": "nhân bản dữ liệu"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: invariant / holds / provided / that / every / update / is / atomic / The",
+              "answer": "The invariant holds provided that every update is atomic"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Prove convergence"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The guarantee holds provided ___ all stated assumptions are satisfied.",
+              "answer": "that"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "The replicas may remain inconsistent ___ reconciliation eventually runs.",
+              "answer": "unless",
+              "options": [
+                "unless",
+                "whereas of",
+                "provided to"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The protocol remains safe ___ the specified fault assumptions hold. (provided)",
+              "answer": "provided",
+              "acceptedAnswers": [
+                "provided that"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which term describes replicas eventually reaching the same state?",
+              "answer": "convergence",
+              "options": [
+                "convergence",
+                "divergence",
+                "saturation"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "An operation with the same effect when repeated is ___.",
+              "answer": "idempotent"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which property requires an operation to appear to take effect at one instant between invocation and response?",
+              "answer": "linearizability",
+              "options": [
+                "linearizability",
+                "durability",
+                "compression"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: During a partition, replica A accepts x=1 and replica B accepts x=2. After communication resumes, a deterministic conflict resolver yields x=2 on both. What is demonstrated?",
+              "answer": "Convergence after reconciliation",
+              "options": [
+                "Linearizability during the partition",
+                "Convergence after reconciliation",
+                "Absence of conflicting writes"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: A client retries an operation after a lost response. The service uses a stable operation identifier so the state change is not applied twice. Which property is the design intended to provide?",
+              "answer": "idempotency"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: update / that / every / The / holds / invariant / provided / is / atomic",
+              "answer": "The invariant holds provided that every update is atomic"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép yêu cầu về hệ phân tán.",
+              "answer": "Verify durability"
             }
           ]
         }

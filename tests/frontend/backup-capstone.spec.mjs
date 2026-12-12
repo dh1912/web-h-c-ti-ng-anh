@@ -1,0 +1,33 @@
+import {test,expect} from '../helpers/coverage-fixture.mjs';
+import {storedProgress} from '../helpers/browser-storage.mjs';
+import {initialProgress} from '../../src/utils/progress.js';
+test('guest backup validates ownership, restores a selected snapshot, and resets safely',async({page})=>{
+ await page.goto('/');await page.locator('.main-nav').getByRole('button',{name:'Hồ sơ',exact:true}).click();
+ const file=page.getByLabel('Chọn tệp sao lưu tiến độ');
+ await file.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"records":[]}')});
+ await expect(page.getByRole('alert')).toContainText('Không có bản sao hợp lệ');
+ const progress={...initialProgress,dailyGoal:60,learnedWords:['hello']};
+ await file.setInputFiles({name:'fixture-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({records:[{key:'lingua-progress-v1:guest',progress}]}))});
+ await page.getByLabel('Bản sao cần khôi phục').selectOption('0');
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Khôi phục bản sao',exact:true}).click();
+ await expect(page.getByLabel('Mục tiêu học tập mỗi ngày')).toHaveValue('60');
+ await expect.poll(()=>storedProgress(page).then(p=>p?.learnedWords)).toEqual(['hello']);
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Xuất bản sao tiến độ'}).click();expect((await download).suggestedFilename()).toBe('lingua-progress-backup.json');
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Đặt lại tiến độ',exact:true}).click();
+ await expect(page.getByLabel('Mục tiêu học tập mỗi ngày')).toHaveValue('20');
+ await expect.poll(()=>storedProgress(page).then(p=>p?.learnedWords)).toEqual([]);
+});
+test('capstone can change study track, answer a choice, stop, and restart without recording an unfinished attempt',async({page})=>{
+ await page.goto('/');await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();
+ await page.getByLabel('Chương trình',{exact:true}).selectOption('it');
+ await page.getByLabel('Cấp độ',{exact:true}).selectOption('B1');
+ await page.getByRole('button',{name:'Bắt đầu ôn cuối cấp'}).click();
+ const region=page.locator('.capstone-practice');
+ const choice=region.getByRole('button',{name:'Câu tiếp theo',exact:true});
+ await expect(choice).toBeDisabled();
+ await region.locator('button[aria-pressed]').first().click();await expect(choice).toBeEnabled();await choice.click();
+ await region.getByRole('button',{name:'Dừng ôn cuối cấp'}).click();
+ await expect(region.getByRole('button',{name:'Bắt đầu ôn cuối cấp'})).toBeVisible();
+ await expect.poll(()=>storedProgress(page).then(p=>Object.keys(p?.practiceResults||{}).length)).toBe(1);
+ expect(Object.keys((await storedProgress(page))?.capstoneHistory||{})).toHaveLength(0);
+});

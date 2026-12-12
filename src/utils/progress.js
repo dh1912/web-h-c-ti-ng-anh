@@ -114,6 +114,8 @@ export function eligibleUnit(level, unit, progress) {
   if (index === 0) return true;
   return (progress.unitScores[level.units[index - 1].id] || 0) >= 70;
 }
+// Longer assessments award score-based XP on completion, capped at the existing 50 points.
+export function extendedLessonXp(previousScore,newScore){const points=s=>Math.floor(Math.max(0,Math.min(100,Number(s)||0))/20)*10;return Math.max(0,points(newScore)-points(previousScore));}
 export function rewardExercise(progress, unitId, index) {
   const key = unitId + ':' + index;
   if (progress.rewardedExercises?.[key] || progress.completedUnits.includes(unitId)) return progress;

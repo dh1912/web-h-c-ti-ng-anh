@@ -18,11 +18,11 @@ export function mergePractice(a={},b={}){
  return out;
 }
 export function practiceSummary(progress,levels){
- const skills={grammar:{total:0,correct:0},vocabulary:{total:0,correct:0},writing:{total:0,correct:0},listening:{total:0,correct:0}};
+ const skills={grammar:{total:0,correct:0},vocabulary:{total:0,correct:0},writing:{total:0,correct:0},reading:{total:0,correct:0},listening:{total:0,correct:0}};
  const mistakes=[];
  for(const level of levels)for(const unit of level.units)unit.exercises.forEach((exercise,index)=>{
   const key=unit.id+':'+index,result=progress.practiceResults?.[key];if(!result)return;
-  const skill=exercise.type==='listening'?'listening':exercise.type==='order'?'writing':exercise.type==='choice'&&index===2?'vocabulary':'grammar';
+  const skill=Object.hasOwn(skills,exercise.skill)?exercise.skill:exercise.type==='listening'?'listening':exercise.type==='order'?'writing':exercise.type==='choice'&&index===2?'vocabulary':'grammar';
   skills[skill].total++;skills[skill].correct+=Number(result.correct);
   if(!result.correct)mistakes.push({key,unit,index,exercise,mistakes:result.mistakes});
  });

@@ -1,4 +1,7 @@
 // Account-scoped durable offline storage. Never stores passwords, tokens or AI keys.
+import general from '../data/course.json' with {type:'json'};
+import it from '../data/it-course.json' with {type:'json'};
+const lessonCounts=new Map([...general.levels,...it.levels].flatMap(l=>l.units.map(u=>[u.id,u.exercises.length])));
 import {validProgress,validRevision} from './progress-validation.js';
 const DB='lingua-offline-v1';
 const STORE='records';
@@ -58,7 +61,7 @@ export async function listOfflineRecords(account){
  const email=owner(account);if(!email)return [];
  return transaction('readonly',(store,done)=>{const req=store.index('owner').getAll(email);req.onsuccess=()=>done(req.result||[]);});
 }
-function validAttempt(a){return a&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(a.attemptId)&&/^(IT-)?(A1|A2|B1|B2|C1|C2)-U\d+$/.test(a.unitId)&&Array.isArray(a.answers)&&a.answers.length===5&&Array.from(a.answers).every(x=>typeof x==='string'&&x.length<=2000&&x.trim());}
+function validAttempt(a){return a&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(a.attemptId)&&/^(IT-)?(A1|A2|B1|B2|C1|C2)-U\d+$/.test(a.unitId)&&Array.isArray(a.answers)&&a.answers.length===lessonCounts.get(a.unitId)&&Array.from(a.answers).every(x=>typeof x==='string'&&x.length<=2000&&x.trim());}
 export async function queueLesson(account,attempt){
  const email=owner(account);if(!account?.email||!email||!validAttempt(attempt))throw new Error('Invalid lesson attempt');
  const key='lesson:'+email+':'+attempt.attemptId;

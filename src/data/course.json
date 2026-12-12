@@ -678,6 +678,228 @@
               "answer": "The school is near here"
             }
           ]
+        },
+        {
+          "id": "A1-U7",
+          "title": "My home",
+          "theme": "Nhà và đồ đạc",
+          "vocabulary": [
+            [
+              "room",
+              "/ruːm/",
+              "phòng",
+              "This is my room."
+            ],
+            [
+              "door",
+              "/dɔː/",
+              "cửa ra vào",
+              "Close the door."
+            ],
+            [
+              "window",
+              "/ˈwɪndəʊ/",
+              "cửa sổ",
+              "Open the window."
+            ],
+            [
+              "table",
+              "/ˈteɪbl/",
+              "bàn",
+              "The cup is on the table."
+            ],
+            [
+              "chair",
+              "/tʃeə/",
+              "ghế",
+              "Sit on the chair."
+            ],
+            [
+              "bed",
+              "/bed/",
+              "giường",
+              "The bed is in the room."
+            ],
+            [
+              "lamp",
+              "/læmp/",
+              "đèn",
+              "Turn on the lamp."
+            ],
+            [
+              "sofa",
+              "/ˈsəʊfə/",
+              "ghế sofa",
+              "We sit on the sofa."
+            ],
+            [
+              "kitchen",
+              "/ˈkɪtʃɪn/",
+              "nhà bếp",
+              "She is in the kitchen."
+            ],
+            [
+              "bathroom",
+              "/ˈbɑːθruːm/",
+              "phòng tắm",
+              "The bathroom is upstairs."
+            ],
+            [
+              "floor",
+              "/flɔː/",
+              "sàn nhà",
+              "Clean the floor."
+            ],
+            [
+              "wall",
+              "/wɔːl/",
+              "tường",
+              "The picture is on the wall."
+            ],
+            [
+              "shelf",
+              "/ʃelf/",
+              "kệ",
+              "Put it on the shelf."
+            ],
+            [
+              "key",
+              "/kiː/",
+              "chìa khóa",
+              "I have the key."
+            ],
+            [
+              "garden",
+              "/ˈɡɑːdn/",
+              "vườn",
+              "We have a small garden."
+            ]
+          ],
+          "grammar": {
+            "title": "Giới từ in, on, under, next to",
+            "explanation": "Dùng giới từ chỉ vị trí để mô tả đồ vật. In = bên trong, on = trên bề mặt, under = bên dưới, next to = bên cạnh.",
+            "examples": [
+              "The book is on the table.",
+              "The chair is next to the window."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The cup is ___ the table. (trên)",
+              "options": [
+                "in",
+                "on",
+                "under"
+              ],
+              "answer": "on"
+            },
+            {
+              "type": "fill",
+              "prompt": "The chair is next ___ the window.",
+              "answer": "to"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “room” là gì?",
+              "options": [
+                "cửa ra vào",
+                "phòng",
+                "cửa sổ"
+              ],
+              "answer": "phòng"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: book / is / on / the / table / The",
+              "answer": "The book is on the table"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Close the door"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The shoes are ___ the bed. (bên dưới)",
+              "answer": "under"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "The keys are inside the drawer. The keys are ___ the drawer.",
+              "answer": "in",
+              "options": [
+                "in",
+                "on",
+                "at"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The lamp is ___ the shelf. (trên)",
+              "answer": "on"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which word means 'sàn nhà'?",
+              "answer": "floor",
+              "options": [
+                "wall",
+                "floor",
+                "roof"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "I use a ___ to open the locked door.",
+              "answer": "key"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which room is used for cooking?",
+              "answer": "kitchen",
+              "options": [
+                "bathroom",
+                "kitchen",
+                "garden"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: Mia's lamp is on her desk. Her shoes are under the bed. Where are the shoes?",
+              "answer": "Under the bed",
+              "options": [
+                "On the desk",
+                "Under the bed",
+                "Next to the lamp"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: Tom has a small garden behind his house. What is behind his house? A small ___.",
+              "answer": "garden"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: on / is / the / shelf / The / book",
+              "answer": "The book is on the shelf"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép câu về đồ đạc.",
+              "answer": "Turn on the lamp"
+            }
+          ]
         }
       ]
     },
@@ -1360,6 +1582,234 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Please hold for a moment"
+            }
+          ]
+        },
+        {
+          "id": "A2-U7",
+          "title": "Planning a trip",
+          "theme": "Lập kế hoạch chuyến đi",
+          "vocabulary": [
+            [
+              "destination",
+              "/ˌdestɪˈneɪʃn/",
+              "điểm đến",
+              "Choose a destination."
+            ],
+            [
+              "journey",
+              "/ˈdʒɜːni/",
+              "hành trình",
+              "Enjoy the journey."
+            ],
+            [
+              "route",
+              "/ruːt/",
+              "tuyến đường",
+              "Check the route."
+            ],
+            [
+              "map",
+              "/mæp/",
+              "bản đồ",
+              "Take a map."
+            ],
+            [
+              "guide",
+              "/ɡaɪd/",
+              "hướng dẫn viên",
+              "Ask the guide."
+            ],
+            [
+              "museum",
+              "/mjuˈziːəm/",
+              "bảo tàng",
+              "Visit the museum."
+            ],
+            [
+              "hotel",
+              "/həʊˈtel/",
+              "khách sạn",
+              "Book a hotel."
+            ],
+            [
+              "ticket",
+              "/ˈtɪkɪt/",
+              "vé",
+              "Buy a ticket."
+            ],
+            [
+              "passport",
+              "/ˈpɑːspɔːt/",
+              "hộ chiếu",
+              "Bring your passport."
+            ],
+            [
+              "suitcase",
+              "/ˈsuːtkeɪs/",
+              "vali",
+              "Pack your suitcase."
+            ],
+            [
+              "budget",
+              "/ˈbʌdʒɪt/",
+              "ngân sách",
+              "Set a budget."
+            ],
+            [
+              "schedule",
+              "/ˈʃedjuːl/",
+              "lịch trình",
+              "Check the schedule."
+            ],
+            [
+              "visit",
+              "/ˈvɪzɪt/",
+              "tham quan",
+              "We will visit the city."
+            ],
+            [
+              "book",
+              "/bʊk/",
+              "đặt trước",
+              "Book a room."
+            ],
+            [
+              "abroad",
+              "/əˈbrɔːd/",
+              "ở nước ngoài",
+              "They travel abroad."
+            ]
+          ],
+          "grammar": {
+            "title": "Be going to",
+            "explanation": "Dùng am/is/are going to + động từ nguyên mẫu để diễn tả dự định đã có.",
+            "examples": [
+              "We are going to visit the museum.",
+              "She is going to book a room."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "We ___ going to visit the museum.",
+              "options": [
+                "am",
+                "are",
+                "is"
+              ],
+              "answer": "are"
+            },
+            {
+              "type": "fill",
+              "prompt": "She is going to ___ (book) a room.",
+              "answer": "book"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “destination” là gì?",
+              "options": [
+                "hành trình",
+                "điểm đến",
+                "tuyến đường"
+              ],
+              "answer": "điểm đến"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: are / going / to / visit / the / museum / We",
+              "answer": "We are going to visit the museum"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Bring your passport"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "They ___ going to take the train. (be)",
+              "answer": "are"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "I am going to ___ a ticket online.",
+              "answer": "buy",
+              "options": [
+                "buy",
+                "bought",
+                "buying"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "He is not going to ___ (travel) abroad.",
+              "answer": "travel"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "What document identifies you when travelling internationally?",
+              "answer": "passport",
+              "options": [
+                "receipt",
+                "passport",
+                "menu"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "We need to plan how much money to spend. Let's set a ___.",
+              "answer": "budget"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A planned list of times and activities is a ___.",
+              "answer": "schedule",
+              "options": [
+                "suitcase",
+                "schedule",
+                "museum"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: Lan will arrive on Friday evening. She plans to visit a museum on Saturday morning. When will she visit the museum?",
+              "answer": "Saturday morning",
+              "options": [
+                "Friday evening",
+                "Saturday morning",
+                "Sunday evening"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: The train leaves at 9 a.m., so Ben plans to reach the station at 8:30. What time does the train leave?",
+              "answer": "9 a.m.",
+              "acceptedAnswers": [
+                "9 am",
+                "9:00 a.m.",
+                "9:00 am",
+                "09:00"
+              ]
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: going / to / We / book / are / a / hotel",
+              "answer": "We are going to book a hotel"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép câu về chuyến đi.",
+              "answer": "Check the schedule"
             }
           ]
         }
@@ -2046,6 +2496,233 @@
               "answer": "We respect your opinion"
             }
           ]
+        },
+        {
+          "id": "B1-U7",
+          "title": "Building healthy habits",
+          "theme": "Xây dựng thói quen lành mạnh",
+          "vocabulary": [
+            [
+              "habit",
+              "/ˈhæbɪt/",
+              "thói quen",
+              "Build a healthy habit."
+            ],
+            [
+              "routine",
+              "/ruːˈtiːn/",
+              "nếp sinh hoạt",
+              "Follow a routine."
+            ],
+            [
+              "consistent",
+              "/kənˈsɪstənt/",
+              "đều đặn",
+              "Be consistent."
+            ],
+            [
+              "gradually",
+              "/ˈɡrædʒuəli/",
+              "dần dần",
+              "Increase the time gradually."
+            ],
+            [
+              "exercise",
+              "/ˈeksəsaɪz/",
+              "tập thể dục",
+              "Make time for exercise."
+            ],
+            [
+              "balance",
+              "/ˈbæləns/",
+              "cân bằng",
+              "Find a balance."
+            ],
+            [
+              "motivation",
+              "/ˌməʊtɪˈveɪʃn/",
+              "động lực",
+              "Maintain motivation."
+            ],
+            [
+              "progress",
+              "/ˈprəʊɡres/",
+              "tiến bộ",
+              "Track your progress."
+            ],
+            [
+              "goal",
+              "/ɡəʊl/",
+              "mục tiêu",
+              "Set a realistic goal."
+            ],
+            [
+              "avoid",
+              "/əˈvɔɪd/",
+              "tránh",
+              "Avoid unnecessary stress."
+            ],
+            [
+              "regular",
+              "/ˈreɡjələ/",
+              "thường xuyên",
+              "Take regular breaks."
+            ],
+            [
+              "energy",
+              "/ˈenədʒi/",
+              "năng lượng",
+              "Rest restores energy."
+            ],
+            [
+              "reward",
+              "/rɪˈwɔːd/",
+              "phần thưởng",
+              "Choose a small reward."
+            ],
+            [
+              "commitment",
+              "/kəˈmɪtmənt/",
+              "cam kết",
+              "Keep your commitment."
+            ],
+            [
+              "improve",
+              "/ɪmˈpruːv/",
+              "cải thiện",
+              "Improve your routine."
+            ]
+          ],
+          "grammar": {
+            "title": "Gerund sau enjoy, avoid, finish",
+            "explanation": "Sau enjoy, avoid và finish, dùng động từ dạng V-ing. Ví dụ: enjoy walking, avoid skipping.",
+            "examples": [
+              "I enjoy walking after work.",
+              "She avoids drinking coffee late."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "I enjoy ___ after work.",
+              "options": [
+                "walk",
+                "walking",
+                "walked"
+              ],
+              "answer": "walking"
+            },
+            {
+              "type": "fill",
+              "prompt": "She avoids ___ (drink) coffee late.",
+              "answer": "drinking"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “habit” là gì?",
+              "options": [
+                "nếp sinh hoạt",
+                "thói quen",
+                "đều đặn"
+              ],
+              "answer": "thói quen"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: enjoy / walking / after / work / I",
+              "answer": "I enjoy walking after work"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Track your progress"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "He finished ___ (write) his journal.",
+              "answer": "writing"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "They enjoy ___ together.",
+              "answer": "cooking",
+              "options": [
+                "cook",
+                "to cooking",
+                "cooking"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "Avoid ___ (check) your phone during a study session.",
+              "answer": "checking"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A pattern of activities repeated every day is a ___.",
+              "answer": "routine",
+              "options": [
+                "routine",
+                "reward",
+                "deadline"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "Make changes slowly, or ___. (dần dần)",
+              "answer": "gradually"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which word describes someone who keeps a regular practice?",
+              "answer": "consistent",
+              "options": [
+                "consistent",
+                "random",
+                "unrelated"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: Mai used to study for two hours on Sunday. She now studies for fifteen minutes every day because short sessions are easier to maintain. Why did she change her routine?",
+              "answer": "Daily sessions are easier to maintain",
+              "options": [
+                "She dislikes English",
+                "Daily sessions are easier to maintain",
+                "She has finished learning"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: After work, Alex walks for twenty minutes and then prepares dinner. How many minutes does he walk?",
+              "answer": "twenty",
+              "acceptedAnswers": [
+                "20",
+                "twenty minutes",
+                "20 minutes"
+              ]
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: avoiding / is / distractions / important",
+              "answer": "avoiding distractions is important"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép câu về thói quen.",
+              "answer": "Set a realistic goal"
+            }
+          ]
         }
       ]
     },
@@ -2725,6 +3402,233 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Check the source"
+            }
+          ]
+        },
+        {
+          "id": "B2-U7",
+          "title": "Presenting an argument",
+          "theme": "Trình bày lập luận",
+          "vocabulary": [
+            [
+              "argument",
+              "/ˈɑːɡjəmənt/",
+              "lập luận",
+              "Develop an argument."
+            ],
+            [
+              "claim",
+              "/kleɪm/",
+              "luận điểm",
+              "Support your claim."
+            ],
+            [
+              "evidence",
+              "/ˈevɪdəns/",
+              "bằng chứng",
+              "Present the evidence."
+            ],
+            [
+              "counterargument",
+              "/ˈkaʊntərɑːɡjəmənt/",
+              "phản luận",
+              "Address the counterargument."
+            ],
+            [
+              "perspective",
+              "/pəˈspektɪv/",
+              "góc nhìn",
+              "Consider another perspective."
+            ],
+            [
+              "assumption",
+              "/əˈsʌmpʃn/",
+              "giả định",
+              "Question the assumption."
+            ],
+            [
+              "justify",
+              "/ˈdʒʌstɪfaɪ/",
+              "biện minh",
+              "Justify your decision."
+            ],
+            [
+              "relevant",
+              "/ˈreləvənt/",
+              "liên quan",
+              "Use relevant examples."
+            ],
+            [
+              "coherent",
+              "/kəʊˈhɪərənt/",
+              "mạch lạc",
+              "Give a coherent explanation."
+            ],
+            [
+              "credible",
+              "/ˈkredəbl/",
+              "đáng tin",
+              "Find a credible source."
+            ],
+            [
+              "contrast",
+              "/ˈkɒntrɑːst/",
+              "sự tương phản",
+              "Explain the contrast."
+            ],
+            [
+              "conclude",
+              "/kənˈkluːd/",
+              "kết luận",
+              "Conclude with the main point."
+            ],
+            [
+              "persuasive",
+              "/pəˈsweɪsɪv/",
+              "thuyết phục",
+              "Write a persuasive essay."
+            ],
+            [
+              "objection",
+              "/əbˈdʒekʃn/",
+              "ý kiến phản đối",
+              "Respond to the objection."
+            ],
+            [
+              "valid",
+              "/ˈvælɪd/",
+              "hợp lệ",
+              "That is a valid concern."
+            ]
+          ],
+          "grammar": {
+            "title": "Liên từ nhượng bộ although / whereas",
+            "explanation": "Although giới thiệu sự nhượng bộ; whereas đối chiếu hai sự việc. Tránh dùng although và but trong cùng cấu trúc.",
+            "examples": [
+              "Although the plan is costly, it may be worthwhile.",
+              "The first option is faster, whereas the second is cheaper."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ the plan is costly, it may be worthwhile.",
+              "options": [
+                "Although",
+                "Because of",
+                "Despite of"
+              ],
+              "answer": "Although"
+            },
+            {
+              "type": "fill",
+              "prompt": "The first option is faster, ___ the second is cheaper. (đối chiếu)",
+              "answer": "whereas"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “argument” là gì?",
+              "options": [
+                "luận điểm",
+                "lập luận",
+                "bằng chứng"
+              ],
+              "answer": "lập luận"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: the / plan / is / costly, / it / may / be / worthwhile / Although",
+              "answer": "Although the plan is costly, it may be worthwhile"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Support your claim"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "___ the evidence is limited, the proposal deserves further investigation.",
+              "answer": "Although",
+              "options": [
+                "Although",
+                "Despite of",
+                "Whereas of"
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The first method requires manual work, ___ the second is automated. (đối chiếu)",
+              "answer": "whereas"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "Which sentence is grammatically correct?",
+              "answer": "Although it is expensive, it may help.",
+              "options": [
+                "Although it is expensive, but it may help.",
+                "Although it is expensive, it may help.",
+                "Although expensive it is, but it may help."
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "An opposing argument is a ___.",
+              "answer": "counterargument",
+              "options": [
+                "counterargument",
+                "conclusion",
+                "quotation"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "A claim should be supported by ___. (bằng chứng)",
+              "answer": "evidence"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A source that can reasonably be trusted is ___.",
+              "answer": "credible",
+              "options": [
+                "credible",
+                "costly",
+                "irrelevant"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: The author supports the new policy because it may reduce delays, but acknowledges that its cost has not been estimated. Which limitation does the author recognise?",
+              "answer": "The cost is unknown",
+              "options": [
+                "Delays cannot be measured",
+                "The cost is unknown",
+                "The policy has already failed"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: A critic objects that the survey includes only city residents. The objection concerns the sample's ___. (tính đại diện)",
+              "answer": "representativeness"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: your / with / Support / evidence / claim",
+              "answer": "Support your claim with evidence"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép câu về lập luận.",
+              "answer": "Consider another perspective"
             }
           ]
         }
@@ -3408,6 +4312,228 @@
               "answer": "Address the counterargument"
             }
           ]
+        },
+        {
+          "id": "C1-U7",
+          "title": "Managing uncertainty",
+          "theme": "Quản lý sự bất định",
+          "vocabulary": [
+            [
+              "uncertainty",
+              "/ʌnˈsɜːtnti/",
+              "sự bất định",
+              "Acknowledge uncertainty."
+            ],
+            [
+              "estimate",
+              "/ˈestɪmət/",
+              "ước tính",
+              "Review the estimate."
+            ],
+            [
+              "probability",
+              "/ˌprɒbəˈbɪləti/",
+              "xác suất",
+              "Assess the probability."
+            ],
+            [
+              "scenario",
+              "/səˈnɑːriəʊ/",
+              "kịch bản",
+              "Consider each scenario."
+            ],
+            [
+              "confidence",
+              "/ˈkɒnfɪdəns/",
+              "độ tin cậy",
+              "State your confidence level."
+            ],
+            [
+              "variability",
+              "/ˌveəriəˈbɪləti/",
+              "tính biến thiên",
+              "Account for variability."
+            ],
+            [
+              "uncertain",
+              "/ʌnˈsɜːtn/",
+              "không chắc chắn",
+              "The outcome remains uncertain."
+            ],
+            [
+              "overlook",
+              "/ˌəʊvəˈlʊk/",
+              "bỏ sót",
+              "Do not overlook indirect costs."
+            ],
+            [
+              "sensitivity",
+              "/ˌsensəˈtɪvəti/",
+              "độ nhạy",
+              "Analyse sensitivity to assumptions."
+            ],
+            [
+              "contingency",
+              "/kənˈtɪndʒənsi/",
+              "phương án dự phòng",
+              "Prepare a contingency plan."
+            ],
+            [
+              "quantify",
+              "/ˈkwɒntɪfaɪ/",
+              "định lượng",
+              "Quantify the risk."
+            ],
+            [
+              "plausibility",
+              "/ˌplɔːzəˈbɪləti/",
+              "tính hợp lý",
+              "Assess plausibility."
+            ],
+            [
+              "assess",
+              "/əˈses/",
+              "đánh giá",
+              "Assess the evidence."
+            ],
+            [
+              "interval",
+              "/ˈɪntəvl/",
+              "khoảng",
+              "Report a confidence interval."
+            ],
+            [
+              "forecast",
+              "/ˈfɔːkɑːst/",
+              "dự báo",
+              "Update the forecast."
+            ]
+          ],
+          "grammar": {
+            "title": "Modal perfect để suy luận",
+            "explanation": "Dùng may/might/could have + past participle cho khả năng trong quá khứ; must have cho suy luận mạnh, không phải bằng chứng chắc chắn.",
+            "examples": [
+              "The estimate may have overlooked hidden costs.",
+              "The discrepancy might have arisen from sampling bias."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "The estimate may have ___ hidden costs.",
+              "options": [
+                "overlook",
+                "overlooking",
+                "overlooked"
+              ],
+              "answer": "overlooked"
+            },
+            {
+              "type": "fill",
+              "prompt": "The discrepancy might have ___ (arise) from sampling bias.",
+              "answer": "arisen"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “uncertainty” là gì?",
+              "options": [
+                "ước tính",
+                "sự bất định",
+                "xác suất"
+              ],
+              "answer": "sự bất định"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: estimate / may / have / overlooked / hidden / costs / The",
+              "answer": "The estimate may have overlooked hidden costs"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Quantify the risk"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The researchers might have ___ (miss) an important factor.",
+              "answer": "missed"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "Which statement expresses a possibility rather than certainty?",
+              "answer": "The error may have occurred earlier.",
+              "options": [
+                "The error definitely occurred earlier.",
+                "The error may have occurred earlier.",
+                "The error occurred at noon."
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "The estimate could have ___ (include) indirect costs.",
+              "answer": "included"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Which term describes a plan for an unexpected event?",
+              "answer": "contingency plan",
+              "options": [
+                "confidence interval",
+                "contingency plan",
+                "point estimate"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "To express a risk numerically is to ___ it. (định lượng)",
+              "answer": "quantify"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "Sensitivity analysis examines how results respond to changes in ___.",
+              "answer": "assumptions",
+              "options": [
+                "assumptions",
+                "file names",
+                "typography"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: Model A predicts a 10% increase under its central assumptions. Under alternative assumptions, the predicted change ranges from a decrease of 2% to an increase of 16%. What is the main implication?",
+              "answer": "The forecast depends on assumptions",
+              "options": [
+                "The increase is certain",
+                "The forecast depends on assumptions",
+                "The model proves a causal relationship"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: The researchers present an interval rather than a single estimate to communicate uncertainty. What do they present? An ___.",
+              "answer": "interval"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: may / costs / hidden / The / overlooked / have / estimate",
+              "answer": "The estimate may have overlooked hidden costs"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép câu về phân tích rủi ro.",
+              "answer": "Prepare a contingency plan"
+            }
+          ]
         }
       ]
     },
@@ -4087,6 +5213,228 @@
               "type": "listening",
               "prompt": "Nghe rồi chép lại câu.",
               "answer": "Analyse the metaphor"
+            }
+          ]
+        },
+        {
+          "id": "C2-U7",
+          "title": "Interpreting discourse",
+          "theme": "Phân tích diễn ngôn",
+          "vocabulary": [
+            [
+              "discourse",
+              "/ˈdɪskɔːs/",
+              "diễn ngôn",
+              "Analyse the discourse."
+            ],
+            [
+              "register",
+              "/ˈredʒɪstə/",
+              "ngữ vực",
+              "Choose an appropriate register."
+            ],
+            [
+              "implicature",
+              "/ˈɪmplɪkətʃə/",
+              "hàm ngôn",
+              "Interpret the implicature."
+            ],
+            [
+              "intertextuality",
+              "/ˌɪntətekstʃuˈæləti/",
+              "tính liên văn bản",
+              "Examine intertextuality."
+            ],
+            [
+              "framing",
+              "/ˈfreɪmɪŋ/",
+              "cách định khung",
+              "Question the framing."
+            ],
+            [
+              "stance",
+              "/stæns/",
+              "lập trường",
+              "Identify the author's stance."
+            ],
+            [
+              "lexical",
+              "/ˈleksɪkl/",
+              "thuộc từ vựng",
+              "Notice lexical choices."
+            ],
+            [
+              "pragmatic",
+              "/præɡˈmætɪk/",
+              "thuộc ngữ dụng",
+              "Consider pragmatic meaning."
+            ],
+            [
+              "inference",
+              "/ˈɪnfərəns/",
+              "suy luận",
+              "Evaluate the inference."
+            ],
+            [
+              "presuppose",
+              "/ˌpriːsəˈpəʊz/",
+              "tiền giả định",
+              "What does the claim presuppose?"
+            ],
+            [
+              "cohesion",
+              "/kəʊˈhiːʒn/",
+              "tính liên kết",
+              "Improve textual cohesion."
+            ],
+            [
+              "ambiguity",
+              "/ˌæmbɪˈɡjuːəti/",
+              "tính đa nghĩa",
+              "Resolve the ambiguity."
+            ],
+            [
+              "foreground",
+              "/ˈfɔːɡraʊnd/",
+              "đưa lên tiền cảnh",
+              "Foreground the key issue."
+            ],
+            [
+              "subtext",
+              "/ˈsʌbtekst/",
+              "hàm ý ngầm",
+              "Read the subtext."
+            ],
+            [
+              "interpretation",
+              "/ɪnˌtɜːprɪˈteɪʃn/",
+              "cách diễn giải",
+              "Compare each interpretation."
+            ]
+          ],
+          "grammar": {
+            "title": "Cấu trúc what-cleft",
+            "explanation": "Dùng What + mệnh đề + be để tập trung thông tin mới hoặc điều cần nhấn mạnh, ví dụ What matters is the context.",
+            "examples": [
+              "What the author challenges is the underlying assumption.",
+              "What matters is how the terms are defined."
+            ]
+          },
+          "exercises": [
+            {
+              "type": "choice",
+              "prompt": "___ the author challenges is the underlying assumption.",
+              "options": [
+                "What",
+                "Which of",
+                "Where"
+              ],
+              "answer": "What"
+            },
+            {
+              "type": "fill",
+              "prompt": "What matters ___ (be) how the terms are defined.",
+              "answer": "is"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nghĩa của “discourse” là gì?",
+              "options": [
+                "ngữ vực",
+                "diễn ngôn",
+                "hàm ngôn"
+              ],
+              "answer": "diễn ngôn"
+            },
+            {
+              "type": "order",
+              "prompt": "Sắp xếp: the / author / challenges / is / the / underlying / assumption / What",
+              "answer": "What the author challenges is the underlying assumption"
+            },
+            {
+              "type": "listening",
+              "prompt": "Nghe rồi chép lại câu.",
+              "answer": "Read the subtext"
+            },
+            {
+              "skill": "grammar",
+              "type": "choice",
+              "prompt": "Which is a well-formed what-cleft?",
+              "answer": "What concerns me is the interpretation.",
+              "options": [
+                "What concerns me is the interpretation.",
+                "What concerns me are interpret.",
+                "What is concerns me the interpretation."
+              ]
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "What the speakers dispute ___ (be) the definition, not the data.",
+              "answer": "is"
+            },
+            {
+              "skill": "grammar",
+              "type": "fill",
+              "prompt": "___ matters is whether the inference follows from the premises.",
+              "answer": "What"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "The meaning suggested but not literally stated is an ___.",
+              "answer": "implicature",
+              "options": [
+                "implicature",
+                "inflection",
+                "citation"
+              ]
+            },
+            {
+              "skill": "vocabulary",
+              "type": "fill",
+              "prompt": "The level of formality appropriate to a context is its ___.",
+              "answer": "register"
+            },
+            {
+              "skill": "vocabulary",
+              "type": "choice",
+              "prompt": "A connection between a text and other texts is called ___.",
+              "answer": "intertextuality",
+              "options": [
+                "intertextuality",
+                "phonology",
+                "punctuation"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "choice",
+              "prompt": "Read: The phrase 'even the junior team agreed' presents agreement by junior staff as unexpected. What is foregrounded by 'even'?",
+              "answer": "The unexpected nature of their agreement",
+              "options": [
+                "Their exact number",
+                "The unexpected nature of their agreement",
+                "The date of the meeting"
+              ]
+            },
+            {
+              "skill": "reading",
+              "type": "fill",
+              "prompt": "Read: Two reports use 'efficient' differently: one refers to time, the other to cost. This creates ___. (tính đa nghĩa)",
+              "answer": "ambiguity"
+            },
+            {
+              "skill": "writing",
+              "type": "order",
+              "prompt": "Sắp xếp: is / What / underlying / matters / assumption / the",
+              "answer": "What matters is the underlying assumption"
+            },
+            {
+              "skill": "listening",
+              "type": "listening",
+              "prompt": "Nghe và chép câu về diễn ngôn.",
+              "answer": "Choose an appropriate register"
             }
           ]
         }

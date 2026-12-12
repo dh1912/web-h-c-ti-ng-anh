@@ -12,7 +12,7 @@ test('personal study track persists and opens the matching IT unit',async({page}
  await page.locator('.main-nav').getByRole('button',{name:'Tiến độ',exact:true}).click();
  await expect(page.getByText('General English',{exact:true}).first()).toBeVisible();
  await expect(page.getByText('IT English',{exact:true}).first()).toBeVisible();
- await expect(page.getByText('0/36 unit hoàn thành',{exact:true})).toHaveCount(2);
+ await expect(page.getByText('0/42 unit hoàn thành',{exact:true})).toHaveCount(2);
  await page.locator('.main-nav').getByRole('button',{name:'Trang chủ',exact:true}).click();
  await page.getByLabel('Chương trình học',{exact:true}).selectOption('general');
  await expect(page.locator('.lesson-details .lesson-unit')).toContainText('A1-U1');
