@@ -8,6 +8,7 @@ on:
       - improve/lingua-v1.9-placement
       - improve/lingua-v1.10-admin
       - improve/lingua-v1.11-editorial-review
+      - improve/lingua-v1.12-content-drafts
   workflow_dispatch:
 permissions:
   contents: read

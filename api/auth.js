@@ -1,3 +1,4 @@
+import {editorialBase,validateContent} from '../server/editorial-content.js';
 import {observeHandler} from '../server/observe.js';
 import {canInspectCurriculum,curriculumOverview,validateDraft,listCurriculumDrafts,saveCurriculumDraft,validateReview,reviewCurriculumDraft,curriculumHistory,approvedCurriculumExport} from '../server/admin-curriculum.js';
 import {parsePrivateBank} from '../server/private-exam-bank.js';
@@ -78,6 +79,7 @@ async function ensureSchema(sql) {
  PRIMARY KEY(unit_id,revision),
  FOREIGN KEY(unit_id,revision) REFERENCES curriculum_draft_revisions(unit_id,revision)
 )`;
+  await sql`ALTER TABLE curriculum_draft_revisions ADD COLUMN IF NOT EXISTS content JSONB`;
   await sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS device_label TEXT NOT NULL DEFAULT 'Phiên cũ'`;
   await sql`CREATE TABLE IF NOT EXISTS email_tokens (
  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -239,9 +241,13 @@ return async function handler(req, res) {
       if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền xem báo cáo quản trị.'});
       return json(res,200,{...curriculumOverview(),drafts:await listCurriculumDrafts(sql),canReview:canInspectCurriculum(user.email,process.env.LINGUA_REVIEWER_EMAILS)});
     }
-    if(req.method==='POST'&&['admin-curriculum-review','admin-curriculum-history','admin-curriculum-export'].includes(action)){
+    if(req.method==='POST'&&['admin-curriculum-review','admin-curriculum-history','admin-curriculum-export','admin-curriculum-base'].includes(action)){
       if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền quản trị.'});
       if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      if(action==='admin-curriculum-base'){
+        const base=editorialBase(data.unitId);
+        return base?json(res,200,{base}):json(res,400,{error:'Unit không hợp lệ.'});
+      }
       if(action==='admin-curriculum-history'){
         const history=await curriculumHistory(sql,data.unitId);
         return history?json(res,200,{history}):json(res,400,{error:'Unit không hợp lệ.'});
@@ -259,6 +265,11 @@ return async function handler(req, res) {
       if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
       const draft=validateDraft(data);
       if(!draft)return json(res,400,{error:'Bản nháp không hợp lệ.'});
+      if(Object.hasOwn(data,'content')){
+        const content=validateContent(draft.unitId,data.content);
+        if(!content)return json(res,400,{error:'Nội dung bản nháp không hợp lệ hoặc giáo trình gốc đã thay đổi.'});
+        draft.content=content;
+      }
       if(!await takeRateLimit(sql,hashToken('curriculum-draft:'+user.email),60))return json(res,429,{error:'Quá nhiều yêu cầu.'});
       const saved=await saveCurriculumDraft(sql,user.id,draft);
       return saved?json(res,200,{draft:saved}):json(res,409,{error:'Bản nháp đã thay đổi. Hãy tải lại báo cáo trước khi lưu.'});

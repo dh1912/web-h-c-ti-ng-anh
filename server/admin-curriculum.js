@@ -22,15 +22,15 @@ export function validateDraft(data){
  return {unitId:data.unitId,revision:data.revision,title,note};
 }
 export async function listCurriculumDrafts(sql){
- return sql`SELECT DISTINCT ON (d.unit_id) d.unit_id AS "unitId",d.revision,d.title,d.note,d.created_at AS "createdAt",r.decision,r.reason FROM curriculum_draft_revisions d LEFT JOIN curriculum_draft_reviews r USING(unit_id,revision) ORDER BY d.unit_id,d.revision DESC`;
+ return sql`SELECT DISTINCT ON (d.unit_id) d.unit_id AS "unitId",d.revision,d.title,d.note,d.content,d.created_at AS "createdAt",r.decision,r.reason FROM curriculum_draft_revisions d LEFT JOIN curriculum_draft_reviews r USING(unit_id,revision) ORDER BY d.unit_id,d.revision DESC`;
 }
 export async function saveCurriculumDraft(sql,editorId,draft){
- const {unitId,revision,title,note}=draft;
- const rows=await sql`INSERT INTO curriculum_draft_revisions(unit_id,revision,title,note,editor_id)
- SELECT ${unitId},${revision+1},${title},${note},${editorId}
+ const {unitId,revision,title,note,content}=draft;
+ const rows=await sql`INSERT INTO curriculum_draft_revisions(unit_id,revision,title,note,editor_id,content)
+ SELECT ${unitId},${revision+1},${title},${note},${editorId},COALESCE(${content===undefined?null:JSON.stringify(content)}::jsonb,(SELECT content FROM curriculum_draft_revisions WHERE unit_id=${unitId} AND revision=${revision}))
  WHERE COALESCE((SELECT MAX(revision) FROM curriculum_draft_revisions WHERE unit_id=${unitId}),0)=${revision}
  ON CONFLICT(unit_id,revision) DO NOTHING
- RETURNING unit_id AS "unitId",revision,title,note,created_at AS "createdAt"`;
+ RETURNING unit_id AS "unitId",revision,title,note,content,created_at AS "createdAt"`;
  return rows[0]||null;
 }
 
@@ -52,12 +52,12 @@ export async function reviewCurriculumDraft(sql,reviewerId,review){
 }
 export async function curriculumHistory(sql,unitId){
  if(!unitIds.has(unitId))return null;
- return sql`SELECT d.revision,d.title,d.note,d.created_at AS "createdAt",r.decision,r.reason,r.created_at AS "reviewedAt"
+ return sql`SELECT d.revision,d.title,d.note,d.content,d.created_at AS "createdAt",r.decision,r.reason,r.created_at AS "reviewedAt"
  FROM curriculum_draft_revisions d LEFT JOIN curriculum_draft_reviews r USING(unit_id,revision)
  WHERE d.unit_id=${unitId} ORDER BY d.revision DESC LIMIT 50`;
 }
 export async function approvedCurriculumExport(sql){
- return sql`SELECT d.unit_id AS "unitId",d.revision,d.title,d.note,r.created_at AS "reviewedAt"
+ return sql`SELECT d.unit_id AS "unitId",d.revision,d.title,d.note,d.content,r.created_at AS "reviewedAt"
  FROM curriculum_draft_revisions d JOIN curriculum_draft_reviews r USING(unit_id,revision)
  WHERE r.decision='approved' AND d.revision=(SELECT MAX(revision) FROM curriculum_draft_revisions WHERE unit_id=d.unit_id)
  ORDER BY d.unit_id`;
