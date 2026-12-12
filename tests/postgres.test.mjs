@@ -242,7 +242,7 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
     await t.test('additive migrations preserve existing records and are idempotent',async()=>{
       const before=await sql`SELECT progress,revision FROM learning_progress`;
       const userCount=(await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n;
-      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql','006_learning_awards.sql','007_learning_history.sql','008_account_security.sql','009_exam_sessions.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
+      for(let i=0;i<2;i++) for(const file of ['000_base.sql','001_progress_revision_and_limits.sql','002_lesson_attempts.sql','003_recovery.sql','004_tutor_daily.sql','005_verified_xp.sql','006_learning_awards.sql','007_learning_history.sql','008_account_security.sql','009_exam_sessions.sql','010_curriculum_drafts.sql']) await db.exec(readFileSync(new URL('../database/migrations/'+file,import.meta.url),'utf8'));
       assert.deepEqual(await sql`SELECT progress,revision FROM learning_progress`,before);
       assert.equal((await sql`SELECT COUNT(*)::int AS n FROM users`)[0].n,userCount);
     });

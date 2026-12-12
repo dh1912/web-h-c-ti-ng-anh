@@ -1,5 +1,5 @@
 import {observeHandler} from '../server/observe.js';
-import {canInspectCurriculum,curriculumOverview} from '../server/admin-curriculum.js';
+import {canInspectCurriculum,curriculumOverview,validateDraft,listCurriculumDrafts,saveCurriculumDraft} from '../server/admin-curriculum.js';
 import {parsePrivateBank} from '../server/private-exam-bank.js';
 import {createExamQuestions,publicExam,scoreExam} from '../server/exam-bank.js';
 import {mailConfigured,sendAccountMail,deviceLabel} from '../server/email-security.js';
@@ -59,6 +59,15 @@ async function ensureSchema(sql) {
 )`;
   await sql`CREATE INDEX IF NOT EXISTS exam_sessions_user_idx ON exam_sessions(user_id,created_at)`;
   await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ`;
+  await sql`CREATE TABLE IF NOT EXISTS curriculum_draft_revisions (
+ unit_id TEXT NOT NULL,
+ revision INTEGER NOT NULL CHECK(revision > 0),
+ title TEXT NOT NULL CHECK(char_length(title) BETWEEN 1 AND 160),
+ note TEXT NOT NULL CHECK(char_length(note) BETWEEN 1 AND 2000),
+ editor_id BIGINT NOT NULL REFERENCES users(id),
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ PRIMARY KEY(unit_id,revision)
+)`;
   await sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS device_label TEXT NOT NULL DEFAULT 'Phiên cũ'`;
   await sql`CREATE TABLE IF NOT EXISTS email_tokens (
  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -159,7 +168,7 @@ return async function handler(req, res) {
       return json(res, 200, { ok: true }, { 'Set-Cookie': cookieOptions(0) });
     }
     if (!token) return json(res, 401, { error: 'Vui lòng đăng nhập.' });
-    const session = await sql`SELECT users.id, users.name, users.email FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ${hashToken(token)} AND sessions.expires_at > NOW() LIMIT 1`;
+    const session = await sql`SELECT users.id, users.name, users.email, users.email_verified_at FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ${hashToken(token)} AND sessions.expires_at > NOW() LIMIT 1`;
     if (!session.length) return json(res, 401, { error: 'Phiên đăng nhập đã hết hạn.' }, { 'Set-Cookie': cookieOptions(0) });
     const user = session[0];
     if (req.method==='POST' && ['password-change','recovery-code'].includes(action)) {
@@ -214,9 +223,19 @@ return async function handler(req, res) {
       return changed.length?json(res,200,{ok:true,verified:true}):json(res,400,{error:'Mã không hợp lệ hoặc đã hết hạn.'});
     }
     if (req.method === 'GET' && action === 'session') return json(res, 200, { user: { name: user.name, email: user.email } });
+
     if(req.method==='GET'&&action==='admin-curriculum'){
-      if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS))return json(res,403,{error:'Bạn không có quyền xem báo cáo quản trị.'});
-      return json(res,200,curriculumOverview());
+      if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền xem báo cáo quản trị.'});
+      return json(res,200,{...curriculumOverview(),drafts:await listCurriculumDrafts(sql)});
+    }
+    if(req.method==='POST'&&action==='admin-curriculum-draft'){
+      if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền sửa bản nháp.'});
+      if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      const draft=validateDraft(data);
+      if(!draft)return json(res,400,{error:'Bản nháp không hợp lệ.'});
+      if(!await takeRateLimit(sql,hashToken('curriculum-draft:'+user.email),60))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      const saved=await saveCurriculumDraft(sql,user.id,draft);
+      return saved?json(res,200,{draft:saved}):json(res,409,{error:'Bản nháp đã thay đổi. Hãy tải lại báo cáo trước khi lưu.'});
     }
     if(req.method==='POST'&&action==='exam-start'){
       if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
