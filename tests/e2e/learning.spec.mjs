@@ -54,6 +54,7 @@ test('flashcards cover General and IT vocabulary without skipping',async({page})
   await expect(page.getByRole('dialog',{name:'Ôn tập từ vựng'})).toBeVisible();
   const seen=[];
   for(let i=0;i<words.length;i++){
+    await expect(page.locator('.flashcard')).not.toHaveClass(/flashcard-flipped/);
     seen.push(await page.locator('.flashcard strong').innerText());
     await page.locator('.flashcard').click();
     await page.getByRole('button',{name:'Đã nhớ'}).click();

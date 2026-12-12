@@ -43,5 +43,6 @@ jobs:
           name: react-source-coverage
           path: .react-coverage/summary.json
           include-hidden-files: true
+      - run: npm run acceptance:targets
       - run: npm run test:load:local
       - run: npm audit --audit-level=low

@@ -1,4 +1,5 @@
 import {curriculumPrompt} from '../server/curriculum-retrieval.js';
+import {prepareWritingReview,writingResponse} from '../server/writing-review.js';
 import {readJsonBody} from '../server/request-body.js';
 import {observeHandler} from '../server/observe.js';
 import { neon } from '@neondatabase/serverless';
@@ -17,11 +18,14 @@ return async function handler(request, response) {
   if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return response.status(401).json({ error: 'Vui lòng đăng nhập.' });
   let data;try{data=await readJsonBody(request,100000);}catch(error){return response.status(error.message==='TOO_LARGE'?413:400).json({error:'Nội dung yêu cầu không hợp lệ hoặc quá lớn.'});}
   if(!data||typeof data!=='object'||Array.isArray(data))return response.status(400).json({error:'Dữ liệu hội thoại không hợp lệ.'});
-  const { messages = [], level = 'A1' } = data;
+  const writing=data.mode==='writing-review'?prepareWritingReview(data):null;
+  if(data.mode==='writing-review'&&!writing)return response.status(400).json({error:'Đề bài hoặc bài viết không hợp lệ.'});
+  if(data.mode!==undefined&&data.mode!=='writing-review')return response.status(400).json({error:'Chế độ không hợp lệ.'});
+  const { messages = [], level = 'A1' } = writing?{messages:[{role:'user',content:writing.message}],level:writing.level}:data;
   if (!Array.isArray(messages) || !['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(level)) {
     return response.status(400).json({ error: 'Dữ liệu hội thoại không hợp lệ.' });
   }
-  const safeMessages = messages.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, 4000) }));
+  const safeMessages = messages.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12).map(({ role, content }) => ({ role, content: writing?content:content.slice(0, 4000) }));
   if (!safeMessages.length || safeMessages.at(-1).role!=='user' || !safeMessages.at(-1).content.trim()) return response.status(400).json({ error: 'Vui lòng nhập tin nhắn.' });
 
   try {
@@ -39,8 +43,8 @@ return async function handler(request, response) {
     const global=await sql`INSERT INTO tutor_service_daily(day,calls) VALUES (CURRENT_DATE,1) ON CONFLICT(day) DO UPDATE SET calls=tutor_service_daily.calls+1 WHERE tutor_service_daily.calls<${serviceCap} RETURNING calls`;
     if(!global.length)return response.status(429).json({error:'Dịch vụ AI đã đạt giới hạn sử dụng trong ngày.'});
   } catch { return response.status(503).json({ error: 'Tạm thời không thể xác thực.' }); }
-  const context=curriculumPrompt(safeMessages.filter(m=>m.role==='user').at(-1)?.content,level);
-  const systemPrompt = `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`+context.text;
+  const context=writing?{ids:[],text:''}:curriculumPrompt(safeMessages.filter(m=>m.role==='user').at(-1)?.content,level);
+  const systemPrompt = writing?writing.system:`Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`+context.text;
 
   // 1. Google Gemini API
   if (process.env.GEMINI_API_KEY) {
@@ -53,12 +57,13 @@ return async function handler(request, response) {
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key':process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           contents: [{ parts: [{ text: promptText }] }],
+          ...(writing?{generationConfig:{maxOutputTokens:1800,responseMimeType:'application/json',temperature:0.2}}:{}),
           systemInstruction: { parts: [{ text: systemPrompt }] },
         }),
       });
       const geminiData = await geminiRes.json();
       const reply = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (geminiRes.ok&&typeof reply==='string'&&reply.trim()) return response.status(200).json({ reply, provider: 'gemini', references:context.ids });
+      if (geminiRes.ok&&typeof reply==='string'&&reply.trim()){if(writing){const reviewed=writingResponse(reply,writing,'gemini');if(reviewed)return response.status(200).json(reviewed);}else return response.status(200).json({reply,provider:'gemini',references:context.ids});}
     } catch (err) {
       console.error('Gemini proxy error:', err?.name || 'UnknownError');
     }
@@ -74,11 +79,11 @@ return async function handler(request, response) {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
         body: JSON.stringify({
           model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-          temperature: 0.6,
-          max_tokens: 650,
+          temperature: writing?0.2:0.6,
+          max_tokens: writing?1800:650,
           messages: [
             { role: 'system', content: systemPrompt },
-            ...safeMessages.map(({ role, content }) => ({ role, content: content.slice(0, 4000) })),
+            ...safeMessages.map(({ role, content }) => ({ role, content: writing?content:content.slice(0, 4000) })),
           ],
         }),
       });
@@ -86,6 +91,7 @@ return async function handler(request, response) {
       if (!result.ok) return response.status(result.status === 429 ? 429 : 502).json({ error: 'Dịch vụ AI tạm thời không khả dụng.' });
       const reply=openAiData.choices?.[0]?.message?.content;
       if(typeof reply!=='string'||!reply.trim())return response.status(502).json({error:'Dịch vụ AI không trả lời hợp lệ.'});
+      if(writing){const reviewed=writingResponse(reply,writing,'openai');return reviewed?response.status(200).json(reviewed):response.status(502).json({error:'Nhận xét AI không đúng cấu trúc hoặc trích dẫn không khớp.'});}
       return response.status(200).json({reply,provider:'openai',references:context.ids});
     } catch {
       return response.status(502).json({ error: 'Không kết nối được dịch vụ gia sư AI.' });

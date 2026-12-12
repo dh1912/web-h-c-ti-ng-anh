@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - improve/lingua-v1.6.1-hardening
+      - improve/lingua-v1.7-writing
   workflow_dispatch:
 permissions:
   contents: read

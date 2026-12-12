@@ -17,3 +17,9 @@ export function mergeSkillPractice(local={},remote={}){
  const out={...remote};for(const [k,v] of Object.entries(local))if(!out[k]||v.at>out[k].at)out[k]=v;
  return out;
 }
+
+// Persist only self-reported practice metadata, never the draft or AI feedback.
+export function recordWritingPractice(progress,id,draft,minWords,checked,at=new Date().toISOString()){
+ const form=writingChecklist(draft,minWords);
+ return {...progress,writingPractice:{...progress.writingPractice,[id]:{wordCount:form.count,selfChecked:checked,lengthMet:form.lengthMet,capitalized:form.capitalized,punctuated:form.punctuated,at}}};
+}
