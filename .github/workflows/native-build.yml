@@ -7,6 +7,7 @@ on:
       - improve/lingua-v1.8-skills
       - improve/lingua-v1.9-placement
       - improve/lingua-v1.10-admin
+      - improve/lingua-v1.11-editorial-review
   workflow_dispatch:
 permissions:
   contents: read

@@ -44,3 +44,41 @@ test('admin draft API requires a verified allowlisted session and preserves revi
   assert.equal((await read(admin.cookie)).status,403);
  }finally{if(previous===undefined)delete process.env.LINGUA_ADMIN_EMAILS;else process.env.LINGUA_ADMIN_EMAILS=previous;await db.close();}
 });
+
+test('review and export enforce separate reviewer, immutable revision and latest-only approval',async()=>{
+ const db=new PGlite(),prevAdmin=process.env.LINGUA_ADMIN_EMAILS,prevReviewer=process.env.LINGUA_REVIEWER_EMAILS;
+ process.env.LINGUA_ADMIN_EMAILS=email+','+other;process.env.LINGUA_REVIEWER_EMAILS=other;
+ const sql=async(parts,...values)=>(await db.query(parts.reduce((s,p,i)=>s+(i?'$'+i:'')+p,''),values)).rows;
+ const auth=createAuthHandler({getSql:()=>sql,configured:()=>true,getClientIp:()=>null});
+ try{
+  const register=e=>request(auth,'register','',{name:'Fixture',email:e,password:'Fixture-password-2026'});
+  const editor=await register(email),reviewer=await register(other);
+  await sql`UPDATE users SET email_verified_at=NOW()`;
+  const save=(revision,title='Proposal')=>request(auth,'admin-curriculum-draft',editor.cookie,{...draft,email,revision,title});
+  const decide=(revision,patch={})=>request(auth,'admin-curriculum-review',reviewer.cookie,{unitId:draft.unitId,revision,decision:'approved',reason:'Verified examples',email:other,...patch});
+  const bundle=()=>request(auth,'admin-curriculum-export',reviewer.cookie,{email:other});
+  assert.equal((await save(0)).status,200);
+  assert.equal((await request(auth,'admin-curriculum-review',editor.cookie,{unitId:draft.unitId,revision:1,decision:'approved',reason:'Test',email})).status,403);
+  process.env.LINGUA_REVIEWER_EMAILS=email+','+other;
+  assert.equal((await request(auth,'admin-curriculum-review',editor.cookie,{unitId:draft.unitId,revision:1,decision:'approved',reason:'Test',email})).status,409);
+  assert.equal((await decide(1,{reason:''})).status,400);
+  assert.equal((await decide(1,{email})).status,409);
+  assert.equal((await bundle()).body.proposals.length,0);
+  assert.equal((await decide(1)).status,200);
+  assert.equal((await decide(1)).status,409);
+  assert.equal((await bundle()).body.proposals[0].revision,1);
+  assert.equal((await save(1,'New title')).status,200);
+  assert.equal((await bundle()).body.proposals.length,0);
+  assert.equal((await decide(1)).status,409);
+  assert.equal((await decide(2,{decision:'rejected'})).status,200);
+  assert.equal((await bundle()).body.proposals.length,0);
+  const history=await request(auth,'admin-curriculum-history',editor.cookie,{email,unitId:draft.unitId});
+  assert.deepEqual(history.body.history.map(h=>[h.revision,h.decision]),[[2,'rejected'],[1,'approved']]);
+  assert.equal((await request(auth,'admin-curriculum-history',editor.cookie,{email,unitId:'missing'})).status,400);
+  assert.equal((await request(auth,'admin-curriculum',reviewer.cookie)).body.drafts[0].decision,'rejected');
+ }finally{
+  if(prevAdmin===undefined)delete process.env.LINGUA_ADMIN_EMAILS;else process.env.LINGUA_ADMIN_EMAILS=prevAdmin;
+  if(prevReviewer===undefined)delete process.env.LINGUA_REVIEWER_EMAILS;else process.env.LINGUA_REVIEWER_EMAILS=prevReviewer;
+  await db.close();
+ }
+});

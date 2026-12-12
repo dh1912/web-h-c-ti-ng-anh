@@ -1,5 +1,5 @@
 import {observeHandler} from '../server/observe.js';
-import {canInspectCurriculum,curriculumOverview,validateDraft,listCurriculumDrafts,saveCurriculumDraft} from '../server/admin-curriculum.js';
+import {canInspectCurriculum,curriculumOverview,validateDraft,listCurriculumDrafts,saveCurriculumDraft,validateReview,reviewCurriculumDraft,curriculumHistory,approvedCurriculumExport} from '../server/admin-curriculum.js';
 import {parsePrivateBank} from '../server/private-exam-bank.js';
 import {createExamQuestions,publicExam,scoreExam} from '../server/exam-bank.js';
 import {mailConfigured,sendAccountMail,deviceLabel} from '../server/email-security.js';
@@ -67,6 +67,16 @@ async function ensureSchema(sql) {
  editor_id BIGINT NOT NULL REFERENCES users(id),
  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
  PRIMARY KEY(unit_id,revision)
+)`;
+  await sql`CREATE TABLE IF NOT EXISTS curriculum_draft_reviews (
+ unit_id TEXT NOT NULL,
+ revision INTEGER NOT NULL,
+ decision TEXT NOT NULL CHECK(decision IN ('approved','rejected')),
+ reason TEXT NOT NULL CHECK(char_length(reason) BETWEEN 1 AND 1000),
+ reviewer_id BIGINT NOT NULL REFERENCES users(id),
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ PRIMARY KEY(unit_id,revision),
+ FOREIGN KEY(unit_id,revision) REFERENCES curriculum_draft_revisions(unit_id,revision)
 )`;
   await sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS device_label TEXT NOT NULL DEFAULT 'Phiên cũ'`;
   await sql`CREATE TABLE IF NOT EXISTS email_tokens (
@@ -224,9 +234,25 @@ return async function handler(req, res) {
     }
     if (req.method === 'GET' && action === 'session') return json(res, 200, { user: { name: user.name, email: user.email } });
 
+
     if(req.method==='GET'&&action==='admin-curriculum'){
       if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền xem báo cáo quản trị.'});
-      return json(res,200,{...curriculumOverview(),drafts:await listCurriculumDrafts(sql)});
+      return json(res,200,{...curriculumOverview(),drafts:await listCurriculumDrafts(sql),canReview:canInspectCurriculum(user.email,process.env.LINGUA_REVIEWER_EMAILS)});
+    }
+    if(req.method==='POST'&&['admin-curriculum-review','admin-curriculum-history','admin-curriculum-export'].includes(action)){
+      if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền quản trị.'});
+      if(data.email!==user.email)return json(res,409,{error:'Tài khoản đã thay đổi.'});
+      if(action==='admin-curriculum-history'){
+        const history=await curriculumHistory(sql,data.unitId);
+        return history?json(res,200,{history}):json(res,400,{error:'Unit không hợp lệ.'});
+      }
+      if(!canInspectCurriculum(user.email,process.env.LINGUA_REVIEWER_EMAILS))return json(res,403,{error:'Bạn không có quyền phê duyệt.'});
+      if(action==='admin-curriculum-export')return json(res,200,{format:'lingua-editorial-proposals-v1',proposals:await approvedCurriculumExport(sql)});
+      const review=validateReview(data);
+      if(!review)return json(res,400,{error:'Nội dung phê duyệt không hợp lệ.'});
+      if(!await takeRateLimit(sql,hashToken('curriculum-review:'+user.email),60))return json(res,429,{error:'Quá nhiều yêu cầu.'});
+      const saved=await reviewCurriculumDraft(sql,user.id,review);
+      return saved?json(res,200,{review:saved}):json(res,409,{error:'Không thể duyệt bản của chính mình, bản đã duyệt hoặc phiên bản cũ.'});
     }
     if(req.method==='POST'&&action==='admin-curriculum-draft'){
       if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền sửa bản nháp.'});
