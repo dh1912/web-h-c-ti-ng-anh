@@ -68,3 +68,29 @@ test('assessment public payload contains no answer field',()=>{
  assert.ok(publicExam(q).every(x=>Object.keys(x).sort().join(',')==='id,options,prompt'));
  assert.equal(scoreExam(q,q.map(x=>x.answer)),100);assert.equal(scoreExam(q,[]),null);assert.equal(scoreExam(q,Array(12).fill(9)),null);
 });
+
+test('outbox does not acknowledge after local persistence failure or account deactivation',async()=>{
+ const owner={email:'durable-outbox@example.test'};
+ await submitOrQueueActivity(owner.email,'review-recall',{word:'hello',answer:'hello'},{submit:async()=>{throw Error('offline');}});
+ const submit=async()=>({correct:true,xp:5});
+ const failed=await drainActivityQueue(owner,{submit,onVerified:async()=>{throw Error('storage failed');}});
+ assert.equal(failed.pending,1);assert.equal(failed.completed,0);
+ let active=true;const stopped=await drainActivityQueue(owner,{submit,active:()=>active,onVerified:async()=>{active=false;}});
+ assert.equal(stopped.pending,1);assert.equal(stopped.completed,0);
+ const success=await drainActivityQueue(owner,{submit,onVerified:async()=>{}});
+ assert.equal(success.pending,0);assert.equal(success.completed,1);
+});
+
+test('deferred activity remains durable until the consumer acknowledges it',async()=>{
+ const account={email:'deferred-activity@example.test'};
+ const result=await submitOrQueueActivity(account.email,'review-recall',{word:'hello',answer:'hello'},{deferAck:true,submit:async()=>({correct:true,xp:5})});
+ assert.equal(result.stored,true);assert.equal((await listQueuedActivities(account))[0].eventId,result.eventId);
+ const {acknowledgeActivity}=await import('../src/utils/offline-store.js');await acknowledgeActivity(account,result.eventId);
+ assert.equal((await listQueuedActivities(account)).length,0);
+});
+test('replayed confirmed lesson restores missing learned words even when canonical scores already match',async()=>{
+ const {applyVerifiedLesson}=await import('../src/utils/lesson-outbox.js');
+ const p={...initialProgress,xp:75,unitScores:{'A1-U1':100},completedUnits:['A1-U1']};
+ const result=applyVerifiedLesson(p,{unitId:'A1-U1'},{score:100,xp:75});
+ assert.ok(result.learnedWords.length>=10);assert.equal(result.xp,75);assert.equal(applyVerifiedLesson(result,{unitId:'A1-U1'},{score:100,xp:75}),result);
+});

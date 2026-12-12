@@ -2,14 +2,14 @@ import {queueActivity,listQueuedActivities,acknowledgeActivity} from './offline-
 import {scheduleReview} from './fsrs-review.js';
 import {submitLearningActivity,addStudy,dayKey} from './progress.js';
 import {isRetryable} from './sync-journal.js';
-export async function submitOrQueueActivity(email,action,payload,{submit=submitLearningActivity}={}){
+export async function submitOrQueueActivity(email,action,payload,{submit=submitLearningActivity,deferAck=false}={}){
  const account={email},eventId=globalThis.crypto.randomUUID();
  let stored=false;
  try{await queueActivity(account,{eventId,action,payload});stored=true;}catch{/* Direct online submission remains possible. */}
  try{
   const result=await submit(email,action,{...payload,eventId});
-  if(stored)await acknowledgeActivity(account,eventId).catch(()=>{});
-  return result;
+  if(stored&&!deferAck)await acknowledgeActivity(account,eventId).catch(()=>{});
+  return deferAck?{...result,eventId,stored}:result;
  }catch(error){
   if(stored&&(isRetryable(error)||error.status===401))return {queued:true,eventId};
   if(stored)await acknowledgeActivity(account,eventId).catch(()=>{});
@@ -24,6 +24,7 @@ export async function drainActivityQueue(account,{submit=submitLearningActivity,
    const result=await submit(account.email,item.action,{...item.payload,eventId:item.eventId});
    if(!active())break;
    await onVerified(item,result);
+   if(!active())break;
    await acknowledgeActivity(account,item.eventId);completed++;
   }catch(error){if(!active()||isRetryable(error)||error.status===401)break;blocked++;}
  }

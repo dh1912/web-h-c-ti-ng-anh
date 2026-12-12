@@ -12,6 +12,7 @@ export async function drainLessonQueue(account,{submit=submitLessonGrade,onVerif
    const grade=await submit(account.email,item.unitId,item.answers,item.attemptId);
    if(!active())break;
    await onVerified(item,grade);
+   if(!active())break;
    await acknowledgeLesson(account,item.attemptId);
    completed++;
   }catch(error){
@@ -26,7 +27,8 @@ export function applyVerifiedLesson(progress,item,grade){
  const score=Math.max(progress.unitScores[item.unitId]||0,grade.score);
  const xp=Math.max(progress.xp,grade.xp);
  const completed=score>=70;
- if(xp===progress.xp&&score===progress.unitScores[item.unitId]&&(!completed||progress.completedUnits.includes(item.unitId)))return progress;
  const unit=[...general.levels,...it.levels].flatMap(l=>l.units).find(u=>u.id===item.unitId);
+ const words=(unit?.vocabulary||[]).map(w=>w[0]);
+ if(xp===progress.xp&&score===progress.unitScores[item.unitId]&&(!completed||(progress.completedUnits.includes(item.unitId)&&words.every(w=>progress.learnedWords.includes(w)))))return progress;
  return {...progress,xp,learnedWords:completed?[...new Set([...progress.learnedWords,...(unit?.vocabulary||[]).map(w=>w[0])])]:progress.learnedWords,unitScores:{...progress.unitScores,[item.unitId]:score},completedUnits:completed?[...new Set([...progress.completedUnits,item.unitId])]:progress.completedUnits};
 }

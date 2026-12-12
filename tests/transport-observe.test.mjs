@@ -65,3 +65,13 @@ test('progress HTTP responses validate owner, revision, authoritative state and 
   await assert.rejects(()=>submitLearningActivity(email,'placement-grade',{}),e=>e.status===400);
  }finally{globalThis.fetch=previous;}
 });
+
+test('production tutor bypasses demo key and validates server references',async()=>{
+ const old=globalThis.fetch;const calls=[];
+ try{setAiSettings('openai','fixture-only');globalThis.fetch=async(url,options)=>{calls.push({url,headers:options.headers});return {ok:true,json:async()=>({reply:'fixture reply',provider:'openai',references:['IT-B1-U4','invalid','A1-U1','B1-U3','A1-U2']})};};
+ const result=await callAITutor({messages:[{role:'user',content:'HTTP'}],production:true});
+ assert.equal(result.source,'openai');assert.deepEqual(result.references,['IT-B1-U4','A1-U1','B1-U3']);assert.equal(calls.length,1);assert.equal(calls[0].url,'/api/tutor');assert.equal(calls[0].headers.Authorization,undefined);
+ globalThis.fetch=async()=>({ok:true,json:async()=>({reply:{unexpected:true}})});
+ assert.equal((await callAITutor({messages:[{role:'user',content:'Hello'}],production:true})).source,'builtin');
+ }finally{clearAiSettings();globalThis.fetch=old;}
+});

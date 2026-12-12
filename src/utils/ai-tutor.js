@@ -278,8 +278,8 @@ export function getAiSettings(){return {...aiSettings};}
 export function setAiSettings(provider,key){aiSettings={provider,key:provider==='builtin'?'':key.trim()};}
 export function clearAiSettings(){aiSettings={provider:'builtin',key:''};}
 export function clearPersistedAiKeys(){try{localStorage.removeItem('lingua-ai-key');sessionStorage.removeItem('lingua-ai-key');}catch{/* browser storage unavailable */}}
-export async function callAITutor({ messages, level = 'A1' }) {
-  const {provider,key:customKey}=aiSettings;
+export async function callAITutor({ messages, level = 'A1', production = false }) {
+  const {provider,key:customKey}=production?{provider:'builtin',key:''}:aiSettings;
 
   // Mode 1: Direct Google Gemini API (Free tier from Google AI Studio)
   if (provider === 'gemini' && customKey) {
@@ -355,7 +355,7 @@ export async function callAITutor({ messages, level = 'A1' }) {
     });
     if (response.ok) {
       const data = await response.json();
-      if (data.reply) return { reply: data.reply, source: data.provider || 'server', references:Array.isArray(data.references)?data.references:[] };
+      if (typeof data.reply==='string'&&data.reply.trim()) return { reply: data.reply, source: data.provider || 'server', references:Array.isArray(data.references)?data.references.filter(x=>typeof x==='string'&&/^(IT-)?(A1|A2|B1|B2|C1|C2)-U(?:10|[1-9])$/.test(x)).slice(0,3):[] };
     }
   } catch {
     // Offline, capacitor, or no server key -> use built-in engine

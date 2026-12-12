@@ -16,8 +16,8 @@ export function useLessonOutbox(account,enabled,setProgress){
      const pending=(await listQueuedLessons(account)).length+(await listQueuedActivities(account)).length;if(active)setStatus({owner:account.email,pending,blocked:0});return;
     }
     await withAccountSyncLock({email:account.email+":outbox"},async()=>{if(!active)return;
-    const result=await drainLessonQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedLesson(p,item,grade));}});
-    const activities=await drainActivityQueue(account,{active:()=>active,onVerified:(item,grade)=>{if(active)setProgress(p=>applyVerifiedActivity(p,item,grade));}});
+    const result=await drainLessonQueue(account,{active:()=>active,onVerified:async(item,grade)=>{if(!active||!await setProgress(p=>applyVerifiedLesson(p,item,grade),{requireDurable:true}))throw Error('Progress not durably stored');}});
+    const activities=await drainActivityQueue(account,{active:()=>active,onVerified:async(item,grade)=>{if(!active||!await setProgress(p=>applyVerifiedActivity(p,item,grade),{requireDurable:true}))throw Error('Progress not durably stored');}});
     if(active)setStatus({owner:account.email,pending:result.pending+activities.pending,blocked:result.blocked+activities.blocked});
     });
    }catch{/* Unsupported/blocked browser storage is handled by the submission UI. */}

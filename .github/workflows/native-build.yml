@@ -1,0 +1,59 @@
+name: Native build smoke
+on:
+  push:
+    branches:
+      - improve/lingua-v1.6.1-hardening
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android-debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      VITE_AUTH_MODE: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - run: npm run build
+      - run: npx cap sync android
+      - run: bash gradlew --no-daemon assembleDebug testDebugUnitTest
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lingua-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+  ios-simulator:
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      VITE_AUTH_MODE: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: xcodebuild -version
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/lingua-ios" CODE_SIGNING_ALLOWED=NO build
+      - run: ditto -c -k --keepParent "$RUNNER_TEMP/lingua-ios/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/lingua-ios-simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lingua-ios-simulator
+          path: ${{ runner.temp }}/lingua-ios-simulator.zip
+          if-no-files-found: error
+          retention-days: 7

@@ -23,7 +23,7 @@ export async function submitLearningActivity(email,action,payload){
 export async function submitLessonGrade(email,unitId,answers,attemptId) {
   const response=await fetch('/api/auth?action=lesson-grade',{method:'POST',credentials:'include',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json'},body:JSON.stringify({email,unitId,answers,attemptId})});
   const result=await response.json();
-  if(!response.ok || !Number.isInteger(result.score)||!Number.isSafeInteger(result.xp)||result.xp<0) {const error=new Error(result.error || 'Không thể chấm điểm trên máy chủ.');error.status=response.status;throw error;}
+  if(!response.ok || !Number.isInteger(result.score)||result.score<0||result.score>100||!Number.isSafeInteger(result.xp)||result.xp<0) {const error=new Error(result.error || 'Không thể chấm điểm trên máy chủ.');error.status=response.status;throw error;}
   return result;
 }
 export async function saveRemoteProgress(progress, email, revision) {

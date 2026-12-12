@@ -9,7 +9,7 @@ const {createCoverageMap}=coverage;
 const folder='.react-coverage';fs.rmSync(folder,{recursive:true,force:true});fs.mkdirSync(folder+'/raw',{recursive:true});
 const cli=path.resolve('node_modules/@playwright/test/cli.js');
 for(const config of ['playwright.react-coverage.config.mjs','playwright.sync.config.mjs']){
- const run=spawnSync(process.execPath,[cli,'test','--config',config],{stdio:'inherit',env:{...process.env,LINGUA_REACT_COVERAGE:'1'}});
+ const run=spawnSync(process.execPath,[cli,'test','--config',config,'--output',folder+'/test-results/'+config,...(config==='playwright.react-coverage.config.mjs'?['--fully-parallel']:[])],{stdio:'inherit',env:{...process.env,LINGUA_REACT_COVERAGE:'1'}});
  if(run.status!==0)process.exit(run.status||1);
 }
 const map=createCoverageMap({});

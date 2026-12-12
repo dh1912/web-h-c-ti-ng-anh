@@ -39,7 +39,7 @@ export default function AITutor({ level, onClose, production = false }) {
     setInput('');
     setBusy(true);
     try {
-      const result = await callAITutor({ messages: conversation, level });
+      const result = await callAITutor({ messages: conversation, level, production });
       setMessages((current) => [...current, { role: 'assistant', content: result.reply, source:result.source,references:result.references }]);
     } catch {
       setMessages((current) => [

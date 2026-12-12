@@ -70,7 +70,7 @@ function App() {
     setSyncStatus(result.conflict?'conflict':pending&&JSON.stringify(next)!==JSON.stringify(remote.progress||initialProgress)?'pending':'saved');
     return next;
   }, []);
-  const setProgress = useCallback(update=>{if(activeAccount.current?.email!==account?.email)return;const previous=progressRef.current;const next=typeof update==='function'?update(previous):update;if(next===previous)return;setProgressState(next);const context=sync.current;const own=context?.email===account?.email?context:null;if(own)rememberLatest(own,next);const revision=own?(own.conflict?own.pendingRevision:own.revision):null;saveStoredProgress(next,account,{pending:API_ENABLED&&Boolean(account),revision}).catch(()=>{if(activeAccount.current?.email===account?.email)setSyncStatus('storage-error');});},[account,setProgressState]);
+  const setProgress = useCallback((update,{requireDurable=false}={})=>{if(activeAccount.current?.email!==account?.email)return Promise.resolve(false);const previous=progressRef.current;const next=typeof update==='function'?update(previous):update;if(next===previous&&!requireDurable)return Promise.resolve(true);if(next!==previous)setProgressState(next);const context=sync.current;const own=context?.email===account?.email?context:null;if(own)rememberLatest(own,next);const revision=own?(own.conflict?own.pendingRevision:own.revision):null;return saveStoredProgress(next,account,{pending:API_ENABLED&&Boolean(account),revision}).then(()=>true).catch(()=>{if(activeAccount.current?.email===account?.email)setSyncStatus('storage-error');return false;});},[account,setProgressState]);
   const lessonOutbox=useLessonOutbox(account,API_ENABLED&&authReady,setProgress);
   useStudyTimer(['placement','lesson','review','tutor'].includes(modal),setProgress);
   useEffect(() => {
@@ -136,7 +136,7 @@ function App() {
   }, []);
   const closeModal = useCallback(() => setModal(''), []);
   const openPlacement = () => { setResult(null); setModal('placement'); };
-  const finishPlacement = (level, score, total, verifiedXp) => { setResult({ level, score, total }); setProgress((p) => ({ ...addStudy(p, 0), xp: API_ENABLED&&account?Math.max(p.xp,verifiedXp??0):p.xp+(p.placementCompleted?0:20), level, placementLevel: level, placementCompleted: true, scores: [...p.scores, { date: new Date().toLocaleDateString('vi-VN'), score: Math.round((score / total) * 100) }] })); setModal('placement-result'); };
+  const finishPlacement = async (level, score, total, verifiedXp,eventId) => { setResult({ level, score, total });const persisted=await setProgress((p) => eventId&&p.scores.some(s=>s.eventId===eventId)?p:({ ...addStudy(p, 0), xp: API_ENABLED&&account?Math.max(p.xp,verifiedXp??0):p.xp+(p.placementCompleted?0:20), level, placementLevel: level, placementCompleted: true, scores: [...p.scores, { ...(eventId?{eventId}:{}),date: new Date().toLocaleDateString('vi-VN'), score: Math.round((score / total) * 100) }] }),{requireDurable:Boolean(eventId)}); setModal('placement-result');return persisted; };
   const selectNav = (label) => { setActive(label); setMenuOpen(false); setSearch(''); };
   useEffect(() => { document.documentElement.dataset.textScale = textScale; if(preferencesReady)writeDevicePreference('textScale',textScale).catch(()=>{}); }, [textScale,preferencesReady]);
   const submitAuth = async (credentials) => {

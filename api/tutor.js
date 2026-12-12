@@ -22,7 +22,7 @@ return async function handler(request, response) {
     return response.status(400).json({ error: 'Dữ liệu hội thoại không hợp lệ.' });
   }
   const safeMessages = messages.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, 4000) }));
-  if (!safeMessages.length) return response.status(400).json({ error: 'Vui lòng nhập tin nhắn.' });
+  if (!safeMessages.length || safeMessages.at(-1).role!=='user' || !safeMessages.at(-1).content.trim()) return response.status(400).json({ error: 'Vui lòng nhập tin nhắn.' });
 
   try {
     const sql = getSql();
@@ -58,7 +58,7 @@ return async function handler(request, response) {
       });
       const geminiData = await geminiRes.json();
       const reply = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) return response.status(200).json({ reply, provider: 'gemini', references:context.ids });
+      if (geminiRes.ok&&typeof reply==='string'&&reply.trim()) return response.status(200).json({ reply, provider: 'gemini', references:context.ids });
     } catch (err) {
       console.error('Gemini proxy error:', err?.name || 'UnknownError');
     }
@@ -84,7 +84,9 @@ return async function handler(request, response) {
       });
       const openAiData = await result.json();
       if (!result.ok) return response.status(result.status === 429 ? 429 : 502).json({ error: 'Dịch vụ AI tạm thời không khả dụng.' });
-      return response.status(200).json({ reply: openAiData.choices?.[0]?.message?.content || 'Mình chưa có câu trả lời. Bạn thử hỏi lại nhé.', provider: 'openai' });
+      const reply=openAiData.choices?.[0]?.message?.content;
+      if(typeof reply!=='string'||!reply.trim())return response.status(502).json({error:'Dịch vụ AI không trả lời hợp lệ.'});
+      return response.status(200).json({reply,provider:'openai',references:context.ids});
     } catch {
       return response.status(502).json({ error: 'Không kết nối được dịch vụ gia sư AI.' });
     }
