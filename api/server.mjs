@@ -6,6 +6,7 @@ import path from 'node:path';
 import handler from './tutor.js';
 import authHandler from './auth.js';
 import healthHandler from './health.js';
+import { readJsonBody } from '../server/request-body.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 try { if (process.env.NODE_ENV === 'test') throw new Error('Test mode'); const env = await readFile(path.join(root, '.env'), 'utf8'); for (const line of env.split(/\r?\n/)) { const match = line.match(/^\s*([\w]+)\s*=\s*(.*)\s*$/); if (match && !process.env[match[1]]) process.env[match[1]] = match[2].replace(/^['"]|['"]$/g, ''); } } catch { /* .env is optional */ }
@@ -29,8 +30,11 @@ return createServer(async (request, response) => {
     response.writeHead(result.status, result.headers).end(result.body); return;
   }
   if (url.pathname === '/api/tutor') {
-    let body = ''; for await (const chunk of request) { body += chunk; if (body.length > 100_000) { response.writeHead(413).end(); return; } }
-    let parsed; try { parsed = body ? JSON.parse(body) : {}; } catch { response.writeHead(400, { 'Content-Type': 'application/json' }).end('{"error":"JSON không hợp lệ."}'); return; }
+    let parsed;
+    try { parsed = await readJsonBody(request, 100_000); } catch (error) {
+      if (error.message === 'TOO_LARGE') { response.writeHead(413).end(); return; }
+      response.writeHead(400, { 'Content-Type': 'application/json' }).end('{"error":"JSON không hợp lệ."}'); return;
+    }
     const result = await new Promise((resolve) => { const headers = {}; const res = { setHeader(k, v) { headers[k] = v; }, status(code) { this.code = code; return this; }, json(data) { resolve({ code: this.code || 200, headers, data }); } }; Promise.resolve(tutor({ method: request.method, headers: request.headers, body: parsed }, res)).catch(() => resolve({ code: 500, headers: {}, data: { error: 'Lỗi máy chủ.' } })); });
     response.writeHead(result.code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control':'no-store', ...result.headers }).end(JSON.stringify(result.data)); return;
   }
@@ -41,7 +45,7 @@ return createServer(async (request, response) => {
   const file = path.resolve(dist, `.${pathname}`);
   if (!file.startsWith(dist + path.sep) || pathname.split('/').some((part) => part.startsWith('.'))) { response.writeHead(403).end(); return; }
   try { const data = await readFile(file); if(pathname==='/sw.js'||pathname==='/index.html') response.setHeader('Cache-Control','no-cache'); response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' }).end(data); }
-  catch { if (path.extname(pathname)) { response.writeHead(404).end('Không tìm thấy tài nguyên.'); return; } try { const data = await readFile(path.join(dist, 'index.html')); response.writeHead(200, { 'Content-Type': mime['.html'] }).end(data); } catch { response.writeHead(404).end('Not found'); } }
+  catch { if (path.extname(pathname)) { response.writeHead(404).end('Không tìm thấy tài nguyên.'); return; } try { const data = await readFile(path.join(dist, 'index.html')); response.writeHead(200, { 'Content-Type': mime['.html'], 'Cache-Control': 'no-cache' }).end(data); } catch { response.writeHead(404).end('Not found'); } }
 });
 
 }

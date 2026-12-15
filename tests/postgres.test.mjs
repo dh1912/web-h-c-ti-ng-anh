@@ -201,6 +201,8 @@ test('PostgreSQL integration in isolated PGlite database',async t=>{
         assert.equal(response.headers.get('cache-control'),'no-store');
         const data=await response.json();
         assert.equal(data.email,a);assert.equal(data.progress.xp,165);
+        const oversized=await fetch(base+'/api/tutor',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:'á'.repeat(55000)})});
+        assert.equal(oversized.status,413);
       }finally{await new Promise(resolve=>server.close(resolve));}
     });
     await t.test('placement-only account gets verified XP and history, new study events are retained',async()=>{

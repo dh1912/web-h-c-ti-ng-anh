@@ -37,8 +37,8 @@ test('admin draft API requires a verified allowlisted session and preserves revi
   const results=await Promise.all([save(admin.cookie),save(admin.cookie,{title:'Concurrent edit'})]);
   assert.deepEqual(results.map(r=>r.status).sort(),[200,409]);
   assert.equal((await save(admin.cookie)).status,409);
-  const next=await save(admin.cookie,{revision:1,title:'Second revision'});assert.equal(next.status,200);assert.equal(next.body.draft.revision,2);
-  const latest=await read(admin.cookie);assert.equal(latest.body.drafts.length,1);assert.equal(latest.body.drafts[0].title,'Second revision');assert.deepEqual(latest.body.units,initial.body.units);
+  const next=await save(admin.cookie,{revision:1,title:'Second revision'});assert.equal(next.status,200);assert.equal(next.body.draft.revision,2);assert.equal(next.body.draft.ownDraft,true);
+  const latest=await read(admin.cookie);assert.equal(latest.body.drafts.length,1);assert.equal(latest.body.drafts[0].title,'Second revision');assert.equal(latest.body.drafts[0].ownDraft,true);assert.deepEqual(latest.body.units,initial.body.units);
   assert.equal((await sql`SELECT revision FROM curriculum_draft_revisions ORDER BY revision`).length,2);
   delete process.env.LINGUA_ADMIN_EMAILS;
   assert.equal((await read(admin.cookie)).status,403);
@@ -76,6 +76,8 @@ test('review and export enforce separate reviewer, immutable revision and latest
   assert.deepEqual(history.body.history.map(h=>[h.revision,h.decision]),[[2,'rejected'],[1,'approved']]);
   assert.equal((await request(auth,'admin-curriculum-history',editor.cookie,{email,unitId:'missing'})).status,400);
   assert.equal((await request(auth,'admin-curriculum',reviewer.cookie)).body.drafts[0].decision,'rejected');
+  assert.equal((await request(auth,'admin-curriculum',reviewer.cookie)).body.drafts[0].ownDraft,false);
+  assert.equal((await request(auth,'admin-curriculum',editor.cookie)).body.drafts[0].ownDraft,true);
  }finally{
   if(prevAdmin===undefined)delete process.env.LINGUA_ADMIN_EMAILS;else process.env.LINGUA_ADMIN_EMAILS=prevAdmin;
   if(prevReviewer===undefined)delete process.env.LINGUA_REVIEWER_EMAILS;else process.env.LINGUA_REVIEWER_EMAILS=prevReviewer;

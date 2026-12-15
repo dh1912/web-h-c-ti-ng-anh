@@ -82,7 +82,8 @@ export default function CurriculumAdmin({account}){
     <p>Tiêu đề đã lưu: {selected.title}</p><p>Ghi chú đã lưu: {selected.note}</p><p>Phiên bản đã lưu: {selected.revision} · {selected.decision==='approved'?'Đã duyệt':selected.decision==='rejected'?'Từ chối':'Chờ duyệt'}</p>
     {selected.reason&&<p>{selected.reason}</p>}{selected.content&&<details><summary>Nội dung đã lưu để duyệt</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{JSON.stringify(selected.content,null,2)}</pre></details>}
     <button type="button" className="secondary-button" disabled={busy} onClick={()=>action('history',{unitId:selected.unitId})}>Xem lịch sử phiên bản</button>
-    {data.canReview&&!selected.decision&&<>
+    {data.canReview&&!selected.decision&&selected.ownDraft&&<p>Bản nháp do bạn tạo cần một người duyệt khác phê duyệt.</p>}
+    {data.canReview&&!selected.decision&&!selected.ownDraft&&<>
      <label>Lý do quyết định<textarea className="exercise-input" maxLength={1000} value={reason} disabled={busy} onChange={e=>setReason(e.target.value)}/></label>
      {['approved','rejected'].map(decision=><button key={decision} type="button" className="secondary-button" disabled={busy||!reason.trim()} onClick={()=>action('review',{unitId:selected.unitId,revision:selected.revision,decision,reason})}>{decision==='approved'?'Phê duyệt bản đã lưu':'Từ chối bản đã lưu'}</button>)}
     </>}

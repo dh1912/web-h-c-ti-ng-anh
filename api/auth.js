@@ -239,7 +239,7 @@ return async function handler(req, res) {
 
     if(req.method==='GET'&&action==='admin-curriculum'){
       if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền xem báo cáo quản trị.'});
-      return json(res,200,{...curriculumOverview(),drafts:await listCurriculumDrafts(sql),canReview:canInspectCurriculum(user.email,process.env.LINGUA_REVIEWER_EMAILS)});
+      return json(res,200,{...curriculumOverview(),drafts:await listCurriculumDrafts(sql,user.id),canReview:canInspectCurriculum(user.email,process.env.LINGUA_REVIEWER_EMAILS)});
     }
     if(req.method==='POST'&&['admin-curriculum-review','admin-curriculum-history','admin-curriculum-export','admin-curriculum-base'].includes(action)){
       if(!canInspectCurriculum(user.email,process.env.LINGUA_ADMIN_EMAILS)||!user.email_verified_at)return json(res,403,{error:'Bạn không có quyền quản trị.'});

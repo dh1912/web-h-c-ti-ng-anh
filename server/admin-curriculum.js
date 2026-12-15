@@ -21,8 +21,8 @@ export function validateDraft(data){
  if(!title||title.length>160||!note||note.length>2000||hasControl(title,false)||hasControl(note,true))return null;
  return {unitId:data.unitId,revision:data.revision,title,note};
 }
-export async function listCurriculumDrafts(sql){
- return sql`SELECT DISTINCT ON (d.unit_id) d.unit_id AS "unitId",d.revision,d.title,d.note,d.content,d.created_at AS "createdAt",r.decision,r.reason FROM curriculum_draft_revisions d LEFT JOIN curriculum_draft_reviews r USING(unit_id,revision) ORDER BY d.unit_id,d.revision DESC`;
+export async function listCurriculumDrafts(sql,viewerId=null){
+ return sql`SELECT DISTINCT ON (d.unit_id) d.unit_id AS "unitId",d.revision,d.title,d.note,d.content,d.created_at AS "createdAt",r.decision,r.reason,(d.editor_id IS NOT DISTINCT FROM ${viewerId}) AS "ownDraft" FROM curriculum_draft_revisions d LEFT JOIN curriculum_draft_reviews r USING(unit_id,revision) ORDER BY d.unit_id,d.revision DESC`;
 }
 export async function saveCurriculumDraft(sql,editorId,draft){
  const {unitId,revision,title,note,content}=draft;
@@ -30,7 +30,7 @@ export async function saveCurriculumDraft(sql,editorId,draft){
  SELECT ${unitId},${revision+1},${title},${note},${editorId},COALESCE(${content===undefined?null:JSON.stringify(content)}::jsonb,(SELECT content FROM curriculum_draft_revisions WHERE unit_id=${unitId} AND revision=${revision}))
  WHERE COALESCE((SELECT MAX(revision) FROM curriculum_draft_revisions WHERE unit_id=${unitId}),0)=${revision}
  ON CONFLICT(unit_id,revision) DO NOTHING
- RETURNING unit_id AS "unitId",revision,title,note,content,created_at AS "createdAt"`;
+ RETURNING unit_id AS "unitId",revision,title,note,content,created_at AS "createdAt",TRUE AS "ownDraft"`;
  return rows[0]||null;
 }
 
