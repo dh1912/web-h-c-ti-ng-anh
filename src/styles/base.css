@@ -1,0 +1,276 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+pre,
+code,
+.terminal-mark {
+  font-family: var(--code-font);
+}
+
+/* Shared typography & badges */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.muted-eyebrow {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.quiet-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.error-hint {
+  margin: 0 0 12px;
+  color: var(--danger-text);
+  font-size: 0.8125rem;
+}
+
+.terminal-mark {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.new-tag {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Shared Brand & Avatar */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 9px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.brand-dot {
+  color: var(--brand-dot);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: #e7d9ca;
+  color: #6d5541;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Shared Buttons */
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.primary-button {
+  background: var(--green-action);
+  color: #ffffff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--green-action-hover);
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.secondary-button {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--green-border);
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.icon-button {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.sound-button,
+.sound-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sound-button:hover,
+.sound-icon:hover {
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+
+.sound-icon {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  flex: none;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  color: var(--green-dark);
+}
+
+/* Touch-friendly target sizing on mobile only for primary actions, tabs, and inputs */
+@media (max-width: 760px) {
+  .primary-button,
+  .secondary-button,
+  .hero-button,
+  .auth-submit,
+  .nav-link,
+  .lesson-tabs button,
+  .branch-select button,
+  .cheat-filters button,
+  .roadmap-level-select > button,
+  .review-ratings button,
+  .answer-option,
+  input:not(.search-input),
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

@@ -64,6 +64,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Lingua cần quyền truy cập micro để hỗ trợ bạn luyện phát âm và luyện nói tiếng Anh trực tiếp trong bài học.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Lingua sử dụng nhận dạng giọng nói để kiểm tra phát âm và đánh giá câu nói tiếng Anh của bạn.</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>

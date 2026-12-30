@@ -1,1 +1,7 @@
-export { default, config } from '../auth.js';
+import authHandler, { config } from '../auth.js';
+
+export { config };
+
+export default async function handler(req, res) {
+  return authHandler(req, res);
+}

@@ -1,5 +1,4 @@
-// Built-in intelligent AI tutor engine & multi-provider client for Lingua
-// Works 100% offline and out-of-the-box, with optional Gemini/OpenAI/Groq key support.
+import { apiFetch } from './http.js';
 
 const GRAMMAR_TOPICS = [
   {
@@ -70,7 +69,6 @@ const GRAMMAR_TOPICS = [
   },
 ];
 
-
 const ADVANCED_GRAMMAR = [
   {
     keywords: ['câu điều kiện', 'conditional', 'cau dieu kien'],
@@ -116,7 +114,35 @@ const ADVANCED_GRAMMAR = [
   },
 ];
 
-const COMMON_CORRECTIONS = [
+const PAST_TIME_LOOKAHEAD = '(?=.*\\b(?:yesterday|last\\s+(?:night|week|month|year)|ago)\\b)';
+
+function createPastVerbRule(presentPattern, pastForm, baseLabel) {
+  return {
+    match: new RegExp(`\\b(I|you|we|they|he|she|it)\\s+(?:${presentPattern})\\b${PAST_TIME_LOOKAHEAD}`, 'i'),
+    fix: (_, subject) => `${subject} ${pastForm}`,
+    explanation: `Câu có dấu hiệu thời gian trong quá khứ ("yesterday" / "last week" / "ago"), nên phải chia thì quá khứ đơn: "${baseLabel}" → "${pastForm}".`,
+  };
+}
+
+export const COMMON_CORRECTIONS = [
+  createPastVerbRule('go|goes', 'went', 'go'),
+  createPastVerbRule('come|comes', 'came', 'come'),
+  createPastVerbRule('see|sees', 'saw', 'see'),
+  createPastVerbRule('eat|eats', 'ate', 'eat'),
+  createPastVerbRule('buy|buys', 'bought', 'buy'),
+  createPastVerbRule('do|does', 'did', 'do'),
+  createPastVerbRule('have|has', 'had', 'have'),
+  createPastVerbRule('meet|meets', 'met', 'meet'),
+  createPastVerbRule('write|writes', 'wrote', 'write'),
+  createPastVerbRule('make|makes', 'made', 'make'),
+  createPastVerbRule('take|takes', 'took', 'take'),
+  createPastVerbRule('work|works', 'worked', 'work'),
+  createPastVerbRule('study|studies', 'studied', 'study'),
+  createPastVerbRule('visit|visits', 'visited', 'visit'),
+  createPastVerbRule('watch|watches', 'watched', 'watch'),
+  createPastVerbRule('play|plays', 'played', 'play'),
+  createPastVerbRule('deploy|deploys', 'deployed', 'deploy'),
+  createPastVerbRule('fix|fixes', 'fixed', 'fix'),
   { match: /\bi am agree\b/i, fix: 'I agree', explanation: '"Agree" là động từ thường, không dùng to be đi kèm. Dùng "I agree" hoặc "I don\'t agree".' },
   { match: /\bi very like\b/i, fix: 'I really like / I like ... very much', explanation: 'Không đặt "very" trực tiếp trước động từ thường. Hãy dùng "really like" hoặc đưa "very much" về cuối câu.' },
   { match: /\blisten music\b/i, fix: 'listen to music', explanation: 'Động từ "listen" khi có tân ngữ luôn đi kèm giới từ "to": "listen to music".' },
@@ -136,33 +162,26 @@ const COMMON_CORRECTIONS = [
   { match: /\bgood in english\b/i, fix: 'good at English', explanation: 'Nói giỏi về kỹ năng hoặc môn học dùng "good at", không dùng "good in".' },
 ];
 
+function stripCorrectionPrefix(text) {
+  return text
+    .replace(/^(?:sửa\s*lỗi(?:\s*câu)?|sua\s*loi(?:\s*cau)?|kiểm\s*tra(?:\s*câu)?|fix(?:\s*sentence)?|check(?:\s*sentence)?)\s*[:：-]?\s*/i, '')
+    .trim();
+}
+
 export function generateSmartReply(messages, level = 'A1') {
   const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user');
   const text = (lastUserMsg?.content || '').trim();
   const lower = text.toLowerCase();
+  const candidateSentence = stripCorrectionPrefix(text) || text;
 
-  // 1. Request to teach / guide English
-  if (/(chỉ tôi|chi toi|dạy tôi|day toi|hướng dẫn|huong dan|học tiếng anh|hoc tieng anh|dạy mình|day minh|chỉ mình|chi minh|bắt đầu|bat dau|muốn học|muon hoc|chỉ cách)/i.test(lower)) {
-    return `Chào bạn! Mình là Gia sư AI Lingua, rất vui được hướng dẫn bạn học tiếng Anh.
-
-Bạn muốn mình hướng dẫn về nội dung nào trước:
-
-1. Học từ vựng và phát âm theo các chủ đề hàng ngày
-2. Nắm chắc các thì ngữ pháp thông dụng (Hiện tại đơn, Quá khứ đơn, Tương lai...)
-3. Luyện nói và giao tiếp tiếng Anh qua các tình huống thực tế
-4. Sửa lỗi ngữ pháp cho câu tiếng Anh của bạn
-5. Tiếng Anh chuyên ngành Công nghệ thông tin (IT English)
-
-Bạn cứ nhắn yêu cầu (ví dụ: "chỉ tôi thì hiện tại đơn" hoặc "hướng dẫn tôi cách chào hỏi tiếng Anh") nhé!`;
-  }
-
-  // 2. Check for grammar correction
+  // 1. Check for grammar correction FIRST
   for (const item of COMMON_CORRECTIONS) {
-    if (item.match.test(lower)) {
+    if (item.match.test(candidateSentence)) {
+      const fixedSentence = candidateSentence.replace(item.match, item.fix);
       return `Phân tích & Sửa lỗi câu:
 
-- Câu gốc: "${text}"
-- Câu sửa chuẩn: "${text.replace(item.match, item.fix)}"
+- Câu gốc: "${candidateSentence}"
+- Câu sửa chuẩn: "${fixedSentence}"
 
 Giải thích:
 ${item.explanation}
@@ -171,7 +190,7 @@ Gợi ý: Bạn hãy thử đặt lại một câu mới với cấu trúc chu�
     }
   }
 
-  // 3. Check for grammar topics
+  // 2. Check for specific grammar topics BEFORE general menu/greeting
   const allTopics = [...GRAMMAR_TOPICS, ...ADVANCED_GRAMMAR];
   for (const topic of allTopics) {
     if (topic.keywords.some((kw) => lower.includes(kw))) {
@@ -179,7 +198,7 @@ Gợi ý: Bạn hãy thử đặt lại một câu mới với cấu trúc chu�
     }
   }
 
-  // 4. Technical IT terms
+  // 3. Technical IT terms
   if (/từ vựng it|tu vung it|thuật ngữ|thuat ngu|tech english/i.test(lower)) {
     return `5 Thuật ngữ CNTT thông dụng cho trình độ ${level}:
 
@@ -201,7 +220,7 @@ Gợi ý: Bạn hãy thử đặt lại một câu mới với cấu trúc chu�
 Bạn có muốn mình giải thích chi tiết hơn về thuật ngữ nào không?`;
   }
 
-  // 5. Learning tips
+  // 4. Learning tips
   if (/phương pháp học|cach hoc|cách học|lộ trình/i.test(lower)) {
     return `Lời khuyên học tiếng Anh hiệu quả cho trình độ ${level}:
 
@@ -211,7 +230,32 @@ Bạn có muốn mình giải thích chi tiết hơn về thuật ngữ nào kh�
 4. Viết 3-5 câu mỗi ngày: Gửi câu tiếng Anh vào đây, mình sẽ sửa lỗi ngữ pháp giúp bạn!`;
   }
 
-  // 6. Conversational greeting
+  // 5. Speaking / conversation practice (includes "let's talk")
+  if (/let['’]s talk|practice speaking|practise speaking|luyện nói|luyen noi|trò chuyện|tro chuyen/i.test(lower)) {
+    return `Awesome! Let's have a conversation in English! 💬
+
+Here is a question for you:
+What programming language or technical tool do you enjoy working with the most, and why?
+
+(Tip: You can reply with "I really enjoy working with... because it is...")`;
+  }
+
+  // 6. General teach / guide menu
+  if (/(chỉ tôi|chi toi|dạy tôi|day toi|hướng dẫn|huong dan|học tiếng anh|hoc tieng anh|dạy mình|day minh|chỉ mình|chi minh|bắt đầu|bat dau|muốn học|muon hoc|chỉ cách)/i.test(lower)) {
+    return `Chào bạn! Mình là Gia sư AI Lingua, rất vui được hướng dẫn bạn học tiếng Anh.
+
+Bạn muốn mình hướng dẫn về nội dung nào trước:
+
+1. Học từ vựng và phát âm theo các chủ đề hàng ngày
+2. Nắm chắc các thì ngữ pháp thông dụng (Hiện tại đơn, Quá khứ đơn, Tương lai...)
+3. Luyện nói và giao tiếp tiếng Anh qua các tình huống thực tế
+4. Sửa lỗi ngữ pháp cho câu tiếng Anh của bạn
+5. Tiếng Anh chuyên ngành Công nghệ thông tin (IT English)
+
+Bạn cứ nhắn yêu cầu (ví dụ: "chỉ tôi thì hiện tại đơn" hoặc "hướng dẫn tôi cách chào hỏi tiếng Anh") nhé!`;
+  }
+
+  // 7. Conversational greeting
   if (/^(hi|hello|hey|xin chào|chào)/i.test(lower)) {
     return `Hello! Rất vui được đồng hành cùng bạn hôm nay! 👋
 
@@ -224,18 +268,10 @@ Mình là Gia sư AI của Lingua (trình độ CEFR ${level}). Chúng mình có
 How has your day been so far? Tell me in English, even just a short sentence!`;
   }
 
-  if (/practice speaking|practise speaking|luyện nói|trò chuyện|tro chuyen/i.test(lower)) {
-    return `Awesome! Let's have a conversation in English! 💬
-
-Here is a question for you:
-What programming language or technical tool do you enjoy working with the most, and why?
-
-(Tip: You can reply with "I really enjoy working with... because it is...")`;
-  }
-
-  // 7. Check if user typed genuinely in English (not Vietnamese)
-  const isVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text)
-    || /\b(toi|ban|minh|chao|xin chao|chi toi|day toi|hoc|tieng anh|ngu phap|tu vung|the nao|sao|khong|giup|gi|nao)\b/i.test(lower);
+  // 8. Check if user typed genuinely in English (not Vietnamese)
+  const isVietnamese =
+    /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text) ||
+    /\b(toi|ban|minh|chao|xin chao|chi toi|day toi|hoc|tieng anh|ngu phap|tu vung|the nao|sao|khong|giup|gi|nao)\b/i.test(lower);
 
   if (!isVietnamese) {
     const englishWords = (text.match(/[a-zA-Z]+/g) || []).length;
@@ -273,45 +309,130 @@ function getStored(key, fallback = '') {
   }
 }
 
-export async function callAITutor({ messages, level = 'A1' }) {
-  const provider = getStored('lingua-ai-provider', 'builtin').toLowerCase();
-  const customKey = getStored('lingua-ai-key', '').trim();
+function buildFallbackResult(messages, level, fallbackFrom, fallbackReason) {
+  return {
+    reply: generateSmartReply(messages, level),
+    source: 'builtin',
+    fallbackFrom,
+    fallbackReason,
+  };
+}
 
-  // Mode 1: Direct Google Gemini API (Free tier from Google AI Studio)
-  if (provider === 'gemini' && customKey) {
+export async function callAITutor({
+  messages,
+  level = 'A1',
+  provider: overrideProvider,
+  apiKey: overrideKey,
+  model: overrideModel,
+} = {}) {
+  const provider = String(overrideProvider || getStored('lingua-ai-provider', 'builtin'))
+    .trim()
+    .toLowerCase();
+  const customKey = String(overrideKey ?? getStored('lingua-ai-key', '')).trim();
+  const customModel = String(overrideModel ?? getStored('lingua-ai-model', '')).trim();
+
+  // Mode 1: Built-in intelligent engine — instant, zero network wait
+  if (provider === 'builtin') {
+    return {
+      reply: generateSmartReply(messages, level),
+      source: 'builtin',
+    };
+  }
+
+  // Mode 2: Backend server proxy /api/tutor
+  if (provider === 'server') {
     try {
-      const model = getStored('lingua-ai-model', 'gemini-1.5-flash');
-      const promptText = messages.map((m) => `${m.role === 'user' ? 'Học viên' : 'Gia sư'}: ${m.content}`).join('\n\n');
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(customKey)}`, {
+      const data = await apiFetch('/api/tutor', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }],
-          systemInstruction: {
-            parts: [{
-              text: `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`,
-            }],
-          },
-        }),
+        body: JSON.stringify({ messages: messages.slice(-12), level }),
+        timeoutMs: 12_000,
       });
-      const data = await response.json();
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) return { reply, source: 'gemini' };
-    } catch {
-      // Fall through
+      if (data?.reply) {
+        return {
+          reply: data.reply,
+          source: data.provider ? `server:${data.provider}` : 'server',
+        };
+      }
+      return buildFallbackResult(messages, level, 'server', 'Máy chủ không trả về nội dung.');
+    } catch (error) {
+      return buildFallbackResult(
+        messages,
+        level,
+        'server',
+        error?.message || 'Không kết nối được máy chủ gia sư AI.',
+      );
     }
   }
 
-  // Mode 2: Direct OpenAI / Groq / DeepSeek API
-  if ((provider === 'openai' || provider === 'groq' || provider === 'deepseek') && customKey) {
+  // Mode 3: Direct Google Gemini API
+  if (provider === 'gemini') {
+    if (!customKey) {
+      return buildFallbackResult(messages, level, 'gemini', 'Chưa nhập Gemini API key.');
+    }
     try {
-      const baseUrl = provider === 'groq'
-        ? 'https://api.groq.com/openai/v1'
-        : provider === 'deepseek'
-        ? 'https://api.deepseek.com/v1'
-        : 'https://api.openai.com/v1';
-      const defaultModel = provider === 'groq' ? 'llama-3.3-70b-versatile' : provider === 'deepseek' ? 'deepseek-chat' : 'gpt-4o-mini';
-      const model = getStored('lingua-ai-model', defaultModel);
+      const model = customModel || 'gemini-2.5-flash';
+      const promptText = messages
+        .slice(-12)
+        .map((m) => `${m.role === 'user' ? 'Học viên' : 'Gia sư'}: ${m.content}`)
+        .join('\n\n');
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': customKey,
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            systemInstruction: {
+              parts: [
+                {
+                  text: `Bạn là giáo viên tiếng Anh nhiệt tình cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh tự nhiên. Khi sửa lỗi câu, nêu rõ câu gốc, câu sửa chuẩn và giải thích ngắn gọn.`,
+                },
+              ],
+            },
+          }),
+        },
+      );
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        return buildFallbackResult(
+          messages,
+          level,
+          'gemini',
+          data?.error?.message || `Gemini trả lỗi HTTP ${response.status}.`,
+        );
+      }
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reply) {
+        return { reply, source: 'gemini' };
+      }
+      return buildFallbackResult(messages, level, 'gemini', 'Gemini không trả về câu trả lời.');
+    } catch {
+      return buildFallbackResult(messages, level, 'gemini', 'Không kết nối được Google Gemini.');
+    }
+  }
+
+  // Mode 4: Direct OpenAI / Groq / DeepSeek API
+  if (provider === 'openai' || provider === 'groq' || provider === 'deepseek') {
+    if (!customKey) {
+      return buildFallbackResult(messages, level, provider, `Chưa nhập API key cho ${provider}.`);
+    }
+    try {
+      const baseUrl =
+        provider === 'groq'
+          ? 'https://api.groq.com/openai/v1'
+          : provider === 'deepseek'
+            ? 'https://api.deepseek.com/v1'
+            : 'https://api.openai.com/v1';
+      const defaultModel =
+        provider === 'groq'
+          ? 'llama-3.3-70b-versatile'
+          : provider === 'deepseek'
+            ? 'deepseek-chat'
+            : 'gpt-4o-mini';
+      const model = customModel || defaultModel;
 
       const response = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
@@ -324,43 +445,35 @@ export async function callAITutor({ messages, level = 'A1' }) {
           temperature: 0.6,
           max_tokens: 650,
           messages: [
-            { role: 'system', content: `Bạn là giáo viên tiếng Anh cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh.` },
+            {
+              role: 'system',
+              content: `Bạn là giáo viên tiếng Anh cho người Việt ở trình độ CEFR ${level}. Giải thích tiếng Việt rõ ràng, ví dụ bằng tiếng Anh.`,
+            },
             ...messages.slice(-10),
           ],
         }),
       });
-      const data = await response.json();
-      const reply = data.choices?.[0]?.message?.content;
-      if (reply) return { reply, source: provider };
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        return buildFallbackResult(
+          messages,
+          level,
+          provider,
+          data?.error?.message || `${provider} trả lỗi HTTP ${response.status}.`,
+        );
+      }
+      const reply = data?.choices?.[0]?.message?.content;
+      if (reply) {
+        return { reply, source: provider };
+      }
+      return buildFallbackResult(messages, level, provider, `${provider} không trả về câu trả lời.`);
     } catch {
-      // Fall through
+      return buildFallbackResult(messages, level, provider, `Không kết nối được ${provider}.`);
     }
   }
 
-  // Mode 3: Try backend server proxy /api/tutor (Vercel serverless)
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
-    const response = await fetch('/api/tutor', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: messages.slice(-12), level }),
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-    if (response.ok) {
-      const data = await response.json();
-      if (data.reply) return { reply: data.reply, source: 'server' };
-    }
-  } catch {
-    // Offline, capacitor, or no server key -> use built-in engine
-  }
-
-  // Mode 4: Built-in intelligent engine (Always works, instant response, 100% free)
   return {
     reply: generateSmartReply(messages, level),
     source: 'builtin',
   };
 }
-
-

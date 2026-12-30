@@ -1,0 +1,177 @@
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('/fonts/be-vietnam-pro-vietnamese.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('/fonts/noto-sans-vietnamese.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --code-font: 'JetBrains Mono', 'Noto Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand & Accent */
+  --brand: #477e69;
+  --green: #4b8770;
+  --green-action: #487c62;
+  --green-action-hover: #376c53;
+  --green-dark: #326951;
+  --green-soft: #5c9071;
+  --green-pale: #e9f2ec;
+  --green-tint: #f0f6f0;
+  --green-border: #a8c4ad;
+  --brand-dot: #80aa91;
+
+  /* Surfaces & Text (Light Mode) */
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #f7f8f5;
+  --surface-hover: #f4f7f4;
+  --surface-muted: #f0f4ef;
+  --hero-bg: #edf2e9;
+  --hero-title: #2e4037;
+  --hero-sub: #66776c;
+  --lesson-art-bg: #eef0e9;
+  --lesson-sun: #e4e5d6;
+  --text: #25302f;
+  --text-strong: #37453f;
+  --text-secondary: #536059;
+  --muted: #68756d;
+  --line: #e2e8e2;
+  --line-soft: #edf0ed;
+  --chart-grid: #f1f3ef;
+  --chart-bar: #dce9df;
+  --chart-bar-active: #639277;
+
+  /* Semantic States */
+  --tag-bg: #f2eee1;
+  --tag-text: #8c6e2f;
+  --success-bg: #eaf5eb;
+  --success-border: #73a97e;
+  --success-text: #326c44;
+  --danger-bg: #fff0ef;
+  --danger-border: #d98b84;
+  --danger-text: #a1322c;
+  --info-bg: #f2f5ef;
+  --info-text: #546958;
+  --code-bg: #e8efe9;
+  --code-text: #2e6049;
+  --flashcard-bg: linear-gradient(145deg, #f0f5ee, #f8f4e9);
+  --flashcard-text: #2f4537;
+
+  /* Elevation & Radii */
+  --shadow: 0 8px 28px rgba(44, 60, 48, 0.045);
+  --shadow-md: 0 12px 32px rgba(16, 37, 30, 0.1);
+  --shadow-modal: 0 24px 80px rgba(16, 37, 30, 0.22);
+  --backdrop: rgba(17, 29, 24, 0.54);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 66px;
+
+  color-scheme: light;
+}
+
+.theme-dark {
+  --brand: #5b8a6d;
+  --green: #69a287;
+  --green-action: #54876a;
+  --green-action-hover: #649b7c;
+  --green-dark: #8ec5a8;
+  --green-soft: #7cb092;
+  --green-pale: #24352c;
+  --green-tint: #26362c;
+  --green-border: #486b56;
+  --brand-dot: #89be9f;
+
+  --bg: #171d1b;
+  --surface: #202825;
+  --surface-subtle: #242d28;
+  --surface-hover: #28332d;
+  --surface-muted: #29342b;
+  --hero-bg: #26342c;
+  --hero-title: #e6efe6;
+  --hero-sub: #aebcae;
+  --lesson-art-bg: #2a352d;
+  --lesson-sun: #354135;
+  --text: #e7ece8;
+  --text-strong: #f0f4f1;
+  --text-secondary: #cad4cd;
+  --muted: #a3aea7;
+  --line: #303a35;
+  --line-soft: #2b3530;
+  --chart-grid: #2a332e;
+  --chart-bar: #35493d;
+  --chart-bar-active: #74a889;
+
+  --tag-bg: #363122;
+  --tag-text: #dfbe72;
+  --success-bg: #25382a;
+  --success-border: #558863;
+  --success-text: #b7dfb9;
+  --danger-bg: #3c2a27;
+  --danger-border: #a5645c;
+  --danger-text: #f0bab0;
+  --info-bg: #263229;
+  --info-text: #c2d1c1;
+  --code-bg: #2d3c33;
+  --code-text: #a5dab9;
+  --flashcard-bg: linear-gradient(145deg, #27352b, #312f26);
+  --flashcard-text: #e2ece3;
+
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --backdrop: rgba(8, 13, 11, 0.68);
+
+  color-scheme: dark;
+}
+
+/* Fluid text scale controlled by html[data-text-scale] */
+html {
+  font-size: clamp(15px, 0.9rem + 0.18vw, 16px);
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-text-scale='normal'] {
+  font-size: clamp(15px, 0.9rem + 0.18vw, 16px);
+}
+
+html[data-text-scale='large'] {
+  font-size: clamp(16.5px, 1rem + 0.28vw, 18.5px);
+}
+
+html[data-text-scale='larger'] {
+  font-size: clamp(18px, 1.08rem + 0.36vw, 20.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
