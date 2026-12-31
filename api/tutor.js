@@ -2,6 +2,7 @@
 import { ensureSchema, getSql } from './_lib/db.js';
 import {
   SESSION_COOKIE_NAME,
+  applyCors,
   buildSessionCookie,
   json,
   parseCookies,
@@ -30,12 +31,14 @@ async function readErrorDetail(response) {
 }
 
 export default async function handler(req, res) {
+  if (applyCors(req, res)) return;
+
   if (req.method !== 'POST') {
     return json(
       res,
       405,
       { error: 'Phương thức không được hỗ trợ.' },
-      { Allow: 'POST' },
+      { Allow: 'POST, OPTIONS' },
     );
   }
 
@@ -63,7 +66,7 @@ export default async function handler(req, res) {
           res,
           401,
           { error: hasCookie ? 'Phiên đăng nhập đã hết hạn.' : 'Vui lòng đăng nhập để dùng gia sư AI.' },
-          hasCookie ? { 'Set-Cookie': buildSessionCookie('', 0) } : {},
+          hasCookie ? { 'Set-Cookie': buildSessionCookie('', 0, req) } : {},
         );
       }
     } catch (error) {

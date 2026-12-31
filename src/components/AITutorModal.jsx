@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Send, Settings, Sparkles, Volume2 } from 'lucide-react';
-import { extractSpeakableEnglish, speak } from '../services/speech.js';
+import { getTutorSpeechPayload, speak } from '../services/speech.js';
 import { callAITutor } from '../services/tutor.js';
 import { MarkdownText, Modal } from './Modal.jsx';
 
@@ -73,8 +73,23 @@ export function AITutorModal({ level, onClose }) {
   const [customKey, setCustomKey] = useState(() => readStored('lingua-ai-key', ''));
   const [customModel, setCustomModel] = useState(() => readStored('lingua-ai-model', ''));
   const [savedNotice, setSavedNotice] = useState('');
+  const noticeTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(noticeTimerRef.current);
+    };
+  }, []);
 
   const activeMeta = PROVIDER_META[provider] || PROVIDER_META.builtin;
+
+  const showSavedFeedback = (text) => {
+    setSavedNotice(text);
+    window.clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = window.setTimeout(() => {
+      setSavedNotice('');
+    }, 2500);
+  };
 
   const saveAiSettings = (event) => {
     event.preventDefault();
@@ -82,11 +97,10 @@ export function AITutorModal({ level, onClose }) {
       localStorage.setItem('lingua-ai-provider', provider);
       localStorage.setItem('lingua-ai-key', customKey.trim());
       localStorage.setItem('lingua-ai-model', customModel.trim());
-      setSavedNotice('Đã lưu cấu hình AI!');
-      window.setTimeout(() => setSavedNotice(''), 2500);
+      showSavedFeedback('Đã lưu cấu hình AI!');
       setShowSettings(false);
     } catch {
-      setSavedNotice('Không thể lưu cài đặt.');
+      showSavedFeedback('Không thể lưu cài đặt.');
     }
   };
 
@@ -155,6 +169,8 @@ export function AITutorModal({ level, onClose }) {
         </button>
       </div>
 
+      {savedNotice && <small className="settings-saved">{savedNotice}</small>}
+
       {showSettings && (
         <form className="tutor-settings-panel" onSubmit={saveAiSettings}>
           <div className="settings-header">
@@ -166,7 +182,13 @@ export function AITutorModal({ level, onClose }) {
 
           <label>
             Nhà cung cấp:
-            <select value={provider} onChange={(event) => setProvider(event.target.value)}>
+            <select
+              value={provider}
+              onChange={(event) => {
+                setProvider(event.target.value);
+                setCustomModel('');
+              }}
+            >
               <option value="builtin">Trí tuệ tích hợp Lingua (Mặc định miễn phí)</option>
               <option value="server">Proxy máy chủ (/api/tutor)</option>
               <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
@@ -214,7 +236,6 @@ export function AITutorModal({ level, onClose }) {
               Đóng
             </button>
           </div>
-          {savedNotice && <small className="settings-saved">{savedNotice}</small>}
         </form>
       )}
 
@@ -236,7 +257,10 @@ export function AITutorModal({ level, onClose }) {
               <button
                 type="button"
                 aria-label="Nghe câu tiếng Anh trong phản hồi"
-                onClick={() => speak(extractSpeakableEnglish(message.content))}
+                onClick={() => {
+                  const payload = getTutorSpeechPayload(message.content);
+                  speak(payload.text, { lang: payload.lang });
+                }}
               >
                 <Volume2 size={14} />
               </button>

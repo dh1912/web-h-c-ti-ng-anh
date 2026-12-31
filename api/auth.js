@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { cleanupExpiredSessions, ensureSchema, getSql } from './_lib/db.js';
 import {
   SESSION_COOKIE_NAME,
+  applyCors,
   buildSessionCookie,
   json,
   parseCookies,
@@ -51,12 +52,14 @@ function resolveAuthAction(req, url) {
 }
 
 export default async function handler(req, res) {
+  if (applyCors(req, res)) return;
+
   if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) {
     return json(
       res,
       405,
       { error: 'Phương thức không được hỗ trợ.' },
-      { Allow: 'GET, POST, PUT, DELETE' },
+      { Allow: 'GET, POST, PUT, DELETE, OPTIONS' },
     );
   }
 
@@ -79,7 +82,7 @@ export default async function handler(req, res) {
         await ensureSchema(sql);
         await sql`DELETE FROM sessions WHERE token_hash = ${hashToken(token)}`;
       }
-      return json(res, 200, { ok: true }, { 'Set-Cookie': buildSessionCookie('', 0) });
+      return json(res, 200, { ok: true }, { 'Set-Cookie': buildSessionCookie('', 0, req) });
     }
 
     if (req.method === 'GET' && action === 'session') {
@@ -94,7 +97,7 @@ export default async function handler(req, res) {
           res,
           401,
           { error: 'Phiên đăng nhập đã hết hạn.' },
-          { 'Set-Cookie': buildSessionCookie('', 0) },
+          { 'Set-Cookie': buildSessionCookie('', 0, req) },
         );
       }
       return json(res, 200, { user: { name: user.name, email: user.email } });
@@ -112,7 +115,7 @@ export default async function handler(req, res) {
       }
 
       await ensureSchema(sql);
-      void cleanupExpiredSessions(sql);
+      await cleanupExpiredSessions(sql);
 
       const data = await readJsonBody(req, AUTH_MAX_BYTES);
       const email = typeof data?.email === 'string' ? data.email.trim().toLowerCase() : '';
@@ -168,7 +171,7 @@ export default async function handler(req, res) {
         res,
         200,
         { user: { name: user.name, email: user.email } },
-        { 'Set-Cookie': buildSessionCookie(token, SESSION_MAX_AGE_SEC) },
+        { 'Set-Cookie': buildSessionCookie(token, SESSION_MAX_AGE_SEC, req) },
       );
     }
 

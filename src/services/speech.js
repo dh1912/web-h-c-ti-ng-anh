@@ -29,13 +29,13 @@ function isLikelyEnglishSegment(segment) {
   return englishWords.length >= 2;
 }
 
-export function extractSpeakableEnglish(text) {
+export function getTutorSpeechPayload(text) {
   const raw = String(text || '');
-  if (!raw.trim()) return '';
+  if (!raw.trim()) return { text: '', lang: 'en-US' };
 
   const wholeClean = stripMarkdown(raw);
   if (!VIETNAMESE_DIACRITICS.test(wholeClean) && !VIETNAMESE_NO_ACCENT_HINTS.test(wholeClean)) {
-    return wholeClean;
+    return { text: wholeClean, lang: 'en-US' };
   }
 
   const collected = [];
@@ -85,12 +85,17 @@ export function extractSpeakableEnglish(text) {
   }
 
   if (collected.length > 0) {
-    return collected
+    const englishText = collected
       .map((item) => (/[.!?]$/.test(item) ? item : `${item}.`))
       .join(' ');
+    return { text: englishText, lang: 'en-US' };
   }
 
-  return wholeClean;
+  return { text: wholeClean, lang: 'vi-VN' };
+}
+
+export function extractSpeakableEnglish(text) {
+  return getTutorSpeechPayload(text).text;
 }
 
 export function speak(text, options = {}) {

@@ -1248,8 +1248,25 @@
 }
 
 .technical-reading {
+  min-width: 0;
+  width: 100%;
   margin-top: 12px;
   background: var(--surface-subtle);
+}
+
+.technical-reading pre {
+  width: 100%;
+  max-width: 100%;
+  margin: 4px 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  line-height: 1.55;
 }
 
 .skill-practice-grid {
@@ -1588,6 +1605,8 @@
 }
 
 .settings-saved {
+  display: block;
+  margin-top: 10px;
   color: var(--green-dark);
   font-size: 0.78rem;
   font-weight: 700;

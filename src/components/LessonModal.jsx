@@ -131,6 +131,7 @@ function LessonModalContent({ level, unit, progress, setProgress, onClose }) {
 
   const wrongCountRef = useRef(0);
   const sessionXpRef = useRef(0);
+  const awardedQuestionsRef = useRef(new Set());
 
   const exercise = unit.exercises[exerciseIndex] || unit.exercises[0];
   const finalScore = unit.exercises.length
@@ -162,22 +163,24 @@ function LessonModalContent({ level, unit, progress, setProgress, onClose }) {
 
   const nextExercise = () => {
     if (exerciseIndex >= unit.exercises.length - 1) {
-      const alreadyCompleted = progress.completedUnits.includes(unit.id);
-      const completionBonus = alreadyCompleted ? 0 : 25;
+      const wasAlreadyCompleted = progress.completedUnits.includes(unit.id);
+      const updatedScore = Math.max(progress.unitScores[unit.id] || 0, finalScore);
+      const qualifiesForBonus = !wasAlreadyCompleted && updatedScore >= 70;
+      const completionBonus = qualifiesForBonus ? 25 : 0;
       const totalEarned = sessionXpRef.current + completionBonus;
       const unitWords = unit.vocabulary.map((word) => word[0]);
 
       setEarnedXp(totalEarned);
       setProgress((previous) => {
-        const updatedScore = Math.max(previous.unitScores[unit.id] || 0, finalScore);
-        const wasAlreadyCompleted = previous.completedUnits.includes(unit.id);
-        const bonus = wasAlreadyCompleted ? 0 : 25;
+        const nextUnitScore = Math.max(previous.unitScores[unit.id] || 0, finalScore);
+        const alreadyCompleted = previous.completedUnits.includes(unit.id);
+        const bonus = !alreadyCompleted && nextUnitScore >= 70 ? 25 : 0;
         return {
           ...addStudy(previous, 5),
           xp: previous.xp + bonus,
-          unitScores: { ...previous.unitScores, [unit.id]: updatedScore },
+          unitScores: { ...previous.unitScores, [unit.id]: nextUnitScore },
           completedUnits:
-            updatedScore >= 70
+            nextUnitScore >= 70
               ? [...new Set([...previous.completedUnits, unit.id])]
               : previous.completedUnits,
           learnedWords: [...new Set([...previous.learnedWords, ...unitWords])],
@@ -215,11 +218,14 @@ function LessonModalContent({ level, unit, progress, setProgress, onClose }) {
 
     if (firstAttempt) {
       setCorrectCount((count) => count + 1);
-      sessionXpRef.current += 10;
-      setProgress((previous) => ({
-        ...addStudy(previous, 2),
-        xp: previous.xp + 10,
-      }));
+      if (!awardedQuestionsRef.current.has(exerciseIndex)) {
+        awardedQuestionsRef.current.add(exerciseIndex);
+        sessionXpRef.current += 10;
+        setProgress((previous) => ({
+          ...addStudy(previous, 2),
+          xp: previous.xp + 10,
+        }));
+      }
     }
   };
 

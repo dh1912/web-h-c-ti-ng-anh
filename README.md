@@ -67,7 +67,7 @@
 ├── android/                     # Dự án Capacitor Android (đã bật INTERNET & RECORD_AUDIO)
 ├── ios/                         # Dự án Capacitor iOS (đã bật quyền Micro & Speech Recognition)
 ├── capacitor.config.json        # Cấu hình Capacitor
-├── vercel.json                  # Cấu hình build & rewrites trên Vercel
+├── vercel.json                  # Cấu hình build và thư mục output dist/ trên Vercel
 └── vite.config.js               # Cấu hình Vite & proxy /api -> localhost:4174
 ```
 
@@ -86,6 +86,7 @@ Sao chép `.env.example` thành `.env` khi chạy chế độ full-stack hoặc 
 | `GEMINI_API_KEY` | Server | API key Google Gemini cho `/api/tutor` (tùy chọn). |
 | `GEMINI_MODEL` | Server | Tên model Gemini, ví dụ `gemini-2.5-flash` (tùy chọn). |
 | `TUTOR_REQUIRE_AUTH` | Server | Đặt `true` nếu muốn bắt buộc đăng nhập mới được gọi `/api/tutor`. |
+| `CORS_ALLOWED_ORIGINS` | Server | Danh sách origin bổ sung được phép gọi API kèm cookie (ngăn cách bằng dấu phẩy, kết hợp sẵn các origin mặc định của Capacitor & localhost). |
 | `PORT` | Server | Cổng cho `api/server.mjs` khi chạy local (mặc định `4174`). |
 | `VITE_AUTH_MODE` | Client | Đặt `production` để bật đồng bộ tài khoản & tiến độ qua `/api/*`; bỏ trống để chạy chế độ cục bộ (`localStorage`). |
 | `VITE_API_BASE_URL` | Client | Domain backend khi đóng gói Capacitor Android/iOS (ví dụ `https://lingua.vercel.app`). Để trống trên Web cùng origin. |

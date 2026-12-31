@@ -1,5 +1,73 @@
 export const SESSION_COOKIE_NAME = 'lingua_session';
 
+const DEFAULT_CORS_ORIGINS = [
+  'capacitor://localhost',
+  'https://localhost',
+  'http://localhost',
+  'http://localhost:5173',
+  'http://localhost:4174',
+];
+
+function normalizeOrigin(origin) {
+  return String(origin || '').trim().replace(/\/+$/, '');
+}
+
+function getAllowedCorsOrigins() {
+  const allowed = new Set(DEFAULT_CORS_ORIGINS);
+  const raw = process.env.CORS_ALLOWED_ORIGINS || '';
+  for (const item of raw.split(',')) {
+    const normalized = normalizeOrigin(item);
+    if (normalized && normalized !== '*') {
+      allowed.add(normalized);
+    }
+  }
+  return allowed;
+}
+
+function isAllowedOrigin(origin) {
+  const normalized = normalizeOrigin(origin);
+  if (!normalized) return false;
+  return getAllowedCorsOrigins().has(normalized);
+}
+
+function isCrossOriginRequest(req) {
+  const origin = normalizeOrigin(req?.headers?.origin);
+  if (!origin || !isAllowedOrigin(origin)) return false;
+
+  const rawHost = req?.headers?.['x-forwarded-host'] || req?.headers?.host || '';
+  const currentHost = String(rawHost).split(',')[0].trim().toLowerCase();
+  if (!currentHost) return false;
+
+  try {
+    const originUrl = new URL(origin);
+    return originUrl.host.toLowerCase() !== currentHost;
+  } catch {
+    return false;
+  }
+}
+
+export function applyCors(req, res) {
+  const origin = normalizeOrigin(req?.headers?.origin);
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    if (typeof res.status === 'function') {
+      res.status(204);
+    }
+    res.end();
+    return true;
+  }
+
+  return false;
+}
+
 function createTooLargeError() {
   const error = new Error('TOO_LARGE');
   error.code = 'TOO_LARGE';
@@ -80,17 +148,19 @@ export function parseCookies(req) {
   return result;
 }
 
-export function buildSessionCookie(token, maxAgeSec) {
+export function buildSessionCookie(token, maxAgeSec, req) {
   const safeMaxAge = Math.max(0, Math.floor(Number(maxAgeSec) || 0));
   const cookieValue = token && safeMaxAge > 0 ? encodeURIComponent(String(token)) : '';
+  const isProd = process.env.NODE_ENV === 'production';
+  const crossOrigin = isProd && isCrossOriginRequest(req);
   const parts = [
     `${SESSION_COOKIE_NAME}=${cookieValue}`,
     'Path=/',
     'HttpOnly',
-    'SameSite=Lax',
+    `SameSite=${crossOrigin ? 'None' : 'Lax'}`,
     `Max-Age=${safeMaxAge}`,
   ];
-  if (process.env.NODE_ENV === 'production') {
+  if (isProd) {
     parts.push('Secure');
   }
   return parts.join('; ');

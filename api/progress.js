@@ -1,6 +1,7 @@
 import { ensureSchema, getSql } from './_lib/db.js';
 import {
   SESSION_COOKIE_NAME,
+  applyCors,
   buildSessionCookie,
   json,
   parseCookies,
@@ -11,12 +12,14 @@ import { getAuthenticatedUser } from './_lib/session.js';
 const PROGRESS_MAX_BYTES = 1_000_000;
 
 export default async function handler(req, res) {
+  if (applyCors(req, res)) return;
+
   if (req.method !== 'GET' && req.method !== 'PUT') {
     return json(
       res,
       405,
       { error: 'Phương thức không được hỗ trợ.' },
-      { Allow: 'GET, PUT' },
+      { Allow: 'GET, PUT, OPTIONS' },
     );
   }
 
@@ -39,7 +42,7 @@ export default async function handler(req, res) {
         res,
         401,
         { error: 'Phiên đăng nhập đã hết hạn.' },
-        { 'Set-Cookie': buildSessionCookie('', 0) },
+        { 'Set-Cookie': buildSessionCookie('', 0, req) },
       );
     }
 

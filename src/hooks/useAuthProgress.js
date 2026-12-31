@@ -35,6 +35,7 @@ export function useAuthProgress({ notify } = {}) {
   const [account, setAccount] = useState(() => (API_ENABLED ? null : loadSession()));
   const [authReady, setAuthReady] = useState(!API_ENABLED);
   const remoteReady = useRef(!API_ENABLED);
+  const skipNextSyncRef = useRef(false);
 
   const setProgress = useCallback((update) => {
     setProgressState((previous) => {
@@ -58,6 +59,7 @@ export function useAuthProgress({ notify } = {}) {
             const remote = await loadRemoteProgress();
             if (!cancelled && remote) {
               saveProgress(remote);
+              skipNextSyncRef.current = true;
               setProgressState(remote);
             }
           } catch {
@@ -81,6 +83,10 @@ export function useAuthProgress({ notify } = {}) {
 
   useEffect(() => {
     if (!API_ENABLED || !authReady || !account || !remoteReady.current) return undefined;
+    if (skipNextSyncRef.current) {
+      skipNextSyncRef.current = false;
+      return undefined;
+    }
     const timer = window.setTimeout(() => {
       saveRemoteProgress(progress).catch(() => {
         notify?.('Tiến độ lưu trên thiết bị nhưng chưa đồng bộ được với máy chủ.');
@@ -96,24 +102,33 @@ export function useAuthProgress({ notify } = {}) {
           ? await registerUser(credentials)
           : await loginUser(credentials);
 
+      let syncFailed = false;
       if (API_ENABLED) {
         remoteReady.current = false;
         try {
           const remote = await loadRemoteProgress();
           if (remote) {
             saveProgress(remote);
+            skipNextSyncRef.current = true;
             setProgressState(remote);
           } else {
             const local = loadProgress();
             await saveRemoteProgress(local);
+            skipNextSyncRef.current = true;
           }
+        } catch {
+          syncFailed = true;
         } finally {
           remoteReady.current = true;
         }
       }
 
       setAccount(session);
-      notify?.(`Xin chào, ${session.name}!`);
+      if (syncFailed) {
+        notify?.('Đăng nhập thành công nhưng chưa đồng bộ được tiến độ từ máy chủ.');
+      } else {
+        notify?.(`Xin chào, ${session.name}!`);
+      }
       return session;
     },
     [notify],

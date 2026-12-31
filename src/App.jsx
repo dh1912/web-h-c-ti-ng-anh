@@ -305,6 +305,7 @@ function App() {
               <label className="search-button">
                 <Search size={17} />
                 <input
+                  className="search-input"
                   aria-label="Tìm kiếm bài học"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
